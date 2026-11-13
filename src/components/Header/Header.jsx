@@ -212,180 +212,20 @@ export default function Header() {
             </button>
 
             <nav className="hidden lg:flex items-center space-x-5 xl:space-x-7 text-[12px] xl:text-[13px] tracking-[0.14em] font-semibold uppercase text-neutral-900">
-              {MENU_LINKS.map(({ to, label, id }) => {
-                const isMens = id === "mens";
-                const isKids = id === "kids";
-                return (
-                  <div key={label} className="group py-6">
-                    <Link
-                      to={to}
-                      onClick={() => {
-                        window.scrollTo({ top: 0, behavior: "instant" });
-                      }}
-                      className="py-1 hover:text-[#08266B] transition-colors duration-200 flex items-center gap-1 group-hover:text-[#08266B] relative font-semibold cursor-pointer select-none"
-                    >
-                      <span>{label}</span>
-                      <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#08266B] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
-                    </Link>
-
-                    {/* Mega Menu: MENS (Exact Screenshot 1) */}
-                    {isMens && (
-                      <div className="fixed top-[64px] sm:top-[80px] left-0 right-0 w-full bg-white shadow-xl border-t border-neutral-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                        <div className="w-full max-w-[1440px] mx-auto px-8 sm:px-12 lg:px-16 py-8 flex items-start gap-12 lg:gap-16">
-                          {/* Left Heading */}
-                          <div className="w-36 sm:w-44 shrink-0 pt-1">
-                            <h3 className="text-sm uppercase tracking-[0.16em] font-semibold text-neutral-900">
-                              CLOTHING
-                            </h3>
-                          </div>
-
-                          {/* 4 Columns of Categories */}
-                          <div className="flex-1 grid grid-cols-4 gap-x-10 lg:gap-x-14 pt-1">
-                            {/* Column 1 */}
-                            <div className="space-y-5">
-                              <Link to="/mens" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                All Products
-                              </Link>
-                              <Link to="/productlist?search=T-Shirt" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                T-Shirts
-                              </Link>
-                              <Link to="/productlist?search=Sweater" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Sweaters
-                              </Link>
-                            </div>
-
-                            {/* Column 2 */}
-                            <div className="space-y-5">
-                              <Link to="/productlist?search=Jeans" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Jeans
-                              </Link>
-                              <Link to="/productlist?search=Pants" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Pants
-                              </Link>
-                              <Link to="/productlist?search=Sweatshirt" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Sweatshirts
-                              </Link>
-                            </div>
-
-                            {/* Column 3 */}
-                            <div className="space-y-5">
-                              <Link to="/productlist?search=Shorts" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Shorts
-                              </Link>
-                              <Link to="/productlist?search=Cargo" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Cargo
-                              </Link>
-                              <Link to="/productlist?search=Flat+Knits" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Flat Knits
-                              </Link>
-                            </div>
-
-                            {/* Column 4 */}
-                            <div className="space-y-5">
-                              <Link to="/productlist?search=Shirt" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Shirts
-                              </Link>
-                              <Link to="/productlist?search=Trouser" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Trousers
-                              </Link>
-                              <Link to="/productlist?search=Jacket" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Jackets
-                              </Link>
-                            </div>
-                          </div>
-
-                          {/* Right Model Photo */}
-                          <div className="w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 shadow-sm">
-                            <img
-                              src="/images/15.jpg"
-                              alt="Men's Fashion"
-                              className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Mega Menu: KIDS (Exact Screenshot 2) */}
-                    {isKids && (
-                      <div className="fixed top-[64px] sm:top-[80px] left-0 right-0 w-full bg-white shadow-xl border-t border-neutral-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                        <div className="w-full max-w-[1440px] mx-auto px-8 sm:px-12 lg:px-16 py-8 flex items-start gap-12 lg:gap-16">
-                          {/* Left Heading */}
-                          <div className="w-36 sm:w-44 shrink-0 pt-1">
-                            <h3 className="text-sm uppercase tracking-[0.16em] font-semibold text-neutral-900">
-                              CLOTHING
-                            </h3>
-                          </div>
-
-                          {/* 4 Columns of Categories */}
-                          <div className="flex-1 grid grid-cols-4 gap-x-10 lg:gap-x-14 pt-1">
-                            {/* Column 1 */}
-                            <div className="space-y-5">
-                              <Link to="/kids" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                All Products
-                              </Link>
-                              <Link to="/productlist?search=Kids+Jeans" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Jeans
-                              </Link>
-                              <Link to="/productlist?search=Kids+Shorts" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Shorts
-                              </Link>
-                            </div>
-
-                            {/* Column 2 */}
-                            <div className="space-y-5">
-                              <Link to="/productlist?search=Kids+Jacket" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Jackets
-                              </Link>
-                              <Link to="/productlist?search=Kids+Sweatshirt" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Sweat Shirts
-                              </Link>
-                              <Link to="/productlist?search=Kids+Trouser" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Trouser
-                              </Link>
-                            </div>
-
-                            {/* Column 3 */}
-                            <div className="space-y-5">
-                              <Link to="/productlist?search=Kids+Shirt" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Shirts
-                              </Link>
-                              <Link to="/productlist?search=Kids+Cargo" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Cargo
-                              </Link>
-                              <Link to="/productlist?search=Kids+Track+Pants" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Track Pants
-                              </Link>
-                            </div>
-
-                            {/* Column 4 */}
-                            <div className="space-y-5">
-                              <Link to="/productlist?search=Kids+T-Shirt" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                T-Shirts
-                              </Link>
-                              <Link to="/productlist?search=Kids+Joggers" className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors">
-                                Joggers
-                              </Link>
-                            </div>
-                          </div>
-
-                          {/* Right Model Photo */}
-                          <div className="w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 shadow-sm">
-                            <img
-                              src="/images/Kids/kids-boy.jpg"
-                              alt="Kids Boy Fashion"
-                              className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
-                              onError={(e) => {
-                                e.currentTarget.src = "/images/Kids/KB1.jpg";
-                              }}
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+              {MENU_LINKS.map(({ to, label, id }) => (
+                <div key={id || label} className="relative py-6">
+                  <Link
+                    to={to}
+                    onClick={() => {
+                      window.scrollTo({ top: 0, behavior: "instant" });
+                    }}
+                    className="py-1 hover:text-[#08266B] transition-colors duration-200 flex items-center gap-1 relative font-semibold cursor-pointer select-none group"
+                  >
+                    <span>{label}</span>
+                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#08266B] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
+                  </Link>
+                </div>
+              ))}
             </nav>
           </div>
 

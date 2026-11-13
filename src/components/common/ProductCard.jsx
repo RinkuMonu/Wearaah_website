@@ -20,7 +20,6 @@ export default function ProductCard({ product }) {
   const dispatch = useDispatch();
   const { user } = useAuth();
   const wishlistItems = useSelector(selectWishlistItems) || [];
-  const [isHovered, setIsHovered] = useState(false);
   const [addedAnim, setAddedAnim] = useState(false);
 
   if (!product) return null;
@@ -113,22 +112,20 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <div
-      className="group relative flex flex-col bg-white transition-all duration-300"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
+    <div className="group relative flex flex-col bg-white">
       {/* Image Container */}
       <Link
         to={`/product/${id}`}
-        className="relative block w-full aspect-[3/4] overflow-hidden bg-neutral-100"
+        onClick={() => {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }}
+        className="relative block w-full aspect-[3/4] overflow-hidden bg-neutral-100 cursor-pointer"
       >
         <img
           src={frontImage}
           alt={name}
-          className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out ${
-            backImage && isHovered ? "opacity-0 scale-105" : "opacity-100 scale-100"
-          }`}
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           onError={handleImageError}
         />
 
@@ -136,9 +133,8 @@ export default function ProductCard({ product }) {
           <img
             src={backImage}
             alt={`${name} alternative angle`}
-            className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out ${
-              isHovered ? "opacity-100 scale-105" : "opacity-0 scale-100"
-            }`}
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-out opacity-0 group-hover:opacity-100 pointer-events-none"
             onError={handleImageError}
           />
         )}
