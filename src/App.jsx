@@ -24,6 +24,7 @@ import BecomeARider from "./pages/BecomeARider.jsx";
 import OurStory from "./pages/OurStory.jsx";
 import StoreLocator from "./pages/StoreLocator.jsx";
 import ShippingPolicy from "./pages/ShippingPolicy.jsx";
+import TrackOrder from "./pages/TrackOrder.jsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -96,6 +97,9 @@ function App() {
           <Route path="sale/:categorySlug" element={<SalePage />} />
           <Route path="pages/sale" element={<SalePage />} />
           <Route path="pages/sale/:categorySlug" element={<SalePage />} />
+          <Route path="track-order" element={<TrackOrder />} />
+          <Route path="pages/track-order" element={<TrackOrder />} />
+          <Route path="order-status" element={<TrackOrder />} />
           <Route path="becomeapartner" element={<BecomeAPartner />} />
           <Route path="becomearider" element={<BecomeARider />} />
           <Route path="order-success" element={<OrderSuccess />} />

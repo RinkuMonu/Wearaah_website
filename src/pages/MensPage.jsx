@@ -32,6 +32,8 @@ export const CATEGORIES = [
   { id: "shirts", label: "Shirts" },
   { id: "jeans", label: "Jeans" },
   { id: "trousers", label: "Trousers" },
+  { id: "formal-wear", label: "Formal Wear" },
+  { id: "blazers", label: "Blazers & Suits" },
   { id: "joggers", label: "Track Pants & Joggers" },
   { id: "shorts", label: "Shorts" },
   { id: "hoodies-sweatshirts", label: "Hoodies & Sweatshirts" },
@@ -39,7 +41,6 @@ export const CATEGORIES = [
   { id: "sweaters", label: "Sweaters" },
   { id: "cargo", label: "Cargo" },
   { id: "innerwear", label: "Innerwear" },
-  { id: "blazers", label: "Blazers & Suits" },
 ];
 
 export const normalizeCategory = (cat) => {
@@ -49,6 +50,8 @@ export const normalizeCategory = (cat) => {
   if (lower === "shirt") return "shirts";
   if (lower === "jean" || lower === "denim") return "jeans";
   if (lower === "trouser" || lower === "chinos") return "trousers";
+  if (lower === "formal-wear" || lower === "formal" || lower === "formals") return "formal-wear";
+  if (lower === "blazer" || lower === "blazers" || lower === "suits" || lower === "suit") return "blazers";
   if (lower === "jogger" || lower === "track-pants" || lower === "trackpants" || lower === "pants") return "joggers";
   if (lower === "short") return "shorts";
   if (lower === "hoodie" || lower === "hoodies" || lower === "sweatshirt" || lower === "sweatshirts") return "hoodies-sweatshirts";
@@ -56,7 +59,6 @@ export const normalizeCategory = (cat) => {
   if (lower === "sweater" || lower === "sweaters" || lower === "flat-knits" || lower === "flatknits") return "sweaters";
   if (lower === "cargos") return "cargo";
   if (lower === "inner-wear" || lower === "boxers") return "innerwear";
-  if (lower === "blazer" || lower === "formal-wear" || lower === "suits") return "blazers";
   return lower;
 };
 
@@ -126,8 +128,27 @@ export const isCategoryMatch = (p, selectedCategory) => {
     case "innerwear":
       return cat === "innerwear" || name.includes("trunk") || name.includes("boxer") || name.includes("brief") || name.includes("vest") || name.includes("innerwear");
 
+    case "formal-wear":
+      return (
+        cat === "formal-wear" ||
+        cat === "trousers" ||
+        cat === "blazers" ||
+        name.includes("formal") ||
+        name.includes("suit") ||
+        name.includes("blazer") ||
+        name.includes("trouser") ||
+        name.includes("oxford") ||
+        name.includes("chino")
+      );
+
     case "blazers":
-      return cat === "blazers" || name.includes("blazer") || name.includes("suit");
+      return (
+        cat === "blazers" ||
+        cat === "suits" ||
+        name.includes("blazer") ||
+        name.includes("suit") ||
+        (cat === "jackets" && (name.includes("tailored") || name.includes("blazer") || name.includes("suit")))
+      );
 
     default:
       return cat === selectedCategory || sub === selectedCategory;

@@ -740,6 +740,16 @@ export default function Header() {
               <FiSearch size={20} strokeWidth={1.5} />
             </button>
 
+            {/* Track Order Truck Icon (Matching Reference Screenshot) */}
+            <Link
+              to="/track-order"
+              className="p-1.5 hover:text-[#08266B] transition-colors relative hidden sm:block"
+              aria-label="Track Order"
+              title="Track Order"
+            >
+              <FiTruck size={20} strokeWidth={1.5} />
+            </Link>
+
             {/* Wishlist Icon */}
             <Link
               to="/wishlist"
@@ -1166,6 +1176,14 @@ export default function Header() {
               </div>
 
               <div className="pt-4 border-t border-neutral-100 mt-4 space-y-1">
+                <Link
+                  to="/track-order"
+                  onClick={() => setMobileDrawerOpen(false)}
+                  className="flex items-center gap-3 p-3 text-xs font-semibold uppercase tracking-wider text-neutral-800 hover:text-[#08266B] hover:bg-neutral-50 rounded-lg"
+                >
+                  <FiTruck size={17} className="text-[#08266B]" />
+                  <span>Track Order</span>
+                </Link>
                 <Link
                   to="/wishlist"
                   onClick={() => setMobileDrawerOpen(false)}

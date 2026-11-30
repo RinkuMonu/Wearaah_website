@@ -33,7 +33,7 @@ import {
   CART_UPDATED_EVENT,
 } from "../utils/cartStorage";
 import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../utils/resolveImage";
-import { NEW_ARRIVALS_PRODUCTS } from "../data/allProducts";
+import { ALL_PRODUCTS, NEW_ARRIVALS_PRODUCTS } from "../data/allProducts";
 
 const PAGE_SIZE = 8;
 
@@ -234,7 +234,7 @@ const ProductListingPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const isNewArrivalParam = searchParams.get("isNewArrival");
 
-  // Smoothly forward any legacy new arrival URLs to dedicated /new-arrivals collection page
+  // Smoothly forward any legacy URLs to dedicated collection pages
   useEffect(() => {
     if (isNewArrivalParam === "true") {
       const cat = searchParams.get("category");
@@ -242,6 +242,31 @@ const ProductListingPage = () => {
         navigate(`/new-arrivals?category=${encodeURIComponent(cat)}`, { replace: true });
       } else {
         navigate("/new-arrivals", { replace: true });
+      }
+      return;
+    }
+
+    const catParam = (searchParams.get("category") || searchParams.get("subCategory") || "").toLowerCase();
+    const discountParam = searchParams.get("discount") || searchParams.get("isSale");
+
+    if (discountParam) {
+      navigate("/sale", { replace: true });
+      return;
+    }
+
+    if (catParam) {
+      if (catParam.includes("jean") || catParam.includes("denim")) {
+        navigate("/mens?category=jeans", { replace: true });
+      } else if (catParam.includes("shirt")) {
+        navigate("/mens?category=shirts", { replace: true });
+      } else if (catParam.includes("formal") || catParam.includes("trouser") || catParam.includes("chino")) {
+        navigate("/mens?category=formal-wear", { replace: true });
+      } else if (catParam.includes("blazer") || catParam.includes("suit")) {
+        navigate("/mens?category=blazers", { replace: true });
+      } else if (catParam.includes("jogger") || catParam.includes("track")) {
+        navigate("/mens?category=joggers", { replace: true });
+      } else if (catParam.includes("jacket")) {
+        navigate("/mens?category=jackets", { replace: true });
       }
     }
   }, [isNewArrivalParam, searchParams, navigate]);
@@ -323,7 +348,25 @@ const ProductListingPage = () => {
   };
 
   const key = JSON.stringify(buildParams());
-  const products = allProducts[key] || [];
+  const reduxProducts = allProducts[key] || [];
+
+  const products = useMemo(() => {
+    if (reduxProducts.length > 0) return reduxProducts;
+
+    // Graceful fallback from unified catalog so page is never empty
+    let list = [...ALL_PRODUCTS];
+    const cat = (category || filters.subCategory || "").toLowerCase();
+    if (cat) {
+      const filtered = list.filter((p) => {
+        const pCat = (p.category || "").toLowerCase();
+        const pSub = (p.subCategory || "").toLowerCase();
+        const pName = (p.name || "").toLowerCase();
+        return pCat.includes(cat) || pSub.includes(cat) || pName.includes(cat);
+      });
+      if (filtered.length > 0) return filtered;
+    }
+    return list;
+  }, [reduxProducts, category, filters.subCategory]);
   const isLoading = status[key] === "loading";
 
   const params = useMemo(
@@ -955,16 +998,16 @@ const ProductListingPage = () => {
                   ? "Loading..."
                   : products?.slice(0, visibleCount).map((p, idx) => {
                       const frontImg = resolveImageUrl(
-                        Array.isArray(p.productImage) ? p.productImage[0] : p.productImage,
+                        Array.isArray(p.productImage) ? p.productImage[0] : (p.front || p.productImage),
                         DEFAULT_PRODUCT_IMAGES[idx % DEFAULT_PRODUCT_IMAGES.length]
                       );
                       const backImg = resolveImageUrl(
-                        Array.isArray(p.productImage) && p.productImage[1] ? p.productImage[1] : null,
+                        Array.isArray(p.productImage) && p.productImage[1] ? p.productImage[1] : (p.back || null),
                         frontImg
                       );
                       const cardData = {
-                        id: p._id,
-                        _id: p._id,
+                        id: p.id || p._id,
+                        _id: p._id || p.id,
                         name: p.name,
                         brand: p.brand?.name || p.brand || "Wearaah Studio",
                         price: p.startingPrice || p.price || 0,
@@ -975,7 +1018,7 @@ const ProductListingPage = () => {
                         colors: p.colors?.length ? p.colors : ["Standard"],
                         isNewArrival: p.isNew || p.isNewArrival,
                       };
-                      return <ProductCard key={p._id || idx} product={cardData} />;
+                      return <ProductCard key={p._id || p.id || idx} product={cardData} />;
                     })}
               </div>
             )}
