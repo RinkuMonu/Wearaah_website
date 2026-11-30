@@ -833,10 +833,16 @@ const ProductListingPage = () => {
                   >
                     <span className="w-14 h-14 rounded-full overflow-hidden shadow">
                       <img
-                        src={`${BASE_URL}${tile?.smallimage}`}
+                        src={resolveImageUrl(tile?.smallimage, "/images/jeans.jpg")}
                         alt={tile.name}
                         className="w-full h-full object-cover"
                         loading="lazy"
+                        onError={(e) => {
+                          if (!e.currentTarget.dataset.failed) {
+                            e.currentTarget.dataset.failed = "true";
+                            e.currentTarget.src = "/images/jeans.jpg";
+                          }
+                        }}
                       />
                     </span>
                     <span className="text-xs font-normal uppercase tracking-wider text-gray-700">
