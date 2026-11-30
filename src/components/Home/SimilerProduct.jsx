@@ -89,29 +89,9 @@ const SimilerProduct = () => {
                             <div className="py-2">
                                 <h3 className="text-lg md:text-md font-semibold text-gray-900 line-clamp-2">{product.title}</h3>
 
-                                <div className="flex items-baseline gap-2 mb-4">
+                                <div className="flex items-baseline gap-2">
                                     <span className="text-md font-bold text-gray-900">{product.price}</span>
                                     <span className="text-sm text-gray-500 line-through">{product.originalPrice}</span>
-                                </div>
-
-                                <div className="flex items-center gap-2">
-                                    <span className="text-sm font-medium text-gray-600 whitespace-nowrap">Color:</span>
-                                    <div className="flex gap-1">
-                                        {product.colors.map((color, idx) => (
-                                            <button
-                                                key={idx}
-                                                type="button"
-                                                style={{ backgroundColor: color }}
-                                                onClick={() => handleColorSelect(product.id, color)}
-                                                className={`w-6 h-6 rounded-full border-2 transition-all hover:scale-110 cursor-pointer relative ${
-                                                    selectedColors[product.id] === color
-                                                        ? "border-black ring-4 ring-white/50 shadow-lg scale-110"
-                                                        : "border-gray-300 hover:border-gray-500 hover:shadow-md"
-                                                }`}
-                                                aria-label={`Select ${color} color`}
-                                            />
-                                        ))}
-                                    </div>
                                 </div>
                             </div>
                         </div>

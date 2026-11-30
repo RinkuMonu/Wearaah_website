@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams, useNavigate } from "react-router-dom";
 import {
   FiAlertCircle,
   FiChevronDown,
@@ -33,251 +33,12 @@ import {
   CART_UPDATED_EVENT,
 } from "../utils/cartStorage";
 import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../utils/resolveImage";
+import { NEW_ARRIVALS_PRODUCTS } from "../data/allProducts";
 
 const PAGE_SIZE = 8;
 
 // Curated New Arrivals dataset matching Killer Jeans reference
-const NEW_ARRIVALS_DATA = [
-  // ─── 7 JEANS ──────────────────────────────────────────────────────────────
-  {
-    _id: "na-jeans-1",
-    id: "na-jeans-1",
-    name: "MEN'S BLUE SLIM FIT JEANS",
-    category: "jeans",
-    price: 3599,
-    originalPrice: 4499,
-    front: "/images/jeans.jpg",
-    back: "/images/11.webp",
-    badge: "SOLD OUT",
-    sizes: ["30", "32", "34", "36"],
-    colors: ["Blue"],
-  },
-  {
-    _id: "na-jeans-2",
-    id: "na-jeans-2",
-    name: "MEN'S DARK GREY SKINNY FIT JEANS",
-    category: "jeans",
-    price: 3299,
-    originalPrice: 4199,
-    front: "/images/10.webp",
-    back: "/images/12.webp",
-    badge: "SOLD OUT",
-    sizes: ["30", "32", "34", "36"],
-    colors: ["Dark Grey"],
-  },
-  {
-    _id: "na-jeans-3",
-    id: "na-jeans-3",
-    name: "MEN'S DARK BLUE SLIM FIT JEANS",
-    category: "jeans",
-    price: 3899,
-    originalPrice: 4999,
-    front: "/images/12.webp",
-    back: "/images/10.webp",
-    badge: "SOLD OUT",
-    sizes: ["30", "32", "34", "36"],
-    colors: ["Dark Blue"],
-  },
-  {
-    _id: "na-jeans-4",
-    id: "na-jeans-4",
-    name: "MEN'S LIGHT BLUE SLIM FIT JEANS",
-    category: "jeans",
-    price: 3599,
-    originalPrice: 4399,
-    front: "/images/11.webp",
-    back: "/images/jeans.jpg",
-    badge: "SOLD OUT",
-    sizes: ["30", "32", "34", "36"],
-    colors: ["Light Blue"],
-  },
-  {
-    _id: "na-jeans-5",
-    id: "na-jeans-5",
-    name: "MEN'S RAW INDIGO SLIM JEANS",
-    category: "jeans",
-    price: 3799,
-    originalPrice: 4699,
-    front: "/images/21.webp",
-    back: "/images/22.webp",
-    badge: "SOLD OUT",
-    sizes: ["30", "32", "34", "36"],
-    colors: ["Indigo"],
-  },
-  {
-    _id: "na-jeans-6",
-    id: "na-jeans-6",
-    name: "MEN'S VINTAGE WASH TAPERED JEANS",
-    category: "jeans",
-    price: 3699,
-    originalPrice: 4599,
-    front: "/images/22.webp",
-    back: "/images/21.webp",
-    badge: "SOLD OUT",
-    sizes: ["30", "32", "34", "36"],
-    colors: ["Vintage Wash"],
-  },
-  {
-    _id: "na-jeans-7",
-    id: "na-jeans-7",
-    name: "MEN'S ONYX BLACK STRETCH JEANS",
-    category: "jeans",
-    price: 3599,
-    originalPrice: 4499,
-    front: "/images/cargopants.webp",
-    back: "/images/10.webp",
-    badge: "SOLD OUT",
-    sizes: ["30", "32", "34", "36"],
-    colors: ["Onyx Black"],
-  },
-
-  // ─── 5 T-SHIRTS ───────────────────────────────────────────────────────────
-  {
-    _id: "na-tee-1",
-    id: "na-tee-1",
-    name: "MEN'S OLIVE SOLID SLIM FIT T-SHIRTS",
-    category: "t-shirts",
-    price: 1399,
-    originalPrice: 1999,
-    front: "/images/tee1.jpg",
-    back: "/images/plain.webp",
-    badge: "SOLD OUT",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Olive"],
-  },
-  {
-    _id: "na-tee-2",
-    id: "na-tee-2",
-    name: "MEN'S GREY PRINTED SLIM FIT T-SHIRTS",
-    category: "t-shirts",
-    price: 1399,
-    originalPrice: 1999,
-    front: "/images/printed.webp",
-    back: "/images/plain.webp",
-    badge: "SOLD OUT",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Grey"],
-  },
-  {
-    _id: "na-tee-3",
-    id: "na-tee-3",
-    name: "MEN'S BLUE PRINTED SLIM FIT T-SHIRTS",
-    category: "t-shirts",
-    price: 1399,
-    originalPrice: 1999,
-    front: "/images/tshirts.avif",
-    back: "/images/printed.webp",
-    badge: "SOLD OUT",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Blue"],
-  },
-  {
-    _id: "na-tee-4",
-    id: "na-tee-4",
-    name: "MEN'S WHITE GRAPHIC CREW T-SHIRT",
-    category: "t-shirts",
-    price: 1299,
-    originalPrice: 1799,
-    front: "/images/plain.webp",
-    back: "/images/tee1.jpg",
-    badge: "SOLD OUT",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["White"],
-  },
-  {
-    _id: "na-tee-5",
-    id: "na-tee-5",
-    name: "MEN'S CHARCOAL MINIMAL POCKET T-SHIRT",
-    category: "t-shirts",
-    price: 1499,
-    originalPrice: 2099,
-    front: "/images/polo.webp",
-    back: "/images/plain.webp",
-    badge: "SOLD OUT",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Charcoal"],
-  },
-
-  // ─── PLAIN SHIRTS ────────────────────────────────────────────────────────
-  {
-    _id: "na-shirt-1",
-    id: "na-shirt-1",
-    name: "MEN'S CRISP WHITE LINEN PLAIN SHIRT",
-    category: "shirts",
-    price: 2499,
-    originalPrice: 3499,
-    front: "/images/1.jpg",
-    back: "/images/2.jpg",
-    badge: "SOLD OUT",
-    sizes: ["38", "40", "42", "44"],
-    colors: ["Crisp White"],
-  },
-  {
-    _id: "na-shirt-2",
-    id: "na-shirt-2",
-    name: "MEN'S SKY BLUE OXFORD COTTON SHIRT",
-    category: "shirts",
-    price: 2299,
-    originalPrice: 3199,
-    front: "/images/2.jpg",
-    back: "/images/1.jpg",
-    badge: "SOLD OUT",
-    sizes: ["38", "40", "42", "44"],
-    colors: ["Sky Blue"],
-  },
-  {
-    _id: "na-shirt-3",
-    id: "na-shirt-3",
-    name: "MEN'S MIDNIGHT BLACK SOLID CASUAL SHIRT",
-    category: "shirts",
-    price: 2599,
-    originalPrice: 3599,
-    front: "/images/4.jpg",
-    back: "/images/5.jpg",
-    badge: "SOLD OUT",
-    sizes: ["38", "40", "42", "44"],
-    colors: ["Midnight Black"],
-  },
-  {
-    _id: "na-shirt-4",
-    id: "na-shirt-4",
-    name: "MEN'S BEIGE LINEN RESORT SHIRT",
-    category: "shirts",
-    price: 2699,
-    originalPrice: 3699,
-    front: "/images/8.webp",
-    back: "/images/9.webp",
-    badge: "SOLD OUT",
-    sizes: ["38", "40", "42", "44"],
-    colors: ["Beige"],
-  },
-  {
-    _id: "na-shirt-5",
-    id: "na-shirt-5",
-    name: "MEN'S SAGE GREEN OVERSIZED PLAIN SHIRT",
-    category: "shirts",
-    price: 2399,
-    originalPrice: 3299,
-    front: "/images/14.webp",
-    back: "/images/15.jpg",
-    badge: "SOLD OUT",
-    sizes: ["38", "40", "42", "44"],
-    colors: ["Sage Green"],
-  },
-  {
-    _id: "na-shirt-6",
-    id: "na-shirt-6",
-    name: "MEN'S NAVY BLUE MANDARIN COLLAR SHIRT",
-    category: "shirts",
-    price: 2499,
-    originalPrice: 3499,
-    front: "/images/shirts.avif",
-    back: "/images/3.jpg",
-    badge: "SOLD OUT",
-    sizes: ["38", "40", "42", "44"],
-    colors: ["Navy Blue"],
-  },
-];
+const NEW_ARRIVALS_DATA = NEW_ARRIVALS_PRODUCTS;
 
 const parseArray = (v) => (v ? v.split(",").filter(Boolean) : []);
 const emptyFilters = () => ({
@@ -461,6 +222,7 @@ const ProductListingPage = () => {
   const isInitialLoad = useRef(true);
   const BASE_URL = import.meta.env.VITE_BASE_URL;
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { status } = useSelector((state) => state.products);
 
   const { brands } = useSelector((state) => state.brands);
@@ -468,10 +230,21 @@ const ProductListingPage = () => {
     (state) => state.subCategory,
   );
 
-  console.log(subcategoriesById, dynamicFilters, subcategories);
-
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
+  const isNewArrivalParam = searchParams.get("isNewArrival");
+
+  // Smoothly forward any legacy new arrival URLs to dedicated /new-arrivals collection page
+  useEffect(() => {
+    if (isNewArrivalParam === "true") {
+      const cat = searchParams.get("category");
+      if (cat) {
+        navigate(`/new-arrivals?category=${encodeURIComponent(cat)}`, { replace: true });
+      } else {
+        navigate("/new-arrivals", { replace: true });
+      }
+    }
+  }, [isNewArrivalParam, searchParams, navigate]);
   const category = searchParams.get("category");
   const categoryId = searchParams.get("ctd");
   const subCategoryId = searchParams.get("subCategoryId");

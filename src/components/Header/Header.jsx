@@ -26,8 +26,8 @@ import { selectWishlistItems } from "../../features/Wishlist/wishlistSlice";
 
 const MENU_LINKS = [
   { to: "/mens", label: "MENS", id: "mens" },
-  { to: "/productlist?isNewArrival=true", label: "NEW ARRIVALS", id: "new-arrivals" },
-  { to: "/productlist?discount=20", label: "SALE", id: "sale" },
+  { to: "/new-arrivals", label: "NEW ARRIVALS", id: "new-arrivals" },
+  { to: "/sale", label: "SALE", id: "sale" },
 ];
 
 export default function Header() {
@@ -305,19 +305,69 @@ export default function Header() {
                               <Link
                                 to="/mens"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-semibold transition-colors"
                               >
                                 All Products
                               </Link>
                               <Link
-                                to="/productlist?search=T-Shirt"
+                                to="/mens?category=t-shirts"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
                                 T-Shirts
                               </Link>
                               <Link
-                                to="/productlist?search=Sweater"
+                                to="/mens?category=shirts"
+                                onClick={handleSublinkClick}
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
+                              >
+                                Shirts
+                              </Link>
+                            </div>
+
+                            {/* Column 2 */}
+                            <div className="space-y-5">
+                              <Link
+                                to="/mens?category=jeans"
+                                onClick={handleSublinkClick}
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
+                              >
+                                Jeans
+                              </Link>
+                              <Link
+                                to="/mens?category=trousers"
+                                onClick={handleSublinkClick}
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
+                              >
+                                Trousers
+                              </Link>
+                              <Link
+                                to="/mens?category=joggers"
+                                onClick={handleSublinkClick}
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
+                              >
+                                Track Pants &amp; Joggers
+                              </Link>
+                            </div>
+
+                            {/* Column 3 */}
+                            <div className="space-y-5">
+                              <Link
+                                to="/mens?category=hoodies-sweatshirts"
+                                onClick={handleSublinkClick}
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
+                              >
+                                Hoodies &amp; Sweatshirts
+                              </Link>
+                              <Link
+                                to="/mens?category=jackets"
+                                onClick={handleSublinkClick}
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
+                              >
+                                Jackets
+                              </Link>
+                              <Link
+                                to="/mens?category=sweaters"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
@@ -325,78 +375,28 @@ export default function Header() {
                               </Link>
                             </div>
 
-                            {/* Column 2 */}
+                            {/* Column 4 */}
                             <div className="space-y-5">
                               <Link
-                                to="/productlist?search=Jeans"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
-                              >
-                                Jeans
-                              </Link>
-                              <Link
-                                to="/productlist?search=Pants"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
-                              >
-                                Pants
-                              </Link>
-                              <Link
-                                to="/productlist?search=Sweatshirt"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
-                              >
-                                Sweatshirts
-                              </Link>
-                            </div>
-
-                            {/* Column 3 */}
-                            <div className="space-y-5">
-                              <Link
-                                to="/productlist?search=Shorts"
+                                to="/mens?category=shorts"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
                                 Shorts
                               </Link>
                               <Link
-                                to="/productlist?search=Cargo"
+                                to="/mens?category=cargo"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
                                 Cargo
                               </Link>
                               <Link
-                                to="/productlist?search=Flat+Knits"
+                                to="/mens?category=innerwear"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
-                                Flat Knits
-                              </Link>
-                            </div>
-
-                            {/* Column 4 */}
-                            <div className="space-y-5">
-                              <Link
-                                to="/productlist?search=Shirt"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
-                              >
-                                Shirts
-                              </Link>
-                              <Link
-                                to="/productlist?search=Trouser"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
-                              >
-                                Trousers
-                              </Link>
-                              <Link
-                                to="/productlist?search=Jacket"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
-                              >
-                                Jackets
+                                Innerwear
                               </Link>
                             </div>
                           </div>
@@ -441,107 +441,107 @@ export default function Header() {
                             {/* Column 1 */}
                             <div className="space-y-5">
                               <Link
-                                to="/productlist?isNewArrival=true"
+                                to="/new-arrivals"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-semibold transition-colors"
                               >
-                                All New Arrivals
+                                View All New Arrivals
                               </Link>
                               <Link
-                                to="/productlist?isNewArrival=true&search=Jeans"
+                                to="/new-arrivals?category=t-shirts"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
-                                New In Jeans
+                                New In T-Shirts
                               </Link>
                               <Link
-                                to="/productlist?isNewArrival=true&search=T-Shirt"
+                                to="/new-arrivals?category=shirts"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
-                                Graphic T-Shirts
+                                New In Shirts
                               </Link>
                             </div>
 
                             {/* Column 2 */}
                             <div className="space-y-5">
                               <Link
-                                to="/productlist?isNewArrival=true&search=Shirt"
+                                to="/new-arrivals?category=jeans"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
-                                Plain Shirts
+                                New In Jeans
                               </Link>
                               <Link
-                                to="/productlist?isNewArrival=true&search=Pants"
+                                to="/new-arrivals?category=trousers"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
-                                Casual Pants
+                                New In Trousers
                               </Link>
                               <Link
-                                to="/productlist?isNewArrival=true&search=Cargo"
+                                to="/new-arrivals?category=joggers"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
-                                Utility Cargo
+                                New In Track Pants &amp; Joggers
                               </Link>
                             </div>
 
                             {/* Column 3 */}
                             <div className="space-y-5">
                               <Link
-                                to="/productlist?isNewArrival=true&search=Shorts"
+                                to="/new-arrivals?category=hoodies-sweatshirts"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
-                                Summer Shorts
+                                New In Hoodies &amp; Sweatshirts
                               </Link>
                               <Link
-                                to="/productlist?isNewArrival=true&search=Polo"
+                                to="/new-arrivals?category=jackets"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
-                                Polo T-Shirts
+                                New In Jackets
                               </Link>
                               <Link
-                                to="/productlist?isNewArrival=true&search=Flat+Knits"
+                                to="/new-arrivals?category=sweaters"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
-                                Flat Knits
+                                New In Sweaters
                               </Link>
                             </div>
 
                             {/* Column 4 */}
                             <div className="space-y-5">
                               <Link
-                                to="/productlist?isNewArrival=true&search=Trouser"
+                                to="/new-arrivals?category=shorts"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
-                                Trousers
+                                New In Shorts
                               </Link>
                               <Link
-                                to="/productlist?isNewArrival=true&search=Sweatshirt"
+                                to="/new-arrivals?category=cargo"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
-                                Sweatshirts
+                                New In Cargo
                               </Link>
                               <Link
-                                to="/productlist?isNewArrival=true&search=Jacket"
+                                to="/new-arrivals?category=innerwear"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
                               >
-                                Jackets
+                                New In Innerwear
                               </Link>
                             </div>
                           </div>
 
                           {/* Right Model Photo */}
                           <Link
-                            to="/productlist?isNewArrival=true"
+                            to="/new-arrivals"
                             onClick={handleSublinkClick}
                             className="w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 shadow-sm block"
                           >
@@ -582,138 +582,110 @@ export default function Header() {
 
                           {/* 4 Columns of Categories */}
                           <div className="flex-1 grid grid-cols-4 gap-x-10 lg:gap-x-14 pt-1">
-                            {/* Column 1: Discounts */}
+                            {/* Column 1 */}
                             <div className="space-y-5">
                               <Link
-                                to="/productlist?discount=20"
+                                to="/sale"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-semibold transition-colors"
                               >
-                                All Sale Items
+                                View All Sale
                               </Link>
                               <Link
-                                to="/productlist?discount=50"
+                                to="/sale?category=t-shirts"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
                               >
-                                Flat 50% Off
+                                T-Shirts
                               </Link>
                               <Link
-                                to="/productlist?discount=40"
+                                to="/sale?category=shirts"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
                               >
-                                Flat 40% Off
-                              </Link>
-                              <Link
-                                to="/productlist?discount=30"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                Flat 30% Off
+                                Shirts
                               </Link>
                             </div>
 
-                            {/* Column 2: Price Stores */}
+                            {/* Column 2 */}
                             <div className="space-y-5">
                               <Link
-                                to="/productlist?maxPrice=999"
+                                to="/sale?category=jeans"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
                               >
-                                Under ₹999
+                                Jeans
                               </Link>
                               <Link
-                                to="/productlist?maxPrice=1499"
+                                to="/sale?category=trousers"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
                               >
-                                Under ₹1,499
+                                Trousers
                               </Link>
                               <Link
-                                to="/productlist?maxPrice=1999"
+                                to="/sale?category=joggers"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
                               >
-                                Under ₹1,999
-                              </Link>
-                              <Link
-                                to="/productlist?search=Jeans&maxPrice=2599"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                Jeans Under ₹2,599
+                                Track Pants &amp; Joggers
                               </Link>
                             </div>
 
-                            {/* Column 3: Category Deals */}
+                            {/* Column 3 */}
                             <div className="space-y-5">
                               <Link
-                                to="/productlist?search=T-Shirt&discount=20"
+                                to="/sale?category=hoodies-sweatshirts"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
                               >
-                                T-Shirts on Sale
+                                Hoodies &amp; Sweatshirts
                               </Link>
                               <Link
-                                to="/productlist?search=Shirt&discount=20"
+                                to="/sale?category=jackets"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
                               >
-                                Shirts on Sale
+                                Jackets
                               </Link>
                               <Link
-                                to="/productlist?search=Jeans&discount=20"
+                                to="/sale?category=sweaters"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
                               >
-                                Denim on Sale
-                              </Link>
-                              <Link
-                                to="/productlist?search=Trouser&discount=20"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                Trousers &amp; Pants
+                                Sweaters
                               </Link>
                             </div>
 
-                            {/* Column 4: Clearance */}
+                            {/* Column 4 */}
                             <div className="space-y-5">
                               <Link
-                                to="/productlist?discount=30"
+                                to="/sale?category=shorts"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
                               >
-                                End of Season Sale
+                                Shorts
                               </Link>
                               <Link
-                                to="/productlist?discount=40"
+                                to="/sale?category=cargo"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
                               >
-                                Clearance Deals
+                                Cargo
                               </Link>
                               <Link
-                                to="/productlist?search=Sweatshirt&discount=20"
+                                to="/sale?category=innerwear"
                                 onClick={handleSublinkClick}
                                 className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
                               >
-                                Sweatshirts on Sale
-                              </Link>
-                              <Link
-                                to="/productlist?search=Jacket&discount=20"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                Jackets on Sale
+                                Innerwear
                               </Link>
                             </div>
                           </div>
 
                           {/* Right Model Photo / Promo Card */}
                           <Link
-                            to="/productlist?discount=20"
+                            to="/sale"
                             onClick={handleSublinkClick}
                             className="w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 shadow-sm relative group/img block"
                           >
@@ -963,61 +935,235 @@ export default function Header() {
                       View All Men's →
                     </Link>
                     <Link
-                      to="/productlist?isNewArrival=true"
+                      to="/mens?category=t-shirts"
                       onClick={() => setMobileDrawerOpen(false)}
                       className="block p-2 text-xs text-neutral-600 hover:text-black"
                     >
-                      New Arrivals
+                      T-Shirts
                     </Link>
                     <Link
-                      to="/productlist?subCategoryId=69c23c0df1295fef10514873&subCategory=jeans"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block p-2 text-xs text-neutral-600 hover:text-black"
-                    >
-                      Jeans
-                    </Link>
-                    <Link
-                      to="/productlist?category=shirts"
+                      to="/mens?category=shirts"
                       onClick={() => setMobileDrawerOpen(false)}
                       className="block p-2 text-xs text-neutral-600 hover:text-black"
                     >
                       Shirts
                     </Link>
                     <Link
-                      to="/productlist?category=formal-wear&ctd=69c50b8293df3e7bd375833a"
+                      to="/mens?category=jeans"
                       onClick={() => setMobileDrawerOpen(false)}
                       className="block p-2 text-xs text-neutral-600 hover:text-black"
                     >
-                      Formal Wear
+                      Jeans
                     </Link>
                     <Link
-                      to="/productlist?category=blazers"
+                      to="/mens?category=trousers"
                       onClick={() => setMobileDrawerOpen(false)}
                       className="block p-2 text-xs text-neutral-600 hover:text-black"
                     >
-                      Blazer and Coat
+                      Trousers
+                    </Link>
+                    <Link
+                      to="/mens?category=joggers"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-black"
+                    >
+                      Track Pants &amp; Joggers
+                    </Link>
+                    <Link
+                      to="/mens?category=hoodies-sweatshirts"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-black"
+                    >
+                      Hoodies &amp; Sweatshirts
+                    </Link>
+                    <Link
+                      to="/mens?category=jackets"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-black"
+                    >
+                      Jackets
+                    </Link>
+                    <Link
+                      to="/mens?category=shorts"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-black"
+                    >
+                      Shorts
+                    </Link>
+                    <Link
+                      to="/mens?category=innerwear"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-black"
+                    >
+                      Innerwear
                     </Link>
                   </div>
                 )}
               </div>
 
-              <Link
-                to="/productlist?isNewArrival=true"
-                onClick={() => setMobileDrawerOpen(false)}
-                className="flex items-center justify-between p-3 text-sm font-bold text-neutral-900 hover:bg-neutral-50 rounded-lg uppercase tracking-wider font-display"
-              >
-                <span>NEW ARRIVALS</span>
-                <FiChevronRight className="text-neutral-400" />
-              </Link>
+              {/* NEW ARRIVALS Mobile Section */}
+              <div>
+                <button
+                  onClick={() =>
+                    setMobileExpandedSection(
+                      mobileExpandedSection === "new-arrivals" ? null : "new-arrivals"
+                    )
+                  }
+                  className="w-full flex items-center justify-between p-3 text-sm font-bold text-neutral-900 hover:bg-neutral-50 rounded-lg uppercase tracking-wider text-left font-display"
+                >
+                  <span>NEW ARRIVALS</span>
+                  <MdKeyboardArrowDown
+                    className={`transition-transform duration-200 ${
+                      mobileExpandedSection === "new-arrivals"
+                        ? "rotate-180 text-[#08266B]"
+                        : "text-neutral-400"
+                    }`}
+                    size={20}
+                  />
+                </button>
+                {mobileExpandedSection === "new-arrivals" && (
+                  <div className="ml-3 pl-3 border-l-2 border-[#08266B] space-y-1 py-1">
+                    <Link
+                      to="/new-arrivals"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs font-bold text-[#08266B] uppercase tracking-wider"
+                    >
+                      View All New Arrivals →
+                    </Link>
+                    <Link
+                      to="/new-arrivals?category=t-shirts"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-black"
+                    >
+                      New In T-Shirts
+                    </Link>
+                    <Link
+                      to="/new-arrivals?category=shirts"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-black"
+                    >
+                      New In Shirts
+                    </Link>
+                    <Link
+                      to="/new-arrivals?category=jeans"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-black"
+                    >
+                      New In Jeans
+                    </Link>
+                    <Link
+                      to="/new-arrivals?category=trousers"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-black"
+                    >
+                      New In Trousers
+                    </Link>
+                    <Link
+                      to="/new-arrivals?category=joggers"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-black"
+                    >
+                      New In Track Pants &amp; Joggers
+                    </Link>
+                    <Link
+                      to="/new-arrivals?category=hoodies-sweatshirts"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-black"
+                    >
+                      New In Hoodies &amp; Sweatshirts
+                    </Link>
+                    <Link
+                      to="/new-arrivals?category=jackets"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-black"
+                    >
+                      New In Jackets
+                    </Link>
+                  </div>
+                )}
+              </div>
 
-              <Link
-                to="/productlist?discount=20"
-                onClick={() => setMobileDrawerOpen(false)}
-                className="flex items-center justify-between p-3 text-sm font-bold text-red-600 hover:bg-red-50 rounded-lg uppercase tracking-wider font-display"
-              >
-                <span>SALE</span>
-                <FiChevronRight className="text-red-400" />
-              </Link>
+              {/* SALE Mobile Section */}
+              <div>
+                <button
+                  onClick={() =>
+                    setMobileExpandedSection(
+                      mobileExpandedSection === "sale" ? null : "sale"
+                    )
+                  }
+                  className="w-full flex items-center justify-between p-3 text-sm font-bold text-red-600 hover:bg-red-50 rounded-lg uppercase tracking-wider text-left font-display"
+                >
+                  <span>SALE</span>
+                  <MdKeyboardArrowDown
+                    className={`transition-transform duration-200 ${
+                      mobileExpandedSection === "sale"
+                        ? "rotate-180 text-red-600"
+                        : "text-red-400"
+                    }`}
+                    size={20}
+                  />
+                </button>
+                {mobileExpandedSection === "sale" && (
+                  <div className="ml-3 pl-3 border-l-2 border-red-600 space-y-1 py-1">
+                    <Link
+                      to="/sale"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs font-bold text-red-600 uppercase tracking-wider"
+                    >
+                      View All Sale →
+                    </Link>
+                    <Link
+                      to="/sale?category=t-shirts"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-red-600"
+                    >
+                      T-Shirts on Sale
+                    </Link>
+                    <Link
+                      to="/sale?category=shirts"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-red-600"
+                    >
+                      Shirts on Sale
+                    </Link>
+                    <Link
+                      to="/sale?category=jeans"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-red-600"
+                    >
+                      Jeans on Sale
+                    </Link>
+                    <Link
+                      to="/sale?category=trousers"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-red-600"
+                    >
+                      Trousers on Sale
+                    </Link>
+                    <Link
+                      to="/sale?category=joggers"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-red-600"
+                    >
+                      Track Pants &amp; Joggers
+                    </Link>
+                    <Link
+                      to="/sale?category=hoodies-sweatshirts"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-red-600"
+                    >
+                      Hoodies &amp; Sweatshirts
+                    </Link>
+                    <Link
+                      to="/sale?category=jackets"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs text-neutral-600 hover:text-red-600"
+                    >
+                      Jackets on Sale
+                    </Link>
+                  </div>
+                )}
+              </div>
 
               <div className="pt-4 border-t border-neutral-100 mt-4 space-y-1">
                 <Link

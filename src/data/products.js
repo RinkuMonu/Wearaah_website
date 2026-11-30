@@ -1,6 +1,6 @@
 
 
-import { MENS_PRODUCTS } from "./mensProducts";
+import { MENS_PRODUCTS } from "./mensProducts.js";
 
 export const SIZE_SYSTEMS = ["IN", "UK", "US"];
 

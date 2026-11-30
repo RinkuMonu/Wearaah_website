@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   FiHeart,
   FiShoppingBag,
@@ -20,20 +20,119 @@ import { fetchProducts } from "../features/Productlist/ProductSlice";
 import { useAuth } from "../components/service/AuthContext";
 import { getCartItems, setCartItems } from "../utils/cartStorage";
 import { MENS_PRODUCTS } from "../data/mensProducts";
+import { ALL_PRODUCTS } from "../data/allProducts";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
-const CATEGORIES = [
+export const CATEGORIES = [
   { id: "all", label: "All Men's Wear" },
-  { id: "jackets", label: "Jackets & Hoodies" },
   { id: "t-shirts", label: "T-Shirts" },
   { id: "shirts", label: "Shirts" },
   { id: "jeans", label: "Jeans" },
   { id: "trousers", label: "Trousers" },
-  { id: "joggers", label: "Joggers" },
+  { id: "joggers", label: "Track Pants & Joggers" },
+  { id: "shorts", label: "Shorts" },
+  { id: "hoodies-sweatshirts", label: "Hoodies & Sweatshirts" },
+  { id: "jackets", label: "Jackets" },
+  { id: "sweaters", label: "Sweaters" },
+  { id: "cargo", label: "Cargo" },
+  { id: "innerwear", label: "Innerwear" },
+  { id: "blazers", label: "Blazers & Suits" },
 ];
+
+export const normalizeCategory = (cat) => {
+  if (!cat) return "all";
+  const lower = cat.toLowerCase().trim();
+  if (lower === "t-shirt" || lower === "tshirt" || lower === "tshirts") return "t-shirts";
+  if (lower === "shirt") return "shirts";
+  if (lower === "jean" || lower === "denim") return "jeans";
+  if (lower === "trouser" || lower === "chinos") return "trousers";
+  if (lower === "jogger" || lower === "track-pants" || lower === "trackpants" || lower === "pants") return "joggers";
+  if (lower === "short") return "shorts";
+  if (lower === "hoodie" || lower === "hoodies" || lower === "sweatshirt" || lower === "sweatshirts") return "hoodies-sweatshirts";
+  if (lower === "jacket") return "jackets";
+  if (lower === "sweater" || lower === "sweaters" || lower === "flat-knits" || lower === "flatknits") return "sweaters";
+  if (lower === "cargos") return "cargo";
+  if (lower === "inner-wear" || lower === "boxers") return "innerwear";
+  if (lower === "blazer" || lower === "formal-wear" || lower === "suits") return "blazers";
+  return lower;
+};
+
+export const isCategoryMatch = (p, selectedCategory) => {
+  if (!selectedCategory || selectedCategory === "all") return true;
+  const cat = (p.category || "").toLowerCase();
+  const sub = (p.subCategory || "").toLowerCase();
+  const name = (p.name || "").toLowerCase();
+
+  switch (selectedCategory) {
+    case "t-shirts":
+      return cat === "t-shirts" || cat === "tshirt" || name.includes("t-shirt") || name.includes("tee");
+
+    case "shirts":
+      return (
+        (cat === "shirts" || cat === "shirt" || name.includes("shirt")) &&
+        !name.includes("t-shirt") &&
+        !name.includes("sweatshirt") &&
+        !name.includes("shacket")
+      );
+
+    case "jeans":
+      return cat === "jeans" || cat === "denim" || name.includes("jeans") || name.includes("denim");
+
+    case "trousers":
+      return (
+        cat === "trousers" ||
+        cat === "trouser" ||
+        name.includes("trouser") ||
+        name.includes("chinos") ||
+        (name.includes("pants") && !name.includes("track pants") && !name.includes("cargo"))
+      );
+
+    case "joggers":
+      return (
+        cat === "joggers" ||
+        cat === "track-pants" ||
+        name.includes("jogger") ||
+        name.includes("track pants") ||
+        name.includes("textured joggers")
+      );
+
+    case "shorts":
+      return cat === "shorts" || name.includes("shorts") || name.includes("bermuda");
+
+    case "hoodies-sweatshirts":
+      return (
+        cat === "hoodies-sweatshirts" ||
+        cat === "sweatshirts" ||
+        name.includes("hoodie") ||
+        name.includes("sweatshirt")
+      );
+
+    case "jackets":
+      return (
+        (cat === "jackets" || cat === "jacket" || name.includes("jacket") || name.includes("shacket")) &&
+        !name.includes("hoodie") &&
+        !name.includes("sweatshirt")
+      );
+
+    case "sweaters":
+      return cat === "sweaters" || cat === "flat-knits" || name.includes("sweater") || name.includes("knit") || name.includes("pullover");
+
+    case "cargo":
+      return cat === "cargo" || name.includes("cargo");
+
+    case "innerwear":
+      return cat === "innerwear" || name.includes("trunk") || name.includes("boxer") || name.includes("brief") || name.includes("vest") || name.includes("innerwear");
+
+    case "blazers":
+      return cat === "blazers" || name.includes("blazer") || name.includes("suit");
+
+    default:
+      return cat === selectedCategory || sub === selectedCategory;
+  }
+};
 
 const SIZES = ["S", "M", "L", "XL", "XXL", "30", "32", "34", "36"];
 
@@ -59,6 +158,7 @@ const PRICE_RANGES = [
 export default function MensPage() {
   const dispatch = useDispatch();
   const { user } = useAuth();
+  const { categorySlug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Scroll to top on mount
@@ -75,7 +175,10 @@ export default function MensPage() {
   const wishlistItems = useSelector(selectWishlistItems) || [];
 
   // Filter States
-  const [selectedCategory, setSelectedCategory] = useState(() => searchParams.get("category") || "all");
+  const [selectedCategory, setSelectedCategory] = useState(() => {
+    const fromParam = categorySlug || searchParams.get("category");
+    return fromParam ? normalizeCategory(fromParam) : "all";
+  });
   const [selectedSizes, setSelectedSizes] = useState([]);
   const [selectedColors, setSelectedColors] = useState([]);
   const [selectedPriceRange, setSelectedPriceRange] = useState("all");
@@ -89,25 +192,45 @@ export default function MensPage() {
   // Active color swatch selected on card
   const [productColorSelection, setProductColorSelection] = useState({});
 
-  // Sync category param from URL
+  // Sync category param from URL or route param
   useEffect(() => {
-    const cat = searchParams.get("category");
-    if (cat && CATEGORIES.some((c) => c.id === cat)) {
-      setSelectedCategory(cat);
+    const rawCat = categorySlug || searchParams.get("category");
+    if (rawCat) {
+      const normalized = normalizeCategory(rawCat);
+      setSelectedCategory(normalized);
+    } else {
+      setSelectedCategory("all");
     }
-  }, [searchParams]);
+  }, [categorySlug, searchParams]);
 
   // Combine backend products with comprehensive curated local menswear dataset
   const allMenswear = useMemo(() => {
+    const combined = [...MENS_PRODUCTS];
+
+    // Also include New Arrivals / Sale items from catalog if not already present
+    ALL_PRODUCTS.forEach((ap) => {
+      const apId = ap.id || ap._id;
+      if (!combined.some((p) => p.id === apId || p.slug === ap.slug)) {
+        combined.push({
+          ...ap,
+          id: apId,
+          _id: ap._id || apId,
+          front: ap.front || ap.image,
+          back: ap.back || null,
+        });
+      }
+    });
+
     // Collect any menswear from redux state
     const reduxList = [];
     Object.values(reduxProductsState).forEach((val) => {
       if (Array.isArray(val)) {
         val.forEach((p) => {
-          if (p && !reduxList.some((x) => x.id === (p.id || p._id))) {
-            reduxList.push({
-              id: p.id || p._id,
-              _id: p._id || p.id,
+          const pid = p.id || p._id;
+          if (p && !combined.some((x) => x.id === pid)) {
+            combined.push({
+              id: pid,
+              _id: pid,
               name: p.name || p.title || "Wearaah Men's Apparel",
               price: Number(p.price || p.sellingPrice || 999),
               originalPrice: Number(p.originalPrice || p.mrp || 1499),
@@ -125,14 +248,6 @@ export default function MensPage() {
       }
     });
 
-    // Merge: Put local curated products first (matching screenshots), followed by any backend items
-    const combined = [...MENS_PRODUCTS];
-    reduxList.forEach((rp) => {
-      if (!combined.some((p) => p.id === rp.id)) {
-        combined.push(rp);
-      }
-    });
-
     return combined;
   }, [reduxProductsState]);
 
@@ -140,9 +255,9 @@ export default function MensPage() {
   const filteredProducts = useMemo(() => {
     let result = [...allMenswear];
 
-    // 1. Category Filter
+    // 1. Category Filter (Uses robust alias matching)
     if (selectedCategory !== "all") {
-      result = result.filter((p) => p.category === selectedCategory);
+      result = result.filter((p) => isCategoryMatch(p, selectedCategory));
     }
 
     // 2. Size Filter
@@ -300,18 +415,32 @@ export default function MensPage() {
     <div className="w-full min-h-screen bg-white font-sans text-neutral-900">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-4 sm:py-6">
         
-        {/* ─── 1. BREADCRUMBS (Matching Screenshot 1: Home / Men) ─── */}
+        {/* ─── 1. BREADCRUMBS (Matching: Home / Men / [Category]) ─── */}
         <nav aria-label="Breadcrumb" className="flex items-center text-xs text-neutral-500 mb-2">
           <Link to="/" className="hover:text-black transition-colors">
             Home
           </Link>
           <span className="mx-2 text-neutral-300">/</span>
-          <span className="text-neutral-900 font-medium">Men</span>
+          {selectedCategory !== "all" ? (
+            <>
+              <Link to="/mens" className="hover:text-black transition-colors">
+                Men
+              </Link>
+              <span className="mx-2 text-neutral-300">/</span>
+              <span className="text-neutral-900 font-semibold">
+                {CATEGORIES.find((c) => c.id === selectedCategory)?.label || selectedCategory}
+              </span>
+            </>
+          ) : (
+            <span className="text-neutral-900 font-medium">Men</span>
+          )}
         </nav>
 
-        {/* ─── 2. PAGE HEADING (Matching Screenshot 1) ─── */}
+        {/* ─── 2. PAGE HEADING ─── */}
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-neutral-900 mb-5">
-          Men
+          {selectedCategory === "all"
+            ? "Men"
+            : CATEGORIES.find((c) => c.id === selectedCategory)?.label || "Men's Collection"}
         </h1>
 
         {/* ─── 3. CONTROLS BAR: Filters, Sort By, & Item Count ─── */}
@@ -369,10 +498,14 @@ export default function MensPage() {
             <span className="text-neutral-500 font-medium">Applied:</span>
             {selectedCategory !== "all" && (
               <button
-                onClick={() => setSelectedCategory("all")}
+                onClick={() => {
+                  setSelectedCategory("all");
+                  searchParams.delete("category");
+                  setSearchParams(searchParams);
+                }}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-full transition-colors"
               >
-                <span>Category: {CATEGORIES.find((c) => c.id === selectedCategory)?.label}</span>
+                <span>Category: {CATEGORIES.find((c) => c.id === selectedCategory)?.label || selectedCategory}</span>
                 <FiX size={12} />
               </button>
             )}
@@ -505,41 +638,8 @@ export default function MensPage() {
                     )}
                   </div>
 
-                  {/* Available Color Swatches (Exact Screenshot 2: circular dots above/below image) */}
-                  {product.colors && product.colors.length > 0 && (
-                    <div className="flex items-center gap-1.5 pt-2 pb-1">
-                      {product.colors.map((colorName) => {
-                        const hex =
-                          product.colorHex?.[colorName] ||
-                          COLORS.find((c) => c.name.toLowerCase() === colorName.toLowerCase())?.hex ||
-                          "#333";
-                        const isSelected = activeColor === colorName;
-
-                        return (
-                          <button
-                            key={colorName}
-                            type="button"
-                            title={colorName}
-                            onClick={() =>
-                              setProductColorSelection((prev) => ({
-                                ...prev,
-                                [pid]: colorName,
-                              }))
-                            }
-                            className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full transition-transform cursor-pointer border ${
-                              isSelected
-                                ? "ring-2 ring-offset-1 ring-black scale-110"
-                                : "border-neutral-300 hover:scale-110"
-                            }`}
-                            style={{ backgroundColor: hex }}
-                          />
-                        );
-                      })}
-                    </div>
-                  )}
-
                   {/* Product Details: Name and Price Row */}
-                  <div className="pt-1 flex flex-col flex-1">
+                  <div className="pt-2.5 sm:pt-3 flex flex-col flex-1">
                     <Link
                       to={`/product/${pid}`}
                       className="text-xs sm:text-[13px] font-normal text-neutral-800 hover:text-black line-clamp-2 leading-snug mb-1.5 transition-colors"

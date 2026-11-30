@@ -16,6 +16,8 @@ import PartnerPage from "./pages/Partner.jsx";
 import Faq from "./pages/Faq.jsx";
 import Kids from "./pages/Kids.jsx";
 import MensPage from "./pages/MensPage.jsx";
+import SalePage from "./pages/SalePage.jsx";
+import NewArrivalsPage from "./pages/NewArrivalsPage.jsx";
 import BecomeAPartner from "./pages/BecomeAPartner.jsx";
 import ScrollToTop from "./components/Scrolltop.jsx";
 import BecomeARider from "./pages/BecomeARider.jsx";
@@ -83,7 +85,17 @@ function App() {
           <Route path="kids" element={<Kids />} />
           <Route path="pages/kids" element={<Kids />} />
           <Route path="mens" element={<MensPage />} />
+          <Route path="mens/:categorySlug" element={<MensPage />} />
           <Route path="pages/mens" element={<MensPage />} />
+          <Route path="pages/mens/:categorySlug" element={<MensPage />} />
+          <Route path="new-arrivals" element={<NewArrivalsPage />} />
+          <Route path="new-arrivals/:categorySlug" element={<NewArrivalsPage />} />
+          <Route path="pages/new-arrivals" element={<NewArrivalsPage />} />
+          <Route path="pages/new-arrivals/:categorySlug" element={<NewArrivalsPage />} />
+          <Route path="sale" element={<SalePage />} />
+          <Route path="sale/:categorySlug" element={<SalePage />} />
+          <Route path="pages/sale" element={<SalePage />} />
+          <Route path="pages/sale/:categorySlug" element={<SalePage />} />
           <Route path="becomeapartner" element={<BecomeAPartner />} />
           <Route path="becomearider" element={<BecomeARider />} />
           <Route path="order-success" element={<OrderSuccess />} />
