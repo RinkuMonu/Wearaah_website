@@ -296,6 +296,7 @@ const NewArrivalItemCard = ({ product }) => {
   const dispatch = useDispatch();
   const { user } = useAuth();
   const wishlistItems = useSelector(selectWishlistItems) || [];
+  const [isHovered, setIsHovered] = useState(false);
 
   const isWishlisted = wishlistItems.some(
     (item) => (item.product?._id || item.productId || item._id) === product.id
@@ -360,21 +361,26 @@ const NewArrivalItemCard = ({ product }) => {
       : "/images/jeans.jpg";
 
   const frontImg = resolveImageUrl(product.front, categoryFallback);
+  const backImg = product.back ? resolveImageUrl(product.back, frontImg) : frontImg;
 
   return (
-    <div className="group flex flex-col bg-white">
+    <div
+      className="group flex flex-col bg-white"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       <Link
         to={`/productdetail?id=${product.id}&name=${encodeURIComponent(product.name)}`}
-        onClick={() => {
-          window.scrollTo({ top: 0, behavior: "instant" });
-        }}
-        className="block relative aspect-[3/4] bg-neutral-100 overflow-hidden cursor-pointer"
+        className="block relative aspect-[3/4] bg-[#f4f4f4] overflow-hidden"
       >
         <img
           src={frontImg}
           alt={product.name}
-          loading="lazy"
-          className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+          className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out ${
+            backImg && backImg !== frontImg && isHovered
+              ? "opacity-0 scale-105"
+              : "opacity-100 scale-100"
+          }`}
           onError={(e) => {
             if (!e.currentTarget.dataset.failed) {
               e.currentTarget.dataset.failed = "true";
@@ -383,10 +389,26 @@ const NewArrivalItemCard = ({ product }) => {
           }}
         />
 
+        {backImg && backImg !== frontImg && (
+          <img
+            src={backImg}
+            alt={`${product.name} alternate view`}
+            className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out ${
+              isHovered ? "opacity-100 scale-105" : "opacity-0 scale-100"
+            }`}
+            onError={(e) => {
+              if (!e.currentTarget.dataset.failed) {
+                e.currentTarget.dataset.failed = "true";
+                e.currentTarget.src = categoryFallback;
+              }
+            }}
+          />
+        )}
+
         {/* Wishlist Heart Icon Top-Right */}
         <button
           onClick={handleWishlist}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-neutral-800 hover:text-[#08266B] flex items-center justify-center transition-colors shadow-xs cursor-pointer z-10"
+          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-neutral-800 hover:text-[#08266B] flex items-center justify-center transition-all shadow-xs cursor-pointer z-10"
           aria-label="Wishlist"
         >
           <FiHeart
@@ -405,7 +427,7 @@ const NewArrivalItemCard = ({ product }) => {
         {/* Bottom Right Cart Trigger */}
         <button
           onClick={handleQuickAdd}
-          className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-neutral-900 hover:text-[#08266B] flex items-center justify-center transition-colors shadow-xs cursor-pointer opacity-90 group-hover:opacity-100 z-10"
+          className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-neutral-900 hover:text-[#08266B] flex items-center justify-center transition-all shadow-xs cursor-pointer opacity-90 group-hover:opacity-100 z-10"
           aria-label="Add to bag"
         >
           <FiShoppingBag size={15} />
@@ -416,9 +438,6 @@ const NewArrivalItemCard = ({ product }) => {
       <div className="pt-3">
         <Link
           to={`/productdetail?id=${product.id}&name=${encodeURIComponent(product.name)}`}
-          onClick={() => {
-            window.scrollTo({ top: 0, behavior: "instant" });
-          }}
           className="block text-xs sm:text-[13px] font-medium uppercase tracking-wider text-neutral-900 hover:text-[#08266B] transition-colors truncate"
         >
           {product.name}
