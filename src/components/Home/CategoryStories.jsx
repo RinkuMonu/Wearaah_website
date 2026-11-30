@@ -38,7 +38,7 @@ const STORY_CATEGORIES = [
     name: "50% OFF",
     tag: "DEALS",
     image: "/images/12.webp",
-    link: "/sale",
+    link: "/sale?discount=50",
     isSale: true,
   },
   {

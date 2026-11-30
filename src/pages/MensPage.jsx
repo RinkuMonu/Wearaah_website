@@ -176,6 +176,76 @@ const PRICE_RANGES = [
   { id: "3000-above", label: "₹3,000 & Above", min: 3000, max: Infinity },
 ];
 
+// ─── CATEGORY-SPECIFIC FILTER CONSTANTS & ATTRIBUTE EXTRACTORS ───
+export const TSHIRT_FITS = ["Oversized", "Regular Fit", "Slim Fit"];
+export const TSHIRT_STYLES = ["Printed", "Plain", "Graphic"];
+
+export const SHIRT_TYPES = ["Casual", "Formal", "Linen"];
+export const SHIRT_PATTERNS = ["Solid", "Printed", "Checks"];
+
+export const JEANS_FITS = ["Baggy", "Straight", "Slim", "Skinny", "Relaxed", "Loose"];
+
+export const getProductFit = (p) => {
+  if (p.fit) {
+    const f = p.fit.toLowerCase();
+    if (f.includes("oversized") || f.includes("boxy")) return "Oversized";
+    if (f.includes("slim")) return "Slim Fit";
+    if (f.includes("regular") || f.includes("classic") || f.includes("relaxed crew") || f.includes("tailored")) return "Regular Fit";
+  }
+  const raw = `${p.name || ""} ${p.description || ""}`.toLowerCase();
+  if (raw.includes("oversized") || raw.includes("boxy")) return "Oversized";
+  if (raw.includes("slim")) return "Slim Fit";
+  return "Regular Fit";
+};
+
+export const getTshirtStyle = (p) => {
+  if (p.style) {
+    const s = p.style.toLowerCase();
+    if (s.includes("graphic")) return "Graphic";
+    if (s.includes("print") || s.includes("striped")) return "Printed";
+    if (s.includes("plain") || s.includes("solid")) return "Plain";
+  }
+  const raw = `${p.name || ""} ${p.description || ""}`.toLowerCase();
+  if (raw.includes("graphic")) return "Graphic";
+  if (raw.includes("print") || raw.includes("striped") || raw.includes("stripe")) return "Printed";
+  return "Plain";
+};
+
+export const getShirtType = (p) => {
+  if (p.shirtType) return p.shirtType;
+  const raw = `${p.name || ""} ${p.description || ""} ${p.material || ""}`.toLowerCase();
+  if (raw.includes("linen") || raw.includes("flax")) return "Linen";
+  if (raw.includes("formal") || raw.includes("oxford") || raw.includes("silk") || raw.includes("office") || raw.includes("dress")) return "Formal";
+  return "Casual";
+};
+
+export const getShirtPattern = (p) => {
+  if (p.pattern) return p.pattern;
+  const raw = `${p.name || ""} ${p.description || ""}`.toLowerCase();
+  if (raw.includes("check") || raw.includes("plaid") || raw.includes("gingham")) return "Checks";
+  if (raw.includes("print") || raw.includes("printed") || raw.includes("resort") || raw.includes("botanical") || raw.includes("floral") || raw.includes("palm")) return "Printed";
+  return "Solid";
+};
+
+export const getJeansFit = (p) => {
+  if (p.fit) {
+    const f = p.fit.toLowerCase();
+    if (f.includes("baggy") || f.includes("wide leg")) return "Baggy";
+    if (f.includes("skinny")) return "Skinny";
+    if (f.includes("straight")) return "Straight";
+    if (f.includes("relaxed")) return "Relaxed";
+    if (f.includes("loose") || f.includes("skater")) return "Loose";
+    if (f.includes("slim") || f.includes("tapered")) return "Slim";
+  }
+  const raw = `${p.name || ""} ${p.description || ""}`.toLowerCase();
+  if (raw.includes("baggy") || raw.includes("wide leg")) return "Baggy";
+  if (raw.includes("skinny")) return "Skinny";
+  if (raw.includes("straight")) return "Straight";
+  if (raw.includes("relaxed")) return "Relaxed";
+  if (raw.includes("loose")) return "Loose";
+  return "Slim";
+};
+
 export default function MensPage() {
   const dispatch = useDispatch();
   const { user } = useAuth();
@@ -206,6 +276,13 @@ export default function MensPage() {
   const [availabilityOnlyInStock, setAvailabilityOnlyInStock] = useState(false);
   const [sortBy, setSortBy] = useState("new-arrivals");
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
+
+  // Category-Specific Dynamic Filter States (Only active when in that category)
+  const [selectedTshirtFits, setSelectedTshirtFits] = useState([]);
+  const [selectedTshirtStyles, setSelectedTshirtStyles] = useState([]);
+  const [selectedShirtTypes, setSelectedShirtTypes] = useState([]);
+  const [selectedShirtPatterns, setSelectedShirtPatterns] = useState([]);
+  const [selectedJeansFits, setSelectedJeansFits] = useState([]);
 
   // Quick Cart Animation State per product
   const [addedAnimationId, setAddedAnimationId] = useState(null);
@@ -310,7 +387,28 @@ export default function MensPage() {
       result = result.filter((p) => !p.isSoldOut);
     }
 
-    // 6. Sorting
+    // 6. Category-specific dynamic filters (Active exclusively for that category)
+    if (selectedCategory === "t-shirts") {
+      if (selectedTshirtFits.length > 0) {
+        result = result.filter((p) => selectedTshirtFits.includes(getProductFit(p)));
+      }
+      if (selectedTshirtStyles.length > 0) {
+        result = result.filter((p) => selectedTshirtStyles.includes(getTshirtStyle(p)));
+      }
+    } else if (selectedCategory === "shirts") {
+      if (selectedShirtTypes.length > 0) {
+        result = result.filter((p) => selectedShirtTypes.includes(getShirtType(p)));
+      }
+      if (selectedShirtPatterns.length > 0) {
+        result = result.filter((p) => selectedShirtPatterns.includes(getShirtPattern(p)));
+      }
+    } else if (selectedCategory === "jeans") {
+      if (selectedJeansFits.length > 0) {
+        result = result.filter((p) => selectedJeansFits.includes(getJeansFit(p)));
+      }
+    }
+
+    // 7. Sorting
     if (sortBy === "price-low") {
       result.sort((a, b) => a.price - b.price);
     } else if (sortBy === "price-high") {
@@ -328,6 +426,11 @@ export default function MensPage() {
     selectedPriceRange,
     availabilityOnlyInStock,
     sortBy,
+    selectedTshirtFits,
+    selectedTshirtStyles,
+    selectedShirtTypes,
+    selectedShirtPatterns,
+    selectedJeansFits,
   ]);
 
   // Wishlist Handling
@@ -402,7 +505,7 @@ export default function MensPage() {
     setTimeout(() => setAddedAnimationId(null), 1800);
   };
 
-  // Toggle Filters
+  // Toggle Common Filters
   const toggleSize = (size) => {
     setSelectedSizes((prev) =>
       prev.includes(size) ? prev.filter((s) => s !== size) : [...prev, size]
@@ -415,14 +518,48 @@ export default function MensPage() {
     );
   };
 
+  // Toggle Category-Specific Dynamic Filters
+  const toggleTshirtFit = (fit) => {
+    setSelectedTshirtFits((prev) =>
+      prev.includes(fit) ? prev.filter((f) => f !== fit) : [...prev, fit]
+    );
+  };
+
+  const toggleTshirtStyle = (style) => {
+    setSelectedTshirtStyles((prev) =>
+      prev.includes(style) ? prev.filter((s) => s !== style) : [...prev, style]
+    );
+  };
+
+  const toggleShirtType = (type) => {
+    setSelectedShirtTypes((prev) =>
+      prev.includes(type) ? prev.filter((t) => t !== type) : [...prev, type]
+    );
+  };
+
+  const toggleShirtPattern = (pattern) => {
+    setSelectedShirtPatterns((prev) =>
+      prev.includes(pattern) ? prev.filter((p) => p !== pattern) : [...prev, pattern]
+    );
+  };
+
+  const toggleJeansFit = (fit) => {
+    setSelectedJeansFits((prev) =>
+      prev.includes(fit) ? prev.filter((f) => f !== fit) : [...prev, fit]
+    );
+  };
+
   const resetAllFilters = () => {
-    setSelectedCategory("all");
     setSelectedSizes([]);
     setSelectedColors([]);
     setSelectedPriceRange("all");
     setAvailabilityOnlyInStock(false);
+    setSelectedTshirtFits([]);
+    setSelectedTshirtStyles([]);
+    setSelectedShirtTypes([]);
+    setSelectedShirtPatterns([]);
+    setSelectedJeansFits([]);
     setSortBy("new-arrivals");
-    setSearchParams({});
   };
 
   const activeFilterCount =
@@ -430,7 +567,10 @@ export default function MensPage() {
     selectedSizes.length +
     selectedColors.length +
     (selectedPriceRange !== "all" ? 1 : 0) +
-    (availabilityOnlyInStock ? 1 : 0);
+    (availabilityOnlyInStock ? 1 : 0) +
+    (selectedCategory === "t-shirts" ? selectedTshirtFits.length + selectedTshirtStyles.length : 0) +
+    (selectedCategory === "shirts" ? selectedShirtTypes.length + selectedShirtPatterns.length : 0) +
+    (selectedCategory === "jeans" ? selectedJeansFits.length : 0);
 
   return (
     <div className="w-full min-h-screen bg-white font-sans text-neutral-900">
@@ -567,6 +707,68 @@ export default function MensPage() {
                 <span>In Stock Only</span>
                 <FiX size={12} />
               </button>
+            )}
+            {selectedCategory === "t-shirts" && (
+              <>
+                {selectedTshirtFits.map((fit) => (
+                  <button
+                    key={fit}
+                    onClick={() => toggleTshirtFit(fit)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-full transition-colors"
+                  >
+                    <span>Fit: {fit}</span>
+                    <FiX size={12} />
+                  </button>
+                ))}
+                {selectedTshirtStyles.map((st) => (
+                  <button
+                    key={st}
+                    onClick={() => toggleTshirtStyle(st)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-full transition-colors"
+                  >
+                    <span>Style: {st}</span>
+                    <FiX size={12} />
+                  </button>
+                ))}
+              </>
+            )}
+            {selectedCategory === "shirts" && (
+              <>
+                {selectedShirtTypes.map((st) => (
+                  <button
+                    key={st}
+                    onClick={() => toggleShirtType(st)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-full transition-colors"
+                  >
+                    <span>Type: {st}</span>
+                    <FiX size={12} />
+                  </button>
+                ))}
+                {selectedShirtPatterns.map((pt) => (
+                  <button
+                    key={pt}
+                    onClick={() => toggleShirtPattern(pt)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-full transition-colors"
+                  >
+                    <span>Pattern: {pt}</span>
+                    <FiX size={12} />
+                  </button>
+                ))}
+              </>
+            )}
+            {selectedCategory === "jeans" && (
+              <>
+                {selectedJeansFits.map((fit) => (
+                  <button
+                    key={fit}
+                    onClick={() => toggleJeansFit(fit)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-full transition-colors"
+                  >
+                    <span>Fit: {fit}</span>
+                    <FiX size={12} />
+                  </button>
+                ))}
+              </>
             )}
             <button
               onClick={resetAllFilters}
@@ -893,6 +1095,142 @@ export default function MensPage() {
                     </span>
                   </label>
                 </div>
+
+                {/* 6. Category-Specific Filters (Dynamic: T-Shirts, Shirts, Jeans) */}
+                {selectedCategory === "t-shirts" && (
+                  <>
+                    <div className="py-6">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-3">
+                        Fit
+                      </h3>
+                      <div className="grid grid-cols-3 gap-2">
+                        {TSHIRT_FITS.map((fit) => {
+                          const isSelected = selectedTshirtFits.includes(fit);
+                          return (
+                            <button
+                              key={fit}
+                              type="button"
+                              onClick={() => toggleTshirtFit(fit)}
+                              className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
+                                isSelected
+                                  ? "bg-[#08266B] text-white border-[#08266B]"
+                                  : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
+                              }`}
+                            >
+                              {fit}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="py-6">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-3">
+                        Style
+                      </h3>
+                      <div className="grid grid-cols-3 gap-2">
+                        {TSHIRT_STYLES.map((st) => {
+                          const isSelected = selectedTshirtStyles.includes(st);
+                          return (
+                            <button
+                              key={st}
+                              type="button"
+                              onClick={() => toggleTshirtStyle(st)}
+                              className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
+                                isSelected
+                                  ? "bg-[#08266B] text-white border-[#08266B]"
+                                  : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
+                              }`}
+                            >
+                              {st}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {selectedCategory === "shirts" && (
+                  <>
+                    <div className="py-6">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-3">
+                        Shirt Type
+                      </h3>
+                      <div className="grid grid-cols-3 gap-2">
+                        {SHIRT_TYPES.map((st) => {
+                          const isSelected = selectedShirtTypes.includes(st);
+                          return (
+                            <button
+                              key={st}
+                              type="button"
+                              onClick={() => toggleShirtType(st)}
+                              className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
+                                isSelected
+                                  ? "bg-[#08266B] text-white border-[#08266B]"
+                                  : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
+                              }`}
+                            >
+                              {st}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="py-6">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-3">
+                        Pattern
+                      </h3>
+                      <div className="grid grid-cols-3 gap-2">
+                        {SHIRT_PATTERNS.map((pt) => {
+                          const isSelected = selectedShirtPatterns.includes(pt);
+                          return (
+                            <button
+                              key={pt}
+                              type="button"
+                              onClick={() => toggleShirtPattern(pt)}
+                              className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
+                                isSelected
+                                  ? "bg-[#08266B] text-white border-[#08266B]"
+                                  : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
+                              }`}
+                            >
+                              {pt}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </>
+                )}
+
+                {selectedCategory === "jeans" && (
+                  <div className="py-6">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-3">
+                      Fit
+                    </h3>
+                    <div className="grid grid-cols-3 gap-2">
+                      {JEANS_FITS.map((fit) => {
+                        const isSelected = selectedJeansFits.includes(fit);
+                        return (
+                          <button
+                            key={fit}
+                            type="button"
+                            onClick={() => toggleJeansFit(fit)}
+                            className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
+                              isSelected
+                                ? "bg-[#08266B] text-white border-[#08266B]"
+                                : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
+                            }`}
+                          >
+                            {fit}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
 
               </div>
 

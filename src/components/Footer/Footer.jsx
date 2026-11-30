@@ -38,6 +38,15 @@ export default function Footer() {
                   Store Locator
                 </Link>
               </li>
+              <li>
+                <Link
+                  to="/franchise"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
+                  Become a Franchise Partner
+                </Link>
+              </li>
             </ul>
           </div>
 

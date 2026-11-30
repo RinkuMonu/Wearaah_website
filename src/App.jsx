@@ -25,6 +25,7 @@ import OurStory from "./pages/OurStory.jsx";
 import StoreLocator from "./pages/StoreLocator.jsx";
 import ShippingPolicy from "./pages/ShippingPolicy.jsx";
 import TrackOrder from "./pages/TrackOrder.jsx";
+import FranchisePage from "./pages/FranchisePage.jsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -102,6 +103,10 @@ function App() {
           <Route path="order-status" element={<TrackOrder />} />
           <Route path="becomeapartner" element={<BecomeAPartner />} />
           <Route path="becomearider" element={<BecomeARider />} />
+          <Route path="franchise" element={<FranchisePage />} />
+          <Route path="become-a-franchise" element={<FranchisePage />} />
+          <Route path="become-a-franchise-partner" element={<FranchisePage />} />
+          <Route path="pages/franchise" element={<FranchisePage />} />
           <Route path="order-success" element={<OrderSuccess />} />
           <Route
             path="*"

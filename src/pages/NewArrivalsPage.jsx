@@ -21,6 +21,7 @@ import { fetchProducts } from "../features/Productlist/ProductSlice";
 import { useAuth } from "../components/service/AuthContext";
 import { getCartItems, setCartItems } from "../utils/cartStorage";
 import { ALL_PRODUCTS } from "../data/allProducts";
+import { MENS_PRODUCTS } from "../data/mensProducts";
 import { normalizeCategory, isCategoryMatch } from "./MensPage";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
@@ -42,7 +43,7 @@ export const NEW_ARRIVALS_CATEGORIES = [
   { id: "innerwear", label: "New In Innerwear" },
 ];
 
-const CATEGORIES = NEW_ARRIVALS_CATEGORIES;
+export const CATEGORIES = NEW_ARRIVALS_CATEGORIES;
 
 const SIZES = ["S", "M", "L", "XL", "XXL", "30", "32", "34", "36"];
 
@@ -118,6 +119,22 @@ export default function NewArrivalsPage() {
 
     // Scan master unified catalog
     ALL_PRODUCTS.forEach((p) => {
+      if (p.isNewArrival) {
+        const id = p.id || p._id;
+        if (!map.has(id)) {
+          map.set(id, {
+            ...p,
+            id,
+            _id: p._id || id,
+            front: p.front || p.image || "/images/1.jpg",
+            back: p.back || null,
+          });
+        }
+      }
+    });
+
+    // Scan curated menswear catalog for verified new arrivals
+    MENS_PRODUCTS.forEach((p) => {
       if (p.isNewArrival) {
         const id = p.id || p._id;
         if (!map.has(id)) {

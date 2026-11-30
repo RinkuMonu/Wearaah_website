@@ -21,6 +21,7 @@ import { fetchProducts } from "../features/Productlist/ProductSlice";
 import { useAuth } from "../components/service/AuthContext";
 import { getCartItems, setCartItems } from "../utils/cartStorage";
 import { ALL_PRODUCTS } from "../data/allProducts";
+import { MENS_PRODUCTS } from "../data/mensProducts";
 import { normalizeCategory, isCategoryMatch } from "./MensPage";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
@@ -42,7 +43,7 @@ export const SALE_CATEGORIES = [
   { id: "innerwear", label: "Innerwear" },
 ];
 
-const CATEGORIES = SALE_CATEGORIES;
+export const CATEGORIES = SALE_CATEGORIES;
 
 const SIZES = ["S", "M", "L", "XL", "XXL", "30", "32", "34", "36"];
 
@@ -159,6 +160,32 @@ export default function SalePage() {
           : Number(p.discountPercent || 0);
 
       // ONLY include products that have an active discount
+      if (discountPercent > 0 && orig > curr) {
+        const id = p.id || p._id;
+        if (!map.has(id)) {
+          map.set(id, {
+            ...p,
+            id,
+            _id: id,
+            originalPrice: orig,
+            price: curr,
+            discountPercent,
+            collection: "Sale",
+            collectionLink: "/sale",
+          });
+        }
+      }
+    });
+
+    // 1b. Scan curated menswear catalog for discounted products
+    MENS_PRODUCTS.forEach((p) => {
+      const orig = Number(p.originalPrice || p.mrp || 0);
+      const curr = Number(p.price || p.sellingPrice || 0);
+      const discountPercent =
+        orig > curr && curr > 0
+          ? Math.round(((orig - curr) / orig) * 100)
+          : Number(p.discountPercent || 0);
+
       if (discountPercent > 0 && orig > curr) {
         const id = p.id || p._id;
         if (!map.has(id)) {
