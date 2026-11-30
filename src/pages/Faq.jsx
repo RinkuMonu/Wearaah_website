@@ -72,7 +72,7 @@ const Faq = () => {
         ],
         "Returns & Exchange": [
             { id: 1, question: "Can I exchange for different size?", answer: "Yes! Exchange for same product different size/color within 15 days. Same shipping fee applies." },
-            { id: 2, question: "What items are non-returnable?", answer: "Innerwear, custom stitching, personalized items, and used/discarded packaging items." },
+            { id: 2, question: "What items are non-returnable?", answer: "Custom stitching, personalized tailored items, and used/discarded packaging items." },
             { id: 3, question: "Do I get full refund on returns?", answer: "Full refund minus shipping if return approved. Original payment method credited." }
         ],
         "Click & Collect": [

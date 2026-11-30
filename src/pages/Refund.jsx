@@ -79,7 +79,7 @@ export default function RefundPolicy() {
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>For personal hygiene and safety protocols, the following items cannot be returned or exchanged:</p>
               <ul className="list-disc pl-5 space-y-1">
-                <li>Innerwear, boxers, briefs, and undershirts.</li>
+                <li>Customized, tailored, or altered items.</li>
                 <li>Socks and intimate accessories.</li>
                 <li>Items marked explicitly as "Final Clearance" or "Non-Returnable" on the product detail page.</li>
               </ul>

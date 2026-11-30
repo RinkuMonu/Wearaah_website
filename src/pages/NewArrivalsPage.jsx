@@ -40,7 +40,6 @@ export const NEW_ARRIVALS_CATEGORIES = [
   { id: "sweaters", label: "New In Sweaters" },
   { id: "shorts", label: "New In Shorts" },
   { id: "cargo", label: "New In Cargo" },
-  { id: "innerwear", label: "New In Innerwear" },
 ];
 
 export const CATEGORIES = NEW_ARRIVALS_CATEGORIES;
@@ -178,7 +177,11 @@ export default function NewArrivalsPage() {
       }
     });
 
-    return Array.from(map.values());
+    const forbidden = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
+    return Array.from(map.values()).filter((p) => {
+      const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
+      return !forbidden.some((f) => text.includes(f));
+    });
   }, [reduxProductsState]);
 
   // Filter & Sort Logic

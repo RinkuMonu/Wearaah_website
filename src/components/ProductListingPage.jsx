@@ -34,6 +34,7 @@ import {
 } from "../utils/cartStorage";
 import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../utils/resolveImage";
 import { ALL_PRODUCTS, NEW_ARRIVALS_PRODUCTS } from "../data/allProducts";
+import { MENS_PRODUCTS } from "../data/mensProducts";
 
 const PAGE_SIZE = 8;
 
@@ -255,7 +256,9 @@ const ProductListingPage = () => {
     }
 
     if (catParam) {
-      if (catParam.includes("jean") || catParam.includes("denim")) {
+      if (catParam.includes("t-shirt") || catParam.includes("tshirt") || catParam.includes("tee")) {
+        navigate("/mens?category=t-shirts", { replace: true });
+      } else if (catParam.includes("jean") || catParam.includes("denim")) {
         navigate("/mens?category=jeans", { replace: true });
       } else if (catParam.includes("shirt")) {
         navigate("/mens?category=shirts", { replace: true });
@@ -265,8 +268,20 @@ const ProductListingPage = () => {
         navigate("/mens?category=blazers", { replace: true });
       } else if (catParam.includes("jogger") || catParam.includes("track")) {
         navigate("/mens?category=joggers", { replace: true });
+      } else if (catParam.includes("hoodie") || catParam.includes("sweatshirt")) {
+        navigate("/mens?category=hoodies-sweatshirts", { replace: true });
       } else if (catParam.includes("jacket")) {
         navigate("/mens?category=jackets", { replace: true });
+      } else if (catParam.includes("sweater") || catParam.includes("knit")) {
+        navigate("/mens?category=sweaters", { replace: true });
+      } else if (catParam.includes("cargo")) {
+        navigate("/mens?category=cargo", { replace: true });
+      } else if (catParam.includes("short")) {
+        navigate("/mens?category=shorts", { replace: true });
+      } else if (catParam === "men" || catParam === "mens") {
+        navigate("/mens", { replace: true });
+      } else if (catParam === "sale") {
+        navigate("/sale", { replace: true });
       }
     }
   }, [isNewArrivalParam, searchParams, navigate]);
@@ -351,12 +366,16 @@ const ProductListingPage = () => {
   const reduxProducts = allProducts[key] || [];
 
   const products = useMemo(() => {
-    if (reduxProducts.length > 0) return reduxProducts;
+    const forbidden = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
+    const mergedFallback = [...MENS_PRODUCTS, ...ALL_PRODUCTS];
+    let source = reduxProducts.length > 0 ? reduxProducts : mergedFallback;
+    let list = source.filter((p) => {
+      const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
+      return !forbidden.some((f) => text.includes(f));
+    });
 
-    // Graceful fallback from unified catalog so page is never empty
-    let list = [...ALL_PRODUCTS];
     const cat = (category || filters.subCategory || "").toLowerCase();
-    if (cat) {
+    if (cat && reduxProducts.length === 0) {
       const filtered = list.filter((p) => {
         const pCat = (p.category || "").toLowerCase();
         const pSub = (p.subCategory || "").toLowerCase();

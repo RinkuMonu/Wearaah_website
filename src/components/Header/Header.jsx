@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useMemo } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   FiTruck,
@@ -23,6 +23,9 @@ import { fatchSubCategory } from "../../features/subCategory/subCategorySlice";
 import { fatchBrands } from "../../features/Brands/brandSlice";
 import api from "../service/axios";
 import { selectWishlistItems } from "../../features/Wishlist/wishlistSlice";
+import { ALL_PRODUCTS } from "../../data/allProducts";
+import { MENS_PRODUCTS } from "../../data/mensProducts";
+import { isCategoryMatch } from "../../pages/MensPage";
 
 const MENU_LINKS = [
   { to: "/mens", label: "MENS", id: "mens" },
@@ -70,6 +73,36 @@ export default function Header() {
     setSuppressedMenu(null);
   }, [location.pathname, location.search]);
 
+  // Dedicated Sale mega menu categories (dynamically hides categories with zero discounted products)
+  const saleCategoriesWithProducts = useMemo(() => {
+    const allProducts = [...ALL_PRODUCTS, ...MENS_PRODUCTS];
+    const discounted = allProducts.filter((p) => {
+      const orig = Number(p.originalPrice || p.mrp || 0);
+      const curr = Number(p.price || p.sellingPrice || 0);
+      const disc =
+        orig > curr && curr > 0
+          ? Math.round(((orig - curr) / orig) * 100)
+          : Number(p.discountPercent || 0);
+      return disc > 0 && orig > curr;
+    });
+
+    const categories = [
+      { id: "all", label: "View All Sale", to: "/sale", isPrimary: true },
+      { id: "t-shirts", label: "Sale on T-Shirts", to: "/sale?category=t-shirts" },
+      { id: "shirts", label: "Sale on Shirts", to: "/sale?category=shirts" },
+      { id: "jeans", label: "Sale on Jeans", to: "/sale?category=jeans" },
+      { id: "trousers", label: "Sale on Trousers", to: "/sale?category=trousers" },
+      { id: "joggers", label: "Sale on Track Pants & Joggers", to: "/sale?category=joggers" },
+      { id: "hoodies-sweatshirts", label: "Sale on Hoodies & Sweatshirts", to: "/sale?category=hoodies-sweatshirts" },
+      { id: "jackets", label: "Sale on Jackets", to: "/sale?category=jackets" },
+    ];
+
+    return categories.filter((cat) => {
+      if (cat.id === "all") return discounted.length > 0;
+      return discounted.some((p) => isCategoryMatch(p, cat.id));
+    });
+  }, []);
+
   const handleMouseEnter = (id) => {
     if (suppressedMenu !== id) {
       setHoveredMenu(id);
@@ -107,7 +140,13 @@ export default function Header() {
       const res = await api.get(
         `/variant/autosuggest?q=${encodeURIComponent(query)}`
       );
-      setSuggestions(res.data?.data || []);
+      const rawSuggestions = res.data?.data || [];
+      const forbiddenKeywords = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
+      const filtered = rawSuggestions.filter((item) => {
+        const text = `${typeof item === "string" ? item : `${item.name || ""} ${item.title || ""} ${item.category || ""}`}`.toLowerCase();
+        return !forbiddenKeywords.some((kw) => text.includes(kw));
+      });
+      setSuggestions(filtered);
       setShowSuggestions(true);
     } catch (err) {
       setSuggestions([]);
@@ -391,13 +430,6 @@ export default function Header() {
                               >
                                 Cargo
                               </Link>
-                              <Link
-                                to="/mens?category=innerwear"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
-                              >
-                                Innerwear
-                              </Link>
                             </div>
                           </div>
 
@@ -529,13 +561,6 @@ export default function Header() {
                               >
                                 New In Cargo
                               </Link>
-                              <Link
-                                to="/new-arrivals?category=innerwear"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
-                              >
-                                New In Innerwear
-                              </Link>
                             </div>
                           </div>
 
@@ -558,7 +583,7 @@ export default function Header() {
                       </div>
                     )}
 
-                    {/* Mega Menu: SALE (Same layout, styling & hover interaction as MENS) */}
+                    {/* Mega Menu: SALE (Completely Separate, Independent Mega Menu for Sale) */}
                     {isSale && (
                       <div
                         className={`fixed top-[64px] sm:top-[80px] left-0 right-0 w-full bg-white shadow-xl border-t border-neutral-100 transition-all duration-200 z-50 ${
@@ -572,139 +597,116 @@ export default function Header() {
                         <div className="w-full max-w-[1440px] mx-auto px-8 sm:px-12 lg:px-16 py-8 flex items-start gap-12 lg:gap-16">
                           {/* Left Heading */}
                           <div className="w-36 sm:w-44 shrink-0 pt-1">
-                            <h3 className="text-sm uppercase tracking-[0.16em] font-semibold text-red-600">
-                              SALE &amp; DEALS
+                            <h3 className="text-sm uppercase tracking-[0.16em] font-semibold text-neutral-900">
+                              SALE
                             </h3>
-                            <p className="text-[11px] text-neutral-400 mt-1 normal-case tracking-normal">
-                              Limited time offers &amp; seasonal discounts
-                            </p>
                           </div>
 
                           {/* 4 Columns of Categories */}
                           <div className="flex-1 grid grid-cols-4 gap-x-10 lg:gap-x-14 pt-1">
                             {/* Column 1 */}
                             <div className="space-y-5">
-                              <Link
-                                to="/sale"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-semibold transition-colors"
-                              >
-                                View All Sale
-                              </Link>
-                              <Link
-                                to="/sale?category=t-shirts"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                T-Shirts
-                              </Link>
-                              <Link
-                                to="/sale?category=shirts"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                Shirts
-                              </Link>
+                              {saleCategoriesWithProducts.some((c) => c.id === "all") && (
+                                <Link
+                                  to="/sale"
+                                  onClick={handleSublinkClick}
+                                  className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-semibold transition-colors"
+                                >
+                                  View All Sale
+                                </Link>
+                              )}
+                              {saleCategoriesWithProducts.some((c) => c.id === "t-shirts") && (
+                                <Link
+                                  to="/sale?category=t-shirts"
+                                  onClick={handleSublinkClick}
+                                  className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
+                                >
+                                  Sale on T-Shirts
+                                </Link>
+                              )}
                             </div>
 
                             {/* Column 2 */}
                             <div className="space-y-5">
-                              <Link
-                                to="/sale?category=jeans"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                Jeans
-                              </Link>
-                              <Link
-                                to="/sale?category=trousers"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                Trousers
-                              </Link>
-                              <Link
-                                to="/sale?category=joggers"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                Track Pants &amp; Joggers
-                              </Link>
+                              {saleCategoriesWithProducts.some((c) => c.id === "shirts") && (
+                                <Link
+                                  to="/sale?category=shirts"
+                                  onClick={handleSublinkClick}
+                                  className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
+                                >
+                                  Sale on Shirts
+                                </Link>
+                              )}
+                              {saleCategoriesWithProducts.some((c) => c.id === "jeans") && (
+                                <Link
+                                  to="/sale?category=jeans"
+                                  onClick={handleSublinkClick}
+                                  className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
+                                >
+                                  Sale on Jeans
+                                </Link>
+                              )}
                             </div>
 
                             {/* Column 3 */}
                             <div className="space-y-5">
-                              <Link
-                                to="/sale?category=hoodies-sweatshirts"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                Hoodies &amp; Sweatshirts
-                              </Link>
-                              <Link
-                                to="/sale?category=jackets"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                Jackets
-                              </Link>
-                              <Link
-                                to="/sale?category=sweaters"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                Sweaters
-                              </Link>
+                              {saleCategoriesWithProducts.some((c) => c.id === "trousers") && (
+                                <Link
+                                  to="/sale?category=trousers"
+                                  onClick={handleSublinkClick}
+                                  className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
+                                >
+                                  Sale on Trousers
+                                </Link>
+                              )}
+                              {saleCategoriesWithProducts.some((c) => c.id === "joggers") && (
+                                <Link
+                                  to="/sale?category=joggers"
+                                  onClick={handleSublinkClick}
+                                  className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
+                                >
+                                  Sale on Track Pants &amp; Joggers
+                                </Link>
+                              )}
                             </div>
 
                             {/* Column 4 */}
                             <div className="space-y-5">
-                              <Link
-                                to="/sale?category=shorts"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                Shorts
-                              </Link>
-                              <Link
-                                to="/sale?category=cargo"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                Cargo
-                              </Link>
-                              <Link
-                                to="/sale?category=innerwear"
-                                onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
-                              >
-                                Innerwear
-                              </Link>
+                              {saleCategoriesWithProducts.some((c) => c.id === "hoodies-sweatshirts") && (
+                                <Link
+                                  to="/sale?category=hoodies-sweatshirts"
+                                  onClick={handleSublinkClick}
+                                  className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
+                                >
+                                  Sale on Hoodies &amp; Sweatshirts
+                                </Link>
+                              )}
+                              {saleCategoriesWithProducts.some((c) => c.id === "jackets") && (
+                                <Link
+                                  to="/sale?category=jackets"
+                                  onClick={handleSublinkClick}
+                                  className="block text-[13px] sm:text-sm text-neutral-800 hover:text-red-600 font-normal transition-colors"
+                                >
+                                  Sale on Jackets
+                                </Link>
+                              )}
                             </div>
                           </div>
 
-                          {/* Right Model Photo / Promo Card */}
+                          {/* Right Model Photo */}
                           <Link
                             to="/sale"
                             onClick={handleSublinkClick}
-                            className="w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 shadow-sm relative group/img block"
+                            className="w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 shadow-sm block"
                           >
                             <img
-                              src="/images/10.webp"
-                              alt="Season Sale Offers"
+                              src="/images/12.webp"
+                              alt="Sale Collection"
                               className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                               onError={(e) => {
-                                e.currentTarget.src = "/images/12.webp";
+                                e.currentTarget.src = "/images/10.webp";
                               }}
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-4 pointer-events-none">
-                              <span className="text-white text-[11px] font-black uppercase tracking-[0.2em] bg-red-600 self-start px-2 py-0.5 mb-1 shadow-sm">
-                                UP TO 50% OFF
-                              </span>
-                              <p className="text-white text-xs font-semibold uppercase tracking-wider">
-                                Limited Time Steals
-                              </p>
-                            </div>
                           </Link>
                         </div>
                       </div>
@@ -1000,13 +1002,6 @@ export default function Header() {
                     >
                       Shorts
                     </Link>
-                    <Link
-                      to="/mens?category=innerwear"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block p-2 text-xs text-neutral-600 hover:text-black"
-                    >
-                      Innerwear
-                    </Link>
                   </div>
                 )}
               </div>
@@ -1115,62 +1110,20 @@ export default function Header() {
                 </button>
                 {mobileExpandedSection === "sale" && (
                   <div className="ml-3 pl-3 border-l-2 border-red-600 space-y-1 py-1">
-                    <Link
-                      to="/sale"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block p-2 text-xs font-bold text-red-600 uppercase tracking-wider"
-                    >
-                      View All Sale →
-                    </Link>
-                    <Link
-                      to="/sale?category=t-shirts"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block p-2 text-xs text-neutral-600 hover:text-red-600"
-                    >
-                      T-Shirts on Sale
-                    </Link>
-                    <Link
-                      to="/sale?category=shirts"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block p-2 text-xs text-neutral-600 hover:text-red-600"
-                    >
-                      Shirts on Sale
-                    </Link>
-                    <Link
-                      to="/sale?category=jeans"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block p-2 text-xs text-neutral-600 hover:text-red-600"
-                    >
-                      Jeans on Sale
-                    </Link>
-                    <Link
-                      to="/sale?category=trousers"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block p-2 text-xs text-neutral-600 hover:text-red-600"
-                    >
-                      Trousers on Sale
-                    </Link>
-                    <Link
-                      to="/sale?category=joggers"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block p-2 text-xs text-neutral-600 hover:text-red-600"
-                    >
-                      Track Pants &amp; Joggers
-                    </Link>
-                    <Link
-                      to="/sale?category=hoodies-sweatshirts"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block p-2 text-xs text-neutral-600 hover:text-red-600"
-                    >
-                      Hoodies &amp; Sweatshirts
-                    </Link>
-                    <Link
-                      to="/sale?category=jackets"
-                      onClick={() => setMobileDrawerOpen(false)}
-                      className="block p-2 text-xs text-neutral-600 hover:text-red-600"
-                    >
-                      Jackets on Sale
-                    </Link>
+                    {saleCategoriesWithProducts.map((cat) => (
+                      <Link
+                        key={cat.id}
+                        to={cat.to}
+                        onClick={() => setMobileDrawerOpen(false)}
+                        className={`block p-2 text-xs transition-colors ${
+                          cat.isPrimary
+                            ? "font-bold text-red-600 uppercase tracking-wider"
+                            : "text-neutral-600 hover:text-red-600"
+                        }`}
+                      >
+                        {cat.label} {cat.isPrimary && "→"}
+                      </Link>
+                    ))}
                   </div>
                 )}
               </div>

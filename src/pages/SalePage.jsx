@@ -29,18 +29,14 @@ const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
 });
 
 export const SALE_CATEGORIES = [
-  { id: "all", label: "All Sale Items" },
-  { id: "t-shirts", label: "T-Shirts" },
-  { id: "shirts", label: "Shirts" },
-  { id: "jeans", label: "Jeans" },
-  { id: "trousers", label: "Trousers" },
-  { id: "joggers", label: "Track Pants & Joggers" },
-  { id: "hoodies-sweatshirts", label: "Hoodies & Sweatshirts" },
-  { id: "jackets", label: "Jackets" },
-  { id: "sweaters", label: "Sweaters" },
-  { id: "shorts", label: "Shorts" },
-  { id: "cargo", label: "Cargo" },
-  { id: "innerwear", label: "Innerwear" },
+  { id: "all", label: "View All Sale" },
+  { id: "t-shirts", label: "Sale on T-Shirts" },
+  { id: "shirts", label: "Sale on Shirts" },
+  { id: "jeans", label: "Sale on Jeans" },
+  { id: "trousers", label: "Sale on Trousers" },
+  { id: "joggers", label: "Sale on Track Pants & Joggers" },
+  { id: "hoodies-sweatshirts", label: "Sale on Hoodies & Sweatshirts" },
+  { id: "jackets", label: "Sale on Jackets" },
 ];
 
 export const CATEGORIES = SALE_CATEGORIES;
@@ -242,8 +238,20 @@ export default function SalePage() {
       }
     });
 
-    return Array.from(map.values());
+    const forbidden = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
+    return Array.from(map.values()).filter((p) => {
+      const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
+      return !forbidden.some((f) => text.includes(f));
+    });
   }, [reduxProductsState]);
+
+  // Categories that have active discounted products (automatically hides empty categories)
+  const availableCategories = useMemo(() => {
+    return SALE_CATEGORIES.filter((cat) => {
+      if (cat.id === "all") return true;
+      return verifiedSaleProducts.some((p) => isCategoryMatch(p, cat.id));
+    });
+  }, [verifiedSaleProducts]);
 
   // Filter & Sort Logic
   const filteredProducts = useMemo(() => {
@@ -448,7 +456,7 @@ export default function SalePage() {
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-neutral-900">
             {selectedCategory === "all"
               ? "Sale"
-              : `${SALE_CATEGORIES.find((c) => c.id === selectedCategory)?.label || selectedCategory} on Sale`}
+              : SALE_CATEGORIES.find((c) => c.id === selectedCategory)?.label || "Sale"}
           </h1>
           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wider uppercase bg-red-50 text-red-600 border border-red-200">
             <FiTag size={12} /> Up To 50% Off
@@ -799,7 +807,7 @@ export default function SalePage() {
                     Category
                   </h3>
                   <div className="flex flex-col gap-2">
-                    {SALE_CATEGORIES.map((cat) => (
+                    {availableCategories.map((cat) => (
                       <label
                         key={cat.id}
                         className="flex items-center gap-2.5 text-xs text-neutral-700 hover:text-black cursor-pointer"

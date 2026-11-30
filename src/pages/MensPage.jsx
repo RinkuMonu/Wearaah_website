@@ -40,7 +40,6 @@ export const CATEGORIES = [
   { id: "jackets", label: "Jackets" },
   { id: "sweaters", label: "Sweaters" },
   { id: "cargo", label: "Cargo" },
-  { id: "innerwear", label: "Innerwear" },
 ];
 
 export const normalizeCategory = (cat) => {
@@ -58,7 +57,6 @@ export const normalizeCategory = (cat) => {
   if (lower === "jacket") return "jackets";
   if (lower === "sweater" || lower === "sweaters" || lower === "flat-knits" || lower === "flatknits") return "sweaters";
   if (lower === "cargos") return "cargo";
-  if (lower === "inner-wear" || lower === "boxers") return "innerwear";
   return lower;
 };
 
@@ -124,9 +122,6 @@ export const isCategoryMatch = (p, selectedCategory) => {
 
     case "cargo":
       return cat === "cargo" || name.includes("cargo");
-
-    case "innerwear":
-      return cat === "innerwear" || name.includes("trunk") || name.includes("boxer") || name.includes("brief") || name.includes("vest") || name.includes("innerwear");
 
     case "formal-wear":
       return (
@@ -346,7 +341,11 @@ export default function MensPage() {
       }
     });
 
-    return combined;
+    const forbidden = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
+    return combined.filter((p) => {
+      const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
+      return !forbidden.some((f) => text.includes(f));
+    });
   }, [reduxProductsState]);
 
   // Filter & Sort Logic

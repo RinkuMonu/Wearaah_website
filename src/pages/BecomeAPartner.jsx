@@ -25,7 +25,7 @@ const TESTIMONIALS = [
 
 const CATS = [
   "Men's Fashion", "Women's Fashion", "Kids Wear", "Ethnic Wear",
-  "Footwear", "Accessories", "Sportswear", "Innerwear",
+  "T-Shirts & Shirts", "Accessories", "Sportswear", "Denim & Jeans",
   "Bags & Luggage", "Jewellery", "Beauty", "Home & Living",
 ];
 

@@ -27,7 +27,11 @@ export default function SearchProductPage() {
   );
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  const products = allProducts["search"] || [];
+  const forbiddenKeywords = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
+  const products = (allProducts["search"] || []).filter((p) => {
+    const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
+    return !forbiddenKeywords.some((f) => text.includes(f));
+  });
 
   useEffect(() => {
     if (searchQuery) {

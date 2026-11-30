@@ -166,20 +166,20 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/productlist?search=Innerwear"
+                  to="/mens?category=jackets"
                   onClick={scrollToTop}
                   className="hover:text-[#08266B] transition-colors block"
                 >
-                  Innerwear &amp; Sleepwear
+                  Jackets &amp; Outerwear
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/productlist?search=Footwear"
+                  to="/mens?category=trousers"
                   onClick={scrollToTop}
                   className="hover:text-[#08266B] transition-colors block"
                 >
-                  Footwear
+                  Trousers &amp; Chinos
                 </Link>
               </li>
             </ul>
