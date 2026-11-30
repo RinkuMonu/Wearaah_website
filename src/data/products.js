@@ -1,5 +1,7 @@
 
 
+import { MENS_PRODUCTS } from "./mensProducts";
+
 export const SIZE_SYSTEMS = ["IN", "UK", "US"];
 
 export const TOPWEAR_CONVERSION = {
@@ -446,6 +448,13 @@ export const PRODUCTS = [
     manufacturer: "Lionies Apparel Pvt. Ltd., Tiruppur, Tamil Nadu",
     description: "Ultra-soft 4-way stretch leggings with a flat waistband and smooth finish.",
   },
+  ...MENS_PRODUCTS,
 ];
 
-export const getProductById = (id) => PRODUCTS.find((product) => product.id === Number(id));
+export const getProductById = (id) =>
+  PRODUCTS.find(
+    (product) =>
+      String(product.id) === String(id) ||
+      String(product._id) === String(id) ||
+      product.slug === id
+  );

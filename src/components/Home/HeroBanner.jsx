@@ -7,7 +7,7 @@ import "swiper/css/pagination";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
 import { fetchBanner } from "../../features/Banner/bannerSlice";
-import { FiShield, FiTruck, FiRefreshCw, FiHeadphones, FiArrowRight } from "react-icons/fi";
+import { FiArrowRight } from "react-icons/fi";
 
 const FALLBACK_BANNERS = [
   {
@@ -180,40 +180,6 @@ const HeroBanner = React.memo(function HeroBanner() {
           );
         })}
       </Swiper>
-
-      {/* Trust & Assurance Strip */}
-      <div className="border-t border-neutral-800 bg-[#0A0A0A] text-neutral-300 py-3.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-3">
-            <FiTruck className="text-[#ED1C24] shrink-0" size={20} strokeWidth={1.5} />
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-white">Free Shipping Across India</p>
-              <p className="text-[11px] text-neutral-400">On all prepaid orders nationwide</p>
-            </div>
-          </div>
-          <div className="flex items-center justify-center md:justify-start gap-3">
-            <FiShield className="text-[#ED1C24] shrink-0" size={20} strokeWidth={1.5} />
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-white">100% Original Men's Wear</p>
-              <p className="text-[11px] text-neutral-400">Curated certified apparel only</p>
-            </div>
-          </div>
-          <div className="flex items-center justify-center md:justify-start gap-3">
-            <FiRefreshCw className="text-[#ED1C24] shrink-0" size={20} strokeWidth={1.5} />
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-white">7-Day Easy Returns</p>
-              <p className="text-[11px] text-neutral-400">Doorstep pickup & exchange</p>
-            </div>
-          </div>
-          <div className="flex items-center justify-center md:justify-start gap-3">
-            <FiHeadphones className="text-[#ED1C24] shrink-0" size={20} strokeWidth={1.5} />
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-white">Secure & COD Available</p>
-              <p className="text-[11px] text-neutral-400">Fast checkout & assistance</p>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
   );
 });

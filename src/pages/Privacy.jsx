@@ -1,91 +1,136 @@
-"use client";
-
-import React from "react";
+import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { FiShield, FiLock, FiEye, FiServer } from "react-icons/fi";
 
 export default function PrivacyPolicy() {
-  return (
-    <div className="max-w-6xl mx-auto px-4 py-10 text-gray-800">
-      <h1 className="text-4xl font-extrabold text-[#393838] mb-4 ">
-        Privacy Policy
-      </h1>
-      <p className="text-md text-gray-600">
-        Please read our Privacy Policy carefully before using Deenita India Mens Wear services.
-      </p>
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
 
-      {privacySections.map((section, index) => (
-        <div
-          key={index}
-          className="mt-10 "
-        >
-          <h2 className="text-lg font-bold mb-4 text-[#393838]">
-            {section.title}
-          </h2>
-          {section.content.map((para, idx) => (
-            <p key={idx} className="mb-3 text-sm text-gray-700 ">
-              {para}
-            </p>
-          ))}
+  return (
+    <div className="w-full bg-white text-neutral-900 font-sans">
+      {/* ─── HEADER ─── */}
+      <section className="bg-neutral-50 border-b border-neutral-200 py-12 sm:py-16 px-6 sm:px-8 text-center">
+        <div className="max-w-4xl mx-auto">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#08266B]">
+            Legal &amp; Compliance
+          </span>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 mt-2 mb-3">
+            Privacy Policy
+          </h1>
+          <p className="text-xs sm:text-sm text-neutral-500 font-normal">
+            Last Updated: November 2026 • Effective Date: January 1, 2026
+          </p>
         </div>
-      ))}
+      </section>
+
+      {/* ─── CONTENT ─── */}
+      <section className="max-w-4xl mx-auto px-6 sm:px-8 py-12 sm:py-16">
+        <div className="space-y-10 text-neutral-700">
+          
+          <div className="text-sm sm:text-[15px] leading-relaxed border-l-2 border-[#08266B] pl-4 py-1 bg-neutral-50/60">
+            <p>
+              At <strong>Wearaah</strong>, your privacy and personal data security are of utmost importance. This Privacy Policy outlines the information we collect, how we protect it, and your rights concerning your personal data when using <strong>www.wearaah.com</strong>.
+            </p>
+          </div>
+
+          {/* Section 1 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">1.</span> Personal Information We Collect
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <p>When you visit or make a purchase on Wearaah, we collect the following categories of information:</p>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li><strong>Identity &amp; Contact Data:</strong> Name, shipping address, billing address, email address, and mobile phone number.</li>
+                <li><strong>Order &amp; Transaction Details:</strong> Products purchased, order amounts, payment confirmations, and return/exchange records.</li>
+                <li><strong>Device &amp; Technical Information:</strong> IP address, browser type, device identifiers, and browsing activity across our website.</li>
+                <li><strong>Account Credentials:</strong> Login credentials, saved delivery addresses, and wishlist preferences.</li>
+              </ul>
+              <p className="text-xs text-neutral-500 italic mt-1">
+                * Note: We never store your full credit/debit card numbers or CVV. All payments are processed through RBI-authorized secure payment gateways.
+              </p>
+            </div>
+          </div>
+
+          {/* Section 2 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">2.</span> How We Use Your Information
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <p>We use your information exclusively for legitimate business purposes:</p>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li>To process, pack, invoice, and dispatch your orders.</li>
+                <li>To send transactional updates regarding order confirmation, shipment tracking, and delivery notifications.</li>
+                <li>To facilitate seamless exchanges, size adjustments, and refunds.</li>
+                <li>To personalize your shopping experience and recommend styles matching your past preferences.</li>
+                <li>To detect and prevent fraudulent transactions, identity theft, or unauthorized access.</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Section 3 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">3.</span> Sharing With Trusted Third Parties
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <p>
+                We do not sell, rent, or trade your personal data to any external marketing agencies. Your data is shared strictly with essential service providers who adhere to rigorous confidentiality agreements:
+              </p>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li><strong>Logistics Partners:</strong> Delivery carriers (BlueDart, Delhivery, etc.) receive your name, contact, and shipping address solely to deliver your orders.</li>
+                <li><strong>Payment Gateways:</strong> Authorized payment processors for tokenized transaction processing.</li>
+                <li><strong>Cloud Infrastructure:</strong> Encrypted hosting and database providers operating under ISO-certified security protocols.</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Section 4 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">4.</span> Cookies &amp; Tracking Technologies
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <p>
+                Wearaah utilizes essential cookies to maintain your shopping cart items, keep you authenticated across browsing sessions, and analyze site performance. You can disable non-essential cookies via your browser settings at any time without impacting basic shopping functionality.
+              </p>
+            </div>
+          </div>
+
+          {/* Section 5 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">5.</span> Your Rights &amp; Data Choices
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <p>You have full ownership of your personal data:</p>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li><strong>Access &amp; Edit:</strong> You can view and update your personal profile, addresses, and details via your Account dashboard.</li>
+                <li><strong>Opt-Out:</strong> You can unsubscribe from marketing newsletters at any time by clicking "Unsubscribe" in any email.</li>
+                <li><strong>Data Deletion:</strong> You can request permanent account deletion by contacting our privacy officer.</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Section 6 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">6.</span> Contact Our Privacy Desk
+            </h2>
+            <p className="text-sm sm:text-[15px] leading-relaxed">
+              For any questions, grievances, or requests regarding this Privacy Policy, please write to us:
+            </p>
+            <div className="mt-3 p-4 bg-neutral-50 border border-neutral-200 text-xs sm:text-sm space-y-1">
+              <p><strong>Brand:</strong> Wearaah (A Unit for Menswear Excellence)</p>
+              <p><strong>Email:</strong> support@wearaah.com</p>
+              <p><strong>Registered Address:</strong> B-10/159, Sector-10, Chitrakoot Yojna, Near Roll Junction, Vaishali Nagar, Jaipur, Rajasthan - 302021</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
     </div>
   );
 }
-
-const privacySections = [
-  {
-    title: "1. Personal Information Collection",
-    content: [
-      "We do not sell, trade, or share your personal information except as described in this policy or with your explicit consent.",
-      "The personal information you provide may be used to:",
-      "• Facilitate your use of our website and services.",
-      "• Respond to your inquiries, requests, or concerns.",
-      "• Communicate updates about our products, services, promotions, and offers.",
-      "• Send important notifications regarding changes to our policies or website.",
-      "• Personalize your shopping experience.",
-      "• Process your purchases and provide related customer support.",
-      "• Administer downloads of digital products.",
-      "• Conduct internal analysis to improve our website, services, and advertising.",
-      "• Protect the integrity and security of our website.",
-      "• Comply with applicable laws and legal requirements."
-    ]
-  },
-  {
-    title: "2. Security of Personal Information",
-    content: [
-      "We use physical, administrative, and technical safeguards to protect your data from unauthorized access, alteration, or disclosure.",
-      "Sensitive information, such as payment details, is transmitted securely using standard encryption protocols.",
-      "In the unlikely event of a data breach, we will notify you promptly via email and take immediate steps to restore data integrity."
-    ]
-  },
-  {
-    title: "3. Advertising and Third-Party Services",
-    content: [
-      "We may use third-party service providers for website advertisements and marketing campaigns.",
-      "Personal information is never shared with advertisers without your consent.",
-      "Aggregate or anonymized data may be used to improve advertising relevance.",
-      "Some ad services may include embedded pixels to track engagement but do not identify individual users."
-    ]
-  },
-  {
-    title: "4. User Control",
-    content: [
-      "You can choose not to provide certain information, but this may limit access to some website features or services.",
-      "You can update your personal information at any time, and we will maintain prior versions for record-keeping.",
-      "You can opt out of marketing emails by using the unsubscribe link included in our communications."
-    ]
-  },
-  {
-    title: "5. Communications and Grievances",
-    content: [
-      "If you do not wish to receive promotional emails or wish to report any privacy concerns, please contact us at:",
-      "Email: support@deenitaindia.com"
-    ]
-  },
-  {
-    title: "6. Important Disclaimer",
-    content: [
-      "While we take extensive measures to safeguard your data, we advise you not to share sensitive information with third parties claiming to be associated with Deenita India.",
-      "We disclaim any responsibility for losses arising from your negligence or sharing of sensitive information outside our official website or communication channels."
-    ]
-  }
-];

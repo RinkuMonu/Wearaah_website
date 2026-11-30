@@ -19,6 +19,9 @@ import MensPage from "./pages/MensPage.jsx";
 import BecomeAPartner from "./pages/BecomeAPartner.jsx";
 import ScrollToTop from "./components/Scrolltop.jsx";
 import BecomeARider from "./pages/BecomeARider.jsx";
+import OurStory from "./pages/OurStory.jsx";
+import StoreLocator from "./pages/StoreLocator.jsx";
+import ShippingPolicy from "./pages/ShippingPolicy.jsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -68,6 +71,12 @@ function App() {
           <Route path="privacy" element={<PrivacyPolicy />} />
           <Route path="terms" element={<TermsConditions />} />
           <Route path="refund" element={<RefundPolicy />} />
+          <Route path="shipping-policy" element={<ShippingPolicy />} />
+          <Route path="our-story" element={<OurStory />} />
+          <Route path="ourstory" element={<OurStory />} />
+          <Route path="about" element={<OurStory />} />
+          <Route path="store-locator" element={<StoreLocator />} />
+          <Route path="storelocator" element={<StoreLocator />} />
           <Route path="add" element={<AddProductWithVariant />} />
           <Route path="partner" element={<PartnerPage />} />
           <Route path="faq" element={<Faq />} />

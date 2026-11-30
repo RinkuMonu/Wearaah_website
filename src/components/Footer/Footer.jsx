@@ -1,232 +1,286 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import api from "../service/axios";
-import { toast } from "react-toastify";
+import { FaFacebookF, FaInstagram } from "react-icons/fa6";
 
 export default function Footer() {
-  const [email, setEmail] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = async (e) => {
-    e.preventDefault();
-    if (!email.trim()) {
-      toast.info("Please enter your email address");
-      return;
-    }
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!regex.test(email)) {
-      toast.info("Please enter a valid email address");
-      return;
-    }
-
-    try {
-      setLoading(true);
-      const res = await api.post("/newsletter", { email, source: "Web" });
-      if (res.data?.success) {
-        toast.success(res.data.message || "Subscribed successfully");
-        setSubscribed(true);
-        setEmail("");
-      } else {
-        toast.info(res.data?.message || "You are subscribed");
-        setSubscribed(true);
-      }
-    } catch (err) {
-      toast.info("Thank you for subscribing to our newsletter");
-      setSubscribed(true);
-    } finally {
-      setLoading(false);
-    }
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   return (
-    <footer className="bg-black text-white font-sans border-t border-neutral-900 select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16">
+    <footer className="w-full bg-[#F8F9FA] text-neutral-800 font-sans border-t border-neutral-200 select-none">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-12 sm:pt-16 pb-10">
         
-        {/* Top Centered Framed Box with WEARAAH Logo */}
-        <div className="w-full border border-neutral-800 bg-black py-8 sm:py-10 px-6 flex items-center justify-center mb-14 sm:mb-20">
-          <Link to="/" className="flex items-center justify-center group" aria-label="Wearaah Home">
-            <img
-              src="/logo/WhatsApp Image 2026-11-13 at 4.22.27 PM.jpeg"
-              alt="Wearaah"
-              className="h-16 sm:h-20 md:h-24 w-auto object-contain rounded-sm shadow-md transition-transform duration-300 group-hover:scale-105"
-              onError={(e) => {
-                e.currentTarget.src = "/logo/wearaah-logo.jpeg";
-              }}
-            />
-          </Link>
-        </div>
-
-        {/* 4 Columns Grid with Generous Text Spacing */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-14">
+        {/* ─── 1. MAIN FOUR COLUMNS ─── */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 lg:gap-14 pb-12 sm:pb-14">
           
-          {/* Column 1: INFORMATION */}
+          {/* Column 1: DISCOVER WEARAAH */}
           <div>
-            <h4 className="text-sm sm:text-base font-semibold tracking-[0.2em] text-white uppercase mb-6">
-              INFORMATION
+            <h4 className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-neutral-700 mb-4 sm:mb-5">
+              DISCOVER WEARAAH
             </h4>
-            <ul className="space-y-4 text-sm text-neutral-300 font-normal">
+            <ul className="space-y-2.5 sm:space-y-3 text-[13px] sm:text-[14px] text-neutral-800 font-normal">
               <li>
-                <Link to="/productlist?category=mens" className="hover:text-white transition-colors block">
-                  Mens
+                <Link
+                  to="/our-story"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
+                  Our Story
                 </Link>
               </li>
               <li>
-                <Link to="/kids" className="hover:text-white transition-colors block">
-                  Kids
-                </Link>
-              </li>
-              <li>
-                <Link to="/productlist?category=accessories" className="hover:text-white transition-colors block">
-                  Accessories
-                </Link>
-              </li>
-              <li>
-                <Link to="/productlist?isNewArrival=true" className="hover:text-white transition-colors block">
-                  New Arrivals
-                </Link>
-              </li>
-              <li>
-                <Link to="/productlist?category=linen" className="hover:text-white transition-colors block">
-                  Linen
+                <Link
+                  to="/store-locator"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
+                  Store Locator
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 2: EXTRAS */}
+          {/* Column 2: CUSTOMER SUPPORT */}
           <div>
-            <h4 className="text-sm sm:text-base font-semibold tracking-[0.2em] text-white uppercase mb-6">
-              EXTRAS
+            <h4 className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-neutral-700 mb-4 sm:mb-5">
+              CUSTOMER SUPPORT
             </h4>
-            <ul className="space-y-4 text-sm text-neutral-300 font-normal">
+            <ul className="space-y-2.5 sm:space-y-3 text-[13px] sm:text-[14px] text-neutral-800 font-normal">
               <li>
-                <Link to="/productlist" className="hover:text-white transition-colors block">
-                  Shop
+                <Link
+                  to="/faq"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
+                  Contact Us
                 </Link>
               </li>
               <li>
-                <Link to="/orders" className="hover:text-white transition-colors block">
-                  Orders
+                <Link
+                  to="/userprofile"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
+                  Track Your Order
                 </Link>
               </li>
               <li>
-                <Link to="/privacy" className="hover:text-white transition-colors block">
+                <Link
+                  to="/refund"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
+                  Return Your Order
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/faq"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
+                  FAQs
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: INFORMATION */}
+          <div>
+            <h4 className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-neutral-700 mb-4 sm:mb-5">
+              INFORMATION
+            </h4>
+            <ul className="space-y-2.5 sm:space-y-3 text-[13px] sm:text-[14px] text-neutral-800 font-normal">
+              <li>
+                <Link
+                  to="/privacy"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link to="/terms" className="hover:text-white transition-colors block">
-                  Terms &amp; Conditions
+                <Link
+                  to="/terms"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
+                  Terms and Conditions
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-white transition-colors block">
-                  Store Locator
+                <Link
+                  to="/shipping-policy"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
+                  Shipping Policy
                 </Link>
               </li>
               <li>
-                <Link to="/orders" className="hover:text-white transition-colors block">
-                  Track Order
-                </Link>
-              </li>
-              <li>
-                <Link to="/refund" className="hover:text-white transition-colors block">
-                  Return
-                </Link>
-              </li>
-              <li>
-                <Link to="/userprofile" className="hover:text-white transition-colors block">
-                  Profile
+                <Link
+                  to="/refund"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
+                  Return &amp; Refund Policy
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: USEFUL LINKS */}
+          {/* Column 4: MEN */}
           <div>
-            <h4 className="text-sm sm:text-base font-semibold tracking-[0.2em] text-white uppercase mb-6">
-              USEFUL LINKS
+            <h4 className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#08266B] mb-4 sm:mb-5">
+              MEN
             </h4>
-            <ul className="space-y-4 text-sm text-neutral-300 font-normal">
+            <ul className="space-y-2.5 sm:space-y-3 text-[13px] sm:text-[14px] text-neutral-800 font-normal">
               <li>
-                <Link to="/" className="hover:text-white transition-colors block">
-                  About Us
+                <Link
+                  to="/productlist?search=Shirt"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
+                  Topwear
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-white transition-colors block">
-                  B2B Enquiry
+                <Link
+                  to="/productlist?search=Jeans"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
+                  Bottomwear
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-white transition-colors block">
-                  Contact
+                <Link
+                  to="/productlist?search=Innerwear"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
+                  Innerwear &amp; Sleepwear
                 </Link>
               </li>
               <li>
-                <Link to="/faq" className="hover:text-white transition-colors block">
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link to="/productlist" className="hover:text-white transition-colors block">
-                  Look Book
+                <Link
+                  to="/productlist?search=Footwear"
+                  onClick={scrollToTop}
+                  className="hover:text-[#08266B] transition-colors block"
+                >
+                  Footwear
                 </Link>
               </li>
             </ul>
-          </div>
-
-          {/* Column 4: ADDRESS & NEWSLETTER */}
-          <div>
-            <h4 className="text-sm sm:text-base font-semibold tracking-[0.2em] text-white uppercase mb-6">
-              ADDRESS
-            </h4>
-            
-            <p className="text-sm text-neutral-300 font-normal leading-relaxed mb-6">
-              B-10/159, Sector-10, Chitrakoot Yojna, Near Roll Junction, Vaishali Nagar, Jaipur, Rajasthan - 302021
-            </p>
-
-            <p className="text-sm text-neutral-300 font-normal mb-4 leading-normal">
-              10% off your next purchase by subscribing to the newsletter
-            </p>
-
-            <form onSubmit={handleSubscribe} className="space-y-3">
-              <div>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="E-Mail"
-                  className="w-full bg-black border border-neutral-700 px-4 py-3 text-sm text-white placeholder-neutral-400 outline-none focus:border-white transition-colors"
-                  disabled={loading || subscribed}
-                  required
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={loading || subscribed}
-                className="w-full py-3 bg-white hover:bg-neutral-200 text-black text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer"
-              >
-                {subscribed ? "SUBSCRIBED" : "SIGN UP NOW"}
-              </button>
-            </form>
-
-            <p className="text-xs text-neutral-400 mt-3 font-normal leading-relaxed">
-              By subscribing, you confirm that you have read the{" "}
-              <Link to="/privacy" className="underline hover:text-white transition-colors">
-                Privacy Policy
-              </Link>
-            </p>
           </div>
 
         </div>
 
-      </div>
+        {/* ─── 2. SOCIAL MEDIA & SECURE PAYMENT BAR ─── */}
+        <div className="border-t border-neutral-200/90 pt-8 sm:pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8">
+          
+          {/* Left: Follow Us on Social Media */}
+          <div>
+            <p className="text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.14em] text-neutral-600 mb-3">
+              FOLLOW US ON SOCIAL MEDIA
+            </p>
+            <div className="flex items-center gap-4 text-neutral-900">
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-neutral-900 hover:text-[#08266B] transition-colors p-1"
+                aria-label="Facebook"
+              >
+                <FaFacebookF size={18} />
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-neutral-900 hover:text-[#08266B] transition-colors p-1"
+                aria-label="Instagram"
+              >
+                <FaInstagram size={20} />
+              </a>
+            </div>
+          </div>
 
-      {/* Subtle Bottom Border Line */}
-      <div className="border-t border-neutral-900/80"></div>
+          {/* Right: Secure Payment */}
+          <div className="sm:text-right">
+            <p className="text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.14em] text-neutral-600 mb-3">
+              SECURE PAYMENT
+            </p>
+            <div className="flex items-center gap-2.5 sm:justify-end">
+              {/* Google Pay */}
+              <div
+                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-1 shadow-2xs hover:border-neutral-400 transition-colors"
+                title="Google Pay"
+              >
+                <div className="flex items-center gap-1">
+                  <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
+                    <path
+                      fill="#4285F4"
+                      d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+                    />
+                  </svg>
+                  <span className="text-[11px] font-semibold text-neutral-700 tracking-tight">
+                    Pay
+                  </span>
+                </div>
+              </div>
+
+              {/* Mastercard */}
+              <div
+                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-2 shadow-2xs hover:border-neutral-400 transition-colors"
+                title="Mastercard"
+              >
+                <svg className="h-5 w-auto" viewBox="0 0 36 24" fill="none">
+                  <circle cx="13" cy="12" r="9" fill="#EB001B" />
+                  <circle cx="23" cy="12" r="9" fill="#F79E1B" fillOpacity="0.9" />
+                  <path
+                    d="M18 5.64a9 9 0 0 1 0 12.72 9 9 0 0 1 0-12.72z"
+                    fill="#FF5F00"
+                  />
+                </svg>
+              </div>
+
+              {/* Visa */}
+              <div
+                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-2 shadow-2xs hover:border-neutral-400 transition-colors"
+                title="Visa"
+              >
+                <span className="text-[13px] font-black italic tracking-widest text-[#1A1F71] font-sans">
+                  VISA
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        {/* ─── 3. COPYRIGHT BAR ─── */}
+        <div className="pt-8 sm:pt-10 border-t border-neutral-200/90 mt-8 sm:mt-10 text-center">
+          <p className="text-[12px] sm:text-[13px] text-neutral-800 font-normal">
+            &copy; 2026 <strong className="font-bold text-neutral-900">Wearaah</strong> - All Rights Reserved.
+          </p>
+        </div>
+
+      </div>
     </footer>
   );
 }

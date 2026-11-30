@@ -1,91 +1,164 @@
-"use client";
-
-import React from "react";
+import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { FiRefreshCw, FiCheckCircle, FiClock, FiHelpCircle } from "react-icons/fi";
 
 export default function RefundPolicy() {
-  return (
-    <div className="max-w-6xl mx-auto px-4 py-10 text-gray-800">
-      <h1 className="text-4xl font-extrabold text-[#393838] mb-4 ">
-        Refund & Return Policy
-      </h1>
-      <p className="text-md text-gray-600">
-        Please read our Privacy Policy carefully before using Deenita India Mens Wear services.
-      </p>
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
 
-      {privacySections.map((section, index) => (
-        <div
-          key={index}
-          className="mt-10 "
-        >
-          <h2 className="text-lg font-bold mb-4 text-[#393838]">
-            {section.title}
-          </h2>
-          {section.content.map((para, idx) => (
-            <p key={idx} className="mb-3 text-sm text-gray-700 ">
-              {para}
-            </p>
-          ))}
+  return (
+    <div className="w-full bg-white text-neutral-900 font-sans">
+      {/* ─── HEADER ─── */}
+      <section className="bg-neutral-50 border-b border-neutral-200 py-12 sm:py-16 px-6 sm:px-8 text-center">
+        <div className="max-w-4xl mx-auto">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#08266B]">
+            Customer Assurance
+          </span>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 mt-2 mb-3">
+            Return &amp; Refund Policy
+          </h1>
+          <p className="text-xs sm:text-sm text-neutral-500 font-normal">
+            7-Day Hassle-Free Doorstep Returns &amp; Easy Size Exchanges
+          </p>
         </div>
-      ))}
+      </section>
+
+      {/* ─── HIGHLIGHT BANNER ─── */}
+      <section className="border-b border-neutral-200 bg-white py-8 px-6 sm:px-8">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+          <div className="p-4 rounded-xs bg-neutral-50 border border-neutral-100">
+            <FiRefreshCw className="mx-auto text-[#08266B] mb-2" size={24} />
+            <p className="text-xs font-bold uppercase tracking-wider text-neutral-900">7-Day Window</p>
+            <p className="text-xs text-neutral-500 mt-1">Initiate return within 7 days of delivery</p>
+          </div>
+          <div className="p-4 rounded-xs bg-neutral-50 border border-neutral-100">
+            <FiCheckCircle className="mx-auto text-[#08266B] mb-2" size={24} />
+            <p className="text-xs font-bold uppercase tracking-wider text-neutral-900">Doorstep Pickup</p>
+            <p className="text-xs text-neutral-500 mt-1">Free reverse pickup from your address</p>
+          </div>
+          <div className="p-4 rounded-xs bg-neutral-50 border border-neutral-100">
+            <FiClock className="mx-auto text-[#08266B] mb-2" size={24} />
+            <p className="text-xs font-bold uppercase tracking-wider text-neutral-900">Fast Refunds</p>
+            <p className="text-xs text-neutral-500 mt-1">Credited within 5–7 business days post inspection</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── CONTENT ─── */}
+      <section className="max-w-4xl mx-auto px-6 sm:px-8 py-12 sm:py-16">
+        <div className="space-y-10 text-neutral-700">
+          
+          <div className="text-sm sm:text-[15px] leading-relaxed border-l-2 border-[#08266B] pl-4 py-1 bg-neutral-50/60">
+            <p>
+              At <strong>Wearaah</strong>, we stand behind the quality, craftsmanship, and fit of every menswear piece we create. If you are not completely satisfied with your purchase, we provide a smooth, transparent return and exchange experience.
+            </p>
+          </div>
+
+          {/* Section 1 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">1.</span> Return &amp; Exchange Eligibility
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <p>To qualify for a full refund or size exchange:</p>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li>Return request must be raised within <strong>7 calendar days</strong> from the date of confirmed delivery.</li>
+                <li>Garments must be unworn, unwashed, stain-free, and unaltered.</li>
+                <li>All original brand tags, labels, barcode stickers, and product packaging must remain intact.</li>
+                <li>The original invoice or digital order receipt must accompany the item.</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Section 2 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">2.</span> Non-Returnable Items
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <p>For personal hygiene and safety protocols, the following items cannot be returned or exchanged:</p>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>Innerwear, boxers, briefs, and undershirts.</li>
+                <li>Socks and intimate accessories.</li>
+                <li>Items marked explicitly as "Final Clearance" or "Non-Returnable" on the product detail page.</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Section 3 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">3.</span> How to Initiate a Return or Exchange
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <ol className="list-decimal pl-5 space-y-2">
+                <li>
+                  <strong>Step 1:</strong> Log in to your Wearaah account and navigate to <Link to="/userprofile" className="text-[#08266B] font-semibold underline">Profile &gt; Orders</Link>.
+                </li>
+                <li>
+                  <strong>Step 2:</strong> Select the item you wish to return/exchange and choose your reason along with the preferred resolution (Refund or Exchange).
+                </li>
+                <li>
+                  <strong>Step 3:</strong> Our logistics partner will arrange a doorstep reverse pickup within 24–48 hours. Please keep the item packed safely with tags intact.
+                </li>
+                <li>
+                  <strong>Step 4:</strong> Once the parcel reaches our warehouse and passes quality inspection, your refund or replacement will be initiated immediately.
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          {/* Section 4 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">4.</span> Refund Processing &amp; Timelines
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <ul className="list-disc pl-5 space-y-2">
+                <li>
+                  <strong>Prepaid Orders (Cards, Net Banking, UPI):</strong> The full refund amount is credited directly back to the original payment source within <strong>5 to 7 business days</strong> following quality verification.
+                </li>
+                <li>
+                  <strong>Cash on Delivery (COD) Orders:</strong> Refunds are processed directly via secure bank transfer (NEFT) or UPI. You will receive an SMS/Email link to provide your preferred bank account or UPI ID.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Section 5 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">5.</span> In-Store Returns
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <p>
+                Customers residing in or visiting <strong>Jaipur</strong> may also return or exchange online purchases directly at our flagship store:
+              </p>
+              <div className="bg-neutral-50 p-4 border border-neutral-200 rounded-xs text-xs sm:text-sm">
+                <p className="font-bold text-neutral-900">Wearaah Flagship Store</p>
+                <p className="text-neutral-600 mt-0.5">B-10/159, Sector-10, Chitrakoot Yojna, Vaishali Nagar, Jaipur, Rajasthan - 302021</p>
+                <p className="text-neutral-600 mt-1">Open All 7 Days: 10:30 AM – 8:30 PM</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Section 6 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">6.</span> Need Assistance?
+            </h2>
+            <p className="text-sm sm:text-[15px] leading-relaxed">
+              Our customer care desk is always here to assist you with order status, pickups, or sizing concerns:
+            </p>
+            <div className="mt-3 p-4 bg-neutral-50 border border-neutral-200 text-xs sm:text-sm space-y-1">
+              <p><strong>Email:</strong> support@wearaah.com</p>
+              <p><strong>Helpline:</strong> +91 98765 43210 (Mon – Sat, 10:30 AM – 8:30 PM)</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
     </div>
   );
 }
-
-const privacySections = [
-  {
-    title: "1. Personal Information Collection",
-    content: [
-      "We do not sell, trade, or share your personal information except as described in this policy or with your explicit consent.",
-      "The personal information you provide may be used to:",
-      "• Facilitate your use of our website and services.",
-      "• Respond to your inquiries, requests, or concerns.",
-      "• Communicate updates about our products, services, promotions, and offers.",
-      "• Send important notifications regarding changes to our policies or website.",
-      "• Personalize your shopping experience.",
-      "• Process your purchases and provide related customer support.",
-      "• Administer downloads of digital products.",
-      "• Conduct internal analysis to improve our website, services, and advertising.",
-      "• Protect the integrity and security of our website.",
-      "• Comply with applicable laws and legal requirements."
-    ]
-  },
-  {
-    title: "2. Security of Personal Information",
-    content: [
-      "We use physical, administrative, and technical safeguards to protect your data from unauthorized access, alteration, or disclosure.",
-      "Sensitive information, such as payment details, is transmitted securely using standard encryption protocols.",
-      "In the unlikely event of a data breach, we will notify you promptly via email and take immediate steps to restore data integrity."
-    ]
-  },
-  {
-    title: "3. Advertising and Third-Party Services",
-    content: [
-      "We may use third-party service providers for website advertisements and marketing campaigns.",
-      "Personal information is never shared with advertisers without your consent.",
-      "Aggregate or anonymized data may be used to improve advertising relevance.",
-      "Some ad services may include embedded pixels to track engagement but do not identify individual users."
-    ]
-  },
-  {
-    title: "4. User Control",
-    content: [
-      "You can choose not to provide certain information, but this may limit access to some website features or services.",
-      "You can update your personal information at any time, and we will maintain prior versions for record-keeping.",
-      "You can opt out of marketing emails by using the unsubscribe link included in our communications."
-    ]
-  },
-  {
-    title: "5. Communications and Grievances",
-    content: [
-      "If you do not wish to receive promotional emails or wish to report any privacy concerns, please contact us at:",
-      "Email: support@deenitaindia.com"
-    ]
-  },
-  {
-    title: "6. Important Disclaimer",
-    content: [
-      "While we take extensive measures to safeguard your data, we advise you not to share sensitive information with third parties claiming to be associated with Deenita India.",
-      "We disclaim any responsibility for losses arising from your negligence or sharing of sensitive information outside our official website or communication channels."
-    ]
-  }
-];

@@ -797,11 +797,37 @@ useEffect(() => {
             setSelectedSize(uniqueSizes[0]);
           }
         } else {
-          setVariants([]);
+          const fallback = getProductById(id);
+          if (fallback) {
+            setProduct({
+              ...fallback,
+              _id: fallback.id,
+              brand: fallback.brand || "Wearaah",
+              gallery: fallback.gallery || [fallback.front, fallback.back].filter(Boolean),
+            });
+            setSelectedImage(fallback.front || fallback.gallery?.[0] || "");
+            if (fallback.colors?.length) setSelectedColor(fallback.colors[0]);
+            if (fallback.sizes?.length) setSelectedSize(fallback.sizes[0]);
+          } else {
+            setVariants([]);
+          }
         }
       } catch (error) {
         console.error("Variant API error:", error);
-        setVariants([]);
+        const fallback = getProductById(id);
+        if (fallback) {
+          setProduct({
+            ...fallback,
+            _id: fallback.id,
+            brand: fallback.brand || "Wearaah",
+            gallery: fallback.gallery || [fallback.front, fallback.back].filter(Boolean),
+          });
+          setSelectedImage(fallback.front || fallback.gallery?.[0] || "");
+          if (fallback.colors?.length) setSelectedColor(fallback.colors[0]);
+          if (fallback.sizes?.length) setSelectedSize(fallback.sizes[0]);
+        } else {
+          setVariants([]);
+        }
       } finally {
         setLoadingVariants(false);
       }

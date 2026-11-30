@@ -1,91 +1,129 @@
-"use client";
-
-import React from "react";
+import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
 
 export default function TermsConditions() {
-  return (
-    <div className="max-w-6xl mx-auto px-4 py-10 text-gray-800">
-      <h1 className="text-4xl font-extrabold text-[#393838] mb-4 ">
-        Terms & Conditions
-      </h1>
-      <p className="text-md text-gray-600">
-        Please read our Privacy Policy carefully before using Deenita India Mens Wear services.
-      </p>
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
 
-      {privacySections.map((section, index) => (
-        <div
-          key={index}
-          className="mt-10 "
-        >
-          <h2 className="text-lg font-bold mb-4 text-[#393838]">
-            {section.title}
-          </h2>
-          {section.content.map((para, idx) => (
-            <p key={idx} className="mb-3 text-sm text-gray-700 ">
-              {para}
-            </p>
-          ))}
+  return (
+    <div className="w-full bg-white text-neutral-900 font-sans">
+      {/* ─── HEADER ─── */}
+      <section className="bg-neutral-50 border-b border-neutral-200 py-12 sm:py-16 px-6 sm:px-8 text-center">
+        <div className="max-w-4xl mx-auto">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#08266B]">
+            Legal Agreements
+          </span>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 mt-2 mb-3">
+            Terms &amp; Conditions
+          </h1>
+          <p className="text-xs sm:text-sm text-neutral-500 font-normal">
+            Last Updated: November 2026 • Governs the use of www.wearaah.com
+          </p>
         </div>
-      ))}
+      </section>
+
+      {/* ─── CONTENT ─── */}
+      <section className="max-w-4xl mx-auto px-6 sm:px-8 py-12 sm:py-16">
+        <div className="space-y-10 text-neutral-700">
+          
+          <div className="text-sm sm:text-[15px] leading-relaxed border-l-2 border-[#08266B] pl-4 py-1 bg-neutral-50/60">
+            <p>
+              Welcome to <strong>Wearaah</strong> ("we," "our," or "us"). By accessing or making purchases on <strong>www.wearaah.com</strong>, you agree to be bound by the following Terms and Conditions. Please review them carefully prior to purchasing.
+            </p>
+          </div>
+
+          {/* Section 1 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">1.</span> User Account &amp; Eligibility
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <p>
+                By using this website, you represent that you are at least 18 years of age or accessing under the supervision of a parent or legal guardian.
+              </p>
+              <p>
+                You are responsible for maintaining the confidentiality of your account credentials, password, and for restricting unauthorized access to your device. Any activity originating from your registered account is deemed to be authorized by you.
+              </p>
+            </div>
+          </div>
+
+          {/* Section 2 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">2.</span> Product Descriptions &amp; Pricing
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <p>
+                We strive to represent garment colors, textures, and fits with maximum photographic accuracy. However, slight variations may occur due to individual screen calibration, fabric batch dyes, or digital rendering.
+              </p>
+              <p>
+                All prices are stated in Indian Rupees (INR) and are inclusive of applicable GST taxes. We reserve the right to revise product prices, promotional discounts, and availability without prior notice.
+              </p>
+            </div>
+          </div>
+
+          {/* Section 3 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">3.</span> Order Acceptance &amp; Cancellation
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <p>
+                Receipt of an electronic order confirmation does not constitute our definitive acceptance of an order. We reserve the right to decline or cancel any order for reasons including, but not limited to:
+              </p>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>Unavailability of raw material or stock-out conditions.</li>
+                <li>Identified technical errors in pricing or product details.</li>
+                <li>Suspected fraudulent activity or unauthorized payment attempts.</li>
+              </ul>
+              <p>
+                If an order is cancelled after payment deduction, the full amount will be refunded to your original payment source within 3–5 business days.
+              </p>
+            </div>
+          </div>
+
+          {/* Section 4 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">4.</span> Intellectual Property
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <p>
+                All content published on this website—including brand name, logo, graphic designs, apparel patterns, photographic assets, text, and source code—is the proprietary property of <strong>Wearaah</strong> and protected under Indian Copyright and Trademark laws. Unauthorized reproduction or commercial re-use is strictly prohibited.
+              </p>
+            </div>
+          </div>
+
+          {/* Section 5 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">5.</span> Governing Law &amp; Jurisdiction
+            </h2>
+            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
+              <p>
+                These Terms and Conditions and any separate agreements shall be governed by and construed in accordance with the laws of India. Any legal disputes arising out of the use of this website shall be subject to the exclusive jurisdiction of the competent courts in <strong>Jaipur, Rajasthan</strong>.
+              </p>
+            </div>
+          </div>
+
+          {/* Section 6 */}
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
+              <span className="text-[#08266B]">6.</span> Contact Details
+            </h2>
+            <p className="text-sm sm:text-[15px] leading-relaxed">
+              For legal inquiries, clarifications, or feedback concerning these terms, please contact:
+            </p>
+            <div className="mt-3 p-4 bg-neutral-50 border border-neutral-200 text-xs sm:text-sm space-y-1">
+              <p><strong>Legal Entity:</strong> Wearaah Menswear</p>
+              <p><strong>Email:</strong> support@wearaah.com</p>
+              <p><strong>Store Address:</strong> B-10/159, Sector-10, Chitrakoot Yojna, Vaishali Nagar, Jaipur, Rajasthan - 302021</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
     </div>
   );
 }
-
-const privacySections = [
-  {
-    title: "1. Personal Information Collection",
-    content: [
-      "We do not sell, trade, or share your personal information except as described in this policy or with your explicit consent.",
-      "The personal information you provide may be used to:",
-      "• Facilitate your use of our website and services.",
-      "• Respond to your inquiries, requests, or concerns.",
-      "• Communicate updates about our products, services, promotions, and offers.",
-      "• Send important notifications regarding changes to our policies or website.",
-      "• Personalize your shopping experience.",
-      "• Process your purchases and provide related customer support.",
-      "• Administer downloads of digital products.",
-      "• Conduct internal analysis to improve our website, services, and advertising.",
-      "• Protect the integrity and security of our website.",
-      "• Comply with applicable laws and legal requirements."
-    ]
-  },
-  {
-    title: "2. Security of Personal Information",
-    content: [
-      "We use physical, administrative, and technical safeguards to protect your data from unauthorized access, alteration, or disclosure.",
-      "Sensitive information, such as payment details, is transmitted securely using standard encryption protocols.",
-      "In the unlikely event of a data breach, we will notify you promptly via email and take immediate steps to restore data integrity."
-    ]
-  },
-  {
-    title: "3. Advertising and Third-Party Services",
-    content: [
-      "We may use third-party service providers for website advertisements and marketing campaigns.",
-      "Personal information is never shared with advertisers without your consent.",
-      "Aggregate or anonymized data may be used to improve advertising relevance.",
-      "Some ad services may include embedded pixels to track engagement but do not identify individual users."
-    ]
-  },
-  {
-    title: "4. User Control",
-    content: [
-      "You can choose not to provide certain information, but this may limit access to some website features or services.",
-      "You can update your personal information at any time, and we will maintain prior versions for record-keeping.",
-      "You can opt out of marketing emails by using the unsubscribe link included in our communications."
-    ]
-  },
-  {
-    title: "5. Communications and Grievances",
-    content: [
-      "If you do not wish to receive promotional emails or wish to report any privacy concerns, please contact us at:",
-      "Email: support@deenitaindia.com"
-    ]
-  },
-  {
-    title: "6. Important Disclaimer",
-    content: [
-      "While we take extensive measures to safeguard your data, we advise you not to share sensitive information with third parties claiming to be associated with Deenita India.",
-      "We disclaim any responsibility for losses arising from your negligence or sharing of sensitive information outside our official website or communication channels."
-    ]
-  }
-];
