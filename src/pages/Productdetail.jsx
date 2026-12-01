@@ -24,6 +24,7 @@ import {
 import { fetchCartItems } from "../features/Cart/cartSlice";
 import { getProductByIdOrSlug, ALL_PRODUCTS } from "../data/allProducts";
 import api from "../components/service/axios";
+import ProductCard from "../components/common/ProductCard";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
@@ -201,6 +202,27 @@ export default function ProductDetailPage() {
       (item) => (item.product?._id || item.productId || item._id || item.id) === pid
     );
   }, [product, wishlistItems]);
+
+  const similarProducts = useMemo(() => {
+    if (!product) return [];
+
+    const category = String(
+      product.category?.name || product.category || ""
+    ).toLowerCase();
+    const currentId = String(product.id || product._id || "");
+    if (!category) return [];
+
+    const seenIds = new Set([currentId]);
+    return ALL_PRODUCTS.filter((item) => {
+      const itemId = String(item.id || item._id || "");
+      const itemCategory = String(
+        item.category?.name || item.category || ""
+      ).toLowerCase();
+      if (!itemId || seenIds.has(itemId) || itemCategory !== category) return false;
+      seenIds.add(itemId);
+      return true;
+    }).slice(0, 4);
+  }, [product]);
 
   const handleToggleWishlist = async () => {
     if (!product) return;
@@ -867,6 +889,20 @@ export default function ProductDetailPage() {
 
         </div>
 
+        {similarProducts.length > 0 && (
+          <section className="mt-10 border-t border-neutral-200 pt-8">
+            <div className="mb-6 border-b border-neutral-200 pb-3">
+              <h2 className="text-xl font-normal uppercase tracking-[0.14em] text-neutral-900 sm:text-2xl">
+                Similar Products
+              </h2>
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-8">
+              {similarProducts.map((item) => (
+                <ProductCard key={item.id || item._id} product={item} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
 
       {/* ─── 9. SIZE GUIDE MODAL ─── */}

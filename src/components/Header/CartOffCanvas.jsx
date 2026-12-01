@@ -16,6 +16,7 @@ import {
   removeFromCart,
   incrementDecrementItemQuantity,
 } from "../../features/Cart/cartSlice";
+import ComboOffers from "../ComboOffers";
 
 export default function CartOffCanvas({ isOpen, onClose }) {
   const dispatch = useDispatch();
@@ -491,6 +492,7 @@ export default function CartOffCanvas({ isOpen, onClose }) {
                   })}
                 </div>
               )}
+              <ComboOffers mode="cart" cartItems={currentCartItems} />
             </div>
             {currentCartItems?.length > 0 && (
               <div className="col-span-4 lg:sticky lg:top-4 lg:self-start bg-neutral-50 border border-neutral-200 p-6 shadow-sm">
