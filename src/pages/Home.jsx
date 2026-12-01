@@ -13,6 +13,7 @@ import CountdownBanner from "../components/Home/BlackFriday";
 import BrandsSection from "../components/Home/Brands";
 import Discount from "../components/Home/Discount";
 import Home_FAQ from "../components/FAQ/Home_FAQ";
+import ComboOffers from "../components/ComboOffers";
 export default function Home() {
   return (
     <>
@@ -23,6 +24,7 @@ export default function Home() {
       <CategoriesSection />
       <Discount />
       <PopularProducts />
+      <ComboOffers mode="home" />
       <JoggersSection />
       <CountdownBanner />
       <TrendingCategorie />

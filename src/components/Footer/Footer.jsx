@@ -1,10 +1,25 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FaFacebookF, FaInstagram } from "react-icons/fa6";
+import { useAuth } from "../service/AuthContext";
 
 export default function Footer() {
+  const navigate = useNavigate();
+  const { user, loading: authLoading } = useAuth();
+  const isAuthenticated = Boolean(
+    user?.user || user || (authLoading && localStorage.getItem("token"))
+  );
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  const handleReturnOrderClick = (e) => {
+    scrollToTop();
+    if (!isAuthenticated) {
+      e.preventDefault();
+      navigate("/login?redirect=/refund");
+    }
   };
 
   return (
@@ -77,7 +92,7 @@ export default function Footer() {
               <li>
                 <Link
                   to="/refund"
-                  onClick={scrollToTop}
+                  onClick={handleReturnOrderClick}
                   className="hover:text-[#08266B] transition-colors block"
                 >
                   Return Your Order

@@ -16,8 +16,9 @@ import {
   removeFromCart,
   incrementDecrementItemQuantity,
 } from "../../features/Cart/cartSlice";
+import ComboOffers from "../ComboOffers";
 
-export default function CartOffCanvas({ isOpen, onClose }) {
+export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
   const dispatch = useDispatch();
   const { cartItems: reduxCartItems, status, grandTotal } = useSelector((state) => state.cart);
   const { loginOpen, setLoginOpen, user } = useAuth();
@@ -316,14 +317,22 @@ export default function CartOffCanvas({ isOpen, onClose }) {
           {toast.message}
         </div>
       )}
-      <div className="fixed inset-0 bg-black/40 z-40" onClick={onClose} />
+      {!isFullPage && (
+        <div className="fixed inset-0 bg-black/40 z-40" onClick={onClose} />
+      )}
 
       <div
-        className={`fixed left-0 right-0 top-0 z-50 bg-white shadow-2xl overflow-auto h-[calc(100vh-220px)] transform transition-all duration-500 ease-out ${
-          isOpen ? "translate-y-0" : "-translate-y-full"
-        }`}
+        className={
+          isFullPage
+            ? "relative w-full min-h-[calc(100vh-4rem)] bg-white sm:min-h-[calc(100vh-5rem)]"
+            : `fixed left-0 right-0 top-0 z-50 h-[calc(100vh-220px)] overflow-auto bg-white shadow-2xl transition-all duration-500 ease-out ${
+                isOpen ? "translate-y-0" : "-translate-y-full"
+              }`
+        }
       >
-        <div className="sticky top-0 bg-white border-b border-gray-200 z-10 p-6">
+        <div
+          className={`${isFullPage ? "relative" : "sticky top-0"} z-10 border-b border-gray-200 bg-white p-6`}
+        >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShoppingBag size={20} className="text-[#ED1C24]" />
@@ -339,10 +348,10 @@ export default function CartOffCanvas({ isOpen, onClose }) {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 overflow-hidden">
-          <div className={`grid grid-cols-1 ${currentCartItems?.length > 0 ? 'lg:grid-cols-12' : ''} gap-8`}>
+        <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+          <div className={`grid grid-cols-1 gap-8 ${currentCartItems?.length > 0 ? "lg:grid-cols-12" : ""}`}>
             {/* Items List */}
-            <div className="lg:max-h-full lg:overflow-y-auto pr-0 lg:pr-4 col-span-8">
+            <div className="col-span-1 min-w-0 pr-0 lg:col-span-8 lg:pr-4">
               {isLoading && currentCartItems?.length === 0 ? (
                 <div className="text-center py-20 lg:py-32">
                   <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#ED1C24] mx-auto"></div>
@@ -362,7 +371,9 @@ export default function CartOffCanvas({ isOpen, onClose }) {
                   </p>
                   <Link
                     to="/productlist"
-                    onClick={onClose}
+                    onClick={() => {
+                      if (!isFullPage) onClose();
+                    }}
                     className="inline-block bg-[#ED1C24] text-white px-7 py-3 font-normal text-xs uppercase tracking-[0.15em] hover:bg-black transition-all duration-200"
                   >
                     Start Shopping &rarr;
@@ -480,7 +491,7 @@ export default function CartOffCanvas({ isOpen, onClose }) {
                             <button
                               onClick={() => removeItem(productId, variantId)}
                               disabled={isLoading}
-                              className="text-xs text-red-500 hover:text-red-600 font-normal hover:underline transition-colors opacity-0 group-hover:opacity-100 group-hover:translate-y-1 duration-200 disabled:opacity-50"
+                              className="text-xs text-red-500 hover:text-red-600 font-normal hover:underline transition-colors opacity-100 lg:opacity-0 lg:group-hover:opacity-100 group-hover:translate-y-1 duration-200 disabled:opacity-50"
                             >
                               Remove
                             </button>
@@ -491,9 +502,10 @@ export default function CartOffCanvas({ isOpen, onClose }) {
                   })}
                 </div>
               )}
+              <ComboOffers mode="cart" cartItems={currentCartItems} />
             </div>
             {currentCartItems?.length > 0 && (
-              <div className="col-span-4 lg:sticky lg:top-4 lg:self-start bg-neutral-50 border border-neutral-200 p-6 shadow-sm">
+              <div className="col-span-1 min-w-0 border border-neutral-200 bg-neutral-50 p-6 shadow-sm lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
                 <h3 className="text-base font-normal uppercase tracking-wider text-gray-900 mb-6">
                   Order Summary
                 </h3>
@@ -603,7 +615,7 @@ export default function CartOffCanvas({ isOpen, onClose }) {
                         };
                       });
                       
-                      onClose();
+                      if (!isFullPage) onClose();
                       navigate("/checkout", { state: { cartData: checkoutCartData } });
                     }
                   }}

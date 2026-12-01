@@ -13,7 +13,6 @@ import {
 import { LuLogIn, LuUser } from "react-icons/lu";
 import { X } from "lucide-react";
 import CartTrigger from "./CartTrigger";
-import CartOffCanvas from "./CartOffCanvas";
 import LoginModal from "./Login";
 import { useAuth } from "../service/AuthContext";
 import { MdKeyboardArrowDown } from "react-icons/md";
@@ -28,6 +27,7 @@ import { MENS_PRODUCTS } from "../../data/mensProducts";
 import { isCategoryMatch } from "../../pages/MensPage";
 
 const MENU_LINKS = [
+  { to: "/", label: "HOME", id: "home" },
   { to: "/mens", label: "MENS", id: "mens" },
   { to: "/new-arrivals", label: "NEW ARRIVALS", id: "new-arrivals" },
   { to: "/sale", label: "SALE", id: "sale" },
@@ -42,7 +42,6 @@ export default function Header() {
   const wishlistItems = useSelector(selectWishlistItems);
 
   const { loginOpen, setLoginOpen, user } = useAuth();
-  const [cartOpen, setCartOpen] = useState(false);
   const [showAllMenu, setShowAllMenu] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [mobileExpandedSection, setMobileExpandedSection] = useState(null);
@@ -779,7 +778,13 @@ export default function Header() {
             </Link>
 
             {/* Shopping Cart Icon */}
-            <CartTrigger onOpen={() => setCartOpen(true)} />
+            <CartTrigger
+              onOpen={() =>
+                navigate("/cart", {
+                  state: { from: `${location.pathname}${location.search}` },
+                })
+              }
+            />
 
             {/* User Profile Icon */}
             {user?.user ? (
@@ -934,6 +939,13 @@ export default function Header() {
             </div>
 
             <div className="flex-1 overflow-y-auto p-4 space-y-1">
+              <Link
+                to="/"
+                onClick={() => setMobileDrawerOpen(false)}
+                className="block w-full p-3 text-sm font-bold text-neutral-900 hover:bg-neutral-50 rounded-lg uppercase tracking-wider text-left font-display"
+              >
+                HOME
+              </Link>
               <div>
                 <button
                   onClick={() =>
@@ -1235,8 +1247,7 @@ export default function Header() {
         </div>
       )}
 
-      {/* Global Cart Off-Canvas & Login Modal */}
-      <CartOffCanvas isOpen={cartOpen} onClose={() => setCartOpen(false)} />
+      {/* Global Login Modal */}
       <LoginModal isOpen={loginOpen} onClose={() => setLoginOpen(false)} />
     </>
   );

@@ -24,10 +24,15 @@ import {
 import { fetchCartItems } from "../features/Cart/cartSlice";
 import { getProductByIdOrSlug, ALL_PRODUCTS } from "../data/allProducts";
 import api from "../components/service/axios";
+import ProductCard from "../components/common/ProductCard";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
+
+function uniqueImages(images) {
+  return [...new Set((images || []).filter(Boolean))];
+}
 
 export default function ProductDetailPage() {
   const dispatch = useDispatch();
@@ -45,6 +50,7 @@ export default function ProductDetailPage() {
 
   // Local State
   const [product, setProduct] = useState(null);
+  const [productNotFound, setProductNotFound] = useState(false);
   const [selectedImage, setSelectedImage] = useState("");
   const [activeGallery, setActiveGallery] = useState([]);
   const [selectedColor, setSelectedColor] = useState("");
@@ -70,6 +76,9 @@ export default function ProductDetailPage() {
     let isMounted = true;
 
     async function loadProduct() {
+      setProduct(null);
+      setProductNotFound(false);
+
       // 1. Look up across all collections (Men's, New Arrivals, Sale, Home, Redux)
       const catalogMatch = getProductByIdOrSlug(productId, nameHint, reduxProductsState);
 
@@ -86,20 +95,29 @@ export default function ProductDetailPage() {
             const uniqueSizes = [
               ...new Set(variantsData.map((v) => v.size || v.attributes?.size).filter(Boolean)),
             ];
-            const images = [
+            const images = uniqueImages([
               ...(first.variantImages || []),
               first.image,
               first.front,
-            ].filter(Boolean);
+            ]);
 
             const initialColor = uniqueColors[0] || "";
             const initialColorVariants = variantsData.filter(
               (v) => (v.color || v.attributes?.color) === initialColor
             );
-            const varImgs = initialColorVariants
-              .flatMap((v) => [...(v.variantImages || []), v.image, v.front])
-              .filter(Boolean);
-            const initialGallery = varImgs.length > 0 ? varImgs : (images.length > 0 ? images : ["/images/1.jpg"]);
+            const varImgs = uniqueImages(
+              initialColorVariants.flatMap((v) => [
+                ...(v.variantImages || []),
+                v.image,
+                v.front,
+              ])
+            );
+            const initialGallery = varImgs.length > 0 ? varImgs : images;
+            const category =
+              first.category?.name ||
+              first.categoryLabel ||
+              first.category ||
+              "clothing";
 
             const resolvedProduct = {
               id: productId,
@@ -107,7 +125,7 @@ export default function ProductDetailPage() {
               slug: (first.variantTitle || first.name || "product").toLowerCase().replace(/[^a-z0-9]+/g, "-"),
               name: first.variantTitle || first.name || nameHint || "Wearaah Men's Apparel",
               brand: "Wearaah",
-              category: (first.category || "clothing").toLowerCase(),
+              category: String(category).toLowerCase(),
               categoryLabel: first.categoryLabel || "Clothing",
               collection: first.isNewArrival ? "New Arrivals" : "Men",
               collectionLink: first.isNewArrival ? "/productlist?isNewArrival=true" : "/mens",
@@ -121,13 +139,13 @@ export default function ProductDetailPage() {
                         100
                     )
                   : 30,
-              front: initialGallery[0] || "/images/1.jpg",
+              front: initialGallery[0] || "",
               gallery: initialGallery,
               baseGallery: initialGallery,
               colors: uniqueColors.length > 0 ? uniqueColors : ["Black", "Grey"],
               sizes: uniqueSizes.length > 0 ? uniqueSizes : ["S", "M", "L", "XL"],
               rawVariants: variantsData,
-              description: first.variantDiscription || first.description || "Premium men's apparel crafted for effortless style and all-day comfort.",
+              description: first.variantDiscription || first.description || "",
               material: "100% Premium Cotton",
               care: "Machine wash cold with like colors.",
               fit: "Regular fit",
@@ -149,29 +167,23 @@ export default function ProductDetailPage() {
       }
 
       // 3. Use catalog match or fallback
-      const chosen = catalogMatch || ALL_PRODUCTS[0];
+      const chosen = catalogMatch;
       if (isMounted && chosen) {
         const initialColor = chosen.colors?.[0] || "Standard";
         let initialGallery = [];
 
         if (chosen.colorGalleries && chosen.colorGalleries[initialColor]) {
-          initialGallery = [...chosen.colorGalleries[initialColor]];
+          initialGallery = uniqueImages(chosen.colorGalleries[initialColor]);
         } else if (chosen.colorImages && chosen.colorImages[initialColor]) {
           const lead = chosen.colorImages[initialColor];
           const rest = (chosen.gallery || [chosen.front, chosen.back].filter(Boolean)).filter((img) => img !== lead);
-          initialGallery = [lead, ...rest];
+          initialGallery = uniqueImages([lead, ...rest]);
         } else {
           const baseGallery = chosen.gallery && chosen.gallery.length > 0
             ? [...chosen.gallery]
             : [chosen.front, chosen.back].filter(Boolean);
 
-          initialGallery = [...baseGallery];
-          if (chosen.back && !initialGallery.includes(chosen.back)) {
-            initialGallery.push(chosen.back);
-          }
-          if (initialGallery.length < 3 && chosen.front) {
-            initialGallery.push(chosen.front);
-          }
+          initialGallery = uniqueImages([...baseGallery, chosen.back]);
         }
 
         setProduct({
@@ -183,6 +195,8 @@ export default function ProductDetailPage() {
         setSelectedImage(initialGallery[0] || chosen.front);
         setSelectedColor(initialColor);
         setSelectedSize(chosen.sizes?.[0] || "");
+      } else if (isMounted) {
+        setProductNotFound(true);
       }
     }
 
@@ -201,6 +215,27 @@ export default function ProductDetailPage() {
       (item) => (item.product?._id || item.productId || item._id || item.id) === pid
     );
   }, [product, wishlistItems]);
+
+  const similarProducts = useMemo(() => {
+    if (!product) return [];
+
+    const category = String(
+      product.category?.name || product.category || ""
+    ).toLowerCase();
+    const currentId = String(product.id || product._id || "");
+    if (!category) return [];
+
+    const seenIds = new Set([currentId]);
+    return ALL_PRODUCTS.filter((item) => {
+      const itemId = String(item.id || item._id || "");
+      const itemCategory = String(
+        item.category?.name || item.category || ""
+      ).toLowerCase();
+      if (!itemId || seenIds.has(itemId) || itemCategory !== category) return false;
+      seenIds.add(itemId);
+      return true;
+    }).slice(0, 4);
+  }, [product]);
 
   const handleToggleWishlist = async () => {
     if (!product) return;
@@ -256,7 +291,7 @@ export default function ProductDetailPage() {
 
     // 1. If explicit colorGalleries mapping is provided for this product
     if (product?.colorGalleries && product.colorGalleries[color]) {
-      const colGallery = product.colorGalleries[color];
+      const colGallery = uniqueImages(product.colorGalleries[color]);
       if (Array.isArray(colGallery) && colGallery.length > 0) {
         setActiveGallery(colGallery);
         setSelectedImage(colGallery[0]);
@@ -268,7 +303,10 @@ export default function ProductDetailPage() {
     if (product?.colorImages && product.colorImages[color]) {
       const colImg = product.colorImages[color];
       const base = product.baseGallery || product.gallery || [];
-      const updatedGallery = [colImg, ...base.filter((img) => img !== colImg)];
+      const updatedGallery = uniqueImages([
+        colImg,
+        ...base.filter((img) => img !== colImg),
+      ]);
       setActiveGallery(updatedGallery);
       setSelectedImage(colImg);
       return;
@@ -280,9 +318,13 @@ export default function ProductDetailPage() {
         (v) => (v.color || v.attributes?.color) === color
       );
       if (match.length > 0) {
-        const varImages = match
-          .flatMap((v) => [...(v.variantImages || []), v.image, v.front])
-          .filter(Boolean);
+        const varImages = uniqueImages(
+          match.flatMap((v) => [
+            ...(v.variantImages || []),
+            v.image,
+            v.front,
+          ])
+        );
         if (varImages.length > 0) {
           setActiveGallery(varImages);
           setSelectedImage(varImages[0]);
@@ -296,7 +338,10 @@ export default function ProductDetailPage() {
       const colorIndex = (product.colors || []).indexOf(color);
       if (colorIndex > -1 && product.gallery[colorIndex]) {
         const targetImg = product.gallery[colorIndex];
-        const reordered = [targetImg, ...product.gallery.filter((img) => img !== targetImg)];
+        const reordered = uniqueImages([
+          targetImg,
+          ...product.gallery.filter((img) => img !== targetImg),
+        ]);
         setActiveGallery(reordered);
         setSelectedImage(targetImg);
       }
@@ -406,7 +451,7 @@ export default function ProductDetailPage() {
         <div className="text-center">
           <div className="w-10 h-10 border-2 border-[#08266B] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-xs uppercase tracking-wider text-neutral-500">
-            Loading Product Details...
+            {productNotFound ? "Product not found." : "Loading Product Details..."}
           </p>
         </div>
       </div>
@@ -514,9 +559,6 @@ export default function ProductDetailPage() {
                       src={imgUrl}
                       alt={`Thumbnail ${idx + 1}`}
                       className="w-full h-full object-cover object-top"
-                      onError={(e) => {
-                        e.currentTarget.src = "/images/1.jpg";
-                      }}
                     />
                   </button>
                 );
@@ -525,14 +567,13 @@ export default function ProductDetailPage() {
 
             {/* One Large Main Product Image Container */}
             <div className="relative flex-1 aspect-[3/4] w-full bg-neutral-100 overflow-hidden">
-              <img
-                src={selectedImage || product.front}
-                alt={product.name}
-                className="w-full h-full object-cover object-top transition-all duration-300"
-                onError={(e) => {
-                  e.currentTarget.src = "/images/1.jpg";
-                }}
-              />
+              {(selectedImage || product.front) && (
+                <img
+                  src={selectedImage || product.front}
+                  alt={product.name}
+                  className="w-full h-full object-cover object-top transition-all duration-300"
+                />
+              )}
 
               {/* Floating Action Buttons: Heart & Share (Top Right, Screenshot 1) */}
               <div className="absolute top-4 right-4 flex flex-col gap-2.5 z-10">
@@ -867,6 +908,20 @@ export default function ProductDetailPage() {
 
         </div>
 
+        {similarProducts.length > 0 && (
+          <section className="mt-10 border-t border-neutral-200 pt-8">
+            <div className="mb-6 border-b border-neutral-200 pb-3">
+              <h2 className="text-xl font-normal uppercase tracking-[0.14em] text-neutral-900 sm:text-2xl">
+                Similar Products
+              </h2>
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-8">
+              {similarProducts.map((item) => (
+                <ProductCard key={item.id || item._id} product={item} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
 
       {/* ─── 9. SIZE GUIDE MODAL ─── */}
