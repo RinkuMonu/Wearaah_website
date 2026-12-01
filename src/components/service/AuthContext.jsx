@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import api from "./axios";
 import { useDispatch } from "react-redux";
 import { syncLocalCartToAPI } from "../../utils/cartSync";
+import { syncLocalWishlistToAPI } from "../../utils/wishlistSync";
 import { fetchCartItems } from "../../features/Cart/cartSlice";
 import { fetchWishlist } from "../../features/Wishlist/wishlistSlice";
 const AuthContext = createContext();
@@ -108,15 +109,16 @@ useEffect(() => {
       return;
     }
     const fetchMe = async () => {
+      setLoading(true);
       try {
         const res = await api.get("/auth/me");
         setUser(res.data);
 
-         if (res.data) {
-        dispatch(fetchWishlist());
-        dispatch(fetchCartItems());
-      }
-        
+        if (res.data) {
+          await syncLocalWishlistToAPI();
+          dispatch(fetchWishlist());
+          dispatch(fetchCartItems());
+        }
       } catch (err) {
         setUser(null);
       } finally {
@@ -125,7 +127,7 @@ useEffect(() => {
     };
 
     fetchMe();
-  }, [token]);
+  }, [token, dispatch]);
   useEffect(() => {
     const parentCate = async () => {  
       try {

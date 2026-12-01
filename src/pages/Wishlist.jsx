@@ -1,6 +1,7 @@
 // Wishlist.jsx
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import { X, ShoppingBag, Heart, Trash2, Loader, AlertCircle } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { 
@@ -16,7 +17,9 @@ import { useAuth } from '../components/service/AuthContext';
 
 const Wishlist = () => {
   const dispatch = useDispatch();
-  const { user, isLoggedIn } = useAuth();
+  const navigate = useNavigate();
+  const { user, loading: authLoading } = useAuth();
+  const isAuthenticated = Boolean(user?.user || user);
   const wishlistItems = useSelector(selectWishlistItems);
   const isLoading = useSelector(selectWishlistLoading);
   const error = useSelector(selectWishlistError);
@@ -26,10 +29,10 @@ const Wishlist = () => {
   const [movingItems, setMovingItems] = useState({});
 
   useEffect(() => {
-    if (user) {
+    if (isAuthenticated) {
       dispatch(fetchWishlist());
     }
-  }, [dispatch, user]);
+  }, [dispatch, isAuthenticated]);
 
   useEffect(() => {
     if (error) {
@@ -108,7 +111,18 @@ const Wishlist = () => {
     );
   };
 
-  if (!user) {
+  if (authLoading) {
+    return (
+      <section className="w-full bg-white py-16">
+        <div className="max-w-md mx-auto px-6 text-center">
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#ED1C24] mx-auto" />
+          <p className="text-neutral-500 text-xs tracking-wider uppercase mt-4">Loading your wishlist...</p>
+        </div>
+      </section>
+    );
+  }
+
+  if (!isAuthenticated) {
     return (
       <section className="w-full bg-white py-16">
         <div className="max-w-md mx-auto px-6 text-center">
@@ -116,8 +130,8 @@ const Wishlist = () => {
           <h2 className="text-xl font-normal uppercase tracking-wider mb-2">Login to view your wishlist</h2>
           <p className="text-neutral-500 text-xs mb-6">Save your favorite menswear pieces and access them across all your devices.</p>
           <button 
-            onClick={() => window.location.href = '/'}
-            className="bg-black hover:bg-[#ED1C24] text-white px-8 py-3 text-xs font-medium uppercase tracking-[0.16em] transition-colors"
+            onClick={() => navigate('/login?redirect=/wishlist')}
+            className="bg-black hover:bg-[#ED1C24] text-white px-8 py-3 text-xs font-medium uppercase tracking-[0.16em] transition-colors cursor-pointer"
           >
             Sign In / Register
           </button>

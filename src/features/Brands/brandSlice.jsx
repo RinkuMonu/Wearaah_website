@@ -5,11 +5,17 @@ export const fatchBrands = createAsyncThunk(
   "brands/fetchBrands",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await api.get(`/brand/web`);      
+      const response = await api.get(`/brand/web`);
       return response.data.brands;
     } catch (error) {
       return rejectWithValue(error.message);
     }
+  },
+  {
+    condition: (_, { getState }) => {
+      const status = getState()?.brands?.status;
+      return status !== "loading" && status !== "succeeded";
+    },
   },
 );
 

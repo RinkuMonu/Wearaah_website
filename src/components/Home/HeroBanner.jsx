@@ -118,7 +118,7 @@ const HeroBanner = React.memo(function HeroBanner() {
           clickable: true,
           bulletActiveClass: "!bg-[#ED1C24] !w-8 !rounded-full transition-all duration-300",
         }}
-        className="w-full h-[65vh] sm:h-[75vh] lg:h-[82vh]"
+        className="w-full min-h-[380px] h-[58vh] sm:h-[72vh] lg:h-[82vh]"
       >
         {activeSlides.map((slide, idx) => {
           const bgUrl = getImageUrl(slide);
@@ -129,39 +129,41 @@ const HeroBanner = React.memo(function HeroBanner() {
                 className="relative w-full h-full cursor-pointer flex items-center justify-center overflow-hidden"
               >
                 {/* Background Image with subtle scale */}
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-10000 ease-out hover:scale-105"
-                  style={{
-                    backgroundImage: `url(${bgUrl})`,
-                  }}
+                <img
+                  src={bgUrl}
+                  alt={slide.title || "Wearaah Collection"}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  fetchPriority={idx === 0 ? "high" : "auto"}
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
                 />
 
                 {/* Dark Cinematic Vignette */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/35" />
 
                 {/* Content Overlay */}
-                <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-12 text-center text-white flex flex-col items-center">
-                  <span className="inline-block px-3 py-1 mb-3 text-[11px] font-normal tracking-[0.22em] text-white uppercase bg-[#ED1C24] shadow-sm animate-fade-in">
+                <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white flex flex-col items-center">
+                  <span className="inline-block max-w-full px-3 py-1 mb-2.5 sm:mb-3 text-[10px] sm:text-[11px] font-normal tracking-[0.14em] sm:tracking-[0.22em] text-white uppercase bg-[#ED1C24] shadow-sm animate-fade-in break-words">
                     {slide.title || "NEW DROP 2026"}
                   </span>
                   
-                  <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-normal tracking-[0.14em] mb-3 uppercase leading-tight drop-shadow-sm">
+                  <h1 className="text-sm sm:text-lg md:text-2xl lg:text-4xl font-normal tracking-[0.08em] sm:tracking-[0.14em] mb-3 sm:mb-4 uppercase leading-tight drop-shadow-sm max-w-full break-words">
                     {slide.subtitle || "THE DENIM & MENSWEAR EDIT"}
                   </h1>
 
                   {slide.tagline && (
-                    <p className="max-w-xl text-xs sm:text-sm text-neutral-300 font-light tracking-wider uppercase mb-7 hidden sm:block">
+                    <p className="max-w-xl text-xs sm:text-sm text-neutral-300 font-light tracking-wider uppercase mb-5 sm:mb-7 hidden sm:block break-words">
                       {slide.tagline}
                     </p>
                   )}
 
-                  <div className="flex flex-wrap items-center justify-center gap-3">
+                  <div className="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         handleBannerClick(slide);
                       }}
-                      className="px-7 py-3 bg-[#ED1C24] text-white hover:bg-black transition-all duration-300 text-xs font-medium uppercase tracking-[0.16em] shadow-md flex items-center gap-2 group cursor-pointer"
+                      className="min-h-[44px] max-w-full px-6 sm:px-7 py-3 bg-[#ED1C24] text-white hover:bg-black transition-all duration-300 text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] shadow-md flex items-center justify-center gap-2 group cursor-pointer"
                     >
                       <span>{slide.cta || "Shop Now"}</span>
                       <FiArrowRight className="transition-transform group-hover:translate-x-1" />
@@ -169,7 +171,7 @@ const HeroBanner = React.memo(function HeroBanner() {
                     <Link
                       to="/productlist"
                       onClick={(e) => e.stopPropagation()}
-                      className="px-6 py-3 border border-white hover:bg-white hover:text-black text-white transition-all duration-300 text-xs font-medium uppercase tracking-[0.16em] backdrop-blur-xs hidden md:inline-block cursor-pointer"
+                      className="min-h-[44px] px-6 py-3 border border-white hover:bg-white hover:text-black text-white transition-colors duration-300 text-xs font-medium uppercase tracking-[0.16em] hidden md:inline-flex items-center justify-center cursor-pointer"
                     >
                       View All Catalog
                     </Link>

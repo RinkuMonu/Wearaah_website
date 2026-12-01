@@ -98,7 +98,7 @@ export default function Discount() {
   }, [rawProducts]);
 
   return (
-    <section className="py-12 sm:py-16 bg-white border-b border-neutral-100">
+    <section className="py-12 sm:py-16 bg-white border-b border-neutral-100 cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-neutral-200">
           <div>

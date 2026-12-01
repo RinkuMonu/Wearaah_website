@@ -51,17 +51,17 @@ const STORY_CATEGORIES = [
 
 export default function CategoryStories() {
   return (
-    <section className="bg-white border-b border-neutral-200 py-4 sm:py-6 overflow-hidden">
+    <section className="bg-white border-b border-neutral-200 py-4 sm:py-6 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-start sm:justify-center gap-5 sm:gap-8 overflow-x-auto no-scrollbar scroll-smooth py-1">
+        <div className="flex items-center justify-start lg:justify-center gap-4 sm:gap-6 lg:gap-8 overflow-x-auto no-scrollbar scroll-smooth py-1">
           {STORY_CATEGORIES.map((item) => (
             <Link
               key={item.name}
               to={item.link}
-              className="flex flex-col items-center group shrink-0"
+              className="flex flex-col items-center group shrink-0 min-w-[56px] min-h-[44px]"
             >
               <div className="relative p-[2.5px] rounded-full bg-gradient-to-tr from-neutral-300 via-neutral-200 to-neutral-400 group-hover:from-[#ED1C24] group-hover:to-[#000000] transition-all duration-300 shadow-sm group-hover:shadow-md">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-neutral-100 p-0.5 bg-white">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden p-0.5 bg-white">
                   <img
                     src={item.image}
                     alt={item.name}
@@ -72,17 +72,17 @@ export default function CategoryStories() {
                   />
                 </div>
                 {item.isHot && (
-                  <span className="absolute -top-1 -right-1 bg-[#ED1C24] text-white text-[9px] font-normal uppercase px-1.5 py-0.2 rounded-full tracking-wider shadow-xs">
+                  <span className="absolute -top-1 -right-1 bg-[#ED1C24] text-white text-[9px] font-normal uppercase px-1.5 py-0.5 rounded-full tracking-wider shadow-xs">
                     HOT
                   </span>
                 )}
                 {item.isSale && (
-                  <span className="absolute -top-1 -right-1 bg-black text-white text-[9px] font-normal uppercase px-1.5 py-0.2 rounded-full tracking-wider shadow-xs">
+                  <span className="absolute -top-1 -right-1 bg-black text-white text-[9px] font-normal uppercase px-1.5 py-0.5 rounded-full tracking-wider shadow-xs">
                     SALE
                   </span>
                 )}
               </div>
-              <span className="mt-2 text-[11px] sm:text-xs font-normal uppercase tracking-wider text-neutral-800 group-hover:text-black transition-colors text-center">
+              <span className="mt-2 text-[10px] sm:text-xs font-normal uppercase tracking-wider text-neutral-800 group-hover:text-black transition-colors text-center">
                 {item.name}
               </span>
             </Link>

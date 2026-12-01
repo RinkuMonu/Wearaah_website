@@ -1,6 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import api from "../../components/service/axios";
-import { sub } from "framer-motion/client";
 
 export const fatchSubCategoryByCategoryId = createAsyncThunk(
   "subcategory/fetchSubCategoriesByCategoryId",
@@ -18,12 +17,16 @@ export const fatchSubCategory = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const response = await api.get(`/subcategory`);
-      console.log(response);
-      
       return response.data.categories;
     } catch (error) {
       return rejectWithValue(error.message);
     }
+  },
+  {
+    condition: (_, { getState }) => {
+      const state = getState()?.subCategory;
+      return state?.status !== "loading" && state?.status !== "succeeded";
+    },
   },
 );
 

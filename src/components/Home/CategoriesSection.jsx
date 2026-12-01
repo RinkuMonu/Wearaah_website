@@ -145,8 +145,9 @@ export default function CategoriesSection() {
               <img
                 src={category.image}
                 alt={category.name}
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                className="w-full h-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
                 loading="lazy"
+                decoding="async"
                 onError={(e) => {
                   e.currentTarget.src = "/images/1.jpg";
                 }}

@@ -12,12 +12,32 @@ export const syncLocalWishlistToAPI = async () => {
       return { success: true, synced: 0 };
     }
 
+    let existingVariantIds = new Set();
+    try {
+      const existingRes = await api.get("/wishlist", { params: { limit: 100 } });
+      const existingList = existingRes.data?.wishlist || existingRes.data?.items || [];
+      existingVariantIds = new Set(
+        existingList
+          .map((w) => w?.variant?._id || w?.variantId || w?._id)
+          .filter(Boolean)
+          .map(String)
+      );
+    } catch {
+      // If pre-check fails, skip blindly toggling to avoid removing saved items
+      return { success: false, synced: 0 };
+    }
+
     let syncedCount = 0;
     for (const item of localWishlist) {
       try {
         const variantId = item.variantId || item.id || item._id;
-        if (variantId) {
+        if (
+          variantId &&
+          /^[0-9a-fA-F]{24}$/.test(String(variantId)) &&
+          !existingVariantIds.has(String(variantId))
+        ) {
           await api.post("/wishlist", { variantId });
+          existingVariantIds.add(String(variantId));
           syncedCount++;
         }
       } catch (err) {
@@ -25,8 +45,8 @@ export const syncLocalWishlistToAPI = async () => {
       }
     }
 
+    localStorage.removeItem(WISHLIST_KEY);
     if (syncedCount > 0) {
-      localStorage.removeItem(WISHLIST_KEY);
       window.dispatchEvent(new CustomEvent(WISHLIST_UPDATED_EVENT, { detail: { items: [] } }));
     }
 

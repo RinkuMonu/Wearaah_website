@@ -852,48 +852,60 @@ const ProductListingPage = () => {
                 ))}
             </div>
           </div>
-          <button
-            className="lg:hidden px-4 py-2 bg-black hover:bg-[#ED1C24] text-white text-xs uppercase tracking-wider font-medium"
-            onClick={() => setShowMobileFilters((v) => !v)}
-          >
-            Filter &amp; Sort
-          </button>
-          <div className="hidden lg:flex items-center gap-3">
-            <div className="flex gap-1 p-1 rounded-sm">
-              <button
-                onClick={() => setViewMode("grid")}
-                className={`p-2 rounded ${viewMode === "grid" ? "bg-black text-white" : "text-gray-600"}`}
-              >
-                <FiGrid />
-              </button>
-              <button
-                onClick={() => setViewMode("list")}
-                className={`p-2 rounded ${viewMode === "list" ? "bg-black text-white" : "text-gray-600"}`}
-              >
-                <FiList />
-              </button>
-            </div>
-            <select
-              value={sortBy || "recommended"}
-              onChange={(e) => {
-                setSortBy(e.target.value);
-              }}
-              className="px-3 py-2 border rounded-md text-sm"
+          <div className="flex items-center justify-between w-full lg:w-auto gap-3">
+            <button
+              className="lg:hidden px-4 py-2 bg-black hover:bg-[#ED1C24] text-white text-xs uppercase tracking-wider font-medium"
+              onClick={() => setShowMobileFilters((v) => !v)}
             >
-              {[
-                ["recommended", "Recommended"],
-                ["new", "New arrivals"],
-                ["price-low", "Price: Low to High"],
-                ["price-high", "Price: High to Low"],
-                ["discount", "Discount"],
-                ["rating", "Customer rating"],
-                ["popularity", "Popularity"],
-              ].map(([id, label]) => (
-                <option key={id} value={id}>
-                  {label}
-                </option>
-              ))}
-            </select>
+              Filter &amp; Sort
+            </button>
+            <div className="flex items-center gap-2 sm:gap-3 ml-auto">
+              <div className="flex gap-1 p-1 rounded-sm border border-neutral-200 bg-white">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("grid")}
+                  aria-label="Grid view"
+                  title="Grid View"
+                  className={`p-2 rounded transition-colors cursor-pointer ${
+                    viewMode === "grid" ? "bg-black text-white" : "text-gray-600 hover:text-black"
+                  }`}
+                >
+                  <FiGrid size={15} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("list")}
+                  aria-label="List view"
+                  title="List View"
+                  className={`p-2 rounded transition-colors cursor-pointer ${
+                    viewMode === "list" ? "bg-black text-white" : "text-gray-600 hover:text-black"
+                  }`}
+                >
+                  <FiList size={15} />
+                </button>
+              </div>
+              <select
+                value={sortBy || "recommended"}
+                onChange={(e) => {
+                  setSortBy(e.target.value);
+                }}
+                className="px-3 py-2 border rounded-md text-xs sm:text-sm"
+              >
+                {[
+                  ["recommended", "Recommended"],
+                  ["new", "New arrivals"],
+                  ["price-low", "Price: Low to High"],
+                  ["price-high", "Price: High to Low"],
+                  ["discount", "Discount"],
+                  ["rating", "Customer rating"],
+                  ["popularity", "Popularity"],
+                ].map(([id, label]) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
@@ -910,8 +922,6 @@ const ProductListingPage = () => {
                 ...(showSubCategoryFilter
                   ? [["subCategory", SubCategory]]
                   : []),
-                ["brand", brands],
-                ["gender", ["Men", "Women", "Boys", "Girls", "Kids", "Unisex"]],
                 ...(filters.subCategoryId
                   ? Object.entries(dynamicFilters).filter(
                       ([key]) => !["size", "color"].includes(key),
@@ -1017,7 +1027,11 @@ const ProductListingPage = () => {
               </div>
             ) : (
               <div
-                className={`grid gap-4 sm:gap-6 ${viewMode === "grid" ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-4" : "grid-cols-1"}`}
+                className={`grid ${
+                  viewMode === "grid"
+                    ? "gap-4 sm:gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+                    : "gap-4 grid-cols-1"
+                }`}
               >
                 {isLoading
                   ? "Loading..."
@@ -1035,6 +1049,8 @@ const ProductListingPage = () => {
                         _id: p._id || p.id,
                         name: p.name,
                         brand: p.brand?.name || p.brand || "Wearaah Studio",
+                        categoryLabel: p.categoryLabel,
+                        description: p.description,
                         price: p.startingPrice || p.price || 0,
                         originalPrice: p.mrp || p.originalPrice || 0,
                         front: frontImg,
@@ -1042,8 +1058,15 @@ const ProductListingPage = () => {
                         sizes: p.sizesAvailable?.length ? p.sizesAvailable : (p.sizes || ["M"]),
                         colors: p.colors?.length ? p.colors : ["Standard"],
                         isNewArrival: p.isNew || p.isNewArrival,
+                        isSoldOut: p.isSoldOut || p.stock === 0,
                       };
-                      return <ProductCard key={p._id || p.id || idx} product={cardData} />;
+                      return (
+                        <ProductCard
+                          key={p._id || p.id || idx}
+                          product={cardData}
+                          viewMode={viewMode}
+                        />
+                      );
                     })}
               </div>
             )}

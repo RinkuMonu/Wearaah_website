@@ -1,9 +1,62 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import net from 'node:net'
+import fs from 'node:fs'
+import path from 'node:path'
+import { spawn } from 'node:child_process'
+
+function isPortOpen(port, host = '127.0.0.1') {
+  return new Promise((resolve) => {
+    const socket = net.createConnection({ port, host })
+    socket.once('connect', () => {
+      socket.destroy()
+      resolve(true)
+    })
+    socket.once('error', () => {
+      socket.destroy()
+      resolve(false)
+    })
+  })
+}
+
+function autoStartBackendPlugin() {
+  let backendProc = null
+  return {
+    name: 'auto-start-wearaah-backend',
+    async configureServer(server) {
+      const backendDir = path.resolve(process.cwd(), 'Wearaah_Backend')
+      const entryFile = path.join(backendDir, 'src', 'server.js')
+      if (!fs.existsSync(entryFile)) return
+
+      const alreadyRunning = await isPortOpen(5001)
+      if (alreadyRunning) return
+
+      backendProc = spawn(
+        process.execPath,
+        ['--import', './env.js', 'src/server.js'],
+        {
+          cwd: backendDir,
+          stdio: 'inherit',
+          windowsHide: true,
+        }
+      )
+
+      const cleanup = () => {
+        if (backendProc && !backendProc.killed) {
+          backendProc.kill()
+          backendProc = null
+        }
+      }
+
+      server.httpServer?.once('close', cleanup)
+      process.once('exit', cleanup)
+    },
+  }
+}
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), autoStartBackendPlugin()],
   server: {
     port: 5173,
     proxy: {

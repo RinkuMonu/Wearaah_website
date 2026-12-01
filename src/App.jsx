@@ -26,6 +26,7 @@ import StoreLocator from "./pages/StoreLocator.jsx";
 import ShippingPolicy from "./pages/ShippingPolicy.jsx";
 import TrackOrder from "./pages/TrackOrder.jsx";
 import FranchisePage from "./pages/FranchisePage.jsx";
+import ContactUs from "./pages/ContactUs.jsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -63,7 +64,19 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="login" element={<LoginModal isOpen={true} onClose={() => window.history.back()} />} />
+          <Route
+            path="login"
+            element={
+              <LoginModal
+                isOpen={true}
+                onClose={() =>
+                  window.history.length > 1
+                    ? window.history.back()
+                    : (window.location.href = "/")
+                }
+              />
+            }
+          />
           <Route path="userprofile" element={<UserProfilePage />} />
           <Route path="reviews" element={<ReviewPage />} />
           <Route path="wishlist" element={<Wishlist />} />
@@ -107,6 +120,9 @@ function App() {
           <Route path="become-a-franchise" element={<FranchisePage />} />
           <Route path="become-a-franchise-partner" element={<FranchisePage />} />
           <Route path="pages/franchise" element={<FranchisePage />} />
+          <Route path="contact-us" element={<ContactUs />} />
+          <Route path="contact" element={<ContactUs />} />
+          <Route path="pages/contact-us" element={<ContactUs />} />
           <Route path="order-success" element={<OrderSuccess />} />
           <Route
             path="*"

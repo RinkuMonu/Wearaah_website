@@ -8,7 +8,10 @@ import {
   FiChevronDown,
   FiCheck,
   FiRotateCcw,
+  FiGrid,
+  FiList,
 } from "react-icons/fi";
+import ProductCard from "../components/common/ProductCard";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import {
@@ -270,6 +273,7 @@ export default function MensPage() {
   const [selectedPriceRange, setSelectedPriceRange] = useState("all");
   const [availabilityOnlyInStock, setAvailabilityOnlyInStock] = useState(false);
   const [sortBy, setSortBy] = useState("new-arrivals");
+  const [viewMode, setViewMode] = useState("grid");
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
 
   // Category-Specific Dynamic Filter States (Only active when in that category)
@@ -646,9 +650,39 @@ export default function MensPage() {
             </div>
           </div>
 
-          {/* Right: Total Items Count (Exact Screenshot 1: 1,399 Items) */}
-          <div className="text-xs sm:text-sm font-medium text-neutral-600">
-            {filteredProducts.length.toLocaleString()} Items
+          {/* Right: View Toggle & Total Items Count */}
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="flex items-center gap-1 border border-neutral-200 p-0.5 rounded-xs bg-white">
+              <button
+                type="button"
+                onClick={() => setViewMode("grid")}
+                aria-label="Grid view"
+                title="Grid View"
+                className={`p-1.5 rounded-xs transition-colors cursor-pointer ${
+                  viewMode === "grid"
+                    ? "bg-black text-white"
+                    : "text-neutral-600 hover:text-black"
+                }`}
+              >
+                <FiGrid size={14} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("list")}
+                aria-label="List view"
+                title="List View"
+                className={`p-1.5 rounded-xs transition-colors cursor-pointer ${
+                  viewMode === "list"
+                    ? "bg-black text-white"
+                    : "text-neutral-600 hover:text-black"
+                }`}
+              >
+                <FiList size={14} />
+              </button>
+            </div>
+            <div className="text-xs sm:text-sm font-medium text-neutral-600">
+              {filteredProducts.length.toLocaleString()} Items
+            </div>
           </div>
         </div>
 
@@ -778,14 +812,34 @@ export default function MensPage() {
           </div>
         )}
 
-        {/* ─── 5. 4-COLUMN PRODUCT GRID (Matching Screenshots 1 & 2) ─── */}
+        {/* ─── 5. PRODUCT GRID OR COMPACT LIST VIEW ─── */}
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
+          <div
+            className={
+              viewMode === "grid"
+                ? "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10"
+                : "grid grid-cols-1 gap-4"
+            }
+          >
             {filteredProducts.map((product) => {
               const pid = product.id || product._id;
               const isWishlisted = isItemWishlisted(pid);
               const isAdded = addedAnimationId === pid;
-              const activeColor = productColorSelection[pid] || product.colors?.[0] || "";
+
+              if (viewMode === "list") {
+                return (
+                  <ProductCard
+                    key={pid}
+                    product={product}
+                    viewMode="list"
+                    detailUrl={`/product/${pid}`}
+                    isWishlistedOverride={isWishlisted}
+                    isAddedOverride={isAdded}
+                    onToggleWishlistOverride={handleToggleWishlist}
+                    onQuickAddOverride={handleQuickAdd}
+                  />
+                );
+              }
 
               return (
                 <div

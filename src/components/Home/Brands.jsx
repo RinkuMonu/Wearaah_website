@@ -102,7 +102,7 @@ const BrandsSection = () => {
   }, [brands, BASE_URL]);
 
   return (
-    <section className="py-12 sm:py-16 bg-white border-b border-neutral-100">
+    <section className="py-12 sm:py-16 bg-white border-b border-neutral-100 cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-neutral-200">
           <div>
@@ -132,8 +132,9 @@ const BrandsSection = () => {
               <img
                 src={brand.image}
                 alt={brand.name}
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out opacity-80 group-hover:opacity-100"
+                className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-[transform,opacity,filter] duration-500 ease-out opacity-80 group-hover:opacity-100"
                 loading="lazy"
+                decoding="async"
                 onError={(e) => {
                   e.currentTarget.src = "/images/1.jpg";
                 }}

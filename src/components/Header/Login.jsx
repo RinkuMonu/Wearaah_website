@@ -1,17 +1,35 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import api from "../service/axios";
 import { useAuth } from "../service/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { fetchWishlist } from "../../features/Wishlist/wishlistSlice";
+import { syncLocalWishlistToAPI } from "../../utils/wishlistSync";
 
 export default function LoginModal({ isOpen, onClose }) {
-  const { settoken, syncCartAfterLogin } = useAuth();
+  const { user, setUser, settoken, syncCartAfterLogin } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const dispatch = useDispatch();
   const [step, setStep] = useState("phone"); // "phone" | "otp"
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const rawRedirect = searchParams.get("redirect") || location.state?.from;
+  const safeRedirect =
+    rawRedirect && rawRedirect.startsWith("/") && !rawRedirect.startsWith("//")
+      ? rawRedirect
+      : null;
+
+  useEffect(() => {
+    if (isOpen && location.pathname === "/login" && (user?.user || user)) {
+      navigate(safeRedirect || "/", { replace: true });
+    }
+  }, [isOpen, location.pathname, user, safeRedirect, navigate]);
 
   if (!isOpen) return null;
 
@@ -52,16 +70,31 @@ export default function LoginModal({ isOpen, onClose }) {
         mobile: phone,
         otp: Number(otp),
       });
-      await syncCartAfterLogin();
       if (res.data?.token) {
-        localStorage.setItem("token", res.data?.token);
-        settoken(res.data?.token);
-        localStorage.setItem("user", JSON.stringify(res.data?.user));
-        navigate("/");
+        localStorage.setItem("token", res.data.token);
+        if (res.data?.user) {
+          localStorage.setItem("user", JSON.stringify(res.data.user));
+          setUser({ user: res.data.user });
+        }
+        settoken(res.data.token);
+        await syncCartAfterLogin();
+        await syncLocalWishlistToAPI();
+        dispatch(fetchWishlist());
       }
       setStep("phone");
       setOtp("");
-      onClose();
+
+      if (safeRedirect) {
+        navigate(safeRedirect, { replace: true });
+        if (location.pathname !== "/login") {
+          onClose?.();
+        }
+      } else if (location.pathname === "/login") {
+        navigate("/", { replace: true });
+      } else {
+        navigate("/");
+        onClose?.();
+      }
     } catch (err) {
       setError(err.response?.data?.message || "Invalid verification code");
     } finally {

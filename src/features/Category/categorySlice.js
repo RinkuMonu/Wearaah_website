@@ -5,8 +5,18 @@ import api from "../../components/service/axios";
 export const fetchCategories = createAsyncThunk(
   "category",
   async () => {
-    const response = await api.get("category");    
+    const response = await api.get("category");
     return response.data;
+  },
+  {
+    condition: (_, { getState }) => {
+      const state = getState()?.category;
+      const hasData =
+        Array.isArray(state?.categories)
+          ? state.categories.length > 0
+          : Boolean(state?.categories?.categories?.length);
+      return !state?.loading && !hasData;
+    },
   }
 );
 

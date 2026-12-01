@@ -7,16 +7,21 @@ export const fetchProducts = createAsyncThunk(
   async (params, { rejectWithValue }) => {
     try {
       const response = await api.get("/product/web", { params });
-      console.log(params, "products from redux toolkit");
       const key = JSON.stringify(params);
       return {
         key,
         data: response.data.products,
       };
     } catch (error) {
-      console.log(error, "error fetching products");
       return rejectWithValue(error.response?.data);
     }
+  },
+  {
+    condition: (params, { getState }) => {
+      const key = JSON.stringify(params);
+      const status = getState()?.products?.status?.[key];
+      return status !== "loading";
+    },
   },
 );
 

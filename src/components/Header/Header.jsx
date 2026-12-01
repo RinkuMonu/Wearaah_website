@@ -49,6 +49,8 @@ export default function Header() {
   const [allCategory, setAllCategory] = useState([]);
 
   const lastScrollYRef = useRef(0);
+  const isVisibleRef = useRef(true);
+  const isStickyRef = useRef(false);
   const [isVisible, setIsVisible] = useState(true);
   const [isSticky, setIsSticky] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -194,16 +196,30 @@ export default function Header() {
     const updateHeader = () => {
       const currentScrollY = window.scrollY;
       const lastScrollY = lastScrollYRef.current;
+      const delta = currentScrollY - lastScrollY;
 
-      if (currentScrollY <= 150) {
-        setIsSticky(false);
-        setIsVisible(true);
-      } else if (currentScrollY > lastScrollY && currentScrollY > 250) {
-        setIsVisible(false);
-        setIsSticky(false);
+      let nextSticky = isStickyRef.current;
+      let nextVisible = isVisibleRef.current;
+
+      if (currentScrollY <= 80) {
+        nextSticky = false;
+        nextVisible = true;
       } else {
-        setIsVisible(true);
-        setIsSticky(true);
+        nextSticky = true;
+        if (delta > 8 && currentScrollY > 180) {
+          nextVisible = false;
+        } else if (delta < -6) {
+          nextVisible = true;
+        }
+      }
+
+      if (nextSticky !== isStickyRef.current) {
+        isStickyRef.current = nextSticky;
+        setIsSticky(nextSticky);
+      }
+      if (nextVisible !== isVisibleRef.current) {
+        isVisibleRef.current = nextVisible;
+        setIsVisible(nextVisible);
       }
 
       lastScrollYRef.current = currentScrollY;
@@ -252,11 +268,7 @@ export default function Header() {
   return (
     <>
       {/* ─── 1. TOP ANNOUNCEMENT BAR ─── */}
-      <div
-        className={`bg-black text-white text-[11px] sm:text-[12px] font-medium tracking-[0.16em] uppercase py-2.5 transition-all duration-300 ${
-          isSticky ? "hidden" : "block"
-        }`}
-      >
+      <div className="bg-black text-white text-[11px] sm:text-[12px] font-medium tracking-[0.16em] uppercase py-2.5 relative z-40">
         <div className="max-w-7xl mx-auto px-4 text-center flex items-center justify-center gap-2">
           <span className="text-[#08266B] font-black text-xs sm:text-sm">&gt;</span>
           <span className="text-white/95">
@@ -268,9 +280,9 @@ export default function Header() {
 
       {/* ─── 2. MAIN HEADER ─── */}
       <header
-        className={`w-full left-0 right-0 z-40 transition-all duration-300 bg-white border-b border-neutral-200/70 ${
-          isSticky ? "fixed top-0 shadow-xs" : "relative"
-        } ${isVisible ? "translate-y-0" : "-translate-y-full"}`}
+        className={`sticky top-0 left-0 right-0 w-full z-40 transition-transform duration-300 ease-out will-change-transform bg-white border-b border-neutral-200/70 ${
+          isSticky ? "shadow-xs" : ""
+        } ${isVisible || hoveredMenu || desktopSearchOpen || mobileDrawerOpen ? "translate-y-0" : "-translate-y-full"}`}
       >
         <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 relative flex items-center justify-between h-16 sm:h-20">
           
@@ -868,7 +880,7 @@ export default function Header() {
       {mobileDrawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-black/60 transition-opacity"
             onClick={() => setMobileDrawerOpen(false)}
           />
           <div className="fixed inset-y-0 left-0 max-w-xs w-full bg-white shadow-2xl z-50 flex flex-col">
@@ -1168,7 +1180,7 @@ export default function Header() {
       {showAllMenu && (
         <div className="fixed inset-0 z-50">
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-black/60 transition-opacity"
             onClick={() => setShowAllMenu(false)}
           />
           <div className="fixed inset-y-0 left-0 w-full sm:w-[480px] bg-white shadow-2xl z-50 flex flex-col">
