@@ -1,80 +1,22 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import { fatchBrands } from "../../features/Brands/brandSlice";
 import { fetchBanner } from "../../features/Banner/bannerSlice";
 import ProductCard from "../common/ProductCard";
 import { FiArrowRight } from "react-icons/fi";
-import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../../utils/resolveImage";
-
-const FALLBACK_NEW_ARRIVALS = [
-  {
-    _id: "na-1",
-    id: "na-1",
-    name: "Milano Tailored Wool Blazer",
-    brand: "Wearaah Couture",
-    price: 6499,
-    originalPrice: 8999,
-    front: "/images/1.jpg",
-    back: "/images/2.jpg",
-    isNewArrival: true,
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Charcoal", "Midnight Navy"],
-  },
-  {
-    _id: "na-2",
-    id: "na-2",
-    name: "Classic Silk-Blend Oxford Shirt",
-    brand: "Wearaah Essentials",
-    price: 2999,
-    originalPrice: 4299,
-    front: "/images/shirt1.jpg",
-    back: "/images/shirt2.jpg",
-    isNewArrival: true,
-    sizes: ["38", "40", "42", "44"],
-    colors: ["Crisp White", "Powder Blue"],
-  },
-  {
-    _id: "na-3",
-    id: "na-3",
-    name: "Pleated Relaxed Trouser",
-    brand: "Wearaah Studio",
-    price: 3499,
-    originalPrice: 4999,
-    front: "/images/3.jpg",
-    back: "/images/4.jpg",
-    isNewArrival: true,
-    sizes: ["30", "32", "34", "36"],
-    colors: ["Sand Khaki", "Onyx Black"],
-  },
-  {
-    _id: "na-4",
-    id: "na-4",
-    name: "Heritage Double-Breasted Suit",
-    brand: "Wearaah Signature",
-    price: 9999,
-    originalPrice: 14999,
-    front: "/images/5.jpg",
-    back: "/images/1.jpg",
-    isNewArrival: true,
-    sizes: ["38R", "40R", "42R"],
-    colors: ["Midnight Blue", "Tweed Grey"],
-  },
-];
+import { resolveImageUrl } from "../../utils/resolveImage";
+import { ALL_PRODUCTS } from "../../data/allProducts";
 
 const TopProducts = React.memo(function TopProducts() {
   const BASE_URL = import.meta.env.VITE_BASE_URL || "";
   const dispatch = useDispatch();
-  const key = JSON.stringify({ isNewArrival: true });
 
-  const rawProducts = useSelector((state) => state.products?.products?.[key]);
   const banners = useSelector(
     (state) => state.banner?.banners?.["summer-sale"] || []
   );
 
   useEffect(() => {
-    dispatch(fetchProducts({ isNewArrival: true }));
     dispatch(fatchBrands());
     dispatch(
       fetchBanner({
@@ -85,30 +27,19 @@ const TopProducts = React.memo(function TopProducts() {
   }, [dispatch]);
 
   const displayProducts = React.useMemo(() => {
-    if (Array.isArray(rawProducts) && rawProducts.length > 0) {
-      return rawProducts.slice(0, 8).map((p, idx) => {
-        const fallbackFront = DEFAULT_PRODUCT_IMAGES[idx % DEFAULT_PRODUCT_IMAGES.length];
-        const rawFront = Array.isArray(p.productImage) ? p.productImage[0] : p.productImage;
-        const rawBack = Array.isArray(p.productImage) ? p.productImage[1] : null;
-        const front = resolveImageUrl(rawFront, fallbackFront);
-        const back = rawBack ? resolveImageUrl(rawBack, front) : front;
-        return {
-          id: p._id,
-          _id: p._id,
-          name: p.name || "Curated Piece",
-          brand: p.brand?.name || p.brand || "Wearaah Studio",
-          price: p.startingPrice || p.price || 0,
-          originalPrice: p.mrp || p.originalPrice || 0,
-          front,
-          back,
-          sizes: p.sizes?.length ? p.sizes : ["M"],
-          colors: p.colors?.length ? p.colors : ["Standard"],
-          isNewArrival: true,
-        };
-      });
-    }
-    return FALLBACK_NEW_ARRIVALS;
-  }, [rawProducts]);
+    const productsById = new Map();
+    ALL_PRODUCTS.forEach((product) => {
+      const id = product.id || product._id;
+      if (product.isNewArrival && id && !productsById.has(String(id))) {
+        productsById.set(String(id), {
+          ...product,
+          id,
+          _id: product._id || id,
+        });
+      }
+    });
+    return [...productsById.values()].slice(0, 8);
+  }, []);
 
   const promoBanner = banners?.[0]?.images
     ? resolveImageUrl(banners[0].images, "/images/centerbanner.webp")

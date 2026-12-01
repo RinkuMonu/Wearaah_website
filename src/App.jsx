@@ -33,6 +33,7 @@ import "react-toastify/dist/ReactToastify.css";
 import OrderSuccess from "./components/OrderSuccess.jsx";
 import ReviewPage from "./components/Reviewpage.jsx";
 import SearchProductPage from "./components/SearchProductPage.jsx";
+import CartPage from "./pages/Cart.jsx";
 
 // Keep QueryClient singleton outside component to avoid cache loss on re-renders
 const queryClient = new QueryClient({
@@ -50,7 +51,13 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <ScrollToTop />
       <ToastContainer
-        position="top-center"
+        position="top-right"
+        style={{
+          top: "8rem",
+          right: "1rem",
+          left: "auto",
+          width: "min(320px, calc(100vw - 2rem))",
+        }}
         autoClose={3000}
         hideProgressBar={false}
         newestOnTop={false}
@@ -58,7 +65,7 @@ function App() {
         rtl={false}
         pauseOnFocusLoss
         draggable
-        pauseOnHover
+        pauseOnHover={false}
         theme="dark"
       />
       <Routes>
@@ -80,6 +87,7 @@ function App() {
           <Route path="userprofile" element={<UserProfilePage />} />
           <Route path="reviews" element={<ReviewPage />} />
           <Route path="wishlist" element={<Wishlist />} />
+          <Route path="cart" element={<CartPage />} />
           <Route path="productlist" element={<ProductListingPage />} />
           <Route path="productSearch" element={<SearchProductPage />} />
           <Route path="productdetail" element={<ProductDetailPage />} />
