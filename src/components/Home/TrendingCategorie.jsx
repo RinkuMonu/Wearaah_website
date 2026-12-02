@@ -1,85 +1,138 @@
-import React, { useEffect } from "react";
+import React, { useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
+import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { Link } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchCategories } from "../../features/Category/categorySlice";
-import { FiArrowRight } from "react-icons/fi";
+import {
+  FiArrowRight,
+  FiChevronLeft,
+  FiChevronRight,
+  FiPause,
+  FiPlay,
+} from "react-icons/fi";
 
-const FALLBACK_TRENDING_CATEGORIES = [
+// Vertical (9:16) fashion video items sourced from public/video/
+export const TRENDING_VIDEO_CATEGORIES = [
   {
-    _id: "tc-1",
-    name: "Milano Tailoring",
-    slug: "milano-tailoring",
-    image: "/images/1.jpg",
-    subtitle: "Structured Suits & Blazers",
+    id: "tv-jeans",
+    name: "Jeans",
+    subtitle: "Denim Essentials",
+    to: "/mens?category=jeans",
+    poster: "/images/jeans.jpg",
+    videoSrc: "/video/jeans-video.mp4.mp4",
   },
   {
-    _id: "tc-2",
-    name: "Sartorial Trousers",
-    slug: "sartorial-trousers",
-    image: "/images/3.jpg",
-    subtitle: "Pleated & Relaxed Silhouettes",
+    id: "tv-tshirts",
+    name: "T-Shirts",
+    subtitle: "Relaxed & Crew Fits",
+    to: "/mens?category=t-shirts",
+    poster: "/images/tee1.jpg",
+    videoSrc: "/video/tshirt-video.mp4.mp4",
   },
   {
-    _id: "tc-3",
-    name: "Artisan Shirts",
-    slug: "artisan-shirts",
-    image: "/images/shirt1.jpg",
-    subtitle: "Egyptian Cotton & Silk Weaves",
+    id: "tv-formal",
+    name: "Formal Wear",
+    subtitle: "Tailored Silhouettes",
+    to: "/mens?category=formal-wear",
+    poster: "/images/3.jpg",
+    videoSrc: "/video/formal-video.mp4",
   },
   {
-    _id: "tc-4",
-    name: "Luxury Outerwear",
-    slug: "luxury-outerwear",
-    image: "/images/4.jpg",
-    subtitle: "Cashmere Overcoats & Trench",
-  },
-  {
-    _id: "tc-5",
-    name: "Heritage Ceremonial",
-    slug: "heritage-ceremonial",
-    image: "/images/23.jpg",
-    subtitle: "Silk Kurtas & Bundis",
+    id: "tv-sweaters",
+    name: "Sweaters",
+    subtitle: "Fine Knitwear",
+    to: "/mens?category=sweaters",
+    poster: "/images/1.jpg",
+    videoSrc: "/video/sweater-video.mp4",
   },
 ];
 
-export default function TrendingCategorie() {
-  const BASE_URL = import.meta.env.VITE_BASE_URL || "";
-  const dispatch = useDispatch();
+function TrendingVideoCard({ item }) {
+  const videoRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(true);
 
-  const categoryState = useSelector((state) => state.category?.categories);
-  const categoriesList = Array.isArray(categoryState?.categories)
-    ? categoryState.categories
-    : Array.isArray(categoryState)
-    ? categoryState
-    : [];
+  const togglePlay = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
 
-  useEffect(() => {
-    dispatch(fetchCategories());
-  }, [dispatch]);
+    const nextState = !isPlaying;
+    setIsPlaying(nextState);
 
-  const cleanImageUrl = (path) => {
-    if (!path) return "/images/placeholder.png";
-    if (path.startsWith("http") || path.startsWith("/images/")) return path;
-    const base = BASE_URL.replace(/\/api\/?$/, "").replace(/\/+$/, "");
-    return `${base}${path.startsWith("/") ? "" : "/"}${path}`;
+    if (videoRef.current) {
+      if (nextState) {
+        videoRef.current.play().catch(() => {});
+      } else {
+        videoRef.current.pause();
+      }
+    }
   };
 
-  const activeCategories = React.useMemo(() => {
-    if (categoriesList.length > 0) {
-      return categoriesList.map((cat) => ({
-        _id: cat._id,
-        name: cat.name,
-        slug: cat.slug || cat.name?.toLowerCase().replace(/\s+/g, "-"),
-        image: cat.smallimage ? cleanImageUrl(cat.smallimage) : "/images/1.jpg",
-        subtitle: "Curated Collection",
-      }));
-    }
-    return FALLBACK_TRENDING_CATEGORIES;
-  }, [categoriesList, BASE_URL]);
+  return (
+    <div className="group relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-200 shadow-sm">
+      {item.videoSrc ? (
+        <video
+          ref={videoRef}
+          src={item.videoSrc}
+          poster={item.poster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover"
+        />
+      ) : (
+        <img
+          src={item.poster}
+          alt={item.name}
+          loading="lazy"
+          decoding="async"
+          onError={(e) => {
+            e.currentTarget.src = "/images/1.jpg";
+          }}
+          className={`w-full h-full object-cover transition-transform duration-[4000ms] ease-out ${
+            isPlaying ? "scale-105 group-hover:scale-110" : "scale-100"
+          }`}
+        />
+      )}
+
+      {/* Subtle Play / Pause Control */}
+      <button
+        type="button"
+        onClick={togglePlay}
+        aria-label={isPlaying ? `Pause ${item.name} video` : `Play ${item.name} video`}
+        className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/55 hover:bg-black text-white backdrop-blur-xs flex items-center justify-center transition-colors cursor-pointer"
+      >
+        {isPlaying ? <FiPause size={13} /> : <FiPlay size={13} className="ml-0.5" />}
+      </button>
+
+      {/* Gradient Overlay */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+
+      {/* Category Overlay & Shop Now */}
+      <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-5 flex flex-col items-start text-white">
+        <span className="text-[10px] uppercase tracking-[0.2em] text-[#ED1C24] font-medium mb-1">
+          {item.subtitle}
+        </span>
+        <h3 className="text-base sm:text-lg font-normal uppercase tracking-wider text-white">
+          {item.name}
+        </h3>
+        <Link
+          to={item.to}
+          className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black hover:bg-[#08266B] hover:text-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
+        >
+          <span>Shop Now</span>
+          <FiArrowRight size={12} />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export default function TrendingCategorie() {
+  const [prevEl, setPrevEl] = useState(null);
+  const [nextEl, setNextEl] = useState(null);
 
   return (
     <section className="py-12 sm:py-16 bg-white border-b border-neutral-100 cv-auto">
@@ -94,7 +147,7 @@ export default function TrendingCategorie() {
             </p>
           </div>
           <Link
-            to="/productlist"
+            to="/mens"
             className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#ED1C24] pb-0.5 border-b border-neutral-900 hover:border-[#ED1C24] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
@@ -102,57 +155,57 @@ export default function TrendingCategorie() {
           </Link>
         </div>
 
-        <Swiper
-          slidesPerView={3}
-          spaceBetween={24}
-          autoplay={{
-            delay: 4000,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true,
-          }}
-          modules={[Autoplay, Pagination]}
-          pagination={{ clickable: true }}
-          className="mySwiper !pb-12"
-          breakpoints={{
-            0: { slidesPerView: 1.2, spaceBetween: 16 },
-            640: { slidesPerView: 2.2, spaceBetween: 20 },
-            1024: { slidesPerView: 3, spaceBetween: 24 },
-          }}
-        >
-          {activeCategories.map((item, idx) => (
-            <SwiperSlide key={item._id || idx}>
-              <Link
-                to={
-                  item._id?.startsWith("tc-")
-                    ? `/productlist?category=${item.slug}`
-                    : `/productlist?category=${item.slug}&ctd=${item._id}`
-                }
-                className="group relative block aspect-[3/4] overflow-hidden bg-neutral-900 shadow-sm border border-neutral-200"
-              >
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="w-full h-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-105 opacity-85 group-hover:opacity-100"
-                  loading="lazy"
-                  decoding="async"
-                  onError={(e) => {
-                    e.currentTarget.src = "/images/1.jpg";
-                  }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+        <div className="relative">
+          {/* Left Arrow */}
+          <button
+            ref={setPrevEl}
+            type="button"
+            aria-label="Previous trending videos"
+            className="hidden sm:flex absolute left-2 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 hover:bg-black text-black hover:text-white border border-neutral-200 shadow-md items-center justify-center transition-colors cursor-pointer"
+          >
+            <FiChevronLeft size={20} />
+          </button>
 
-                <div className="absolute inset-x-0 bottom-0 p-6 text-white flex flex-col items-center text-center">
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#ED1C24] font-normal mb-1">
-                    {item.subtitle}
-                  </span>
-                  <h3 className="text-base sm:text-lg font-normal uppercase tracking-wider text-white group-hover:text-[#ED1C24] transition-colors">
-                    {item.name}
-                  </h3>
-                </div>
-              </Link>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+          {/* Right Arrow */}
+          <button
+            ref={setNextEl}
+            type="button"
+            aria-label="Next trending videos"
+            className="hidden sm:flex absolute right-2 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 hover:bg-black text-black hover:text-white border border-neutral-200 shadow-md items-center justify-center transition-colors cursor-pointer"
+          >
+            <FiChevronRight size={20} />
+          </button>
+
+          <Swiper
+            slidesPerView={3}
+            spaceBetween={24}
+            loop={true}
+            grabCursor={true}
+            autoplay={{
+              delay: 4500,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
+            navigation={{
+              prevEl,
+              nextEl,
+            }}
+            pagination={{ clickable: true }}
+            modules={[Autoplay, Navigation, Pagination]}
+            className="mySwiper !pb-12"
+            breakpoints={{
+              0: { slidesPerView: 1.25, spaceBetween: 14 },
+              640: { slidesPerView: 2.15, spaceBetween: 18 },
+              1024: { slidesPerView: 3, spaceBetween: 24 },
+            }}
+          >
+            {TRENDING_VIDEO_CATEGORIES.map((item) => (
+              <SwiperSlide key={item.id}>
+                <TrendingVideoCard item={item} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
       </div>
     </section>
   );

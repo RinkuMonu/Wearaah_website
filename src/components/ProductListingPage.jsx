@@ -367,7 +367,7 @@ const ProductListingPage = () => {
 
   const products = useMemo(() => {
     const forbidden = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
-    const mergedFallback = [...MENS_PRODUCTS, ...ALL_PRODUCTS];
+    const mergedFallback = ALL_PRODUCTS;
     let source = reduxProducts.length > 0 ? reduxProducts : mergedFallback;
     let list = source.filter((p) => {
       const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
