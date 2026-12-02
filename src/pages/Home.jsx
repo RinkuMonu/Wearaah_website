@@ -10,7 +10,6 @@ import CasualTrousers from "../components/Home/CasualTrousers";
 import Blazercoat from "../components/Home/Blazercoat";
 import DesignerShirts from "../components/Home/Kurtasets";
 import CountdownBanner from "../components/Home/BlackFriday";
-import BrandsSection from "../components/Home/Brands";
 import Discount from "../components/Home/Discount";
 import Home_FAQ from "../components/FAQ/Home_FAQ";
 import ComboOffers from "../components/ComboOffers";
@@ -20,7 +19,6 @@ export default function Home() {
       <HeroBanner />
       <CategoryStories />
       <TopProducts />
-      <BrandsSection />
       <CategoriesSection />
       <Discount />
       <PopularProducts />

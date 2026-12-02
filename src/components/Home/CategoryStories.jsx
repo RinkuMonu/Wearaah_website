@@ -41,12 +41,6 @@ const STORY_CATEGORIES = [
     link: "/sale?discount=50",
     isSale: true,
   },
-  {
-    name: "BRANDS",
-    tag: "LABELS",
-    image: "/images/14.webp",
-    link: "/mens",
-  },
 ];
 
 export default function CategoryStories() {

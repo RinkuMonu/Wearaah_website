@@ -1045,9 +1045,6 @@ export function getProductByIdOrSlug(idOrSlug, nameHint = "", reduxProductsState
       return pName === targetName || pName.includes(targetName) || targetName.includes(pName);
     });
     if (match) return match;
-
-  const comboProductMatch = getComboProductById(targetId);
-  if (comboProductMatch) return comboProductMatch;
   }
 
   // 3. Search Redux store products if passed
