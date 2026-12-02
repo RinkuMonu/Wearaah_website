@@ -103,10 +103,6 @@ function App() {
           <Route path="store-locator" element={<StoreLocator />} />
           <Route path="storelocator" element={<StoreLocator />} />
           <Route path="add" element={<AddProductWithVariant />} />
-
-
-
-
           <Route path="partner" element={<PartnerPage />} />
           <Route path="faq" element={<Faq />} />
           <Route path="kids" element={<Kids />} />

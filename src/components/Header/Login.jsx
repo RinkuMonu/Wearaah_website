@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
+import { FcGoogle } from "react-icons/fc";
 import api from "../service/axios";
 import { useAuth } from "../service/AuthContext";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
@@ -7,7 +9,19 @@ import { useDispatch } from "react-redux";
 import { fetchWishlist } from "../../features/Wishlist/wishlistSlice";
 import { syncLocalWishlistToAPI } from "../../utils/wishlistSync";
 
-export default function LoginModal({ isOpen, onClose }) {
+const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+
+export default function LoginModal(props) {
+  return googleClientId ? (
+    <GoogleOAuthProvider clientId={googleClientId}>
+      <LoginModalContent {...props} />
+    </GoogleOAuthProvider>
+  ) : (
+    <LoginModalContent {...props} googleUnavailable />
+  );
+}
+
+function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
   const { user, setUser, settoken, syncCartAfterLogin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -16,6 +30,9 @@ export default function LoginModal({ isOpen, onClose }) {
   const [step, setStep] = useState("phone"); // "phone" | "otp"
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
+  const [googleCredential, setGoogleCredential] = useState("");
+  const [googleButtonWidth, setGoogleButtonWidth] = useState(320);
+  const googleLoginContainerRef = useRef(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -31,6 +48,26 @@ export default function LoginModal({ isOpen, onClose }) {
     }
   }, [isOpen, location.pathname, user, safeRedirect, navigate]);
 
+  useEffect(() => {
+    const container = googleLoginContainerRef.current;
+    if (!isOpen || googleUnavailable || step !== "phone" || !container) return;
+
+    const updateWidth = () => {
+      const width = Math.min(400, Math.floor(container.getBoundingClientRect().width));
+      if (width > 0) setGoogleButtonWidth(width);
+    };
+
+    updateWidth();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", updateWidth);
+      return () => window.removeEventListener("resize", updateWidth);
+    }
+
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [googleUnavailable, isOpen, step]);
+
   if (!isOpen) return null;
 
   const handlePhoneChange = (e) => {
@@ -41,13 +78,60 @@ export default function LoginModal({ isOpen, onClose }) {
 
   const isValidPhone = phone.length === 10;
 
+  const finishLogin = async (data) => {
+    if (!data?.token || !data?.user) {
+      throw new Error("Authentication response was incomplete");
+    }
+
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("user", JSON.stringify(data.user));
+    setUser({ user: data.user });
+    settoken(data.token);
+    await syncCartAfterLogin();
+    await syncLocalWishlistToAPI();
+    dispatch(fetchWishlist());
+  };
+
+  const handleGoogleSuccess = async (response) => {
+    if (!response.credential) {
+      setError("Google did not return an ID token. Please try again.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setError("");
+      const res = await api.post("/auth/google", {
+        credential: response.credential,
+      });
+
+      if (res.data?.requiresMobile) {
+        setGoogleCredential(response.credential);
+        setStep("google-phone");
+        return;
+      }
+
+      await finishLogin(res.data);
+      navigate(safeRedirect || "/", { replace: true });
+      if (location.pathname !== "/login") onClose?.();
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          err.message ||
+          "Google sign-in failed. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const sendOtp = async () => {
     try {
       setLoading(true);
       setError("");
       const ress = await api.post("/otp/send", { mobile: phone });
       if (ress.data?.success) {
-        setStep("otp");
+        setStep(googleCredential ? "google-otp" : "otp");
       } else {
         setError(ress.data?.message || "Failed to send verification code");
       }
@@ -66,21 +150,18 @@ export default function LoginModal({ isOpen, onClose }) {
     try {
       setLoading(true);
       setError("");
-      const res = await api.post("/auth/register/via/otp", {
-        mobile: phone,
-        otp: Number(otp),
-      });
-      if (res.data?.token) {
-        localStorage.setItem("token", res.data.token);
-        if (res.data?.user) {
-          localStorage.setItem("user", JSON.stringify(res.data.user));
-          setUser({ user: res.data.user });
-        }
-        settoken(res.data.token);
-        await syncCartAfterLogin();
-        await syncLocalWishlistToAPI();
-        dispatch(fetchWishlist());
-      }
+      const res = googleCredential
+        ? await api.post("/auth/google/register", {
+            credential: googleCredential,
+            mobile: phone,
+            otp,
+          })
+        : await api.post("/auth/register/via/otp", {
+            mobile: phone,
+            otp: Number(otp),
+          });
+      await finishLogin(res.data);
+      setGoogleCredential("");
       setStep("phone");
       setOtp("");
 
@@ -152,20 +233,24 @@ export default function LoginModal({ isOpen, onClose }) {
                   Client Portal
                 </div>
                 <h3 className="text-2xl font-serif font-normal text-neutral-900">
-                  Welcome to Wearaah
+                  {step.startsWith("google-")
+                    ? "Complete Your Account"
+                    : "Welcome to Wearaah"}
                 </h3>
                 <p className="text-xs text-neutral-500 mt-1 font-light">
                   {step === "phone"
                     ? "Enter your mobile number to receive a one-time passcode"
-                    : `Enter the 6-digit code sent to +91 ${phone}`}
+                    : step === "google-phone"
+                      ? "Verify your mobile number to finish creating your account"
+                      : `Enter the 6-digit code sent to +91 ${phone}`}
                 </p>
               </div>
 
-              {step === "phone" && (
+              {(step === "phone" || step === "google-phone") && (
                 <div className="space-y-4">
                   <div>
                     <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
-                      Mobile Number
+                      {step === "google-phone" ? "Mobile Number (Required)" : "Mobile Number"}
                     </label>
                     <div className="flex items-center border border-neutral-300 focus-within:border-[#c5a059] transition-colors rounded-xs overflow-hidden">
                       <span className="px-3 py-3 text-xs font-semibold text-neutral-500 bg-neutral-50 border-r border-neutral-200">
@@ -201,10 +286,56 @@ export default function LoginModal({ isOpen, onClose }) {
                   >
                     {loading ? "Sending Passcode..." : "Send Verification Code"}
                   </button>
+
+                  {step === "phone" && (
+                    <>
+                      <div className="flex items-center gap-3 pt-1" aria-hidden="true">
+                        <span className="h-px flex-1 bg-neutral-200" />
+                        <span className="text-[10px] font-semibold tracking-[0.2em] text-neutral-400">
+                          OR
+                        </span>
+                        <span className="h-px flex-1 bg-neutral-200" />
+                      </div>
+
+                      {googleUnavailable ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setError(
+                              "Google sign-in is not configured. Set VITE_GOOGLE_CLIENT_ID in the website environment and GOOGLE_CLIENT_ID in the backend environment to the same Google OAuth Web client ID.",
+                            )
+                          }
+                          className="w-full min-h-12 flex items-center justify-center gap-3 border border-neutral-300 bg-white text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors"
+                        >
+                          <FcGoogle size={20} aria-hidden="true" />
+                          Continue with Google
+                        </button>
+                      ) : (
+                        <div
+                          ref={googleLoginContainerRef}
+                          className="w-full min-w-0 flex justify-center overflow-hidden"
+                        >
+                          <GoogleLogin
+                            onSuccess={handleGoogleSuccess}
+                            onError={() =>
+                              setError(
+                                "Google sign-in was cancelled or could not be completed. Please try again.",
+                              )
+                            }
+                            text="continue_with"
+                            theme="outline"
+                            shape="rectangular"
+                            size="large"
+                            width={String(googleButtonWidth)}
+                          />
+                        </div>
+                      )}
+                    </>
+                  )}
                 </div>
               )}
 
-              {step === "otp" && (
+              {(step === "otp" || step === "google-otp") && (
                 <div className="space-y-4">
                   <div>
                     <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
@@ -232,13 +363,17 @@ export default function LoginModal({ isOpen, onClose }) {
                     disabled={otp.length !== 6 || loading}
                     className="w-full py-3.5 px-4 bg-neutral-950 hover:bg-[#c5a059] hover:text-black text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
                   >
-                    {loading ? "Verifying..." : "Verify & Access Bag"}
+                    {loading
+                      ? "Verifying..."
+                      : step === "google-otp"
+                        ? "Verify & Create Account"
+                        : "Verify & Access Bag"}
                   </button>
 
                   <div className="flex items-center justify-between pt-2">
                     <button
                       onClick={() => {
-                        setStep("phone");
+                        setStep(step === "google-otp" ? "google-phone" : "phone");
                         setOtp("");
                         setError("");
                       }}

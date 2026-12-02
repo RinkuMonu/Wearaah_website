@@ -25,6 +25,7 @@ import { fetchCartItems } from "../features/Cart/cartSlice";
 import { getProductByIdOrSlug, ALL_PRODUCTS } from "../data/allProducts";
 import api from "../components/service/axios";
 import ProductCard from "../components/common/ProductCard";
+import ProductRatingsReviews from "../components/ProductRatingsReviews";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
@@ -907,6 +908,8 @@ export default function ProductDetailPage() {
           </div>
 
         </div>
+
+        <ProductRatingsReviews key={product.id || product._id} />
 
         {similarProducts.length > 0 && (
           <section className="mt-10 border-t border-neutral-200 pt-8">
