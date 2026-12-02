@@ -25,6 +25,7 @@ import { useAuth } from "../components/service/AuthContext";
 import { getCartItems, setCartItems } from "../utils/cartStorage";
 import { ALL_PRODUCTS } from "../data/allProducts";
 import { MENS_PRODUCTS } from "../data/mensProducts";
+import CategorySubNav, { matchesSubcategory } from "../components/common/CategorySubNav";
 import { normalizeCategory, isCategoryMatch } from "./MensPage";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
@@ -99,6 +100,7 @@ export default function NewArrivalsPage() {
   const [sortBy, setSortBy] = useState("newest");
   const [viewMode, setViewMode] = useState("grid");
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
+  const [selectedSubcategory, setSelectedSubcategory] = useState("all");
 
   // Quick Cart Animation State per product
   const [addedAnimationId, setAddedAnimationId] = useState(null);
@@ -114,6 +116,7 @@ export default function NewArrivalsPage() {
     } else {
       setSelectedCategory("all");
     }
+    setSelectedSubcategory("all");
   }, [categorySlug, searchParams]);
 
   // Extract ONLY verified New Arrivals from catalog
@@ -188,13 +191,20 @@ export default function NewArrivalsPage() {
     });
   }, [reduxProductsState]);
 
+  const categoryBaseProducts = useMemo(() => {
+    if (selectedCategory === "all") return verifiedNewArrivals;
+    return verifiedNewArrivals.filter((p) => isCategoryMatch(p, selectedCategory));
+  }, [verifiedNewArrivals, selectedCategory]);
+
   // Filter & Sort Logic
   const filteredProducts = useMemo(() => {
-    let result = [...verifiedNewArrivals];
+    let result = [...categoryBaseProducts];
 
-    // 1. Category Filter
-    if (selectedCategory !== "all") {
-      result = result.filter((p) => isCategoryMatch(p, selectedCategory));
+    // 1b. Horizontal Style/Subcategory Bar Filter
+    if (selectedSubcategory !== "all") {
+      result = result.filter((p) =>
+        matchesSubcategory(p, selectedCategory, selectedSubcategory)
+      );
     }
 
     // 2. Size Filter
@@ -235,8 +245,9 @@ export default function NewArrivalsPage() {
 
     return result;
   }, [
-    verifiedNewArrivals,
+    categoryBaseProducts,
     selectedCategory,
+    selectedSubcategory,
     selectedSizes,
     selectedColors,
     selectedPriceRange,
@@ -330,6 +341,7 @@ export default function NewArrivalsPage() {
 
   const resetAllFilters = () => {
     setSelectedCategory("all");
+    setSelectedSubcategory("all");
     setSelectedSizes([]);
     setSelectedColors([]);
     setSelectedPriceRange("all");
@@ -383,6 +395,13 @@ export default function NewArrivalsPage() {
             <FiTrendingUp size={11} /> New In
           </span>
         </div>
+
+        <CategorySubNav
+          selectedCategory={selectedCategory}
+          products={categoryBaseProducts}
+          selectedSubcategory={selectedSubcategory}
+          onSelectSubcategory={setSelectedSubcategory}
+        />
 
         {/* ─── 3. CONTROLS BAR: Filters, Sort By, & Item Count ─── */}
         <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-y border-neutral-200 mb-6">

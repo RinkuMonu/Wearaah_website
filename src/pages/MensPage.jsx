@@ -24,6 +24,7 @@ import { useAuth } from "../components/service/AuthContext";
 import { getCartItems, setCartItems } from "../utils/cartStorage";
 import { MENS_PRODUCTS } from "../data/mensProducts";
 import { ALL_PRODUCTS } from "../data/allProducts";
+import CategorySubNav, { matchesSubcategory } from "../components/common/CategorySubNav";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
@@ -316,6 +317,7 @@ export default function MensPage() {
   const [selectedShirtTypes, setSelectedShirtTypes] = useState([]);
   const [selectedShirtPatterns, setSelectedShirtPatterns] = useState([]);
   const [selectedJeansFits, setSelectedJeansFits] = useState([]);
+  const [selectedSubcategory, setSelectedSubcategory] = useState("all");
 
   // Quick Cart Animation State per product
   const [addedAnimationId, setAddedAnimationId] = useState(null);
@@ -332,6 +334,7 @@ export default function MensPage() {
     } else {
       setSelectedCategory("all");
     }
+    setSelectedSubcategory("all");
   }, [categorySlug, searchParams]);
 
   // Combine backend products with comprehensive curated local menswear dataset
@@ -386,13 +389,20 @@ export default function MensPage() {
     });
   }, [reduxProductsState]);
 
+  const categoryBaseProducts = useMemo(() => {
+    if (selectedCategory === "all") return allMenswear;
+    return allMenswear.filter((p) => isCategoryMatch(p, selectedCategory));
+  }, [allMenswear, selectedCategory]);
+
   // Filter & Sort Logic
   const filteredProducts = useMemo(() => {
-    let result = [...allMenswear];
+    let result = [...categoryBaseProducts];
 
-    // 1. Category Filter (Uses robust alias matching)
-    if (selectedCategory !== "all") {
-      result = result.filter((p) => isCategoryMatch(p, selectedCategory));
+    // 1b. Horizontal Style/Subcategory Bar Filter
+    if (selectedSubcategory !== "all") {
+      result = result.filter((p) =>
+        matchesSubcategory(p, selectedCategory, selectedSubcategory)
+      );
     }
 
     // 2. Size Filter
@@ -456,8 +466,9 @@ export default function MensPage() {
 
     return result;
   }, [
-    allMenswear,
+    categoryBaseProducts,
     selectedCategory,
+    selectedSubcategory,
     selectedSizes,
     selectedColors,
     selectedPriceRange,
@@ -587,6 +598,7 @@ export default function MensPage() {
   };
 
   const resetAllFilters = () => {
+    setSelectedSubcategory("all");
     setSelectedSizes([]);
     setSelectedColors([]);
     setSelectedPriceRange("all");
@@ -640,6 +652,13 @@ export default function MensPage() {
             ? "Men"
             : CATEGORIES.find((c) => c.id === selectedCategory)?.label || "Men's Collection"}
         </h1>
+
+        <CategorySubNav
+          selectedCategory={selectedCategory}
+          products={categoryBaseProducts}
+          selectedSubcategory={selectedSubcategory}
+          onSelectSubcategory={setSelectedSubcategory}
+        />
 
         {/* ─── 3. CONTROLS BAR: Filters, Sort By, & Item Count ─── */}
         <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-y border-neutral-200 mb-6">

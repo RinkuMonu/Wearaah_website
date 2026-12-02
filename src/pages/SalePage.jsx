@@ -25,6 +25,7 @@ import { useAuth } from "../components/service/AuthContext";
 import { getCartItems, setCartItems } from "../utils/cartStorage";
 import { ALL_PRODUCTS } from "../data/allProducts";
 import { MENS_PRODUCTS } from "../data/mensProducts";
+import CategorySubNav, { matchesSubcategory } from "../components/common/CategorySubNav";
 import { normalizeCategory, isCategoryMatch } from "./MensPage";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
@@ -118,6 +119,7 @@ export default function SalePage() {
   const [sortBy, setSortBy] = useState("discount-high");
   const [viewMode, setViewMode] = useState("grid");
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
+  const [selectedSubcategory, setSelectedSubcategory] = useState("all");
 
   // Quick Cart Animation State per product
   const [addedAnimationId, setAddedAnimationId] = useState(null);
@@ -133,6 +135,7 @@ export default function SalePage() {
     } else {
       setSelectedCategory("all");
     }
+    setSelectedSubcategory("all");
 
     const disc = searchParams.get("discount");
     if (disc === "50") setSelectedDiscountRange("50-above");
@@ -257,13 +260,20 @@ export default function SalePage() {
     });
   }, [verifiedSaleProducts]);
 
+  const categoryBaseProducts = useMemo(() => {
+    if (selectedCategory === "all") return verifiedSaleProducts;
+    return verifiedSaleProducts.filter((p) => isCategoryMatch(p, selectedCategory));
+  }, [verifiedSaleProducts, selectedCategory]);
+
   // Filter & Sort Logic
   const filteredProducts = useMemo(() => {
-    let result = [...verifiedSaleProducts];
+    let result = [...categoryBaseProducts];
 
-    // 1. Category Filter
-    if (selectedCategory !== "all") {
-      result = result.filter((p) => isCategoryMatch(p, selectedCategory));
+    // 1b. Horizontal Style/Subcategory Bar Filter
+    if (selectedSubcategory !== "all") {
+      result = result.filter((p) =>
+        matchesSubcategory(p, selectedCategory, selectedSubcategory)
+      );
     }
 
     // 2. Size Filter
@@ -316,8 +326,9 @@ export default function SalePage() {
 
     return result;
   }, [
-    verifiedSaleProducts,
+    categoryBaseProducts,
     selectedCategory,
+    selectedSubcategory,
     selectedSizes,
     selectedColors,
     selectedPriceRange,
@@ -413,6 +424,7 @@ export default function SalePage() {
 
   const resetAllFilters = () => {
     setSelectedCategory("all");
+    setSelectedSubcategory("all");
     setSelectedSizes([]);
     setSelectedColors([]);
     setSelectedPriceRange("all");
@@ -466,6 +478,13 @@ export default function SalePage() {
             <FiTag size={12} /> Up To 50% Off
           </span>
         </div>
+
+        <CategorySubNav
+          selectedCategory={selectedCategory}
+          products={categoryBaseProducts}
+          selectedSubcategory={selectedSubcategory}
+          onSelectSubcategory={setSelectedSubcategory}
+        />
 
         {/* ─── 3. CONTROLS BAR: Filters, Sort By, & Item Count ─── */}
         <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-y border-neutral-200 mb-6">
