@@ -67,8 +67,11 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
     if (!items || !Array.isArray(items)) return [];
     
     return items.map((item, index) => ({
-      lineId: item.lineId || `guest-item-${index}`,
-      productId: item.productId,
+      lineId:
+        item.lineId ||
+        `${item.productId || item.id || "guest-item"}-${item.size || "M"}-${item.color || "Black"}-${index}`,
+      id: item.id || item.productId,
+      productId: item.productId || item.id,
       variantId: item.variantId,
       quantity: Number(item.quantity || 1),
       name: item.name || "Product",
@@ -137,7 +140,7 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
     window.dispatchEvent(new Event(CART_UPDATED_EVENT));
   };
 
-  const removeItem = (productId, variantId) => {
+  const removeItem = (productId, variantId, lineId) => {
     if (user) {
       // For logged-in users, use Redux with variantId
       dispatch(removeFromCart({ productId: variantId }))
@@ -154,15 +157,18 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
           setTimeout(() => setToast(null), 3000);
         });
     } else {
-      // For guest users, update localStorage
-      const updatedItems = localCartItems.filter(item => item.variantId !== variantId);
+      // For guest users, target only the selected cart line item
+      const targetKey = lineId || variantId;
+      const updatedItems = localCartItems.filter(
+        (item) => (item.lineId || item.variantId) !== targetKey
+      );
       updateGuestCart(updatedItems);
       setToast({ type: "success", message: "Item removed from cart" });
       setTimeout(() => setToast(null), 3000);
     }
   };
 
-  const increaseQty = (productId, variantId) => {
+  const increaseQty = (productId, variantId, lineId) => {
     if (user) {
       // For logged-in users, use Redux with variantId
       const currentItem = reduxCartItems.find(item => 
@@ -207,8 +213,11 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
           setTimeout(() => setToast(null), 3000);
         });
     } else {
-      // For guest users, update localStorage
-      const currentItem = localCartItems.find(item => item.variantId === variantId);
+      // For guest users, update localStorage for the exact line item
+      const targetKey = lineId || variantId;
+      const currentItem = localCartItems.find(
+        (item) => (item.lineId || item.variantId) === targetKey
+      );
       const currentStock = currentItem?.stock || 999;
       const currentQuantity = currentItem?.quantity || 0;
       
@@ -232,8 +241,8 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
         return;
       }
       
-      const updatedItems = localCartItems.map(item =>
-        item.variantId === variantId
+      const updatedItems = localCartItems.map((item) =>
+        (item.lineId || item.variantId) === targetKey
           ? { ...item, quantity: item.quantity + 1 }
           : item
       );
@@ -241,7 +250,7 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
     }
   };
 
-  const decreaseQty = (productId, variantId) => {
+  const decreaseQty = (productId, variantId, lineId) => {
     if (user) {
       // For logged-in users, use Redux with variantId
       const currentItem = reduxCartItems.find(item => 
@@ -262,9 +271,10 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
           setTimeout(() => setToast(null), 3000);
         });
     } else {
-      // For guest users, update localStorage
-      const updatedItems = localCartItems.map(item =>
-        item.variantId === variantId && item.quantity > 1
+      // For guest users, update localStorage for the exact line item
+      const targetKey = lineId || variantId;
+      const updatedItems = localCartItems.map((item) =>
+        (item.lineId || item.variantId) === targetKey && item.quantity > 1
           ? { ...item, quantity: item.quantity - 1 }
           : item
       );
@@ -460,7 +470,7 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
 
                             <div className="flex items-center gap-3">
                               <button
-                                onClick={() => decreaseQty(productId, variantId)}
+                                onClick={() => decreaseQty(productId, variantId, item.lineId)}
                                 disabled={isLoading || isOutOfStock}
                                 className="w-10 h-10 border border-neutral-300 flex items-center justify-center hover:bg-black hover:text-white transition-all text-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed"
                               >
@@ -470,7 +480,7 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
                                 {item.quantity}
                               </span>
                               <button
-                                onClick={() => increaseQty(productId, variantId)}
+                                onClick={() => increaseQty(productId, variantId, item.lineId)}
                                 disabled={isLoading || isOutOfStock || isMaxQuantityReached}
                                 className="w-10 h-10 border border-neutral-300 flex items-center justify-center hover:bg-black hover:text-white transition-all text-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed"
                               >
@@ -489,7 +499,7 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
                               </div>
                             )}
                             <button
-                              onClick={() => removeItem(productId, variantId)}
+                              onClick={() => removeItem(productId, variantId, item.lineId)}
                               disabled={isLoading}
                               className="text-xs text-red-500 hover:text-red-600 font-normal hover:underline transition-colors opacity-100 lg:opacity-0 lg:group-hover:opacity-100 group-hover:translate-y-1 duration-200 disabled:opacity-50"
                             >
