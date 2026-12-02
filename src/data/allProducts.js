@@ -2,6 +2,7 @@
 // Maps every product from Men's, New Arrivals, Sale, and Home Collections
 
 import { MENS_PRODUCTS } from "./mensProducts.js";
+import { getComboProductById } from "./comboOffers.js";
 
 // 1. Men's Collection Products with Collection Metadata
 export const MENS_COLLECTION_PRODUCTS = MENS_PRODUCTS.map((p) => ({
@@ -770,11 +771,252 @@ export const SALE_PRODUCTS = [
   },
 ];
 
+// 3b. Homepage Showcase Products (Blazer & Coat, Formal Wear, Designer Shirts)
+export const HOME_BLAZERS = [
+  {
+    _id: "bl-1",
+    id: "bl-1",
+    slug: "double-breasted-cashmere-blazer",
+    name: "Double-Breasted Cashmere Blazer",
+    brand: "Wearaah Couture",
+    category: "blazers",
+    categoryLabel: "Blazers & Suits",
+    collection: "Blazer and Coat",
+    collectionLink: "/mens?category=blazers",
+    price: 8999,
+    originalPrice: 12999,
+    front: "/images/1.jpg",
+    back: "/images/2.jpg",
+    gallery: ["/images/1.jpg", "/images/2.jpg"],
+    sizes: ["38", "40", "42", "44"],
+    colors: ["Midnight Blue", "Camel"],
+    isSoldOut: false,
+  },
+  {
+    _id: "bl-2",
+    id: "bl-2",
+    slug: "structured-velvet-evening-tuxedo",
+    name: "Structured Velvet Evening Tuxedo",
+    brand: "Wearaah Atelier",
+    category: "blazers",
+    categoryLabel: "Blazers & Suits",
+    collection: "Blazer and Coat",
+    collectionLink: "/mens?category=blazers",
+    price: 10499,
+    originalPrice: 15999,
+    front: "/images/4.jpg",
+    back: "/images/5.jpg",
+    gallery: ["/images/4.jpg", "/images/5.jpg"],
+    sizes: ["38", "40", "42"],
+    colors: ["Deep Black", "Burgundy"],
+    isSoldOut: false,
+  },
+  {
+    _id: "bl-3",
+    id: "bl-3",
+    slug: "unstructured-linen-summer-blazer",
+    name: "Unstructured Linen Summer Blazer",
+    brand: "Wearaah Studio",
+    category: "blazers",
+    categoryLabel: "Blazers & Suits",
+    collection: "Blazer and Coat",
+    collectionLink: "/mens?category=blazers",
+    price: 5999,
+    originalPrice: 8499,
+    front: "/images/2.jpg",
+    back: "/images/1.jpg",
+    gallery: ["/images/2.jpg", "/images/1.jpg"],
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["Ecru Oat", "Navy"],
+    isSoldOut: false,
+  },
+  {
+    _id: "bl-4",
+    id: "bl-4",
+    slug: "heritage-tweed-overcoat",
+    name: "Heritage Tweed Overcoat",
+    brand: "Wearaah Signature",
+    category: "blazers",
+    categoryLabel: "Blazers & Suits",
+    collection: "Blazer and Coat",
+    collectionLink: "/mens?category=blazers",
+    price: 9499,
+    originalPrice: 13999,
+    front: "/images/5.jpg",
+    back: "/images/4.jpg",
+    gallery: ["/images/5.jpg", "/images/4.jpg"],
+    sizes: ["38R", "40R", "42R"],
+    colors: ["Herringbone Grey"],
+    isSoldOut: false,
+  },
+];
+
+export const HOME_FORMAL_TROUSERS = [
+  {
+    _id: "tr-1",
+    id: "tr-1",
+    slug: "pleated-double-facing-wool-trouser",
+    name: "Pleated Double-Facing Wool Trouser",
+    brand: "Wearaah Studio",
+    category: "trousers",
+    categoryLabel: "Formal Wear",
+    collection: "Formal Wear",
+    collectionLink: "/mens?category=formal-wear",
+    price: 3899,
+    originalPrice: 5999,
+    front: "/images/3.jpg",
+    back: "/images/4.jpg",
+    gallery: ["/images/3.jpg", "/images/4.jpg"],
+    sizes: ["30", "32", "34", "36"],
+    colors: ["Charcoal", "Mocha"],
+    isSoldOut: false,
+  },
+  {
+    _id: "tr-2",
+    id: "tr-2",
+    slug: "relaxed-drawstring-silk-blend-pant",
+    name: "Relaxed Drawstring Silk-Blend Pant",
+    brand: "Wearaah Essentials",
+    category: "trousers",
+    categoryLabel: "Formal Wear",
+    collection: "Formal Wear",
+    collectionLink: "/mens?category=formal-wear",
+    price: 3299,
+    originalPrice: 4799,
+    front: "/images/10.webp",
+    back: "/images/11.webp",
+    gallery: ["/images/10.webp", "/images/11.webp"],
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["Sand", "Black"],
+    isSoldOut: false,
+  },
+  {
+    _id: "tr-3",
+    id: "tr-3",
+    slug: "tailored-cropped-wool-trousers",
+    name: "Tailored Cropped Wool Trousers",
+    brand: "Wearaah Atelier",
+    category: "trousers",
+    categoryLabel: "Formal Wear",
+    collection: "Formal Wear",
+    collectionLink: "/mens?category=formal-wear",
+    price: 4199,
+    originalPrice: 6299,
+    front: "/images/12.webp",
+    back: "/images/13.webp",
+    gallery: ["/images/12.webp", "/images/13.webp"],
+    sizes: ["30", "32", "34"],
+    colors: ["Navy", "Grey"],
+    isSoldOut: false,
+  },
+  {
+    _id: "tr-4",
+    id: "tr-4",
+    slug: "structured-belgian-linen-trousers",
+    name: "Structured Belgian Linen Trousers",
+    brand: "Wearaah Signature",
+    category: "trousers",
+    categoryLabel: "Formal Wear",
+    collection: "Formal Wear",
+    collectionLink: "/mens?category=formal-wear",
+    price: 3599,
+    originalPrice: 5199,
+    front: "/images/21.webp",
+    back: "/images/22.webp",
+    gallery: ["/images/21.webp", "/images/22.webp"],
+    sizes: ["30", "32", "34", "36"],
+    colors: ["Natural Ecru"],
+    isSoldOut: false,
+  },
+];
+
+export const HOME_DESIGNER_SHIRTS = [
+  {
+    _id: "sh-1",
+    id: "sh-1",
+    slug: "classic-silk-blend-egyptian-cotton-shirt",
+    name: "Classic Silk-Blend Egyptian Cotton Shirt",
+    brand: "Wearaah Essentials",
+    category: "shirts",
+    categoryLabel: "Shirts",
+    collection: "Designer Shirts",
+    collectionLink: "/mens?category=shirts",
+    price: 2999,
+    originalPrice: 4499,
+    front: "/images/shirt1.jpg",
+    back: "/images/shirt2.jpg",
+    gallery: ["/images/shirt1.jpg", "/images/shirt2.jpg"],
+    sizes: ["38", "40", "42", "44"],
+    colors: ["Crisp White"],
+    isSoldOut: false,
+  },
+  {
+    _id: "sh-2",
+    id: "sh-2",
+    slug: "embroidered-heritage-kurta-set",
+    name: "Embroidered Heritage Kurta Set",
+    brand: "Wearaah Royal",
+    category: "shirts",
+    categoryLabel: "Shirts",
+    collection: "Designer Shirts",
+    collectionLink: "/mens?category=shirts",
+    price: 5499,
+    originalPrice: 7999,
+    front: "/images/23.jpg",
+    back: "/images/26.jpg",
+    gallery: ["/images/23.jpg", "/images/26.jpg"],
+    sizes: ["38", "40", "42"],
+    colors: ["Ivory Gold"],
+    isSoldOut: false,
+  },
+  {
+    _id: "sh-3",
+    id: "sh-3",
+    slug: "bespoke-french-cuff-evening-shirt",
+    name: "Bespoke French Cuff Evening Shirt",
+    brand: "Wearaah Atelier",
+    category: "shirts",
+    categoryLabel: "Shirts",
+    collection: "Designer Shirts",
+    collectionLink: "/mens?category=shirts",
+    price: 3499,
+    originalPrice: 4999,
+    front: "/images/shirt4.jpg",
+    back: "/images/shirt5.jpg",
+    gallery: ["/images/shirt4.jpg", "/images/shirt5.jpg"],
+    sizes: ["39", "40", "42"],
+    colors: ["Midnight Black"],
+    isSoldOut: false,
+  },
+  {
+    _id: "sh-4",
+    id: "sh-4",
+    slug: "handcrafted-silk-chanderi-kurta",
+    name: "Handcrafted Silk Chanderi Kurta",
+    brand: "Wearaah Royal",
+    category: "shirts",
+    categoryLabel: "Shirts",
+    collection: "Designer Shirts",
+    collectionLink: "/mens?category=shirts",
+    price: 4999,
+    originalPrice: 6999,
+    front: "/images/26.jpg",
+    back: "/images/23.jpg",
+    gallery: ["/images/26.jpg", "/images/23.jpg"],
+    sizes: ["38", "40", "42"],
+    colors: ["Forest Emerald"],
+    isSoldOut: false,
+  },
+];
+
 // 4. Combine All Products into a single Master Index
 export const ALL_PRODUCTS = [
   ...MENS_COLLECTION_PRODUCTS,
   ...NEW_ARRIVALS_PRODUCTS,
   ...SALE_PRODUCTS,
+  ...HOME_BLAZERS,
+  ...HOME_FORMAL_TROUSERS,
+  ...HOME_DESIGNER_SHIRTS,
 ];
 
 // 5. Intelligent Master Lookup Helper
@@ -793,6 +1035,9 @@ export function getProductByIdOrSlug(idOrSlug, nameHint = "", reduxProductsState
 
   if (match) return match;
 
+  const comboProductMatch = getComboProductById(targetId);
+  if (comboProductMatch) return comboProductMatch;
+
   // 2. Name-based match in master array (if nameHint was provided in query param)
   if (targetName) {
     match = ALL_PRODUCTS.find((p) => {
@@ -800,6 +1045,9 @@ export function getProductByIdOrSlug(idOrSlug, nameHint = "", reduxProductsState
       return pName === targetName || pName.includes(targetName) || targetName.includes(pName);
     });
     if (match) return match;
+
+  const comboProductMatch = getComboProductById(targetId);
+  if (comboProductMatch) return comboProductMatch;
   }
 
   // 3. Search Redux store products if passed

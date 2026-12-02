@@ -27,6 +27,7 @@ import ShippingPolicy from "./pages/ShippingPolicy.jsx";
 import TrackOrder from "./pages/TrackOrder.jsx";
 import FranchisePage from "./pages/FranchisePage.jsx";
 import ContactUs from "./pages/ContactUs.jsx";
+import ComboDetailPage from "./pages/ComboDetailPage.jsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -92,6 +93,7 @@ function App() {
           <Route path="productSearch" element={<SearchProductPage />} />
           <Route path="productdetail" element={<ProductDetailPage />} />
           <Route path="product/:id" element={<ProductDetailPage />} />
+          <Route path="combo/:comboId" element={<ComboDetailPage />} />
           <Route path="checkout" element={<CheckoutPage />} />
           <Route path="privacy" element={<PrivacyPolicy />} />
           <Route path="terms" element={<TermsConditions />} />

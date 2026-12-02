@@ -5,57 +5,7 @@ import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import ProductCard from "../common/ProductCard";
 import { FiArrowRight } from "react-icons/fi";
 import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../../utils/resolveImage";
-
-const FALLBACK_TROUSERS = [
-  {
-    _id: "tr-1",
-    id: "tr-1",
-    name: "Pleated Double-Facing Wool Trouser",
-    brand: "Wearaah Studio",
-    price: 3899,
-    originalPrice: 5999,
-    front: "/images/3.jpg",
-    back: "/images/4.jpg",
-    sizes: ["30", "32", "34", "36"],
-    colors: ["Charcoal", "Mocha"],
-  },
-  {
-    _id: "tr-2",
-    id: "tr-2",
-    name: "Relaxed Drawstring Silk-Blend Pant",
-    brand: "Wearaah Essentials",
-    price: 3299,
-    originalPrice: 4799,
-    front: "/images/10.webp",
-    back: "/images/11.webp",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Sand", "Black"],
-  },
-  {
-    _id: "tr-3",
-    id: "tr-3",
-    name: "Tailored Cropped Wool Trousers",
-    brand: "Wearaah Atelier",
-    price: 4199,
-    originalPrice: 6299,
-    front: "/images/12.webp",
-    back: "/images/13.webp",
-    sizes: ["30", "32", "34"],
-    colors: ["Navy", "Grey"],
-  },
-  {
-    _id: "tr-4",
-    id: "tr-4",
-    name: "Structured Belgian Linen Trousers",
-    brand: "Wearaah Signature",
-    price: 3599,
-    originalPrice: 5199,
-    front: "/images/21.webp",
-    back: "/images/22.webp",
-    sizes: ["30", "32", "34", "36"],
-    colors: ["Natural Ecru"],
-  },
-];
+import { HOME_FORMAL_TROUSERS as FALLBACK_TROUSERS } from "../../data/allProducts";
 
 export default function CasualTrousers() {
   const categoryId = "69c50b8293df3e7bd375833a";
@@ -111,7 +61,7 @@ export default function CasualTrousers() {
             </p>
           </div>
           <Link
-            to={`/productlist?category=formal-wear&ctd=${categoryId}`}
+            to="/mens?category=formal-wear"
             className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#ED1C24] pb-0.5 border-b border-neutral-900 hover:border-[#ED1C24] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>

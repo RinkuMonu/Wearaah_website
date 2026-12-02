@@ -49,16 +49,47 @@ export const normalizeCategory = (cat) => {
   if (!cat) return "all";
   const lower = cat.toLowerCase().trim();
   if (lower === "t-shirt" || lower === "tshirt" || lower === "tshirts") return "t-shirts";
-  if (lower === "shirt") return "shirts";
-  if (lower === "jean" || lower === "denim") return "jeans";
+  if (
+    lower === "shirt" ||
+    lower === "shirts" ||
+    lower === "designer-shirt" ||
+    lower === "designer-shirts" ||
+    lower === "artisan-shirts" ||
+    lower === "egyptian-cotton-shirts" ||
+    lower === "heritage-kurta-sets" ||
+    lower === "heritage-ceremonial"
+  ) return "shirts";
+  if (lower === "jean" || lower === "denim" || lower === "contemporary-denim") return "jeans";
   if (lower === "trouser" || lower === "chinos") return "trousers";
-  if (lower === "formal-wear" || lower === "formal" || lower === "formals") return "formal-wear";
-  if (lower === "blazer" || lower === "blazers" || lower === "suits" || lower === "suit") return "blazers";
+  if (
+    lower === "formal-wear" ||
+    lower === "formal" ||
+    lower === "formals" ||
+    lower === "luxury-trousers" ||
+    lower === "sartorial-trousers" ||
+    lower === "luxury-formal-trousers"
+  ) return "formal-wear";
+  if (
+    lower === "blazer" ||
+    lower === "blazers" ||
+    lower === "blazer-coat" ||
+    lower === "blazer-and-coat" ||
+    lower === "blazers-coats" ||
+    lower === "coat" ||
+    lower === "coats" ||
+    lower === "suits" ||
+    lower === "suit" ||
+    lower === "tuxedo" ||
+    lower === "tuxedos" ||
+    lower === "evening-tuxedos" ||
+    lower === "tailored-blazers" ||
+    lower === "milano-tailoring"
+  ) return "blazers";
   if (lower === "jogger" || lower === "track-pants" || lower === "trackpants" || lower === "pants") return "joggers";
   if (lower === "short") return "shorts";
   if (lower === "hoodie" || lower === "hoodies" || lower === "sweatshirt" || lower === "sweatshirts") return "hoodies-sweatshirts";
-  if (lower === "jacket") return "jackets";
-  if (lower === "sweater" || lower === "sweaters" || lower === "flat-knits" || lower === "flatknits") return "sweaters";
+  if (lower === "jacket" || lower === "luxury-outerwear" || lower === "designer-outerwear") return "jackets";
+  if (lower === "sweater" || lower === "sweaters" || lower === "flat-knits" || lower === "flatknits" || lower === "fine-knitwear") return "sweaters";
   if (lower === "cargos") return "cargo";
   return lower;
 };
@@ -143,8 +174,11 @@ export const isCategoryMatch = (p, selectedCategory) => {
       return (
         cat === "blazers" ||
         cat === "suits" ||
+        cat === "coats" ||
         name.includes("blazer") ||
         name.includes("suit") ||
+        name.includes("coat") ||
+        name.includes("tuxedo") ||
         (cat === "jackets" && (name.includes("tailored") || name.includes("blazer") || name.includes("suit")))
       );
 

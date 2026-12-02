@@ -5,57 +5,7 @@ import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import ProductCard from "../common/ProductCard";
 import { FiArrowRight } from "react-icons/fi";
 import { resolveImageUrl } from "../../utils/resolveImage";
-
-const FALLBACK_BLAZERS = [
-  {
-    _id: "bl-1",
-    id: "bl-1",
-    name: "Double-Breasted Cashmere Blazer",
-    brand: "Wearaah Couture",
-    price: 8999,
-    originalPrice: 12999,
-    front: "/images/1.jpg",
-    back: "/images/2.jpg",
-    sizes: ["38", "40", "42", "44"],
-    colors: ["Midnight Blue", "Camel"],
-  },
-  {
-    _id: "bl-2",
-    id: "bl-2",
-    name: "Structured Velvet Evening Tuxedo",
-    brand: "Wearaah Atelier",
-    price: 10499,
-    originalPrice: 15999,
-    front: "/images/4.jpg",
-    back: "/images/5.jpg",
-    sizes: ["38", "40", "42"],
-    colors: ["Deep Black", "Burgundy"],
-  },
-  {
-    _id: "bl-3",
-    id: "bl-3",
-    name: "Unstructured Linen Summer Blazer",
-    brand: "Wearaah Studio",
-    price: 5999,
-    originalPrice: 8499,
-    front: "/images/2.jpg",
-    back: "/images/1.jpg",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Ecru Oat", "Navy"],
-  },
-  {
-    _id: "bl-4",
-    id: "bl-4",
-    name: "Heritage Tweed Overcoat",
-    brand: "Wearaah Signature",
-    price: 9499,
-    originalPrice: 13999,
-    front: "/images/5.jpg",
-    back: "/images/4.jpg",
-    sizes: ["38R", "40R", "42R"],
-    colors: ["Herringbone Grey"],
-  },
-];
+import { HOME_BLAZERS as FALLBACK_BLAZERS } from "../../data/allProducts";
 
 export default function Blazercoat() {
   const categoryId = "69c50b8293df3e7bd375833a";
@@ -111,7 +61,7 @@ export default function Blazercoat() {
             </p>
           </div>
           <Link
-            to="/productlist?category=blazers"
+            to="/mens?category=blazers"
             className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#ED1C24] pb-0.5 border-b border-neutral-900 hover:border-[#ED1C24] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>

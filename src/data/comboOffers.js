@@ -64,6 +64,8 @@ export const COMBO_OFFERS = [
   {
     comboId: "demo-tee-jeans",
     title: "T-Shirt + Jeans",
+    description:
+      "An effortless everyday pairing featuring our Essential Crew T-Shirt and Slim Fit Jeans.",
     productIds: ["demo-tee", "demo-jeans"],
     products: [DEMO_PRODUCTS.tee, DEMO_PRODUCTS.jeans],
     comboPrice: 3798,
@@ -75,6 +77,8 @@ export const COMBO_OFFERS = [
   {
     comboId: "demo-shirt-trousers",
     title: "Shirt + Trousers",
+    description:
+      "A refined smart-casual combination pairing the Classic Casual Shirt with Tailored Trousers.",
     productIds: ["demo-shirt", "demo-trousers"],
     products: [DEMO_PRODUCTS.shirt, DEMO_PRODUCTS.trousers],
     comboPrice: 3898,
@@ -86,6 +90,8 @@ export const COMBO_OFFERS = [
   {
     comboId: "demo-tee-joggers",
     title: "T-Shirt + Joggers",
+    description:
+      "A relaxed off-duty set combining the Essential Crew T-Shirt with Everyday Joggers.",
     productIds: ["demo-tee", "demo-joggers"],
     products: [DEMO_PRODUCTS.tee, DEMO_PRODUCTS.joggers],
     comboPrice: 2898,
@@ -97,6 +103,8 @@ export const COMBO_OFFERS = [
   {
     comboId: "demo-shirt-jeans",
     title: "Shirt + Jeans",
+    description:
+      "A versatile day-to-night look pairing the Classic Casual Shirt with Slim Fit Jeans.",
     productIds: ["demo-shirt", "demo-jeans"],
     products: [DEMO_PRODUCTS.shirt, DEMO_PRODUCTS.jeans],
     comboPrice: 4198,
@@ -106,3 +114,39 @@ export const COMBO_OFFERS = [
     previewOnly: true,
   },
 ];
+
+export function getComboById(comboId) {
+  if (!comboId) return null;
+  const target = String(comboId).trim().toLowerCase();
+  return (
+    COMBO_OFFERS.find(
+      (combo) => combo.active && String(combo.comboId).toLowerCase() === target
+    ) || null
+  );
+}
+
+export function getComboProductById(idOrSlug) {
+  if (!idOrSlug) return null;
+  const target = String(idOrSlug).trim().toLowerCase();
+  const match = Object.values(DEMO_PRODUCTS).find(
+    (p) => String(p.productId || "").toLowerCase() === target
+  );
+  if (!match) return null;
+  return {
+    id: match.productId,
+    _id: match.productId,
+    slug: match.productId,
+    name: match.name,
+    brand: "Wearaah",
+    category: match.category,
+    categoryLabel: match.category,
+    price: match.price,
+    originalPrice: match.price,
+    front: match.image,
+    back: match.image,
+    gallery: [match.image],
+    sizes: match.sizes || [],
+    colors: match.colors || [],
+    isSoldOut: false,
+  };
+}

@@ -16,7 +16,7 @@ import {
   removeFromCart,
   incrementDecrementItemQuantity,
 } from "../../features/Cart/cartSlice";
-import ComboOffers from "../ComboOffers";
+import YouMayAlsoLike from "../Cart/YouMayAlsoLike";
 
 export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
   const dispatch = useDispatch();
@@ -502,7 +502,12 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
                   })}
                 </div>
               )}
-              <ComboOffers mode="cart" cartItems={currentCartItems} />
+              {currentCartItems?.length > 0 && (
+                <YouMayAlsoLike
+                  cartItems={currentCartItems}
+                  onNavigateToProduct={!isFullPage ? onClose : undefined}
+                />
+              )}
             </div>
             {currentCartItems?.length > 0 && (
               <div className="col-span-1 min-w-0 border border-neutral-200 bg-neutral-50 p-6 shadow-sm lg:sticky lg:top-24 lg:col-span-4 lg:self-start">

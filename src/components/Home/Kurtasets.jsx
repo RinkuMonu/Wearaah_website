@@ -5,57 +5,7 @@ import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import ProductCard from "../common/ProductCard";
 import { FiArrowRight } from "react-icons/fi";
 import { resolveImageUrl } from "../../utils/resolveImage";
-
-const FALLBACK_SHIRTS = [
-  {
-    _id: "sh-1",
-    id: "sh-1",
-    name: "Classic Silk-Blend Egyptian Cotton Shirt",
-    brand: "Wearaah Essentials",
-    price: 2999,
-    originalPrice: 4499,
-    front: "/images/shirt1.jpg",
-    back: "/images/shirt2.jpg",
-    sizes: ["38", "40", "42", "44"],
-    colors: ["Crisp White"],
-  },
-  {
-    _id: "sh-2",
-    id: "sh-2",
-    name: "Embroidered Heritage Kurta Set",
-    brand: "Wearaah Royal",
-    price: 5499,
-    originalPrice: 7999,
-    front: "/images/23.jpg",
-    back: "/images/26.jpg",
-    sizes: ["38", "40", "42"],
-    colors: ["Ivory Gold"],
-  },
-  {
-    _id: "sh-3",
-    id: "sh-3",
-    name: "Bespoke French Cuff Evening Shirt",
-    brand: "Wearaah Atelier",
-    price: 3499,
-    originalPrice: 4999,
-    front: "/images/shirt4.jpg",
-    back: "/images/shirt5.jpg",
-    sizes: ["39", "40", "42"],
-    colors: ["Midnight Black"],
-  },
-  {
-    _id: "sh-4",
-    id: "sh-4",
-    name: "Handcrafted Silk Chanderi Kurta",
-    brand: "Wearaah Royal",
-    price: 4999,
-    originalPrice: 6999,
-    front: "/images/26.jpg",
-    back: "/images/23.jpg",
-    sizes: ["38", "40", "42"],
-    colors: ["Forest Emerald"],
-  },
-];
+import { HOME_DESIGNER_SHIRTS as FALLBACK_SHIRTS } from "../../data/allProducts";
 
 export default function DesignerShirts() {
   const categoryId = "69c50b8293df3e7bd375833a";
@@ -111,7 +61,7 @@ export default function DesignerShirts() {
             </p>
           </div>
           <Link
-            to="/productlist?category=shirts"
+            to="/mens?category=shirts"
             className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#ED1C24] pb-0.5 border-b border-neutral-900 hover:border-[#ED1C24] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>

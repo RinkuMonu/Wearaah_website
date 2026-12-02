@@ -260,17 +260,17 @@ const ProductListingPage = () => {
         navigate("/mens?category=t-shirts", { replace: true });
       } else if (catParam.includes("jean") || catParam.includes("denim")) {
         navigate("/mens?category=jeans", { replace: true });
-      } else if (catParam.includes("shirt")) {
+      } else if (catParam.includes("shirt") || catParam.includes("kurta") || catParam.includes("ceremonial")) {
         navigate("/mens?category=shirts", { replace: true });
-      } else if (catParam.includes("formal") || catParam.includes("trouser") || catParam.includes("chino")) {
+      } else if (catParam.includes("formal") || catParam.includes("trouser") || catParam.includes("chino") || catParam.includes("sartorial")) {
         navigate("/mens?category=formal-wear", { replace: true });
-      } else if (catParam.includes("blazer") || catParam.includes("suit")) {
+      } else if (catParam.includes("blazer") || catParam.includes("suit") || catParam.includes("coat") || catParam.includes("tuxedo") || catParam.includes("tailoring")) {
         navigate("/mens?category=blazers", { replace: true });
       } else if (catParam.includes("jogger") || catParam.includes("track")) {
         navigate("/mens?category=joggers", { replace: true });
       } else if (catParam.includes("hoodie") || catParam.includes("sweatshirt")) {
         navigate("/mens?category=hoodies-sweatshirts", { replace: true });
-      } else if (catParam.includes("jacket")) {
+      } else if (catParam.includes("jacket") || catParam.includes("outerwear")) {
         navigate("/mens?category=jackets", { replace: true });
       } else if (catParam.includes("sweater") || catParam.includes("knit")) {
         navigate("/mens?category=sweaters", { replace: true });
@@ -278,7 +278,7 @@ const ProductListingPage = () => {
         navigate("/mens?category=cargo", { replace: true });
       } else if (catParam.includes("short")) {
         navigate("/mens?category=shorts", { replace: true });
-      } else if (catParam === "men" || catParam === "mens") {
+      } else if (catParam === "men" || catParam === "mens" || catParam === "western-wear") {
         navigate("/mens", { replace: true });
       } else if (catParam === "sale") {
         navigate("/sale", { replace: true });

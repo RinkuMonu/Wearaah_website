@@ -291,6 +291,7 @@ export default function ComboOffers({ mode, cartItems = [] }) {
 
   return (
     <section
+      id={mode === "home" ? "shop-combos" : undefined}
       className={
         mode === "home"
           ? "border-b border-neutral-100 bg-white py-12 sm:py-16"
@@ -449,7 +450,7 @@ export default function ComboOffers({ mode, cartItems = [] }) {
 
                   {mode === "home" ? (
                     <Link
-                      to="/mens"
+                      to={`/combo/${combo.comboId}`}
                       className="mt-3 inline-flex w-full items-center justify-center bg-[#08266B] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#061d52]"
                     >
                       Shop Combo

@@ -267,13 +267,33 @@ export default function Header() {
   return (
     <>
       {/* ─── 1. TOP ANNOUNCEMENT BAR ─── */}
-      <div className="bg-black text-white text-[11px] sm:text-[12px] font-medium tracking-[0.16em] uppercase py-2.5 relative z-40">
-        <div className="max-w-7xl mx-auto px-4 text-center flex items-center justify-center gap-2">
-          <span className="text-[#08266B] font-black text-xs sm:text-sm">&gt;</span>
-          <span className="text-white/95">
-            BUY JEANS ONLY 2599
-          </span>
-          <span className="text-[#08266B] font-black text-xs sm:text-sm">&lt;</span>
+      <div className="bg-black text-white text-[11px] sm:text-[12px] font-medium tracking-[0.16em] uppercase py-2.5 relative z-40 overflow-hidden">
+        <div className="animate-ticker will-change-transform">
+          {[0, 1].map((copyIdx) => (
+            <div
+              key={copyIdx}
+              aria-hidden={copyIdx === 1}
+              className="flex shrink-0 items-center gap-10 sm:gap-14 pr-10 sm:pr-14"
+            >
+              {[
+                "BUY JEANS ONLY ₹2599",
+                "UPGRADE YOUR STYLE WITH WEARAAH",
+                "DISCOVER THE LATEST MEN'S COLLECTION",
+                "BUY JEANS ONLY ₹2599",
+                "UPGRADE YOUR STYLE WITH WEARAAH",
+                "DISCOVER THE LATEST MEN'S COLLECTION",
+              ].map((msg, msgIdx) => (
+                <div
+                  key={`${copyIdx}-${msgIdx}`}
+                  className="flex shrink-0 items-center gap-2 whitespace-nowrap"
+                >
+                  <span className="text-[#08266B] font-black text-xs sm:text-sm">&gt;</span>
+                  <span className="text-white/95">{msg}</span>
+                  <span className="text-[#08266B] font-black text-xs sm:text-sm">&lt;</span>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
 
