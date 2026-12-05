@@ -1,38 +1,42 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation, Pagination, EffectFade } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
 import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
 import { fetchBanner } from "../../features/Banner/bannerSlice";
 import { FiArrowRight } from "react-icons/fi";
 
+const HERO_COPY = [
+  {
+    heading: "OWN YOUR STYLE.",
+    subheading: "Everyday fits. Extraordinary confidence.",
+  },
+  {
+    heading: "DENIM THAT DEFINES YOU.",
+    subheading: "Find your fit. Make your statement.",
+  },
+  {
+    heading: "MADE TO STAND OUT.",
+    subheading: "Elevate your everyday wardrobe.",
+  },
+];
+
 const FALLBACK_BANNERS = [
   {
     _id: "fallback-1",
-    title: "AUTUMN / WINTER 2026",
-    subtitle: "THE CONTEMPORARY MENSWEAR EDIT",
-    tagline: "Elegance redefined with premium denim, rich fabrics & timeless silhouettes.",
     image: "/images/1.jpg",
     cta: "Shop The Collection",
     link: "/productlist?category=men",
   },
   {
     _id: "fallback-2",
-    title: "NEW ARRIVALS",
-    subtitle: "TAILORED MENSWEAR ESSENTIALS",
-    tagline: "Tailored blazers, luxury trousers, and hand-finished shirts.",
     image: "/images/2.jpg",
     cta: "Explore New In",
     link: "/productlist?isNewArrival=true",
   },
   {
     _id: "fallback-3",
-    title: "SIGNATURE CAPSULE",
-    subtitle: "URBAN MENSWEAR & DENIM",
-    tagline: "Understated craftsmanship crafted for everyday distinction.",
     image: "/images/3.jpg",
     cta: "Discover More",
     link: "/productlist?subCategory=jeans",
@@ -43,6 +47,8 @@ const HeroBanner = React.memo(function HeroBanner() {
   const BASE_URL = import.meta.env.VITE_BASE_URL || "";
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [swiper, setSwiper] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const rawBanners = useSelector(
     (state) => state.banner?.banners?.["homepage-top"] || []
@@ -100,12 +106,14 @@ const HeroBanner = React.memo(function HeroBanner() {
     }
   };
 
-  const activeSlides = bannerList.length > 0 ? bannerList : FALLBACK_BANNERS;
+  const activeSlides = (bannerList.length > 0 ? bannerList : FALLBACK_BANNERS).slice(0, 3);
 
   return (
-    <section className="relative w-full bg-neutral-950 overflow-hidden">
+    <section className="relative w-full overflow-hidden bg-neutral-950">
       <Swiper
-        modules={[Autoplay, Navigation, Pagination]}
+        modules={[Autoplay]}
+        onSwiper={setSwiper}
+        onSlideChange={(instance) => setActiveIndex(instance.realIndex)}
         slidesPerView={1}
         loop={activeSlides.length > 1}
         autoplay={{
@@ -114,13 +122,10 @@ const HeroBanner = React.memo(function HeroBanner() {
           pauseOnMouseEnter: true,
         }}
         speed={1000}
-        pagination={{
-          clickable: true,
-          bulletActiveClass: "!bg-[#ED1C24] !w-8 !rounded-full transition-all duration-300",
-        }}
         className="w-full min-h-[380px] h-[58vh] sm:h-[72vh] lg:h-[82vh]"
       >
         {activeSlides.map((slide, idx) => {
+          const copy = HERO_COPY[idx];
           const bgUrl = getImageUrl(slide);
           return (
             <SwiperSlide key={slide._id || idx} className="relative w-full h-full">
@@ -131,7 +136,7 @@ const HeroBanner = React.memo(function HeroBanner() {
                 {/* Background Image with subtle scale */}
                 <img
                   src={bgUrl}
-                  alt={slide.title || "Wearaah Collection"}
+                  alt={copy.heading}
                   loading={idx === 0 ? "eager" : "lazy"}
                   fetchPriority={idx === 0 ? "high" : "auto"}
                   decoding="async"
@@ -142,20 +147,13 @@ const HeroBanner = React.memo(function HeroBanner() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/35" />
 
                 {/* Content Overlay */}
-                <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white flex flex-col items-center">
-                  <span className="inline-block max-w-full px-3 py-1 mb-2.5 sm:mb-3 text-[10px] sm:text-[11px] font-normal tracking-[0.14em] sm:tracking-[0.22em] text-white uppercase bg-[#ED1C24] shadow-sm animate-fade-in break-words">
-                    {slide.title || "NEW DROP 2026"}
-                  </span>
-                  
-                  <h1 className="text-sm sm:text-lg md:text-2xl lg:text-4xl font-normal tracking-[0.08em] sm:tracking-[0.14em] mb-3 sm:mb-4 uppercase leading-tight drop-shadow-sm max-w-full break-words">
-                    {slide.subtitle || "THE DENIM & MENSWEAR EDIT"}
+                <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-4 text-center text-white sm:px-6 lg:px-8">
+                  <h1 className="mb-3 max-w-full break-words text-3xl font-semibold uppercase leading-[1.05] tracking-[0.06em] drop-shadow-lg sm:mb-4 sm:text-4xl sm:tracking-[0.1em] md:text-5xl lg:text-6xl">
+                    {copy.heading}
                   </h1>
-
-                  {slide.tagline && (
-                    <p className="max-w-xl text-xs sm:text-sm text-neutral-300 font-light tracking-wider uppercase mb-5 sm:mb-7 hidden sm:block break-words">
-                      {slide.tagline}
-                    </p>
-                  )}
+                  <p className="mb-6 max-w-xl break-words text-sm font-light tracking-wide text-neutral-100 drop-shadow sm:mb-7 sm:text-base md:text-lg">
+                    {copy.subheading}
+                  </p>
 
                   <div className="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
                     <button
@@ -182,6 +180,28 @@ const HeroBanner = React.memo(function HeroBanner() {
           );
         })}
       </Swiper>
+      <div
+        className="flex justify-center gap-2 bg-white py-3"
+        role="group"
+        aria-label="Banner navigation"
+      >
+        {activeSlides.map((slide, idx) => (
+          <button
+            key={slide._id || idx}
+            type="button"
+            aria-label={`Go to banner ${idx + 1}`}
+            aria-current={activeIndex === idx ? "true" : undefined}
+            onClick={() => swiper?.slideToLoop(idx)}
+            className="flex h-8 w-8 items-center justify-center rounded-full focus-visible:outline"
+          >
+            <span
+              className={`h-2 rounded-full transition-all duration-300 ${
+                activeIndex === idx ? "w-7 bg-[#ED1C24]" : "w-2 bg-neutral-300"
+              }`}
+            />
+          </button>
+        ))}
+      </div>
     </section>
   );
 });
