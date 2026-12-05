@@ -38,7 +38,7 @@ const TopProducts = React.memo(function TopProducts() {
         });
       }
     });
-    return [...productsById.values()].slice(0, 8);
+    return [...productsById.values()].slice(-8).reverse();
   }, []);
 
   const promoBanner = banners?.[0]?.images
