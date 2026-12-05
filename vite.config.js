@@ -25,9 +25,13 @@ function autoStartBackendPlugin() {
   return {
     name: 'auto-start-wearaah-backend',
     async configureServer(server) {
-      const backendDir = path.resolve(process.cwd(), 'Wearaah_Backend')
-      const entryFile = path.join(backendDir, 'src', 'server.js')
-      if (!fs.existsSync(entryFile)) return
+      const backendDir = [
+        path.resolve(process.cwd(), 'Wearaah_Backend'),
+        path.resolve(process.cwd(), '..', 'Wearaah_Backend'),
+      ].find((candidate) =>
+        fs.existsSync(path.join(candidate, 'src', 'server.js'))
+      )
+      if (!backendDir) return
 
       const alreadyRunning = await isPortOpen(5001)
       if (alreadyRunning) return

@@ -5,6 +5,7 @@ import "swiper/css";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
 import { fetchBanner } from "../../features/Banner/bannerSlice";
+import { resolveImageUrl } from "../../utils/resolveImage";
 import { FiArrowRight } from "react-icons/fi";
 
 const HERO_COPY = [
@@ -44,7 +45,6 @@ const FALLBACK_BANNERS = [
 ];
 
 const HeroBanner = React.memo(function HeroBanner() {
-  const BASE_URL = import.meta.env.VITE_BASE_URL || "";
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [swiper, setSwiper] = useState(null);
@@ -65,12 +65,27 @@ const HeroBanner = React.memo(function HeroBanner() {
     );
   }, [dispatch]);
 
-  const getImageUrl = (item) => {
-    const img = item?.images || item?.image;
-    if (!img) return "/images/1.jpg";
-    if (img.startsWith("http") || img.startsWith("/images/")) return img;
-    const cleanBase = BASE_URL.replace(/\/api\/?$/, "").replace(/\/+$/, "");
-    return `${cleanBase}${img.startsWith("/") ? "" : "/"}${img}`;
+  const getImageUrl = (item, index) => {
+    const fallbackImage = FALLBACK_BANNERS[index].image;
+    const rawImage = Array.isArray(item?.images)
+      ? item.images.find((image) => typeof image === "string" && image.trim())
+      : item?.images || item?.image;
+
+    if (typeof rawImage !== "string" || !rawImage.trim()) return fallbackImage;
+
+    const image = rawImage.trim();
+    const localImage = image.match(
+      /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(\/.*)$/i
+    );
+    if (localImage) {
+      const localPath = localImage[1].replace(/^\/api(?=\/)/i, "");
+      return /^\/(?:images?|image)\//i.test(localPath)
+        ? resolveImageUrl(localPath, fallbackImage)
+        : fallbackImage;
+    }
+
+    if (/^https?:\/\/your-domain\.com(?:\/|$)/i.test(image)) return fallbackImage;
+    return resolveImageUrl(image, fallbackImage);
   };
 
   const handleBannerClick = (banner) => {
@@ -106,7 +121,11 @@ const HeroBanner = React.memo(function HeroBanner() {
     }
   };
 
-  const activeSlides = (bannerList.length > 0 ? bannerList : FALLBACK_BANNERS).slice(0, 3);
+  const activeSlides = FALLBACK_BANNERS.map((fallback, idx) => ({
+    ...fallback,
+    ...(bannerList[idx] || {}),
+    image: getImageUrl(bannerList[idx], idx),
+  }));
 
   return (
     <section className="relative w-full overflow-hidden bg-neutral-950">
@@ -126,7 +145,7 @@ const HeroBanner = React.memo(function HeroBanner() {
       >
         {activeSlides.map((slide, idx) => {
           const copy = HERO_COPY[idx];
-          const bgUrl = getImageUrl(slide);
+          const bgUrl = slide.image;
           return (
             <SwiperSlide key={slide._id || idx} className="relative w-full h-full">
               <div
@@ -137,9 +156,14 @@ const HeroBanner = React.memo(function HeroBanner() {
                 <img
                   src={bgUrl}
                   alt={copy.heading}
-                  loading={idx === 0 ? "eager" : "lazy"}
-                  fetchPriority={idx === 0 ? "high" : "auto"}
+                  loading="eager"
+                  fetchPriority={idx === 0 ? "high" : "low"}
                   decoding="async"
+                  onError={(event) => {
+                    if (event.currentTarget.dataset.fallbackApplied) return;
+                    event.currentTarget.dataset.fallbackApplied = "true";
+                    event.currentTarget.src = FALLBACK_BANNERS[idx].image;
+                  }}
                   className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
                 />
 

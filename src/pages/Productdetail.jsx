@@ -26,6 +26,7 @@ import { getProductByIdOrSlug, ALL_PRODUCTS } from "../data/allProducts";
 import api from "../components/service/axios";
 import ProductCard from "../components/common/ProductCard";
 import ProductRatingsReviews from "../components/ProductRatingsReviews";
+import ProductImageMagnifier from "../components/common/ProductImageMagnifier";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
@@ -62,6 +63,7 @@ export default function ProductDetailPage() {
   const [pincode, setPincode] = useState("");
   const [deliveryResult, setDeliveryResult] = useState(null);
   const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
+  const [zoomPreviewSlot, setZoomPreviewSlot] = useState(null);
   const [openAccordions, setOpenAccordions] = useState({
     details: true,
     moreInfo: false,
@@ -567,14 +569,12 @@ export default function ProductDetailPage() {
             </div>
 
             {/* One Large Main Product Image Container */}
-            <div className="relative flex-1 aspect-[3/4] w-full bg-neutral-100 overflow-hidden">
-              {(selectedImage || product.front) && (
-                <img
-                  src={selectedImage || product.front}
-                  alt={product.name}
-                  className="w-full h-full object-cover object-top transition-all duration-300"
-                />
-              )}
+            <ProductImageMagnifier
+              key={selectedImage || product.front}
+              src={selectedImage || product.front}
+              alt={product.name}
+              previewSlot={zoomPreviewSlot}
+            >
 
               {/* Floating Action Buttons: Heart & Share (Top Right, Screenshot 1) */}
               <div className="absolute top-4 right-4 flex flex-col gap-2.5 z-10">
@@ -615,12 +615,13 @@ export default function ProductDetailPage() {
                   Sold Out
                 </div>
               )}
-            </div>
+            </ProductImageMagnifier>
 
           </div>
 
           {/* ════════ RIGHT SIDE: PRODUCT INFORMATION (Col 8-12) ════════ */}
           <div className="lg:col-span-5 flex flex-col">
+            <div ref={setZoomPreviewSlot} />
             
             {/* 1. Product Name (Exact Screenshot 1) */}
             <h1 className="text-xl sm:text-2xl lg:text-[28px] font-normal leading-tight text-neutral-900 tracking-tight mb-3">
