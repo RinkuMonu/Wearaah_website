@@ -17,16 +17,22 @@ const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
 });
 
 function getProductImages(product) {
+  const defaultCv =
+    Array.isArray(product?.colorVariants) && product.colorVariants.length > 0
+      ? product.colorVariants.find((c) => c.isDefault) || product.colorVariants[0]
+      : null;
+  const cvUrls = defaultCv?.images?.map((i) => i.url).filter(Boolean) || [];
   const productImages = Array.isArray(product?.productImage)
     ? product.productImage
     : [product?.productImage];
   const images = Array.isArray(product?.images) ? product.images : [];
   const firstImage =
-    product?.front || product?.image || productImages[0] || images[0];
+    product?.front || cvUrls[0] || product?.image || productImages[0] || images[0];
   const fallbackImage = resolveImageUrl(firstImage, DEFAULT_PRODUCT_IMAGES[0]);
   const rawImages = [
     firstImage,
-    product?.back || productImages[1] || images[1],
+    product?.back || cvUrls[1] || productImages[1] || images[1],
+    ...cvUrls,
     ...productImages,
     ...images,
   ];

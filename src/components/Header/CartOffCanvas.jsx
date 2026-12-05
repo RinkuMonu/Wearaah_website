@@ -58,10 +58,10 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
   // Helper function to get stock from item
   const getItemStock = (item) => {
     if (user && item.variant) {
-      return item.variant.stock || 0;
+      return item.variant.stock ?? 0;
     }
     // For guest users, you might want to store stock in localStorage or fetch it
-    return item.stock || 999; // Default high number if not available
+    return item.stock ?? 999; // Default high number if not available
   };
 
   // Function to normalize items for guest users
@@ -82,7 +82,7 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
       image: item.image || "/placeholder-image.jpg",
       size: item.size || "M",
       color: item.color || "Black",
-      stock: item.stock || 999,
+      stock: item.stock ?? 999,
     }));
   };
 
@@ -187,7 +187,7 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
         item.variant?._id === variantId || item.variantId === variantId
       );
       
-      const currentStock = currentItem?.variant?.stock || 0;
+      const currentStock = currentItem?.variant?.stock ?? 0;
       const currentQuantity = currentItem?.quantity || 0;
       
       // Check if stock is available
@@ -230,7 +230,7 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
       const currentItem = localCartItems.find(
         (item) => (item.lineId || item.variantId) === targetKey
       );
-      const currentStock = currentItem?.stock || 999;
+      const currentStock = currentItem?.stock ?? 999;
       const currentQuantity = currentItem?.quantity || 0;
       
       // Check if stock is available

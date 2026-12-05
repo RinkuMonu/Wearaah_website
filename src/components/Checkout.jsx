@@ -128,6 +128,7 @@ const CheckoutPage = () => {
           : item.color,
         variantId: isLoggedInUser ? item.variant?._id : item.variantId,
         productId: isLoggedInUser ? item.product?._id : item.productId,
+        stock: isLoggedInUser ? item.variant?.stock : item.stock,
       };
     });
   };
@@ -145,6 +146,7 @@ const CheckoutPage = () => {
       image: item.image || "/placeholder-image.jpg",
       size: item.size || "M",
       color: item.color || "Black",
+      stock: item.stock,
     }));
   };
 
@@ -160,6 +162,7 @@ const CheckoutPage = () => {
       size: item.size,
       color: item.color,
       lineId: item.lineId,
+      ...(item.stock !== undefined && item.stock !== null ? { stock: item.stock } : {}),
     }));
     setCartItems(itemsToStore);
     setLocalCartItems(updatedItems);
@@ -174,6 +177,7 @@ const CheckoutPage = () => {
       color: item.color,
       variantId: item.variantId,
       productId: item.productId,
+      stock: item.stock,
     }));
     setCart(displayCart);
     window.dispatchEvent(new Event(CART_UPDATED_EVENT));
@@ -298,7 +302,25 @@ const CheckoutPage = () => {
         (item) =>
           item.variant?._id === variantId || item.variantId === variantId,
       );
-      const newQuantity = (currentItem?.quantity || 0) + 1;
+      const currentStock = currentItem?.variant?.stock;
+      const currentQuantity = currentItem?.quantity || 0;
+      if (currentStock !== undefined && currentStock !== null) {
+        const stockLimit = Number(currentStock);
+        if (stockLimit <= 0) {
+          setToast({ type: "error", message: "This item is out of stock" });
+          setTimeout(() => setToast(null), 3000);
+          return;
+        }
+        if (currentQuantity >= stockLimit) {
+          setToast({
+            type: "error",
+            message: `Only ${stockLimit} item(s) available in stock`,
+          });
+          setTimeout(() => setToast(null), 3000);
+          return;
+        }
+      }
+      const newQuantity = currentQuantity + 1;
       dispatch(
         incrementDecrementItemQuantity({ variantId, quantity: newQuantity }),
       )
@@ -312,6 +334,19 @@ const CheckoutPage = () => {
           setTimeout(() => setToast(null), 3000);
         });
     } else {
+      const currentItem = localCartItems.find((item) => item.variantId === variantId);
+      if (
+        currentItem?.stock !== undefined &&
+        currentItem?.stock !== null &&
+        currentItem.quantity >= Number(currentItem.stock)
+      ) {
+        setToast({
+          type: "error",
+          message: `Only ${currentItem.stock} item(s) available in stock`,
+        });
+        setTimeout(() => setToast(null), 3000);
+        return;
+      }
       const updatedItems = localCartItems.map((item) =>
         item.variantId === variantId
           ? { ...item, quantity: item.quantity + 1 }
@@ -662,7 +697,12 @@ const CheckoutPage = () => {
                                   onClick={() =>
                                     increaseQty(item.productId, item.variantId)
                                   }
-                                  disabled={isLoading}
+                                  disabled={
+                                    isLoading ||
+                                    (item.stock !== undefined &&
+                                      item.stock !== null &&
+                                      item.qty >= Number(item.stock))
+                                  }
                                   className="w-7 h-7 flex items-center justify-center hover:bg-gray-100 transition-colors text-gray-600 disabled:opacity-50"
                                 >
                                   +
