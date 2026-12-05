@@ -33,6 +33,12 @@ const MENU_LINKS = [
   { to: "/sale", label: "SALE", id: "sale" },
 ];
 
+const ANNOUNCEMENT_MESSAGES = [
+  { text: "BUY JEANS ONLY ₹2599", to: "/sale?category=jeans" },
+  { text: "UPGRADE YOUR STYLE WITH WEARAAH", to: "/new-arrivals" },
+  { text: "DISCOVER THE LATEST MEN'S COLLECTION", to: "/mens" },
+];
+
 export default function Header() {
   const BASE_URL = import.meta.env.VITE_BASE_URL || "";
   const dispatch = useDispatch();
@@ -275,22 +281,18 @@ export default function Header() {
               aria-hidden={copyIdx === 1}
               className="flex shrink-0 items-center gap-10 sm:gap-14 pr-10 sm:pr-14"
             >
-              {[
-                "BUY JEANS ONLY ₹2599",
-                "UPGRADE YOUR STYLE WITH WEARAAH",
-                "DISCOVER THE LATEST MEN'S COLLECTION",
-                "BUY JEANS ONLY ₹2599",
-                "UPGRADE YOUR STYLE WITH WEARAAH",
-                "DISCOVER THE LATEST MEN'S COLLECTION",
-              ].map((msg, msgIdx) => (
-                <div
+              {[...ANNOUNCEMENT_MESSAGES, ...ANNOUNCEMENT_MESSAGES].map((message, msgIdx) => (
+                <Link
+                  to={message.to}
                   key={`${copyIdx}-${msgIdx}`}
-                  className="flex shrink-0 items-center gap-2 whitespace-nowrap"
+                  aria-label={message.text}
+                  tabIndex={copyIdx === 1 ? -1 : undefined}
+                  className="flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap transition-opacity duration-200 hover:opacity-80"
                 >
                   <span className="text-[#08266B] font-black text-xs sm:text-sm">&gt;</span>
-                  <span className="text-white/95">{msg}</span>
+                  <span className="text-white/95">{message.text}</span>
                   <span className="text-[#08266B] font-black text-xs sm:text-sm">&lt;</span>
-                </div>
+                </Link>
               ))}
             </div>
           ))}

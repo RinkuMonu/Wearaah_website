@@ -15,6 +15,8 @@ import {
   fetchCartItems,
   removeFromCart,
   incrementDecrementItemQuantity,
+  optimisticallyRemoveCartItem,
+  restoreCartItem,
 } from "../../features/Cart/cartSlice";
 import YouMayAlsoLike from "../Cart/YouMayAlsoLike";
 
@@ -140,8 +142,15 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
     window.dispatchEvent(new Event(CART_UPDATED_EVENT));
   };
 
-  const removeItem = (productId, variantId, lineId) => {
+  const removeItem = (productId, variantId, lineId, optimisticItem = null) => {
     if (user) {
+      const optimisticIndex = optimisticItem
+        ? reduxCartItems.indexOf(optimisticItem)
+        : -1;
+      if (optimisticItem) {
+        dispatch(optimisticallyRemoveCartItem({ variantId }));
+      }
+
       // For logged-in users, use Redux with variantId
       dispatch(removeFromCart({ productId: variantId }))
         .unwrap()
@@ -150,6 +159,9 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
           setTimeout(() => setToast(null), 3000);
         })
         .catch((error) => {
+          if (optimisticItem) {
+            dispatch(restoreCartItem({ item: optimisticItem, index: optimisticIndex }));
+          }
           setToast({
             type: "error",
             message: error?.message || "Failed to remove item"
@@ -251,6 +263,23 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
   };
 
   const decreaseQty = (productId, variantId, lineId) => {
+    if (isFullPage) {
+      const targetKey = lineId || variantId;
+      const currentItem = user
+        ? reduxCartItems.find(
+            (item) =>
+              item.variant?._id === variantId || item.variantId === variantId
+          )
+        : localCartItems.find(
+            (item) => (item.lineId || item.variantId) === targetKey
+          );
+
+      if (currentItem?.quantity <= 1) {
+        removeItem(productId, variantId, lineId, user ? currentItem : null);
+        return;
+      }
+    }
+
     if (user) {
       // For logged-in users, use Redux with variantId
       const currentItem = reduxCartItems.find(item => 

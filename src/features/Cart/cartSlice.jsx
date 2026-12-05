@@ -99,6 +99,14 @@ export const incrementDecrementItemQuantity = createAsyncThunk(
     }
   }
 );
+
+const calculateCartTotal = (items) =>
+  items.reduce((total, item) => {
+    const price = Number(item.variant?.sellingPrice ?? item.price ?? 0);
+    const quantity = Number(item.quantity ?? 1);
+    return total + price * quantity;
+  }, 0);
+
 const initialState = {
   error: null,
   cartItems: [],
@@ -115,6 +123,31 @@ const cartSlice = createSlice({
     clearCart: (state) => {
       state.cartItems = [];
       state.grandTotal = 0;
+    },
+    optimisticallyRemoveCartItem: (state, action) => {
+      const variantId = String(action.payload.variantId);
+      const itemIndex = state.cartItems.findIndex(
+        (item) => String(item.variant?._id || item.variantId) === variantId
+      );
+      if (itemIndex === -1) return;
+
+      state.cartItems.splice(itemIndex, 1);
+      state.grandTotal = calculateCartTotal(state.cartItems);
+    },
+    restoreCartItem: (state, action) => {
+      const { item, index } = action.payload;
+      const variantId = String(item.variant?._id || item.variantId);
+      const alreadyExists = state.cartItems.some(
+        (cartItem) =>
+          String(cartItem.variant?._id || cartItem.variantId) === variantId
+      );
+      if (alreadyExists) return;
+
+      const insertionIndex = Number.isInteger(index)
+        ? Math.min(Math.max(index, 0), state.cartItems.length)
+        : state.cartItems.length;
+      state.cartItems.splice(insertionIndex, 0, item);
+      state.grandTotal = calculateCartTotal(state.cartItems);
     },
     resetAddToCartStatus: (state) => {
       state.addToCartStatus = "idle";
@@ -200,5 +233,10 @@ const cartSlice = createSlice({
   },
 });
 
-export const { clearCart, resetAddToCartStatus } = cartSlice.actions;
+export const {
+  clearCart,
+  optimisticallyRemoveCartItem,
+  resetAddToCartStatus,
+  restoreCartItem,
+} = cartSlice.actions;
 export default cartSlice.reducer;

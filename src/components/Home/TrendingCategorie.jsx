@@ -12,42 +12,7 @@ import {
   FiPause,
   FiPlay,
 } from "react-icons/fi";
-
-// Vertical (9:16) fashion video items sourced from public/video/
-export const TRENDING_VIDEO_CATEGORIES = [
-  {
-    id: "tv-jeans",
-    name: "Jeans",
-    subtitle: "Denim Essentials",
-    to: "/mens?category=jeans",
-    poster: "/images/jeans.jpg",
-    videoSrc: "/video/jeans-video.mp4.mp4",
-  },
-  {
-    id: "tv-tshirts",
-    name: "T-Shirts",
-    subtitle: "Relaxed & Crew Fits",
-    to: "/mens?category=t-shirts",
-    poster: "/images/tee1.jpg",
-    videoSrc: "/video/tshirt-video.mp4.mp4",
-  },
-  {
-    id: "tv-formal",
-    name: "Formal Wear",
-    subtitle: "Tailored Silhouettes",
-    to: "/mens?category=formal-wear",
-    poster: "/images/3.jpg",
-    videoSrc: "/video/formal-video.mp4",
-  },
-  {
-    id: "tv-sweaters",
-    name: "Sweaters",
-    subtitle: "Fine Knitwear",
-    to: "/mens?category=sweaters",
-    poster: "/images/1.jpg",
-    videoSrc: "/video/sweater-video.mp4",
-  },
-];
+import { OUTFIT_LOOKS } from "../../data/outfitLooks";
 
 function TrendingVideoCard({ item }) {
   const videoRef = useRef(null);
@@ -71,10 +36,10 @@ function TrendingVideoCard({ item }) {
 
   return (
     <div className="group relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-200 shadow-sm">
-      {item.videoSrc ? (
+      {item.videoUrl ? (
         <video
           ref={videoRef}
-          src={item.videoSrc}
+          src={item.videoUrl}
           poster={item.poster}
           autoPlay
           muted
@@ -101,7 +66,7 @@ function TrendingVideoCard({ item }) {
       <button
         type="button"
         onClick={togglePlay}
-        aria-label={isPlaying ? `Pause ${item.name} video` : `Play ${item.name} video`}
+        aria-label={isPlaying ? `Pause ${item.title} video` : `Play ${item.title} video`}
         className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/55 hover:bg-black text-white backdrop-blur-xs flex items-center justify-center transition-colors cursor-pointer"
       >
         {isPlaying ? <FiPause size={13} /> : <FiPlay size={13} className="ml-0.5" />}
@@ -113,19 +78,22 @@ function TrendingVideoCard({ item }) {
       {/* Category Overlay & Shop Now */}
       <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-5 flex flex-col items-start text-white">
         <span className="text-[10px] uppercase tracking-[0.2em] text-[#ED1C24] font-medium mb-1">
-          {item.subtitle}
+          Outfit Inspiration
         </span>
         <h3 className="text-base sm:text-lg font-normal uppercase tracking-wider text-white">
-          {item.name}
+          {item.title}
         </h3>
-        <Link
-          to={item.to}
-          className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black hover:bg-[#08266B] hover:text-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
-        >
-          <span>Shop Now</span>
+        <span className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black text-[11px] font-semibold uppercase tracking-wider">
+          <span>Shop This Look</span>
           <FiArrowRight size={12} />
-        </Link>
+        </span>
       </div>
+
+      <Link
+        to={`/outfit/${item.id}`}
+        aria-label={`Shop the ${item.title} outfit`}
+        className="absolute inset-0 z-10"
+      />
     </div>
   );
 }
@@ -135,15 +103,18 @@ export default function TrendingCategorie() {
   const [nextEl, setNextEl] = useState(null);
 
   return (
-    <section className="py-12 sm:py-16 bg-white border-b border-neutral-100 cv-auto">
+    <section
+      id="shop-the-look"
+      className="py-12 sm:py-16 bg-white border-b border-neutral-100 cv-auto"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-neutral-200">
           <div>
             <h2 className="text-xl sm:text-2xl font-normal text-neutral-900 uppercase tracking-[0.14em]">
-              Trending Categories
+              SHOP THE LOOK
             </h2>
             <p className="text-xs text-neutral-400 tracking-wider mt-1 uppercase">
-              Latest trends you love
+              Discover the complete outfit. Shop every piece.
             </p>
           </div>
           <Link
@@ -199,7 +170,7 @@ export default function TrendingCategorie() {
               1024: { slidesPerView: 3, spaceBetween: 24 },
             }}
           >
-            {TRENDING_VIDEO_CATEGORIES.map((item) => (
+            {OUTFIT_LOOKS.map((item) => (
               <SwiperSlide key={item.id}>
                 <TrendingVideoCard item={item} />
               </SwiperSlide>

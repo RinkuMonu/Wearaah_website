@@ -35,6 +35,7 @@ import OrderSuccess from "./components/OrderSuccess.jsx";
 import ReviewPage from "./components/Reviewpage.jsx";
 import SearchProductPage from "./components/SearchProductPage.jsx";
 import CartPage from "./pages/Cart.jsx";
+import OutfitDetailsPage from "./pages/OutfitDetailsPage.jsx";
 
 // Keep QueryClient singleton outside component to avoid cache loss on re-renders
 const queryClient = new QueryClient({
@@ -94,6 +95,7 @@ function App() {
           <Route path="productdetail" element={<ProductDetailPage />} />
           <Route path="product/:id" element={<ProductDetailPage />} />
           <Route path="combo/:comboId" element={<ComboDetailPage />} />
+          <Route path="outfit/:outfitId" element={<OutfitDetailsPage />} />
           <Route path="checkout" element={<CheckoutPage />} />
           <Route path="privacy" element={<PrivacyPolicy />} />
           <Route path="terms" element={<TermsConditions />} />

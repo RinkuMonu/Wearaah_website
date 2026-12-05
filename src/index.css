@@ -118,10 +118,6 @@
   animation: ticker 25s linear infinite;
 }
 
-.animate-ticker:hover {
-  animation-play-state: paused;
-}
-
 /* Shimmer skeleton states */
 @keyframes shimmer {
   0% {

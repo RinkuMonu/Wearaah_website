@@ -85,6 +85,7 @@ const HeroBanner = React.memo(function HeroBanner() {
     }
 
     if (/^https?:\/\/your-domain\.com(?:\/|$)/i.test(image)) return fallbackImage;
+    if (/^\/?uploads\//i.test(image)) return fallbackImage;
     return resolveImageUrl(image, fallbackImage);
   };
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiHeart, FiShoppingBag, FiCheck } from "react-icons/fi";
 import { useDispatch, useSelector } from "react-redux";
@@ -16,6 +16,31 @@ const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
+function getProductImages(product) {
+  const productImages = Array.isArray(product?.productImage)
+    ? product.productImage
+    : [product?.productImage];
+  const images = Array.isArray(product?.images) ? product.images : [];
+  const firstImage =
+    product?.front || product?.image || productImages[0] || images[0];
+  const fallbackImage = resolveImageUrl(firstImage, DEFAULT_PRODUCT_IMAGES[0]);
+  const rawImages = [
+    firstImage,
+    product?.back || productImages[1] || images[1],
+    ...productImages,
+    ...images,
+  ];
+  const resolvedImages = [
+    ...new Set(
+      rawImages
+        .filter((image) => typeof image === "string" && image.trim())
+        .map((image) => resolveImageUrl(image, fallbackImage))
+    ),
+  ];
+
+  return resolvedImages.length ? resolvedImages : [fallbackImage];
+}
+
 const ProductCard = React.memo(function ProductCard({
   product,
   viewMode = "grid",
@@ -31,10 +56,28 @@ const ProductCard = React.memo(function ProductCard({
   const { user } = useAuth();
   const wishlistItems = useSelector(selectWishlistItems) || [];
   const [addedAnim, setAddedAnim] = useState(false);
+  const [isCardHovered, setIsCardHovered] = useState(false);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const id = product?.id || product?._id;
+  const productImages = getProductImages(product);
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+    setIsCardHovered(false);
+  }, [id]);
+
+  useEffect(() => {
+    if (!isCardHovered || productImages.length < 2) return undefined;
+
+    const intervalId = window.setInterval(() => {
+      setActiveImageIndex((currentIndex) => (currentIndex + 1) % productImages.length);
+    }, 1000);
+
+    return () => window.clearInterval(intervalId);
+  }, [isCardHovered, productImages.length]);
 
   if (!product) return null;
 
-  const id = product.id || product._id;
   const linkTo = detailUrl || `/product/${id}`;
   const name = product.name || "Contemporary Style";
   const price = Number(product.price || product.startingPrice || 0);
@@ -43,11 +86,22 @@ const ProductCard = React.memo(function ProductCard({
     product.discountPercent ||
     (mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0);
 
-  const rawFront = product.front || product.image || (Array.isArray(product.productImage) ? product.productImage[0] : product.productImage);
-  const rawBack = product.back || (Array.isArray(product.productImage) ? product.productImage[1] : null);
+  const frontImage = productImages[0];
 
-  const frontImage = resolveImageUrl(rawFront, DEFAULT_PRODUCT_IMAGES[0]);
-  const backImage = rawBack ? resolveImageUrl(rawBack, frontImage) : frontImage;
+  const handleCardMouseEnter = () => {
+    if (
+      productImages.length > 1 &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      setActiveImageIndex(1);
+      setIsCardHovered(true);
+    }
+  };
+
+  const handleCardMouseLeave = () => {
+    setIsCardHovered(false);
+    setActiveImageIndex(0);
+  };
 
   const isWishlisted =
     typeof isWishlistedOverride === "boolean"
@@ -139,35 +193,39 @@ const ProductCard = React.memo(function ProductCard({
     }
   };
 
+  const imageTrack = (
+    <div
+      className="absolute inset-0 flex transition-transform duration-500 ease-out"
+      style={{ transform: `translateX(-${activeImageIndex * 100}%)` }}
+    >
+      {productImages.map((image, imageIndex) => (
+        <img
+          key={`${image}-${imageIndex}`}
+          src={image}
+          alt={imageIndex === 0 ? name : `${name} alternative angle`}
+          aria-hidden={imageIndex !== activeImageIndex}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full shrink-0 object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          onError={handleImageError}
+        />
+      ))}
+    </div>
+  );
+
   if (viewMode === "list") {
     return (
-      <div className="group relative flex flex-row items-stretch bg-white border border-neutral-200 hover:border-neutral-300 transition-colors overflow-hidden">
+      <div
+        className="group relative flex flex-row items-stretch bg-white border border-neutral-200 hover:border-neutral-300 transition-colors overflow-hidden"
+        onMouseEnter={handleCardMouseEnter}
+        onMouseLeave={handleCardMouseLeave}
+      >
         {/* Compact Left Product Image */}
         <Link
           to={linkTo}
           className="relative w-28 sm:w-36 md:w-40 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 block"
         >
-          <img
-            src={frontImage}
-            alt={name}
-            loading="lazy"
-            decoding="async"
-            className={`absolute inset-0 w-full h-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-105 ${
-              backImage && backImage !== frontImage ? "group-hover:opacity-0" : ""
-            }`}
-            onError={handleImageError}
-          />
-
-          {backImage && backImage !== frontImage && (
-            <img
-              src={backImage}
-              alt={`${name} alternative angle`}
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-[transform,opacity] duration-500 ease-out"
-              onError={handleImageError}
-            />
-          )}
+          {imageTrack}
 
           {/* Badge */}
           <div className="absolute bottom-2 left-2 flex flex-col gap-1 z-10 pointer-events-none">
@@ -292,33 +350,17 @@ const ProductCard = React.memo(function ProductCard({
   }
 
   return (
-    <div className="group relative flex flex-col bg-white">
+    <div
+      className="group relative flex flex-col bg-white"
+      onMouseEnter={handleCardMouseEnter}
+      onMouseLeave={handleCardMouseLeave}
+    >
       {/* Image Container */}
       <Link
         to={`/product/${id}`}
         className="relative block w-full aspect-[3/4] overflow-hidden bg-neutral-100"
       >
-        <img
-          src={frontImage}
-          alt={name}
-          loading="lazy"
-          decoding="async"
-          className={`absolute inset-0 w-full h-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-105 ${
-            backImage && backImage !== frontImage ? "group-hover:opacity-0" : ""
-          }`}
-          onError={handleImageError}
-        />
-
-        {backImage && backImage !== frontImage && (
-          <img
-            src={backImage}
-            alt={`${name} alternative angle`}
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-[transform,opacity] duration-500 ease-out"
-            onError={handleImageError}
-          />
-        )}
+        {imageTrack}
 
         {/* Badge: Bottom Left on Image (Matching Killer Jeans) */}
         <div className="absolute bottom-3 left-3 flex flex-col gap-1 z-10 pointer-events-none">
