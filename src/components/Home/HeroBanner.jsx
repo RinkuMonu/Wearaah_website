@@ -1,93 +1,41 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
-import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
-import { fetchBanner } from "../../features/Banner/bannerSlice";
-import { resolveImageUrl } from "../../utils/resolveImage";
 import { FiArrowRight } from "react-icons/fi";
 
-const HERO_COPY = [
+const HERO_BANNERS = [
   {
+    _id: "wearaah-denim-collage",
+    image: "/assets/wearaah-denim-collage.png",
     heading: "OWN YOUR STYLE.",
     subheading: "Everyday fits. Extraordinary confidence.",
-  },
-  {
-    heading: "DENIM THAT DEFINES YOU.",
-    subheading: "Find your fit. Make your statement.",
-  },
-  {
-    heading: "MADE TO STAND OUT.",
-    subheading: "Elevate your everyday wardrobe.",
-  },
-];
-
-const FALLBACK_BANNERS = [
-  {
-    _id: "fallback-1",
-    image: "/images/1.jpg",
     cta: "Shop The Collection",
     link: "/productlist?category=men",
   },
   {
-    _id: "fallback-2",
-    image: "/images/2.jpg",
+    _id: "wearaah-denim-details",
+    image: "/assets/wearaah-denim-details.png",
+    heading: "DENIM THAT DEFINES YOU.",
+    subheading: "Find your fit. Make your statement.",
     cta: "Explore New In",
     link: "/productlist?isNewArrival=true",
   },
   {
-    _id: "fallback-3",
-    image: "/images/3.jpg",
+    _id: "wearaah-three-models",
+    image: "/assets/wearaah-three-models.png",
+    heading: "MADE TO STAND OUT.",
+    subheading: "Elevate your everyday wardrobe.",
     cta: "Discover More",
     link: "/productlist?subCategory=jeans",
   },
 ];
 
 const HeroBanner = React.memo(function HeroBanner() {
-  const dispatch = useDispatch();
   const navigate = useNavigate();
   const [swiper, setSwiper] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
-
-  const rawBanners = useSelector(
-    (state) => state.banner?.banners?.["homepage-top"] || []
-  );
-
-  const bannerList = Array.isArray(rawBanners) && rawBanners.length > 0 ? rawBanners : [];
-
-  useEffect(() => {
-    dispatch(
-      fetchBanner({
-        position: "homepage-top",
-        deviceType: "desktop",
-      })
-    );
-  }, [dispatch]);
-
-  const getImageUrl = (item, index) => {
-    const fallbackImage = FALLBACK_BANNERS[index].image;
-    const rawImage = Array.isArray(item?.images)
-      ? item.images.find((image) => typeof image === "string" && image.trim())
-      : item?.images || item?.image;
-
-    if (typeof rawImage !== "string" || !rawImage.trim()) return fallbackImage;
-
-    const image = rawImage.trim();
-    const localImage = image.match(
-      /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(\/.*)$/i
-    );
-    if (localImage) {
-      const localPath = localImage[1].replace(/^\/api(?=\/)/i, "");
-      return /^\/(?:images?|image)\//i.test(localPath)
-        ? resolveImageUrl(localPath, fallbackImage)
-        : fallbackImage;
-    }
-
-    if (/^https?:\/\/your-domain\.com(?:\/|$)/i.test(image)) return fallbackImage;
-    if (/^\/?uploads\//i.test(image)) return fallbackImage;
-    return resolveImageUrl(image, fallbackImage);
-  };
 
   const handleBannerClick = (banner) => {
     if (banner.link) {
@@ -122,11 +70,7 @@ const HeroBanner = React.memo(function HeroBanner() {
     }
   };
 
-  const activeSlides = FALLBACK_BANNERS.map((fallback, idx) => ({
-    ...fallback,
-    ...(bannerList[idx] || {}),
-    image: getImageUrl(bannerList[idx], idx),
-  }));
+  const activeSlides = HERO_BANNERS;
 
   return (
     <section className="relative w-full overflow-hidden bg-neutral-950">
@@ -145,7 +89,6 @@ const HeroBanner = React.memo(function HeroBanner() {
         className="w-full min-h-[380px] h-[58vh] sm:h-[72vh] lg:h-[82vh]"
       >
         {activeSlides.map((slide, idx) => {
-          const copy = HERO_COPY[idx];
           const bgUrl = slide.image;
           return (
             <SwiperSlide key={slide._id || idx} className="relative w-full h-full">
@@ -156,15 +99,10 @@ const HeroBanner = React.memo(function HeroBanner() {
                 {/* Background Image with subtle scale */}
                 <img
                   src={bgUrl}
-                  alt={copy.heading}
+                  alt={slide.heading}
                   loading="eager"
                   fetchPriority={idx === 0 ? "high" : "low"}
                   decoding="async"
-                  onError={(event) => {
-                    if (event.currentTarget.dataset.fallbackApplied) return;
-                    event.currentTarget.dataset.fallbackApplied = "true";
-                    event.currentTarget.src = FALLBACK_BANNERS[idx].image;
-                  }}
                   className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
                 />
 
@@ -174,10 +112,10 @@ const HeroBanner = React.memo(function HeroBanner() {
                 {/* Content Overlay */}
                 <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-4 text-center text-white sm:px-6 lg:px-8">
                   <h1 className="mb-3 max-w-full break-words text-3xl font-semibold uppercase leading-[1.05] tracking-[0.06em] drop-shadow-lg sm:mb-4 sm:text-4xl sm:tracking-[0.1em] md:text-5xl lg:text-6xl">
-                    {copy.heading}
+                    {slide.heading}
                   </h1>
                   <p className="mb-6 max-w-xl break-words text-sm font-light tracking-wide text-neutral-100 drop-shadow sm:mb-7 sm:text-base md:text-lg">
-                    {copy.subheading}
+                    {slide.subheading}
                   </p>
 
                   <div className="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
