@@ -454,7 +454,7 @@ export default function ProductRatingsReviews() {
   );
 
   const ratingCounts = useMemo(() => {
-    const counts = { ...SAMPLE_RATING_COUNTS };
+    const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
     submittedReviews.forEach((review) => {
       counts[review.rating] += 1;
     });
@@ -466,14 +466,13 @@ export default function ProductRatingsReviews() {
     0,
   );
   const averageRating =
-    Object.entries(ratingCounts).reduce(
-      (total, [rating, count]) => total + Number(rating) * count,
-      0,
-    ) / totalRatings;
-  const allReviews = useMemo(
-    () => [...submittedReviews, ...SAMPLE_REVIEWS],
-    [submittedReviews],
-  );
+    totalRatings > 0
+      ? Object.entries(ratingCounts).reduce(
+          (total, [rating, count]) => total + Number(rating) * count,
+          0,
+        ) / totalRatings
+      : 0;
+  const allReviews = submittedReviews;
   const customerPhotos = useMemo(
     () =>
       allReviews.flatMap((review) =>
@@ -700,7 +699,7 @@ export default function ProductRatingsReviews() {
                 Customer Reviews ({reviewCount})
               </h3>
               <p className="mt-0.5 text-[11px] text-neutral-500">
-                {sampleRatingCount} sample ratings · {SAMPLE_REVIEWS.length} sample reviews
+                {totalRatings} ratings · {allReviews.length} reviews
               </p>
             </div>
           </div>

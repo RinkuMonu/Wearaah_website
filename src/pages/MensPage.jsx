@@ -22,8 +22,7 @@ import {
 import { fetchProducts } from "../features/Productlist/ProductSlice";
 import { useAuth } from "../components/service/AuthContext";
 import { getCartItems, setCartItems } from "../utils/cartStorage";
-import { MENS_PRODUCTS } from "../data/mensProducts";
-import { ALL_PRODUCTS } from "../data/allProducts";
+import { getAllReduxProducts } from "../utils/normalizeProduct";
 import CategorySubNav, { matchesSubcategory } from "../components/common/CategorySubNav";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
@@ -337,53 +336,14 @@ export default function MensPage() {
     setSelectedSubcategory("all");
   }, [categorySlug, searchParams]);
 
-  // Combine backend products with comprehensive curated local menswear dataset
+  useEffect(() => {
+    dispatch(fetchProducts({}));
+  }, [dispatch]);
+
+  // Live menswear from backend Redux store
   const allMenswear = useMemo(() => {
-    const combined = [...MENS_PRODUCTS];
-
-    // Also include New Arrivals / Sale items from catalog if not already present
-    ALL_PRODUCTS.forEach((ap) => {
-      const apId = ap.id || ap._id;
-      if (!combined.some((p) => p.id === apId || p.slug === ap.slug)) {
-        combined.push({
-          ...ap,
-          id: apId,
-          _id: ap._id || apId,
-          front: ap.front || ap.image,
-          back: ap.back || null,
-        });
-      }
-    });
-
-    // Collect any menswear from redux state
-    const reduxList = [];
-    Object.values(reduxProductsState).forEach((val) => {
-      if (Array.isArray(val)) {
-        val.forEach((p) => {
-          const pid = p.id || p._id;
-          if (p && !combined.some((x) => x.id === pid)) {
-            combined.push({
-              id: pid,
-              _id: pid,
-              name: p.name || p.title || "Wearaah Men's Apparel",
-              price: Number(p.price || p.sellingPrice || 999),
-              originalPrice: Number(p.originalPrice || p.mrp || 1499),
-              discountPercent: p.mrp && p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 30,
-              front: p.front || p.image || (Array.isArray(p.images) ? p.images[0] : "/images/1.jpg"),
-              back: p.back || (Array.isArray(p.images) && p.images[1] ? p.images[1] : null),
-              category: (p.category || "shirts").toLowerCase(),
-              colors: p.colors || ["Black", "Blue"],
-              sizes: p.sizes || ["M", "L", "XL"],
-              isNewArrival: p.isNewArrival ?? true,
-              isSoldOut: p.stock === 0,
-            });
-          }
-        });
-      }
-    });
-
     const forbidden = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
-    return combined.filter((p) => {
+    return getAllReduxProducts(reduxProductsState).filter((p) => {
       const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
       return !forbidden.some((f) => text.includes(f));
     });

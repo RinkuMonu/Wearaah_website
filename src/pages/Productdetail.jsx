@@ -22,7 +22,7 @@ import {
   selectWishlistItems,
 } from "../features/Wishlist/wishlistSlice";
 import { fetchCartItems } from "../features/Cart/cartSlice";
-import { getProductByIdOrSlug, ALL_PRODUCTS } from "../data/allProducts";
+import { getAllReduxProducts } from "../utils/normalizeProduct";
 import api from "../components/service/axios";
 import ProductCard from "../components/common/ProductCard";
 import ProductRatingsReviews from "../components/ProductRatingsReviews";
@@ -82,8 +82,15 @@ export default function ProductDetailPage() {
       setProduct(null);
       setProductNotFound(false);
 
-      // 1. Look up across all collections (Men's, New Arrivals, Sale, Home, Redux)
-      const catalogMatch = getProductByIdOrSlug(productId, nameHint, reduxProductsState);
+      // 1. Look up across live Redux products
+      const reduxAll = getAllReduxProducts(reduxProductsState);
+      const targetKey = String(productId || "").toLowerCase();
+      const catalogMatch = reduxAll.find(
+        (p) =>
+          String(p.id || "").toLowerCase() === targetKey ||
+          String(p._id || "").toLowerCase() === targetKey ||
+          String(p.slug || "").toLowerCase() === targetKey
+      );
 
       // 2. If ID looks like MongoDB ObjectID, check live backend product API first (with colorVariants)
       if (productId && /^[0-9a-fA-F]{24}$/.test(productId)) {
@@ -336,16 +343,18 @@ export default function ProductDetailPage() {
     if (!category) return [];
 
     const seenIds = new Set([currentId]);
-    return ALL_PRODUCTS.filter((item) => {
-      const itemId = String(item.id || item._id || "");
-      const itemCategory = String(
-        item.category?.name || item.category || ""
-      ).toLowerCase();
-      if (!itemId || seenIds.has(itemId) || itemCategory !== category) return false;
-      seenIds.add(itemId);
-      return true;
-    }).slice(0, 4);
-  }, [product]);
+    return getAllReduxProducts(reduxProductsState)
+      .filter((item) => {
+        const itemId = String(item.id || item._id || "");
+        const itemCategory = String(
+          item.category?.name || item.category || ""
+        ).toLowerCase();
+        if (!itemId || seenIds.has(itemId) || itemCategory !== category) return false;
+        seenIds.add(itemId);
+        return true;
+      })
+      .slice(0, 4);
+  }, [product, reduxProductsState]);
 
   const handleToggleWishlist = async () => {
     if (!product) return;

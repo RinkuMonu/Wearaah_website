@@ -1,10 +1,9 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { ShoppingBag, Check } from "lucide-react";
-import { MENS_PRODUCTS } from "../../data/mensProducts";
-import { ALL_PRODUCTS, HOME_DESIGNER_SHIRTS } from "../../data/allProducts";
+import { getAllReduxProducts } from "../../utils/normalizeProduct";
 import { isCategoryMatch } from "../../pages/MensPage";
 import { getCartItems, setCartItems } from "../../utils/cartStorage";
 import { addToCart } from "../../features/Cart/CartSlice";
@@ -26,16 +25,12 @@ const CATEGORY_CHIPS = [
   { id: "designer-shirts", label: "Designer Shirts" },
 ];
 
-const DESIGNER_SHIRT_IDS = new Set(HOME_DESIGNER_SHIRTS.map((p) => String(p.id || p._id)));
-
 function matchesChipCategory(product, chipId) {
   if (chipId === "all") return true;
-  const pid = String(product.id || product._id || "");
   if (chipId === "designer-shirts") {
     const name = (product.name || "").toLowerCase();
     const collection = (product.collection || "").toLowerCase();
     return (
-      DESIGNER_SHIRT_IDS.has(pid) ||
       collection.includes("designer shirt") ||
       (isCategoryMatch(product, "shirts") &&
         (name.includes("silk") ||
@@ -71,6 +66,8 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
     return set;
   }, [cartItems]);
 
+  const reduxProductsState = useSelector((state) => state.products?.products || {});
+
   const availableProducts = useMemo(() => {
     const forbidden = [
       "innerwear",
@@ -88,7 +85,7 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
     const merged = [];
     const seen = new Set();
 
-    [...MENS_PRODUCTS, ...ALL_PRODUCTS].forEach((p) => {
+    getAllReduxProducts(reduxProductsState).forEach((p) => {
       if (!p || p.isSoldOut) return;
       const pid = String(p.id || p._id || "").toLowerCase();
       const pName = String(p.name || "").trim().toLowerCase();
@@ -105,7 +102,7 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
     });
 
     return merged;
-  }, [cartIdentifiers]);
+  }, [cartIdentifiers, reduxProductsState]);
 
   const visibleChips = useMemo(() => {
     return CATEGORY_CHIPS.filter((chip) => {

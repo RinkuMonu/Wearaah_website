@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import ProductCard from "../common/ProductCard";
 import { FiArrowRight } from "react-icons/fi";
-import { resolveImageUrl } from "../../utils/resolveImage";
+import { normalizeBackendProduct } from "../../utils/normalizeProduct";
 
 const FALLBACK_JEANS = [
   {
@@ -63,7 +63,6 @@ const FALLBACK_JEANS = [
 
 export default function JoggersSection() {
   const subCategoryId = "69c23c0df1295fef10514873";
-  const BASE_URL = import.meta.env.VITE_BASE_URL || "";
   const dispatch = useDispatch();
   const key = JSON.stringify({ subCategory: subCategoryId });
 
@@ -78,29 +77,14 @@ export default function JoggersSection() {
   }, [dispatch, subCategoryId]);
 
   const displayProducts = React.useMemo(() => {
-    if (Array.isArray(rawProducts) && rawProducts.length > 0) {
-      return rawProducts.slice(0, 4).map((p, idx) => {
-        const fallbackFront = FALLBACK_JEANS[idx % FALLBACK_JEANS.length].front;
-        const rawFront = Array.isArray(p.productImage) ? p.productImage[0] : p.productImage;
-        const rawBack = Array.isArray(p.productImage) ? p.productImage[1] : null;
-        const front = resolveImageUrl(rawFront, fallbackFront);
-        const back = rawBack ? resolveImageUrl(rawBack, front) : front;
-        return {
-          id: p._id,
-          _id: p._id,
-          name: p.name || "Tailored Denim",
-          brand: p.brand?.name || p.brand || "Wearaah Denim",
-          price: p.startingPrice || p.price || 0,
-          originalPrice: p.mrp || p.originalPrice || 0,
-          front,
-          back,
-          sizes: p.sizes?.length ? p.sizes : ["30", "32", "34", "36"],
-          colors: p.colors?.length ? p.colors : ["Standard"],
-        };
-      });
-    }
-    return FALLBACK_JEANS;
+    if (!Array.isArray(rawProducts) || rawProducts.length === 0) return [];
+    return rawProducts
+      .slice(0, 4)
+      .map(normalizeBackendProduct)
+      .filter(Boolean);
   }, [rawProducts]);
+
+  if (displayProducts.length === 0) return null;
 
   return (
     <section className="py-12 sm:py-16 bg-white border-b border-neutral-100 cv-auto">

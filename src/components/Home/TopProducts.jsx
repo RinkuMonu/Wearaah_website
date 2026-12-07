@@ -6,11 +6,10 @@ import { fetchBanner } from "../../features/Banner/bannerSlice";
 import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import ProductCard from "../common/ProductCard";
 import { FiArrowRight } from "react-icons/fi";
-import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../../utils/resolveImage";
-import { ALL_PRODUCTS } from "../../data/allProducts";
+import { resolveImageUrl } from "../../utils/resolveImage";
+import { normalizeBackendProduct } from "../../utils/normalizeProduct";
 
 const TopProducts = React.memo(function TopProducts() {
-  const BASE_URL = import.meta.env.VITE_BASE_URL || "";
   const dispatch = useDispatch();
   const newArrivalKey = JSON.stringify({ isNewArrival: true });
   const liveNewArrivals = useSelector(
@@ -33,49 +32,19 @@ const TopProducts = React.memo(function TopProducts() {
   }, [dispatch]);
 
   const displayProducts = React.useMemo(() => {
-    const productsById = new Map();
-
-    if (Array.isArray(liveNewArrivals) && liveNewArrivals.length > 0) {
-      liveNewArrivals.forEach((p, idx) => {
-        const id = p._id || p.id;
-        if (!id || productsById.has(String(id))) return;
-        const fallbackFront = DEFAULT_PRODUCT_IMAGES[idx % DEFAULT_PRODUCT_IMAGES.length];
-        const defaultCv =
-          Array.isArray(p.colorVariants) && p.colorVariants.length > 0
-            ? p.colorVariants.find((c) => c.isDefault) || p.colorVariants[0]
-            : null;
-        const cvImages = defaultCv?.images?.map((i) => i.url).filter(Boolean) || [];
-        const rawFront = cvImages[0] || (Array.isArray(p.productImage) ? p.productImage[0] : p.productImage);
-        const rawBack = cvImages[1] || (Array.isArray(p.productImage) ? p.productImage[1] : null);
-        const front = resolveImageUrl(rawFront, fallbackFront);
-        const back = rawBack ? resolveImageUrl(rawBack, front) : front;
-
-        productsById.set(String(id), {
-          ...p,
-          id,
-          _id: id,
-          brand: p.brand?.name || p.brand || "Wearaah",
-          price: p.startingPrice || p.price || 0,
-          originalPrice: p.mrp || p.originalPrice || 0,
-          front,
-          back,
-          isNewArrival: true,
-        });
-      });
-    }
-
-    ALL_PRODUCTS.forEach((product) => {
-      const id = product.id || product._id;
-      if (product.isNewArrival && id && !productsById.has(String(id))) {
-        productsById.set(String(id), {
-          ...product,
-          id,
-          _id: product._id || id,
-        });
-      }
-    });
-    return [...productsById.values()].slice(0, 8);
+    if (!Array.isArray(liveNewArrivals) || liveNewArrivals.length === 0) return [];
+    const seen = new Set();
+    return liveNewArrivals
+      .map(normalizeBackendProduct)
+      .filter((item) => {
+        if (!item || seen.has(item.id)) return false;
+        seen.add(item.id);
+        return true;
+      })
+      .slice(0, 8);
   }, [liveNewArrivals]);
+
+  if (displayProducts.length === 0) return null;
 
   const promoBanner = banners?.[0]?.images
     ? resolveImageUrl(banners[0].images, "/images/centerbanner.webp")
