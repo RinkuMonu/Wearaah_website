@@ -22,7 +22,7 @@ import {
   selectWishlistItems,
 } from "../features/Wishlist/wishlistSlice";
 import { fetchCartItems } from "../features/Cart/cartSlice";
-import { getProductByIdOrSlug, ALL_PRODUCTS } from "../data/allProducts";
+import { getAllReduxProducts } from "../utils/normalizeProduct";
 import api from "../components/service/axios";
 import ProductCard from "../components/common/ProductCard";
 import ProductRatingsReviews from "../components/ProductRatingsReviews";
@@ -82,11 +82,125 @@ export default function ProductDetailPage() {
       setProduct(null);
       setProductNotFound(false);
 
-      // 1. Look up across all collections (Men's, New Arrivals, Sale, Home, Redux)
-      const catalogMatch = getProductByIdOrSlug(productId, nameHint, reduxProductsState);
+      // 1. Look up across live Redux products
+      const reduxAll = getAllReduxProducts(reduxProductsState);
+      const targetKey = String(productId || "").toLowerCase();
+      const catalogMatch = reduxAll.find(
+        (p) =>
+          String(p.id || "").toLowerCase() === targetKey ||
+          String(p._id || "").toLowerCase() === targetKey ||
+          String(p.slug || "").toLowerCase() === targetKey
+      );
 
-      // 2. If ID looks like MongoDB ObjectID, also check live backend API
+      // 2. If ID looks like MongoDB ObjectID, check live backend product API first (with colorVariants)
       if (productId && /^[0-9a-fA-F]{24}$/.test(productId)) {
+        try {
+          const prodRes = await api.get(`/product/${productId}`);
+          const p = prodRes.data?.product;
+          if (p) {
+            const pVariants = Array.isArray(prodRes.data?.variants) ? prodRes.data.variants : [];
+            const rawColorVariants = Array.isArray(p.colorVariants) ? p.colorVariants : [];
+            const colorGalleries = {};
+            const colorHex = {};
+            const colorsList = [];
+
+            if (rawColorVariants.length > 0) {
+              for (const cv of rawColorVariants) {
+                const cName = String(cv.colorName || "").trim();
+                if (!cName) continue;
+                colorsList.push(cName);
+                if (cv.colorCode) colorHex[cName] = cv.colorCode;
+                const imgs = (cv.images || [])
+                  .slice()
+                  .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+                  .map((i) => resolveImageUrl(i.url))
+                  .filter(Boolean);
+                if (imgs.length > 0) {
+                  colorGalleries[cName] = uniqueImages(imgs);
+                }
+              }
+            } else if (Array.isArray(prodRes.data?.availableColors)) {
+              for (const ac of prodRes.data.availableColors) {
+                const cName = String(ac.label || ac.name || "").trim();
+                if (!cName) continue;
+                colorsList.push(cName);
+                if (ac.colorCode) colorHex[cName] = ac.colorCode;
+                const imgs = (ac.images || []).map((u) => resolveImageUrl(u)).filter(Boolean);
+                if (imgs.length > 0) colorGalleries[cName] = uniqueImages(imgs);
+              }
+            }
+
+            const defaultCv = rawColorVariants.find((c) => c.isDefault) || rawColorVariants[0];
+            const initialColor = defaultCv?.colorName || colorsList[0] || "";
+            const fallbackImgs = uniqueImages(
+              (prodRes.data?.galleryImages || p.productImage || []).map((u) => resolveImageUrl(u))
+            );
+            const initialGallery =
+              (initialColor && colorGalleries[initialColor]?.length > 0
+                ? colorGalleries[initialColor]
+                : fallbackImgs);
+
+            const uniqueSizes = [
+              ...new Set(pVariants.map((v) => v.size || v.attributes?.size).filter(Boolean)),
+            ];
+            const sellingPrice = Number(
+              prodRes.data?.pricing?.sellingPrice ||
+                pVariants[0]?.pricing?.sellingPrice ||
+                p.startingPrice ||
+                999
+            );
+            const mrpPrice = Number(
+              prodRes.data?.pricing?.mrp ||
+                pVariants[0]?.pricing?.mrp ||
+                p.mrp ||
+                sellingPrice
+            );
+            const discountPct =
+              mrpPrice > sellingPrice
+                ? Math.round(((mrpPrice - sellingPrice) / mrpPrice) * 100)
+                : 0;
+
+            const resolvedProduct = {
+              id: p._id || productId,
+              _id: p._id || productId,
+              slug: p.slug || String(p.name || "product").toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+              name: p.name || nameHint || "Wearaah Product",
+              brand: p.brandId?.name || "Wearaah",
+              category: String(p.categoryId?.name || "clothing").toLowerCase(),
+              categoryLabel: p.categoryId?.name || "Clothing",
+              collection: p.isNewArrival ? "New Arrivals" : p.categoryId?.name || "Catalog",
+              collectionLink: p.isNewArrival ? "/productlist?isNewArrival=true" : "/productlist",
+              price: sellingPrice,
+              originalPrice: mrpPrice,
+              discountPercent: discountPct,
+              front: initialGallery[0] || "",
+              gallery: initialGallery,
+              baseGallery: initialGallery,
+              colors: colorsList.length > 0 ? colorsList : ["Standard"],
+              colorGalleries,
+              colorHex,
+              sizes: uniqueSizes.length > 0 ? uniqueSizes : ["S", "M", "L", "XL"],
+              rawVariants: pVariants,
+              description: p.description || "",
+              material: p.fabric || "100% Premium Cotton",
+              care: p.careInstruction || "Machine wash cold with like colors.",
+              fit: p.fit || "Regular fit",
+              isSoldOut: false,
+            };
+
+            if (isMounted) {
+              setProduct(resolvedProduct);
+              setActiveGallery(initialGallery);
+              setSelectedImage(initialGallery[0] || resolvedProduct.front);
+              setSelectedColor(initialColor || resolvedProduct.colors[0]);
+              setSelectedSize(resolvedProduct.sizes[0] || "");
+              return;
+            }
+          }
+        } catch {
+          // Fall through to variant/catalog lookup
+        }
+
         try {
           const res = await api.get(`/variant/products/${productId}/variants`);
           const variantsData = res.data?.variants || res.data || [];
@@ -229,16 +343,18 @@ export default function ProductDetailPage() {
     if (!category) return [];
 
     const seenIds = new Set([currentId]);
-    return ALL_PRODUCTS.filter((item) => {
-      const itemId = String(item.id || item._id || "");
-      const itemCategory = String(
-        item.category?.name || item.category || ""
-      ).toLowerCase();
-      if (!itemId || seenIds.has(itemId) || itemCategory !== category) return false;
-      seenIds.add(itemId);
-      return true;
-    }).slice(0, 4);
-  }, [product]);
+    return getAllReduxProducts(reduxProductsState)
+      .filter((item) => {
+        const itemId = String(item.id || item._id || "");
+        const itemCategory = String(
+          item.category?.name || item.category || ""
+        ).toLowerCase();
+        if (!itemId || seenIds.has(itemId) || itemCategory !== category) return false;
+        seenIds.add(itemId);
+        return true;
+      })
+      .slice(0, 4);
+  }, [product, reduxProductsState]);
 
   const handleToggleWishlist = async () => {
     if (!product) return;
@@ -351,6 +467,43 @@ export default function ProductDetailPage() {
     }
   };
 
+  // Resolve matching variant & available stock for selected color/size
+  const selectedVariant = useMemo(() => {
+    const variants = product?.rawVariants;
+    if (!Array.isArray(variants) || variants.length === 0) return null;
+
+    const norm = (val) => String(val ?? "").trim().toLowerCase();
+    const targetColor = norm(selectedColor);
+    const targetSize = norm(selectedSize);
+
+    const getColor = (v) => norm(v.color || v.attributes?.color || v.colorName);
+    const getSize = (v) => norm(v.size || v.attributes?.size);
+
+    return (
+      variants.find(
+        (v) =>
+          (!targetColor || getColor(v) === targetColor) &&
+          (!targetSize || getSize(v) === targetSize)
+      ) ||
+      variants.find((v) => !targetSize || getSize(v) === targetSize) ||
+      variants.find((v) => !targetColor || getColor(v) === targetColor) ||
+      variants[0]
+    );
+  }, [product, selectedColor, selectedSize]);
+
+  const availableStock = useMemo(() => {
+    const rawStock = selectedVariant?.stock ?? product?.stock;
+    if (rawStock === undefined || rawStock === null || rawStock === "") return null;
+    const parsed = Number(rawStock);
+    return Number.isFinite(parsed) ? Math.max(0, parsed) : null;
+  }, [selectedVariant, product]);
+
+  useEffect(() => {
+    if (availableStock !== null && availableStock > 0 && quantity > availableStock) {
+      setQuantity(availableStock);
+    }
+  }, [availableStock, quantity]);
+
   // Size Selection
   const handleSizeSelect = (size) => {
     setSelectedSize(size);
@@ -359,12 +512,25 @@ export default function ProductDetailPage() {
 
   // Quantity Stepper
   const handleQuantityChange = (delta) => {
-    setQuantity((prev) => Math.max(1, prev + delta));
+    setQuantity((prev) => {
+      const next = Math.max(1, prev + delta);
+      if (availableStock === 0) return 1;
+      if (availableStock !== null && next > availableStock) {
+        toast.error(`Only ${availableStock} item(s) available in stock`);
+        return availableStock;
+      }
+      return next;
+    });
   };
 
   // Add to Cart
   const handleAddToCart = () => {
     if (!product) return;
+
+    if (product.isSoldOut || availableStock === 0) {
+      toast.error("This item is out of stock");
+      return;
+    }
 
     if (!selectedSize && product.sizes && product.sizes.length > 0) {
       setSizeError(true);
@@ -373,22 +539,38 @@ export default function ProductDetailPage() {
     }
 
     const pid = product.id || product._id;
+    const variantId = selectedVariant?._id || product.variantId;
     const existing = getCartItems();
 
     const existingIndex = existing.findIndex(
       (item) =>
-        (item.productId === pid || item.id === pid) &&
-        item.size === selectedSize &&
-        item.color === selectedColor
+        (variantId && item.variantId === variantId) ||
+        ((item.productId === pid || item.id === pid) &&
+          item.size === selectedSize &&
+          item.color === selectedColor)
     );
 
+    const existingQty = existingIndex > -1 ? Number(existing[existingIndex].quantity || 0) : 0;
+    if (availableStock !== null && existingQty + quantity > availableStock) {
+      const remaining = Math.max(0, availableStock - existingQty);
+      toast.error(
+        remaining > 0
+          ? `Only ${availableStock} item(s) available in stock (${existingQty} already in cart)`
+          : `Maximum available stock (${availableStock}) already in cart`
+      );
+      return;
+    }
+
     if (existingIndex > -1) {
-      existing[existingIndex].quantity += quantity;
+      existing[existingIndex].quantity = existingQty + quantity;
+      if (availableStock !== null) existing[existingIndex].stock = availableStock;
+      if (variantId) existing[existingIndex].variantId = variantId;
     } else {
       existing.push({
         lineId: `${pid}-${selectedSize}-${selectedColor}-${Date.now()}`,
         productId: pid,
         id: pid,
+        variantId,
         quantity: quantity,
         size: selectedSize,
         color: selectedColor,
@@ -396,6 +578,7 @@ export default function ProductDetailPage() {
         mrp: product.originalPrice,
         name: product.name,
         image: selectedImage || product.front,
+        ...(availableStock !== null ? { stock: availableStock } : {}),
       });
     }
 
@@ -753,12 +936,23 @@ export default function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={() => handleQuantityChange(1)}
-                  className="w-9 h-9 flex items-center justify-center text-neutral-600 hover:text-black hover:bg-neutral-100 transition-colors cursor-pointer"
+                  disabled={
+                    availableStock === 0 ||
+                    (availableStock !== null && quantity >= availableStock)
+                  }
+                  className="w-9 h-9 flex items-center justify-center text-neutral-600 hover:text-black hover:bg-neutral-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   aria-label="Increase quantity"
                 >
                   <FiPlus size={13} />
                 </button>
               </div>
+              {availableStock !== null && (
+                <span className="ml-3 text-xs text-neutral-500">
+                  {availableStock === 0
+                    ? "Out of stock"
+                    : `${availableStock} available`}
+                </span>
+              )}
             </div>
 
             {/* 6. Prominent ADD TO CART Button (Exact Screenshot 2) */}
@@ -766,16 +960,16 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={handleAddToCart}
-                disabled={product.isSoldOut}
+                disabled={product.isSoldOut || availableStock === 0}
                 className={`w-full py-3.5 sm:py-4 px-6 text-sm font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-xs ${
-                  product.isSoldOut
+                  product.isSoldOut || availableStock === 0
                     ? "bg-neutral-300 text-neutral-500 cursor-not-allowed"
                     : isAddedToCart
                     ? "bg-green-700 text-white"
                     : "bg-[#08266B] hover:bg-[#061d52] text-white"
                 }`}
               >
-                {product.isSoldOut ? (
+                {product.isSoldOut || availableStock === 0 ? (
                   "OUT OF STOCK"
                 ) : isAddedToCart ? (
                   <>
