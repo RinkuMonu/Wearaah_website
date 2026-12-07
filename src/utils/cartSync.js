@@ -101,13 +101,8 @@ export const mergeLocalCartWithAPI = async () => {
         );
 
         if (existingItem) {
-          // Update quantity if item exists, capped by available stock
-          const stockLimit = existingItem.variant?.stock ?? item.stock;
-          const rawQuantity = existingItem.quantity + item.quantity;
-          const newQuantity =
-            stockLimit !== undefined && stockLimit !== null
-              ? Math.min(rawQuantity, Number(stockLimit))
-              : rawQuantity;
+          // Update quantity if item exists
+          const newQuantity = existingItem.quantity + item.quantity;
           await api.put(`/cart/updateCart`, {
             variantId: item.variantId,
             quantity: newQuantity

@@ -33,8 +33,13 @@ import {
   CART_UPDATED_EVENT,
 } from "../utils/cartStorage";
 import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../utils/resolveImage";
+import { ALL_PRODUCTS, NEW_ARRIVALS_PRODUCTS } from "../data/allProducts";
+import { MENS_PRODUCTS } from "../data/mensProducts";
 
 const PAGE_SIZE = 8;
+
+// Curated New Arrivals dataset matching Killer Jeans reference
+const NEW_ARRIVALS_DATA = NEW_ARRIVALS_PRODUCTS;
 
 const parseArray = (v) => (v ? v.split(",").filter(Boolean) : []);
 const emptyFilters = () => ({
@@ -362,11 +367,25 @@ const ProductListingPage = () => {
 
   const products = useMemo(() => {
     const forbidden = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
-    return (Array.isArray(reduxProducts) ? reduxProducts : []).filter((p) => {
+    const mergedFallback = ALL_PRODUCTS;
+    let source = reduxProducts.length > 0 ? reduxProducts : mergedFallback;
+    let list = source.filter((p) => {
       const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
       return !forbidden.some((f) => text.includes(f));
     });
-  }, [reduxProducts]);
+
+    const cat = (category || filters.subCategory || "").toLowerCase();
+    if (cat && reduxProducts.length === 0) {
+      const filtered = list.filter((p) => {
+        const pCat = (p.category || "").toLowerCase();
+        const pSub = (p.subCategory || "").toLowerCase();
+        const pName = (p.name || "").toLowerCase();
+        return pCat.includes(cat) || pSub.includes(cat) || pName.includes(cat);
+      });
+      if (filtered.length > 0) return filtered;
+    }
+    return list;
+  }, [reduxProducts, category, filters.subCategory]);
   const isLoading = status[key] === "loading";
 
   const params = useMemo(
@@ -596,34 +615,19 @@ const ProductListingPage = () => {
   const [newArrivalSort, setNewArrivalSort] = useState("featured");
 
   const displayedNewArrivals = useMemo(() => {
-    let list = [...(products || [])];
+    let list = [...NEW_ARRIVALS_DATA];
     if (activeNewArrivalTab !== "all") {
-      list = list.filter(
-        (p) =>
-          String(p.category?.name || p.category || "")
-            .toLowerCase()
-            .includes(activeNewArrivalTab)
-      );
+      list = list.filter((p) => p.category === activeNewArrivalTab);
     }
     if (newArrivalSort === "price-low") {
-      list.sort(
-        (a, b) =>
-          Number(a.startingPrice ?? a.price ?? 0) -
-          Number(b.startingPrice ?? b.price ?? 0)
-      );
+      list.sort((a, b) => a.price - b.price);
     } else if (newArrivalSort === "price-high") {
-      list.sort(
-        (a, b) =>
-          Number(b.startingPrice ?? b.price ?? 0) -
-          Number(a.startingPrice ?? a.price ?? 0)
-      );
+      list.sort((a, b) => b.price - a.price);
     } else if (newArrivalSort === "name") {
-      list.sort((a, b) =>
-        String(a.name || "").localeCompare(String(b.name || ""))
-      );
+      list.sort((a, b) => a.name.localeCompare(b.name));
     }
     return list;
-  }, [products, activeNewArrivalTab, newArrivalSort]);
+  }, [activeNewArrivalTab, newArrivalSort]);
 
   if ((loadState === "error" || loadState === "offline") && !products.length && !isNewArrivalPage) {
     return (

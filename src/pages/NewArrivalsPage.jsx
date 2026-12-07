@@ -23,7 +23,8 @@ import {
 import { fetchProducts } from "../features/Productlist/ProductSlice";
 import { useAuth } from "../components/service/AuthContext";
 import { getCartItems, setCartItems } from "../utils/cartStorage";
-import { getAllReduxProducts } from "../utils/normalizeProduct";
+import { ALL_PRODUCTS } from "../data/allProducts";
+import { MENS_PRODUCTS } from "../data/mensProducts";
 import CategorySubNav, { matchesSubcategory } from "../components/common/CategorySubNav";
 import { normalizeCategory, isCategoryMatch } from "./MensPage";
 
@@ -118,15 +119,73 @@ export default function NewArrivalsPage() {
     setSelectedSubcategory("all");
   }, [categorySlug, searchParams]);
 
-  useEffect(() => {
-    dispatch(fetchProducts({ isNewArrival: true }));
-  }, [dispatch]);
-
-  // Extract ONLY verified New Arrivals from live backend products
+  // Extract ONLY verified New Arrivals from catalog
   const verifiedNewArrivals = useMemo(() => {
+    const map = new Map();
+
+    // Scan master unified catalog
+    ALL_PRODUCTS.forEach((p) => {
+      if (p.isNewArrival) {
+        const id = p.id || p._id;
+        if (!map.has(id)) {
+          map.set(id, {
+            ...p,
+            id,
+            _id: p._id || id,
+            front: p.front || p.image || "/images/1.jpg",
+            back: p.back || null,
+          });
+        }
+      }
+    });
+
+    // Scan curated menswear catalog for verified new arrivals
+    MENS_PRODUCTS.forEach((p) => {
+      if (p.isNewArrival) {
+        const id = p.id || p._id;
+        if (!map.has(id)) {
+          map.set(id, {
+            ...p,
+            id,
+            _id: p._id || id,
+            front: p.front || p.image || "/images/1.jpg",
+            back: p.back || null,
+          });
+        }
+      }
+    });
+
+    // Merge any redux new arrivals
+    Object.values(reduxProductsState).forEach((val) => {
+      if (Array.isArray(val)) {
+        val.forEach((p) => {
+          if (p && p.isNewArrival) {
+            const id = p.id || p._id;
+            if (!map.has(id)) {
+              map.set(id, {
+                id,
+                _id: id,
+                name: p.name || p.title || "Wearaah Men's Apparel",
+                price: Number(p.price || p.sellingPrice || 999),
+                originalPrice: Number(p.originalPrice || p.mrp || 1499),
+                discountPercent:
+                  p.mrp && p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0,
+                front: p.front || p.image || "/images/1.jpg",
+                back: p.back || null,
+                category: (p.category || "shirts").toLowerCase(),
+                colors: p.colors || ["Black", "Blue"],
+                sizes: p.sizes || ["M", "L", "XL"],
+                isNewArrival: true,
+                isSoldOut: p.stock === 0,
+              });
+            }
+          }
+        });
+      }
+    });
+
     const forbidden = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
-    return getAllReduxProducts(reduxProductsState).filter((p) => {
-      if (!p.isNewArrival) return false;
+    return Array.from(map.values()).filter((p) => {
       const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
       return !forbidden.some((f) => text.includes(f));
     });

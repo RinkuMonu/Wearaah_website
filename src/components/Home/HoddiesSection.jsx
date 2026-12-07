@@ -2,13 +2,8 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { fatchSubCategory } from "../../features/subCategory/subCategorySlice";
-import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import { FiArrowRight } from "react-icons/fi";
 import { resolveImageUrl } from "../../utils/resolveImage";
-import {
-  getAllReduxProducts,
-  hasProductsForSubCategory,
-} from "../../utils/normalizeProduct";
 
 const FALLBACK_MOST_SELLING = [
   {
@@ -65,11 +60,9 @@ export default function HoddiesSection() {
   const BASE_URL = import.meta.env.VITE_BASE_URL || "";
   const dispatch = useDispatch();
   const { subcategories } = useSelector((state) => state.subCategory || {});
-  const reduxProductsState = useSelector((state) => state.products?.products || {});
 
   useEffect(() => {
     dispatch(fatchSubCategory());
-    dispatch(fetchProducts({}));
   }, [dispatch]);
 
   const cleanImageUrl = (path) => {
@@ -80,24 +73,18 @@ export default function HoddiesSection() {
   };
 
   const displayCategories = React.useMemo(() => {
-    if (!Array.isArray(subcategories) || subcategories.length === 0) return [];
-    const liveProducts = getAllReduxProducts(reduxProductsState);
-    if (liveProducts.length === 0) return [];
-
-    return subcategories
-      .filter((cat) => cat && cat._id && cat.name && hasProductsForSubCategory(liveProducts, cat))
-      .slice(0, 6)
-      .map((cat, idx) => ({
+    if (Array.isArray(subcategories) && subcategories.length > 0) {
+      return subcategories.slice(0, 6).map((cat, idx) => ({
         _id: cat._id,
         name: cat.name,
         slug: cat.slug || cat.name?.toLowerCase().replace(/\s+/g, "-"),
         subtitle: cat.subtitle || "Premium Craftsmanship",
-        image: cat.smallimage ? cleanImageUrl(cat.smallimage) : "/images/placeholder.png",
+        image: cat.smallimage ? cleanImageUrl(cat.smallimage) : "/images/1.jpg",
         bgColor: idx % 2 === 0 ? "bg-neutral-50" : "bg-[#f8f6f2]",
       }));
-  }, [subcategories, reduxProductsState, BASE_URL]);
-
-  if (displayCategories.length === 0) return null;
+    }
+    return FALLBACK_MOST_SELLING;
+  }, [subcategories, BASE_URL]);
 
   return (
     <section className="py-12 sm:py-16 bg-white border-b border-neutral-100 cv-auto">

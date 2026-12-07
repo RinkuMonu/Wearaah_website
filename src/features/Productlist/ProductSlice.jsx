@@ -75,14 +75,14 @@ const productSlice = createSlice({
 
       // 🔹 FETCH SINGLE PRODUCT
       .addCase(fetchProductById.pending, (state) => {
-        state.selectedProductStatus = "loading";
+        state.status = "loading";
       })
       .addCase(fetchProductById.fulfilled, (state, action) => {
-        state.selectedProductStatus = "succeeded";
+        state.status = "succeeded";
         state.selectedProduct = action.payload;
       })
       .addCase(fetchProductById.rejected, (state, action) => {
-        state.selectedProductStatus = "failed";
+        state.status = "failed";
         state.error = action.payload || action.error.message;
       });
   },

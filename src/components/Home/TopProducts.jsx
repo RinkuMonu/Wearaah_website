@@ -3,22 +3,14 @@ import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fatchBrands } from "../../features/Brands/brandSlice";
 import { fetchBanner } from "../../features/Banner/bannerSlice";
-import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import ProductCard from "../common/ProductCard";
 import { FiArrowRight } from "react-icons/fi";
 import { resolveImageUrl } from "../../utils/resolveImage";
-import {
-  getAllReduxProducts,
-  normalizeBackendProduct,
-} from "../../utils/normalizeProduct";
+import { ALL_PRODUCTS } from "../../data/allProducts";
 
 const TopProducts = React.memo(function TopProducts() {
+  const BASE_URL = import.meta.env.VITE_BASE_URL || "";
   const dispatch = useDispatch();
-  const newArrivalKey = JSON.stringify({ isNewArrival: true });
-  const allProductsKey = JSON.stringify({});
-  const reduxProductsState = useSelector((state) => state.products?.products || {});
-  const liveNewArrivals = reduxProductsState[newArrivalKey];
-  const liveAllProducts = reduxProductsState[allProductsKey];
 
   const banners = useSelector(
     (state) => state.banner?.banners?.["summer-sale"] || []
@@ -26,8 +18,6 @@ const TopProducts = React.memo(function TopProducts() {
 
   useEffect(() => {
     dispatch(fatchBrands());
-    dispatch(fetchProducts({ isNewArrival: true }));
-    dispatch(fetchProducts({}));
     dispatch(
       fetchBanner({
         position: "summer-sale",
@@ -37,25 +27,19 @@ const TopProducts = React.memo(function TopProducts() {
   }, [dispatch]);
 
   const displayProducts = React.useMemo(() => {
-    const source =
-      Array.isArray(liveNewArrivals) && liveNewArrivals.length > 0
-        ? liveNewArrivals
-        : Array.isArray(liveAllProducts) && liveAllProducts.length > 0
-        ? liveAllProducts
-        : getAllReduxProducts(reduxProductsState);
-    if (source.length === 0) return [];
-    const seen = new Set();
-    return source
-      .map((item) => (item?.id && item?.front !== undefined ? item : normalizeBackendProduct(item)))
-      .filter((item) => {
-        if (!item || seen.has(item.id)) return false;
-        seen.add(item.id);
-        return true;
-      })
-      .slice(0, 8);
-  }, [liveNewArrivals, liveAllProducts, reduxProductsState]);
-
-  if (displayProducts.length === 0) return null;
+    const productsById = new Map();
+    ALL_PRODUCTS.forEach((product) => {
+      const id = product.id || product._id;
+      if (product.isNewArrival && id && !productsById.has(String(id))) {
+        productsById.set(String(id), {
+          ...product,
+          id,
+          _id: product._id || id,
+        });
+      }
+    });
+    return [...productsById.values()].slice(-8).reverse();
+  }, []);
 
   const promoBanner = banners?.[0]?.images
     ? resolveImageUrl(banners[0].images, "/images/centerbanner.webp")

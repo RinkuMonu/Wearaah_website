@@ -23,7 +23,8 @@ import {
 import { fetchProducts } from "../features/Productlist/ProductSlice";
 import { useAuth } from "../components/service/AuthContext";
 import { getCartItems, setCartItems } from "../utils/cartStorage";
-import { getAllReduxProducts } from "../utils/normalizeProduct";
+import { ALL_PRODUCTS } from "../data/allProducts";
+import { MENS_PRODUCTS } from "../data/mensProducts";
 import CategorySubNav, { matchesSubcategory } from "../components/common/CategorySubNav";
 import { normalizeCategory, isCategoryMatch } from "./MensPage";
 
@@ -148,24 +149,107 @@ export default function SalePage() {
     else if (maxP === "2999") setSelectedPriceRange("2000-2999");
   }, [categorySlug, searchParams]);
 
-  useEffect(() => {
-    dispatch(fetchProducts({}));
-  }, [dispatch]);
-
-  // Automatically filter live backend products for ONLY products with an active discount
+  // Automatically filter master catalog for ONLY products with an active discount
   const verifiedSaleProducts = useMemo(() => {
+    const map = new Map();
+
+    // 1. Scan master index
+    ALL_PRODUCTS.forEach((p) => {
+      const orig = Number(p.originalPrice || p.mrp || 0);
+      const curr = Number(p.price || p.sellingPrice || 0);
+      const discountPercent =
+        orig > curr && curr > 0
+          ? Math.round(((orig - curr) / orig) * 100)
+          : Number(p.discountPercent || 0);
+
+      // ONLY include products that have an active discount
+      if (discountPercent > 0 && orig > curr) {
+        const id = p.id || p._id;
+        if (!map.has(id)) {
+          map.set(id, {
+            ...p,
+            id,
+            _id: id,
+            originalPrice: orig,
+            price: curr,
+            discountPercent,
+            collection: "Sale",
+            collectionLink: "/sale",
+          });
+        }
+      }
+    });
+
+    // 1b. Scan curated menswear catalog for discounted products
+    MENS_PRODUCTS.forEach((p) => {
+      const orig = Number(p.originalPrice || p.mrp || 0);
+      const curr = Number(p.price || p.sellingPrice || 0);
+      const discountPercent =
+        orig > curr && curr > 0
+          ? Math.round(((orig - curr) / orig) * 100)
+          : Number(p.discountPercent || 0);
+
+      if (discountPercent > 0 && orig > curr) {
+        const id = p.id || p._id;
+        if (!map.has(id)) {
+          map.set(id, {
+            ...p,
+            id,
+            _id: id,
+            originalPrice: orig,
+            price: curr,
+            discountPercent,
+            collection: "Sale",
+            collectionLink: "/sale",
+          });
+        }
+      }
+    });
+
+    // 2. Scan Redux backend products
+    Object.values(reduxProductsState).forEach((val) => {
+      if (Array.isArray(val)) {
+        val.forEach((p) => {
+          if (p) {
+            const id = p._id || p.id;
+            const orig = Number(p.mrp || p.originalPrice || 0);
+            const curr = Number(p.price || p.sellingPrice || 0);
+            const discountPercent =
+              orig > curr && curr > 0
+                ? Math.round(((orig - curr) / orig) * 100)
+                : 0;
+
+            if (discountPercent > 0 && !map.has(id)) {
+              map.set(id, {
+                id,
+                _id: id,
+                name: p.name || "Wearaah Men's Apparel",
+                brand: p.brand?.name || p.brand || "Wearaah",
+                price: curr,
+                originalPrice: orig,
+                discountPercent,
+                front: p.front || p.image || (Array.isArray(p.productImage) ? p.productImage[0] : "/images/1.jpg"),
+                back: p.back || (Array.isArray(p.productImage) && p.productImage[1] ? p.productImage[1] : null),
+                category: (p.category || "clothing").toLowerCase(),
+                categoryLabel: p.categoryLabel || "Clothing",
+                collection: "Sale",
+                collectionLink: "/sale",
+                colors: p.colors || ["Black", "Grey"],
+                sizes: p.sizes || ["M", "L", "XL"],
+                isNewArrival: p.isNewArrival ?? false,
+                isSoldOut: p.stock === 0,
+              });
+            }
+          }
+        });
+      }
+    });
+
     const forbidden = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
-    return getAllReduxProducts(reduxProductsState)
-      .filter((p) => {
-        if (!(p.discountPercent > 0 && p.originalPrice > p.price)) return false;
-        const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
-        return !forbidden.some((f) => text.includes(f));
-      })
-      .map((p) => ({
-        ...p,
-        collection: "Sale",
-        collectionLink: "/sale",
-      }));
+    return Array.from(map.values()).filter((p) => {
+      const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
+      return !forbidden.some((f) => text.includes(f));
+    });
   }, [reduxProductsState]);
 
   // Categories that have active discounted products (automatically hides empty categories)

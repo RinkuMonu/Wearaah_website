@@ -3,12 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fatchSubCategory } from "../../features/subCategory/subCategorySlice";
 import { Link } from "react-router-dom";
 import { fetchBanner } from "../../features/Banner/bannerSlice";
-import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import { FiArrowRight } from "react-icons/fi";
-import {
-  getAllReduxProducts,
-  hasProductsForSubCategory,
-} from "../../utils/normalizeProduct";
 
 const FALLBACK_CATEGORIES = [
   {
@@ -73,14 +68,12 @@ export default function CategoriesSection() {
   const BASE_URL = import.meta.env.VITE_BASE_URL || "";
   const dispatch = useDispatch();
   const { subcategories } = useSelector((state) => state.subCategory || {});
-  const reduxProductsState = useSelector((state) => state.products?.products || {});
   const banners = useSelector(
     (state) => state.banner?.banners?.["delivery"] || []
   );
 
   useEffect(() => {
     dispatch(fatchSubCategory());
-    dispatch(fetchProducts({}));
     dispatch(
       fetchBanner({
         position: "delivery",
@@ -97,25 +90,17 @@ export default function CategoriesSection() {
   };
 
   const categoriesToRender = React.useMemo(() => {
-    if (!Array.isArray(subcategories) || subcategories.length === 0) return [];
-    const liveProducts = getAllReduxProducts(reduxProductsState);
-    if (liveProducts.length === 0) return [];
-
-    return subcategories
-      .filter((cat) => cat && cat._id && cat.name && hasProductsForSubCategory(liveProducts, cat))
-      .slice(0, 8)
-      .map((cat) => ({
+    if (Array.isArray(subcategories) && subcategories.length > 0) {
+      return subcategories.slice(0, 8).map((cat) => ({
         _id: cat._id,
         name: cat.name,
         slug: cat.slug || cat.name?.toLowerCase().replace(/\s+/g, "-"),
-        image: cat.smallimage ? cleanImageUrl(cat.smallimage) : "/images/placeholder.png",
+        image: cat.smallimage ? cleanImageUrl(cat.smallimage) : "/images/1.jpg",
         itemCount: "Shop Now",
       }));
-  }, [subcategories, reduxProductsState, BASE_URL]);
-
-  if (categoriesToRender.length === 0 && (!banners || banners.length === 0)) {
-    return null;
-  }
+    }
+    return FALLBACK_CATEGORIES;
+  }, [subcategories, BASE_URL]);
 
   const centerBanner = banners?.[1]?.images
     ? cleanImageUrl(banners[1].images)

@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import ProductCard from "../common/ProductCard";
 import { FiArrowRight } from "react-icons/fi";
-import { normalizeBackendProduct } from "../../utils/normalizeProduct";
+import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../../utils/resolveImage";
 
 const FALLBACK_POPULAR = [
   {
@@ -114,6 +114,7 @@ const FALLBACK_POPULAR = [
 ];
 
 export default function PopularProducts() {
+  const BASE_URL = import.meta.env.VITE_BASE_URL || "";
   const dispatch = useDispatch();
   const key = JSON.stringify({ isTrending: true });
   const trendingProducts = useSelector((state) => state.products?.products?.[key]);
@@ -123,14 +124,29 @@ export default function PopularProducts() {
   }, [dispatch]);
 
   const displayProducts = React.useMemo(() => {
-    if (!Array.isArray(trendingProducts) || trendingProducts.length === 0) return [];
-    return trendingProducts
-      .slice(0, 8)
-      .map(normalizeBackendProduct)
-      .filter(Boolean);
+    if (Array.isArray(trendingProducts) && trendingProducts.length > 0) {
+      return trendingProducts.slice(0, 8).map((p, idx) => {
+        const fallbackFront = DEFAULT_PRODUCT_IMAGES[idx % DEFAULT_PRODUCT_IMAGES.length];
+        const rawFront = Array.isArray(p.productImage) ? p.productImage[0] : p.productImage;
+        const rawBack = Array.isArray(p.productImage) ? p.productImage[1] : null;
+        const front = resolveImageUrl(rawFront, fallbackFront);
+        const back = rawBack ? resolveImageUrl(rawBack, front) : front;
+        return {
+          id: p._id,
+          _id: p._id,
+          name: p.name || "Signature Selection",
+          brand: p.brand?.name || p.brand || "Wearaah Signature",
+          price: p.startingPrice || p.price || 0,
+          originalPrice: p.mrp || p.originalPrice || 0,
+          front,
+          back,
+          sizes: p.sizes?.length ? p.sizes : ["M"],
+          colors: p.colors?.length ? p.colors : ["Standard"],
+        };
+      });
+    }
+    return FALLBACK_POPULAR;
   }, [trendingProducts]);
-
-  if (displayProducts.length === 0) return null;
 
   return (
     <section className="py-12 sm:py-16 bg-white border-b border-neutral-100 cv-auto">

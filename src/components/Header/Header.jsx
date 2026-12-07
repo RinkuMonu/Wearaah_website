@@ -22,7 +22,8 @@ import { fatchSubCategory } from "../../features/subCategory/subCategorySlice";
 import { fatchBrands } from "../../features/Brands/brandSlice";
 import api from "../service/axios";
 import { selectWishlistItems } from "../../features/Wishlist/wishlistSlice";
-import { getAllReduxProducts } from "../../utils/normalizeProduct";
+import { ALL_PRODUCTS } from "../../data/allProducts";
+import { MENS_PRODUCTS } from "../../data/mensProducts";
 import { isCategoryMatch } from "../../pages/MensPage";
 
 const MENU_LINKS = [
@@ -33,6 +34,7 @@ const MENU_LINKS = [
 ];
 
 const ANNOUNCEMENT_MESSAGES = [
+  { text: "BUY JEANS ONLY ₹2599", to: "/sale?category=jeans" },
   { text: "UPGRADE YOUR STYLE WITH WEARAAH", to: "/new-arrivals" },
   { text: "DISCOVER THE LATEST MEN'S COLLECTION", to: "/mens" },
 ];
@@ -78,22 +80,9 @@ export default function Header() {
     setSuppressedMenu(null);
   }, [location.pathname, location.search]);
 
-  const reduxProductsState = useSelector((state) => state.products?.products || {});
-
-  const allLiveProducts = useMemo(
-    () => getAllReduxProducts(reduxProductsState),
-    [reduxProductsState]
-  );
-
-  const hasMensCategory = (catId) =>
-    allLiveProducts.some((p) => isCategoryMatch(p, catId));
-
-  const hasNewArrivalCategory = (catId) =>
-    allLiveProducts.some((p) => p.isNewArrival && isCategoryMatch(p, catId));
-
   // Dedicated Sale mega menu categories (dynamically hides categories with zero discounted products)
   const saleCategoriesWithProducts = useMemo(() => {
-    const allProducts = allLiveProducts;
+    const allProducts = [...ALL_PRODUCTS, ...MENS_PRODUCTS];
     const discounted = allProducts.filter((p) => {
       const orig = Number(p.originalPrice || p.mrp || 0);
       const curr = Number(p.price || p.sellingPrice || 0);
@@ -115,15 +104,11 @@ export default function Header() {
       { id: "jackets", label: "Sale on Jackets", to: "/sale?category=jackets" },
     ];
 
-    if (allProducts.length === 0) {
-      return categories.filter((cat) => cat.id === "all");
-    }
-
     return categories.filter((cat) => {
       if (cat.id === "all") return discounted.length > 0;
       return discounted.some((p) => isCategoryMatch(p, cat.id));
     });
-  }, [reduxProductsState]);
+  }, []);
 
   const handleMouseEnter = (id) => {
     if (suppressedMenu !== id) {
@@ -414,15 +399,13 @@ export default function Header() {
 
                             {/* Column 2 */}
                             <div className="space-y-5">
-                              {hasMensCategory("jeans") && (
-                                <Link
-                                  to="/mens?category=jeans"
-                                  onClick={handleSublinkClick}
-                                  className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
-                                >
-                                  Jeans
-                                </Link>
-                              )}
+                              <Link
+                                to="/mens?category=jeans"
+                                onClick={handleSublinkClick}
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
+                              >
+                                Jeans
+                              </Link>
                               <Link
                                 to="/mens?category=trousers"
                                 onClick={handleSublinkClick}
@@ -547,15 +530,13 @@ export default function Header() {
 
                             {/* Column 2 */}
                             <div className="space-y-5">
-                              {hasNewArrivalCategory("jeans") && (
-                                <Link
-                                  to="/new-arrivals?category=jeans"
-                                  onClick={handleSublinkClick}
-                                  className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
-                                >
-                                  New In Jeans
-                                </Link>
-                              )}
+                              <Link
+                                to="/new-arrivals?category=jeans"
+                                onClick={handleSublinkClick}
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#08266B] font-normal transition-colors"
+                              >
+                                New In Jeans
+                              </Link>
                               <Link
                                 to="/new-arrivals?category=trousers"
                                 onClick={handleSublinkClick}
