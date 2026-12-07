@@ -7,14 +7,18 @@ import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import ProductCard from "../common/ProductCard";
 import { FiArrowRight } from "react-icons/fi";
 import { resolveImageUrl } from "../../utils/resolveImage";
-import { normalizeBackendProduct } from "../../utils/normalizeProduct";
+import {
+  getAllReduxProducts,
+  normalizeBackendProduct,
+} from "../../utils/normalizeProduct";
 
 const TopProducts = React.memo(function TopProducts() {
   const dispatch = useDispatch();
   const newArrivalKey = JSON.stringify({ isNewArrival: true });
-  const liveNewArrivals = useSelector(
-    (state) => state.products?.products?.[newArrivalKey]
-  );
+  const allProductsKey = JSON.stringify({});
+  const reduxProductsState = useSelector((state) => state.products?.products || {});
+  const liveNewArrivals = reduxProductsState[newArrivalKey];
+  const liveAllProducts = reduxProductsState[allProductsKey];
 
   const banners = useSelector(
     (state) => state.banner?.banners?.["summer-sale"] || []
@@ -23,6 +27,7 @@ const TopProducts = React.memo(function TopProducts() {
   useEffect(() => {
     dispatch(fatchBrands());
     dispatch(fetchProducts({ isNewArrival: true }));
+    dispatch(fetchProducts({}));
     dispatch(
       fetchBanner({
         position: "summer-sale",
@@ -32,17 +37,23 @@ const TopProducts = React.memo(function TopProducts() {
   }, [dispatch]);
 
   const displayProducts = React.useMemo(() => {
-    if (!Array.isArray(liveNewArrivals) || liveNewArrivals.length === 0) return [];
+    const source =
+      Array.isArray(liveNewArrivals) && liveNewArrivals.length > 0
+        ? liveNewArrivals
+        : Array.isArray(liveAllProducts) && liveAllProducts.length > 0
+        ? liveAllProducts
+        : getAllReduxProducts(reduxProductsState);
+    if (source.length === 0) return [];
     const seen = new Set();
-    return liveNewArrivals
-      .map(normalizeBackendProduct)
+    return source
+      .map((item) => (item?.id && item?.front !== undefined ? item : normalizeBackendProduct(item)))
       .filter((item) => {
         if (!item || seen.has(item.id)) return false;
         seen.add(item.id);
         return true;
       })
       .slice(0, 8);
-  }, [liveNewArrivals]);
+  }, [liveNewArrivals, liveAllProducts, reduxProductsState]);
 
   if (displayProducts.length === 0) return null;
 
