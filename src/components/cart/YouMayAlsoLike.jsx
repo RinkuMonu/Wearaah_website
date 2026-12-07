@@ -7,7 +7,7 @@ import { MENS_PRODUCTS } from "../../data/mensProducts";
 import { ALL_PRODUCTS, HOME_DESIGNER_SHIRTS } from "../../data/allProducts";
 import { isCategoryMatch } from "../../pages/MensPage";
 import { getCartItems, setCartItems } from "../../utils/cartStorage";
-import { addToCart } from "../../features/Cart/CartSlice";
+import { addToCart } from "../../features/Cart/cartSlice";
 import { useAuth } from "../service/AuthContext";
 import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../../utils/resolveImage";
 

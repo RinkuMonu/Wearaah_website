@@ -18,7 +18,7 @@ import {
   optimisticallyRemoveCartItem,
   restoreCartItem,
 } from "../../features/Cart/cartSlice";
-import YouMayAlsoLike from "../Cart/YouMayAlsoLike";
+import YouMayAlsoLike from "../cart/YouMayAlsoLike";
 
 export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
   const dispatch = useDispatch();
