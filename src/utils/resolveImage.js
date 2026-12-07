@@ -1,3 +1,5 @@
+import { getApiOrigin } from "../components/service/axios";
+
 // Centralized Image Resolver & Fallback Utility for Wearaah
 export const DEFAULT_PRODUCT_IMAGES = [
   "/images/1.jpg",
@@ -18,21 +20,22 @@ export function resolveImageUrl(rawPath, fallback = "/images/1.jpg") {
   }
 
   let cleaned = rawPath.trim().replace(/\\/g, "/");
+  const apiOrigin = getApiOrigin();
 
-  // Fix common erroneous localhost URLs stored in DB or generated with /api/
+  // Fix erroneous /api/uploads/ or localhost URLs to use the active API origin
   cleaned = cleaned.replace(/^https?:\/\/localhost:\d+\/api\/uploads\//i, "/uploads/");
   cleaned = cleaned.replace(/^https?:\/\/localhost:\d+\/uploads\//i, "/uploads/");
   cleaned = cleaned.replace(/^https?:\/\/api\.wearaah\.com\/api\/uploads\//i, "/uploads/");
-  cleaned = cleaned.replace(/^https?:\/\/api\.wearaah\.com\/uploads\//i, "/uploads/");
 
-  // Already a full external valid http URL (e.g. CDN or S3)
+  // Already a full external valid http URL (e.g. CDN, S3, or api.wearaah.com/uploads)
   if (cleaned.startsWith("http://") || cleaned.startsWith("https://")) {
     return cleaned;
   }
 
-  // Relative uploads
+  // Relative uploads -> serve from active backend API origin
   if (cleaned.startsWith("/uploads/") || cleaned.startsWith("uploads/")) {
-    return cleaned.startsWith("/") ? cleaned : `/${cleaned}`;
+    const uploadPath = cleaned.startsWith("/") ? cleaned : `/${cleaned}`;
+    return apiOrigin ? `${apiOrigin}${uploadPath}` : uploadPath;
   }
 
   // Images folder
@@ -51,7 +54,7 @@ export function resolveImageUrl(rawPath, fallback = "/images/1.jpg") {
 
   // If path is just a filename that looks like an upload (e.g. "177...webp")
   if (/^\d+-[^/]+$/i.test(cleaned)) {
-    return `/uploads/${cleaned}`;
+    return apiOrigin ? `${apiOrigin}/uploads/${cleaned}` : `/uploads/${cleaned}`;
   }
 
   // Any other leading slash

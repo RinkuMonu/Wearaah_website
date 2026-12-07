@@ -21,6 +21,7 @@ import { BsArrowClockwise } from "react-icons/bs";
 import { VscPreview } from "react-icons/vsc";
 import { useAuth } from "../components/service/AuthContext";
 import api from "../components/service/axios";
+import { resolveImageUrl } from "../utils/resolveImage";
 import { Link, useNavigate } from "react-router-dom";
 import { LiaUserEditSolid } from "react-icons/lia";
 import SupportAccordion from "../components/SupportConditions";
@@ -199,11 +200,7 @@ export default function UserProfilePage() {
   };
 
   const getAvatarUrl = (avatarPath) => {
-    if (!avatarPath) return "/image/avatar.jpg";
-    if (/^https?:\/\//i.test(avatarPath)) return avatarPath;
-    // Don't add baseURL if it's already a full URL
-    if (avatarPath.startsWith("http")) return avatarPath;
-    return `${BASE_URL}${avatarPath}`;
+    return resolveImageUrl(avatarPath, "/image/avatar.jpg");
   };
 
   const avatarSrc = useMemo(() => {

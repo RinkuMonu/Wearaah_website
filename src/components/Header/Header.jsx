@@ -21,6 +21,7 @@ import { fetchCategories } from "../../features/Category/categorySlice";
 import { fatchSubCategory } from "../../features/subCategory/subCategorySlice";
 import { fatchBrands } from "../../features/Brands/brandSlice";
 import api from "../service/axios";
+import { resolveImageUrl } from "../../utils/resolveImage";
 import { selectWishlistItems } from "../../features/Wishlist/wishlistSlice";
 import { ALL_PRODUCTS } from "../../data/allProducts";
 import { MENS_PRODUCTS } from "../../data/mensProducts";
@@ -1251,7 +1252,7 @@ export default function Header() {
                   >
                     <div className="w-16 h-16 rounded-full overflow-hidden bg-neutral-100 mb-2.5 shadow-xs">
                       <img
-                        src={item?.smallimage ? `${BASE_URL}${item.smallimage}` : "/images/placeholder.png"}
+                        src={resolveImageUrl(item?.smallimage, "/images/placeholder.png")}
                         alt={item.name}
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                         onError={handleImageError}

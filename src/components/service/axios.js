@@ -1,12 +1,36 @@
 import axios from "axios";
 
-// Determine the API base URL dynamically from environment variables
-const getBaseURL = () => {
-  const envUrl = import.meta.env.VITE_BASE_URL;
-  if (!envUrl) return "http://localhost:5001/api";
-  const clean = envUrl.trim().replace(/\/+$/, "");
-  return clean.endsWith("/api") ? clean : `${clean}/api`;
+const LIVE_API_URL = "https://api.wearaah.com/api";
+const LOCAL_API_URL = "http://localhost:5001/api";
+
+// Determine the API base URL dynamically from environment variables and host
+export const getBaseURL = () => {
+  const isBrowser = typeof window !== "undefined";
+  const isLocalHost =
+    isBrowser &&
+    /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
+
+  const envUrl = (import.meta.env.VITE_BASE_URL || "").trim().replace(/\/+$/, "");
+  const normalizedEnv = envUrl
+    ? envUrl.endsWith("/api")
+      ? envUrl
+      : `${envUrl}/api`
+    : "";
+
+  // On a live/deployed domain, never fall back to localhost
+  if (isBrowser && !isLocalHost) {
+    if (normalizedEnv && !/localhost|127\.0\.0\.1/i.test(normalizedEnv)) {
+      return normalizedEnv;
+    }
+    return LIVE_API_URL;
+  }
+
+  if (normalizedEnv) return normalizedEnv;
+  return import.meta.env.PROD ? LIVE_API_URL : LOCAL_API_URL;
 };
+
+export const getApiOrigin = () =>
+  getBaseURL().replace(/\/api\/?$/, "").replace(/\/+$/, "");
 
 const api = axios.create({
   baseURL: getBaseURL(),

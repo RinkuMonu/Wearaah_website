@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import { useAuth } from "../components/service/AuthContext";
 
 export default function TrackOrder() {
-  const { user } = useAuth();
+  const { user, setLoginOpen } = useAuth();
 
   // Scroll to top on mount
   useEffect(() => {
@@ -163,7 +163,7 @@ export default function TrackOrder() {
               {/* Google Login Button */}
               <button
                 type="button"
-                onClick={() => toast.info("Google sign-in will be available soon.")}
+                onClick={() => setLoginOpen(true)}
                 className="w-full py-2.5 border border-neutral-300 hover:bg-neutral-50 text-neutral-800 font-bold text-xs tracking-wider uppercase transition-colors flex items-center justify-center gap-2.5 cursor-pointer mt-3"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24">
