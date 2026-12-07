@@ -23,6 +23,7 @@ import {
 } from "../features/Wishlist/wishlistSlice";
 import { fetchCartItems } from "../features/Cart/cartSlice";
 import { getAllReduxProducts } from "../utils/normalizeProduct";
+import { resolveImageUrl, handleImageFallback } from "../utils/resolveImage";
 import api from "../components/service/axios";
 import ProductCard from "../components/common/ProductCard";
 import ProductRatingsReviews from "../components/ProductRatingsReviews";
@@ -160,6 +161,14 @@ export default function ProductDetailPage() {
                 ? Math.round(((mrpPrice - sellingPrice) / mrpPrice) * 100)
                 : 0;
 
+            const info = prodRes.data?.productDetails?.productInformation || {};
+            const description =
+              p.description ||
+              prodRes.data?.productDetails?.description ||
+              info.description ||
+              pVariants[0]?.variantDiscription ||
+              "";
+
             const resolvedProduct = {
               id: p._id || productId,
               _id: p._id || productId,
@@ -181,10 +190,15 @@ export default function ProductDetailPage() {
               colorHex,
               sizes: uniqueSizes.length > 0 ? uniqueSizes : ["S", "M", "L", "XL"],
               rawVariants: pVariants,
-              description: p.description || "",
-              material: p.fabric || "100% Premium Cotton",
-              care: p.careInstruction || "Machine wash cold with like colors.",
-              fit: p.fit || "Regular fit",
+              description,
+              material: p.fabric || info.fabric || "",
+              care: p.careInstruction || info.careInstruction || "",
+              fit: p.fit || info.fit || "",
+              pattern: p.pattern || info.pattern || "",
+              occasion: p.occasion || info.occasion || "",
+              countryOfOrigin: p.countryOfOrigin || "",
+              moreInfo: p.moreInfo || info.moreInfo || "",
+              sku: pVariants[0]?.sku || p.hsnCode || "",
               isSoldOut: false,
             };
 
@@ -212,22 +226,21 @@ export default function ProductDetailPage() {
             const uniqueSizes = [
               ...new Set(variantsData.map((v) => v.size || v.attributes?.size).filter(Boolean)),
             ];
-            const images = uniqueImages([
-              ...(first.variantImages || []),
-              first.image,
-              first.front,
-            ]);
+            const images = uniqueImages(
+              [...(first.variantImages || []), first.image, first.front]
+                .map((u) => resolveImageUrl(u, ""))
+                .filter(Boolean)
+            );
 
             const initialColor = uniqueColors[0] || "";
             const initialColorVariants = variantsData.filter(
               (v) => (v.color || v.attributes?.color) === initialColor
             );
             const varImgs = uniqueImages(
-              initialColorVariants.flatMap((v) => [
-                ...(v.variantImages || []),
-                v.image,
-                v.front,
-              ])
+              initialColorVariants
+                .flatMap((v) => [...(v.variantImages || []), v.image, v.front])
+                .map((u) => resolveImageUrl(u, ""))
+                .filter(Boolean)
             );
             const initialGallery = varImgs.length > 0 ? varImgs : images;
             const category =
@@ -744,6 +757,7 @@ export default function ProductDetailPage() {
                     <img
                       src={imgUrl}
                       alt={`Thumbnail ${idx + 1}`}
+                      onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
                       className="w-full h-full object-cover object-top"
                     />
                   </button>
@@ -829,9 +843,15 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Inclusive of all taxes */}
-            <p className="text-xs text-neutral-500 font-normal mb-5">
+            <p className="text-xs text-neutral-500 font-normal mb-4">
               Inclusive of all taxes
             </p>
+
+            {(selectedVariant?.variantDiscription || product.description) && (
+              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-5">
+                {selectedVariant?.variantDiscription || product.description}
+              </p>
+            )}
 
             <div className="border-t border-neutral-200 mb-5" />
 
@@ -1058,13 +1078,16 @@ export default function ProductDetailPage() {
                   </button>
                   {openAccordions.details && (
                     <div className="pt-3 pb-1 text-xs text-neutral-600 space-y-2 leading-relaxed">
-                      <p>{product.description}</p>
+                      {(selectedVariant?.variantDiscription || product.description) && (
+                        <p>{selectedVariant?.variantDiscription || product.description}</p>
+                      )}
                       <ul className="list-disc pl-4 space-y-1 text-neutral-700 pt-1">
-                        <li><strong>Fabric / Material:</strong> {product.material || "100% Combed Cotton"}</li>
-                        <li><strong>Fit:</strong> {product.fit || "Regular fit"}</li>
-                        <li><strong>Pattern:</strong> Solid with subtle Wearaah detailing</li>
-                        <li><strong>Wash Care:</strong> {product.care || "Machine wash cold inside-out, tumble dry low."}</li>
-                        <li><strong>Country of Origin:</strong> India</li>
+                        {product.material && <li><strong>Fabric / Material:</strong> {product.material}</li>}
+                        {product.fit && <li><strong>Fit:</strong> {product.fit}</li>}
+                        {product.pattern && <li><strong>Pattern:</strong> {product.pattern}</li>}
+                        {product.occasion && <li><strong>Occasion:</strong> {product.occasion}</li>}
+                        {product.care && <li><strong>Wash Care:</strong> {product.care}</li>}
+                        {product.countryOfOrigin && <li><strong>Country of Origin:</strong> {product.countryOfOrigin}</li>}
                       </ul>
                     </div>
                   )}
@@ -1087,12 +1110,11 @@ export default function ProductDetailPage() {
                   </button>
                   {openAccordions.moreInfo && (
                     <div className="pt-3 pb-1 text-xs text-neutral-600 space-y-2 leading-relaxed">
+                      {product.moreInfo && <p>{product.moreInfo}</p>}
                       <ul className="list-disc pl-4 space-y-1 text-neutral-700">
                         <li><strong>Brand:</strong> {product.brand || "Wearaah"}</li>
-                        <li><strong>SKU / Style Code:</strong> WR-{product.id || "MEN-2026"}</li>
-                        <li><strong>Manufacturer:</strong> Rahul Enterprise, Vaishali Nagar, Jaipur, Rajasthan - 302021</li>
+                        <li><strong>SKU / Style Code:</strong> {selectedVariant?.sku || product.sku || product.id}</li>
                         <li><strong>Net Quantity:</strong> 1 N</li>
-                        <li><strong>Customer Care:</strong> support@wearaah.com | +91 98765 43210</li>
                       </ul>
                     </div>
                   )}

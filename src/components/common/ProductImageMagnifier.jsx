@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FiX } from "react-icons/fi";
+import { handleImageFallback } from "../../utils/resolveImage";
 
 const DESKTOP_ZOOM = 1.7;
 const TOUCH_ZOOM = 2.5;
@@ -232,6 +233,7 @@ export default function ProductImageMagnifier({
             src={src}
             alt={alt}
             draggable="false"
+            onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
             onLoad={(event) => {
               const dimensions = {
                 width: event.currentTarget.naturalWidth,
@@ -269,6 +271,7 @@ export default function ProductImageMagnifier({
                 src={src}
                 alt=""
                 draggable="false"
+                onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
                 className="absolute left-0 top-0 max-w-none will-change-transform"
                 style={{ visibility: "hidden" }}
               />

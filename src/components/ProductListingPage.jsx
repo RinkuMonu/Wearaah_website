@@ -33,6 +33,7 @@ import {
   CART_UPDATED_EVENT,
 } from "../utils/cartStorage";
 import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../utils/resolveImage";
+import { normalizeBackendProduct } from "../utils/normalizeProduct";
 
 const PAGE_SIZE = 8;
 
@@ -1014,7 +1015,10 @@ const ProductListingPage = () => {
                     Remove filters
                   </button>
                   <button
-                    onClick={() => setSortBy("popularity")}
+                    onClick={() => {
+                      setFilters({ ...emptyFilters(), isTrending: true });
+                      setSearchParams({ isTrending: "true" });
+                    }}
                     className="px-5 py-2 border border-black hover:border-[#ED1C24] hover:text-[#ED1C24] text-black text-xs uppercase tracking-wider transition-colors"
                   >
                     Show trending
@@ -1032,27 +1036,33 @@ const ProductListingPage = () => {
                 {isLoading
                   ? "Loading..."
                   : products?.slice(0, visibleCount).map((p, idx) => {
-                      const frontImg = resolveImageUrl(
-                        Array.isArray(p.productImage) ? p.productImage[0] : (p.front || p.productImage),
-                        DEFAULT_PRODUCT_IMAGES[idx % DEFAULT_PRODUCT_IMAGES.length]
-                      );
-                      const backImg = resolveImageUrl(
-                        Array.isArray(p.productImage) && p.productImage[1] ? p.productImage[1] : (p.back || null),
-                        frontImg
-                      );
+                      const normalized = normalizeBackendProduct(p);
+                      const frontImg =
+                        normalized?.front ||
+                        resolveImageUrl(
+                          Array.isArray(p.productImage) ? p.productImage[0] : (p.front || p.productImage),
+                          DEFAULT_PRODUCT_IMAGES[idx % DEFAULT_PRODUCT_IMAGES.length]
+                        );
+                      const backImg =
+                        normalized?.back ||
+                        resolveImageUrl(
+                          Array.isArray(p.productImage) && p.productImage[1] ? p.productImage[1] : (p.back || null),
+                          frontImg
+                        );
                       const cardData = {
+                        ...(normalized || {}),
                         id: p.id || p._id,
                         _id: p._id || p.id,
                         name: p.name,
-                        brand: p.brand?.name || p.brand || "Wearaah Studio",
+                        brand: normalized?.brand || p.brand?.name || p.brand || "Wearaah Studio",
                         categoryLabel: p.categoryLabel,
                         description: p.description,
                         price: p.startingPrice || p.price || 0,
                         originalPrice: p.mrp || p.originalPrice || 0,
                         front: frontImg,
                         back: backImg,
-                        sizes: p.sizesAvailable?.length ? p.sizesAvailable : (p.sizes || ["M"]),
-                        colors: p.colors?.length ? p.colors : ["Standard"],
+                        sizes: p.sizesAvailable?.length ? p.sizesAvailable : (normalized?.sizes?.length ? normalized.sizes : (p.sizes || ["M"])),
+                        colors: normalized?.colors?.length ? normalized.colors : (p.colors?.length ? p.colors : ["Standard"]),
                         isNewArrival: p.isNew || p.isNewArrival,
                         isSoldOut: p.isSoldOut || p.stock === 0,
                       };

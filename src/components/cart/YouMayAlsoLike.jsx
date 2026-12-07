@@ -6,7 +6,7 @@ import { ShoppingBag, Check } from "lucide-react";
 import { getAllReduxProducts } from "../../utils/normalizeProduct";
 import { isCategoryMatch } from "../../pages/MensPage";
 import { getCartItems, setCartItems } from "../../utils/cartStorage";
-import { addToCart } from "../../features/Cart/CartSlice";
+import { addToCart } from "../../features/Cart/cartSlice";
 import { useAuth } from "../service/AuthContext";
 import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../../utils/resolveImage";
 

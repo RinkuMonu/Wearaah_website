@@ -65,8 +65,18 @@ export function resolveImageUrl(rawPath, fallback = "/images/1.jpg") {
   return `/${cleaned}`;
 }
 
-export function handleImageFallback(e, fallback = "/images/1.jpg") {
+export function handleImageFallback(e, fallback = "/images/placeholder.png") {
   const current = e.currentTarget;
+  const src = current.getAttribute("src") || current.src || "";
+  if (!current.dataset.liveUploadTried && /\/uploads\//i.test(src)) {
+    current.dataset.liveUploadTried = "true";
+    const uploadPath = src.slice(src.toLowerCase().indexOf("/uploads/"));
+    const liveUrl = `https://api.wearaah.com${uploadPath}`;
+    if (current.src !== liveUrl) {
+      current.src = liveUrl;
+      return;
+    }
+  }
   if (!current.dataset.hasFailed) {
     current.dataset.hasFailed = "true";
     current.src = fallback;

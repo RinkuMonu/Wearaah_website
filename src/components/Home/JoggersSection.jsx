@@ -1,90 +1,52 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../../features/Productlist/ProductSlice";
+import { fatchSubCategory } from "../../features/subCategory/subCategorySlice";
 import ProductCard from "../common/ProductCard";
 import { FiArrowRight } from "react-icons/fi";
-import { normalizeBackendProduct } from "../../utils/normalizeProduct";
-
-const FALLBACK_JEANS = [
-  {
-    _id: "jean-1",
-    id: "jean-1",
-    name: "Straight-Leg Japanese Selvedge Denim",
-    brand: "Wearaah Denim",
-    price: 3999,
-    originalPrice: 5999,
-    front: "/images/jeans.jpg",
-    back: "/images/3.jpg",
-    isNewArrival: false,
-    sizes: ["30", "32", "34", "36"],
-    colors: ["Raw Indigo", "Washed Blue"],
-  },
-  {
-    _id: "jean-2",
-    id: "jean-2",
-    name: "Relaxed Fit Vintage Wash Jeans",
-    brand: "Wearaah Denim",
-    price: 3499,
-    originalPrice: 4999,
-    front: "/images/cargopants.webp",
-    back: "/images/jeans.jpg",
-    isNewArrival: false,
-    sizes: ["30", "32", "34"],
-    colors: ["Light Vintage"],
-  },
-  {
-    _id: "jean-3",
-    id: "jean-3",
-    name: "Tapered Black Comfort-Stretch Denim",
-    brand: "Wearaah Studio",
-    price: 3699,
-    originalPrice: 5499,
-    front: "/images/10.webp",
-    back: "/images/11.webp",
-    isNewArrival: false,
-    sizes: ["30", "32", "34", "36"],
-    colors: ["Jet Black"],
-  },
-  {
-    _id: "jean-4",
-    id: "jean-4",
-    name: "Classic Indigo Clean Rinse Jean",
-    brand: "Wearaah Essentials",
-    price: 3299,
-    originalPrice: 4799,
-    front: "/images/12.webp",
-    back: "/images/13.webp",
-    isNewArrival: false,
-    sizes: ["30", "32", "34", "36"],
-    colors: ["Deep Indigo"],
-  },
-];
+import { getAllReduxProducts } from "../../utils/normalizeProduct";
 
 export default function JoggersSection() {
-  const subCategoryId = "69c23c0df1295fef10514873";
   const dispatch = useDispatch();
-  const key = JSON.stringify({ subCategory: subCategoryId });
+  const reduxProductsState = useSelector((state) => state.products?.products || {});
+  const { subcategories } = useSelector((state) => state.subCategory || {});
 
-  const rawProducts = useSelector((state) => state.products?.products?.[key]);
+  const jeansSubCat = useMemo(() => {
+    if (!Array.isArray(subcategories)) return null;
+    return (
+      subcategories.find((s) =>
+        /jeans/i.test(`${s?.name || ""} ${s?.slug || ""}`)
+      ) || null
+    );
+  }, [subcategories]);
 
   useEffect(() => {
-    dispatch(
-      fetchProducts({
-        subCategory: subCategoryId,
-      })
-    );
-  }, [dispatch, subCategoryId]);
+    dispatch(fetchProducts({}));
+    dispatch(fatchSubCategory());
+  }, [dispatch]);
 
-  const displayProducts = React.useMemo(() => {
-    if (!Array.isArray(rawProducts) || rawProducts.length === 0) return [];
-    return rawProducts
-      .slice(0, 4)
-      .map(normalizeBackendProduct)
-      .filter(Boolean);
-  }, [rawProducts]);
+  useEffect(() => {
+    if (jeansSubCat?._id) {
+      dispatch(fetchProducts({ subCategory: jeansSubCat._id }));
+    }
+  }, [dispatch, jeansSubCat?._id]);
+
+  const displayProducts = useMemo(() => {
+    return getAllReduxProducts(reduxProductsState)
+      .filter((p) => {
+        const catText = `${p.category || ""} ${p.categoryId?.name || ""} ${p.categoryId?.slug || ""}`.toLowerCase();
+        const nameText = String(p.name || "").toLowerCase();
+        return catText.includes("jeans") || /\bjeans?\b|\bdenim\b/.test(nameText);
+      })
+      .slice(0, 4);
+  }, [reduxProductsState]);
 
   if (displayProducts.length === 0) return null;
+
+  const jeansLink = jeansSubCat?._id
+    ? `/productlist?subCategoryId=${jeansSubCat._id}&subCategory=${encodeURIComponent(jeansSubCat.slug || "jeans")}`
+    : "/mens?category=jeans";
 
   return (
     <section className="py-12 sm:py-16 bg-white border-b border-neutral-100 cv-auto">
@@ -99,7 +61,7 @@ export default function JoggersSection() {
             </p>
           </div>
           <Link
-            to={`/productlist?subCategoryId=${subCategoryId}&subCategory=jeans`}
+            to={jeansLink}
             className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#ED1C24] pb-0.5 border-b border-neutral-900 hover:border-[#ED1C24] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
@@ -112,7 +74,7 @@ export default function JoggersSection() {
           {["All Jeans", "Slim Fit", "Straight Fit", "Relaxed Fit", "Ankle Length", "Tapered"].map((fit, idx) => (
             <Link
               key={fit}
-              to={`/productlist?subCategoryId=${subCategoryId}&subCategory=jeans`}
+              to={jeansLink}
               className={`px-4 py-1.5 text-xs font-normal uppercase tracking-wider whitespace-nowrap transition-all border ${
                 idx === 0
                   ? "bg-black text-white border-black"

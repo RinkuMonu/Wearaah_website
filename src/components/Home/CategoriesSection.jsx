@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { fetchBanner } from "../../features/Banner/bannerSlice";
 import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import { FiArrowRight } from "react-icons/fi";
+import { resolveImageUrl, handleImageFallback } from "../../utils/resolveImage";
 import {
   getAllReduxProducts,
   hasProductsForSubCategory,
@@ -118,9 +119,9 @@ export default function CategoriesSection() {
   }
 
   const centerBanner = banners?.[1]?.images
-    ? cleanImageUrl(banners[1].images)
+    ? resolveImageUrl(banners[1].images, "")
     : banners?.[0]?.images
-    ? cleanImageUrl(banners[0].images)
+    ? resolveImageUrl(banners[0].images, "")
     : null;
 
   return (

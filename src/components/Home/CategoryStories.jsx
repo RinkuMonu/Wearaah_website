@@ -2,7 +2,7 @@ import React, { useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCategories } from "../../features/Category/categorySlice";
-import { resolveImageUrl } from "../../utils/resolveImage";
+import { resolveImageUrl, handleImageFallback } from "../../utils/resolveImage";
 
 export default function CategoryStories() {
   const dispatch = useDispatch();
@@ -73,6 +73,7 @@ export default function CategoryStories() {
                     <img
                       src={item.image}
                       alt={item.name}
+                      onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
                       className="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-500"
                     />
                   )}
