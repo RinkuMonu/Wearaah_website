@@ -1,115 +1,200 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiClock } from "react-icons/fi";
+import { FiClock } from "react-icons/fi";
+import api from "../service/axios";
+import { resolveImageUrl } from "../../utils/resolveImage";
 
-export default function CountdownBanner() {
-  const [timeLeft, setTimeLeft] = useState({
-    days: 2,
-    hours: 14,
-    minutes: 42,
-    seconds: 35,
-  });
+const DEFAULT_OFFER = {
+  badgeText: "FLASH DEAL ENDS SOON",
+  title: "BLACK FRIDAY",
+  description:
+    "Don't miss an additional 10% off your order when you spend ₹500 or more",
+  ctaText: "Shop Black Friday Deals",
+  ctaLink: "/productlist?category=sale",
+  accentColor: "#ED1C24",
+  backgroundColor: "#000000",
+  backgroundImage: "/images/31.webp",
+  endDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
+  isActive: true,
+};
+
+function computeTimeLeft(endDate) {
+  const target = new Date(endDate).getTime();
+  const diff = Number.isNaN(target) ? 0 : Math.max(0, target - Date.now());
+  const totalSeconds = Math.floor(diff / 1000);
+  return {
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor((totalSeconds % 86400) / 3600),
+    minutes: Math.floor((totalSeconds % 3600) / 60),
+    seconds: totalSeconds % 60,
+  };
+}
+
+export default function CountdownBanner({ offer: propOffer }) {
+  const [offer, setOffer] = useState(propOffer || DEFAULT_OFFER);
+  const [hidden, setHidden] = useState(propOffer === null);
+  const [timeLeft, setTimeLeft] = useState(() =>
+    computeTimeLeft((propOffer || DEFAULT_OFFER).endDate)
+  );
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        let { days, hours, minutes, seconds } = prev;
+    if (propOffer === undefined) return;
+    if (propOffer === null || propOffer?.isActive === false) {
+      setHidden(true);
+      return;
+    }
+    setHidden(false);
+    setOffer({
+      badgeText: propOffer.badgeText ?? DEFAULT_OFFER.badgeText,
+      title: propOffer.title || DEFAULT_OFFER.title,
+      description: propOffer.description ?? DEFAULT_OFFER.description,
+      ctaText: propOffer.ctaText || DEFAULT_OFFER.ctaText,
+      ctaLink: propOffer.ctaLink || DEFAULT_OFFER.ctaLink,
+      accentColor: propOffer.accentColor || DEFAULT_OFFER.accentColor,
+      backgroundColor: propOffer.backgroundColor || DEFAULT_OFFER.backgroundColor,
+      backgroundImage:
+        propOffer.backgroundImage !== undefined
+          ? propOffer.backgroundImage
+          : DEFAULT_OFFER.backgroundImage,
+      endDate: propOffer.endDate || DEFAULT_OFFER.endDate,
+      isActive: propOffer.isActive ?? true,
+    });
+  }, [propOffer]);
 
-        if (seconds > 0) {
-          seconds--;
-        } else if (minutes > 0) {
-          seconds = 59;
-          minutes--;
-        } else if (hours > 0) {
-          seconds = 59;
-          minutes = 59;
-          hours--;
-        } else if (days > 0) {
-          seconds = 59;
-          minutes = 59;
-          hours = 23;
-          days--;
+  useEffect(() => {
+    if (propOffer !== undefined) return;
+    let cancelled = false;
+    api
+      .get("/festival-offer")
+      .then((res) => {
+        if (cancelled) return;
+        const remote = res?.data?.offer;
+        if (remote === null) {
+          setHidden(true);
+          return;
         }
-
-        return { days, hours, minutes, seconds };
+        if (remote) {
+          setHidden(remote.isActive === false);
+          setOffer({
+            badgeText: remote.badgeText ?? DEFAULT_OFFER.badgeText,
+            title: remote.title || DEFAULT_OFFER.title,
+            description: remote.description ?? DEFAULT_OFFER.description,
+            ctaText: remote.ctaText || DEFAULT_OFFER.ctaText,
+            ctaLink: remote.ctaLink || DEFAULT_OFFER.ctaLink,
+            accentColor: remote.accentColor || DEFAULT_OFFER.accentColor,
+            backgroundColor:
+              remote.backgroundColor || DEFAULT_OFFER.backgroundColor,
+            backgroundImage:
+              remote.backgroundImage !== undefined
+                ? remote.backgroundImage
+                : DEFAULT_OFFER.backgroundImage,
+            endDate: remote.endDate || DEFAULT_OFFER.endDate,
+            isActive: remote.isActive ?? true,
+          });
+        }
+      })
+      .catch(() => {
+        // Keep default offer if network fails
       });
-    }, 1000);
+    return () => {
+      cancelled = true;
+    };
+  }, [propOffer]);
 
+  useEffect(() => {
+    setTimeLeft(computeTimeLeft(offer.endDate));
+    const timer = setInterval(() => {
+      setTimeLeft(computeTimeLeft(offer.endDate));
+    }, 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [offer.endDate]);
+
+  if (hidden) return null;
+
+  const accent = offer.accentColor || "#ED1C24";
+  const bg = offer.backgroundColor || "#000000";
+  const bgImg = offer.backgroundImage
+    ? resolveImageUrl(offer.backgroundImage, "")
+    : "";
 
   return (
-    <section className="relative w-full overflow-hidden bg-black text-white my-8 sm:my-12 border-y-2 border-[#ED1C24]">
+    <section
+      className="relative w-full overflow-hidden text-white my-8 sm:my-12 border-y-2"
+      style={{ backgroundColor: bg, borderColor: accent }}
+    >
       {/* Background with mood overlay */}
+      {bgImg && (
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity scale-105 transition-transform duration-1000"
+          style={{
+            backgroundImage: `url("${bgImg}")`,
+          }}
+        />
+      )}
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity scale-105 transition-transform duration-1000"
+        className="absolute inset-0"
         style={{
-          backgroundImage: `url("/images/31.webp")`,
+          background: `linear-gradient(to right, ${bg}, ${bg}D9, ${bg}E6)`,
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-black/90" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8">
         {/* Left: Brand Announcement */}
         <div className="flex flex-col items-center lg:items-start text-center lg:text-left w-full lg:w-auto lg:max-w-lg">
-          <div className="inline-flex items-center gap-2 px-3 py-0.5 bg-[#ED1C24] text-white text-[11px] font-normal uppercase tracking-[0.2em] mb-3">
-            <FiClock size={12} />
-            <span>FLASH DEAL ENDS SOON</span>
-          </div>
+          {offer.badgeText && (
+            <div
+              className="inline-flex items-center gap-2 px-3 py-0.5 text-white text-[11px] font-normal uppercase tracking-[0.2em] mb-3"
+              style={{ backgroundColor: accent }}
+            >
+              <FiClock size={12} />
+              <span>{offer.badgeText}</span>
+            </div>
+          )}
           <h2 className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-normal tracking-[0.12em] sm:tracking-[0.14em] text-white mb-2 uppercase">
-            BLACK FRIDAY
+            {offer.title}
           </h2>
-          <p className="text-xs sm:text-sm text-neutral-300 font-light tracking-wider uppercase">
-            Don't miss an additional 10% off your order when you spend ₹500 or more
-          </p>
+          {offer.description && (
+            <p className="text-xs sm:text-sm text-neutral-300 font-light tracking-wider uppercase">
+              {offer.description}
+            </p>
+          )}
         </div>
 
         {/* Center: Countdown Timer */}
         <div className="flex items-center justify-center gap-1.5 sm:gap-3 md:gap-4 max-w-full">
-          <div className="flex flex-col items-center bg-neutral-900 border border-neutral-800 px-2.5 py-2.5 sm:p-4 min-w-[52px] sm:min-w-[72px]">
-            <span className="text-xl sm:text-3xl md:text-4xl font-normal text-[#ED1C24]">
-              {timeLeft.days.toString().padStart(2, "0")}
-            </span>
-            <span className="text-[9px] sm:text-[10px] uppercase tracking-widest text-neutral-400 mt-1 font-normal">
-              Days
-            </span>
-          </div>
-          <span className="text-base sm:text-2xl text-neutral-600">:</span>
-          <div className="flex flex-col items-center bg-neutral-900 border border-neutral-800 px-2.5 py-2.5 sm:p-4 min-w-[52px] sm:min-w-[72px]">
-            <span className="text-xl sm:text-3xl md:text-4xl font-normal text-[#ED1C24]">
-              {timeLeft.hours.toString().padStart(2, "0")}
-            </span>
-            <span className="text-[9px] sm:text-[10px] uppercase tracking-widest text-neutral-400 mt-1 font-normal">
-              Hours
-            </span>
-          </div>
-          <span className="text-base sm:text-2xl text-neutral-600">:</span>
-          <div className="flex flex-col items-center bg-neutral-900 border border-neutral-800 px-2.5 py-2.5 sm:p-4 min-w-[52px] sm:min-w-[72px]">
-            <span className="text-xl sm:text-3xl md:text-4xl font-normal text-[#ED1C24]">
-              {timeLeft.minutes.toString().padStart(2, "0")}
-            </span>
-            <span className="text-[9px] sm:text-[10px] uppercase tracking-widest text-neutral-400 mt-1 font-normal">
-              Mins
-            </span>
-          </div>
-          <span className="text-base sm:text-2xl text-neutral-600">:</span>
-          <div className="flex flex-col items-center bg-neutral-900 border border-neutral-800 px-2.5 py-2.5 sm:p-4 min-w-[52px] sm:min-w-[72px]">
-            <span className="text-xl sm:text-3xl md:text-4xl font-normal text-[#ED1C24]">
-              {timeLeft.seconds.toString().padStart(2, "0")}
-            </span>
-            <span className="text-[9px] sm:text-[10px] uppercase tracking-widest text-neutral-400 mt-1 font-normal">
-              Secs
-            </span>
-          </div>
+          {[
+            { label: "Days", value: timeLeft.days },
+            { label: "Hours", value: timeLeft.hours },
+            { label: "Mins", value: timeLeft.minutes },
+            { label: "Secs", value: timeLeft.seconds },
+          ].map((unit, idx) => (
+            <div key={unit.label} className="flex items-center gap-1.5 sm:gap-3 md:gap-4">
+              {idx > 0 && (
+                <span className="text-base sm:text-2xl text-neutral-600">:</span>
+              )}
+              <div className="flex flex-col items-center bg-neutral-900 border border-neutral-800 px-2.5 py-2.5 sm:p-4 min-w-[52px] sm:min-w-[72px]">
+                <span
+                  className="text-xl sm:text-3xl md:text-4xl font-normal tabular-nums"
+                  style={{ color: accent }}
+                >
+                  {unit.value.toString().padStart(2, "0")}
+                </span>
+                <span className="text-[9px] sm:text-[10px] uppercase tracking-widest text-neutral-400 mt-1 font-normal">
+                  {unit.label}
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Right: CTA */}
         <div className="w-full sm:w-auto">
           <Link
-            to="/productlist?category=sale"
-            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 bg-[#ED1C24] hover:bg-white hover:text-black text-white font-medium text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em] transition-all text-center"
+            to={offer.ctaLink || "/productlist?category=sale"}
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 text-white font-medium text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em] transition-all text-center hover:opacity-90"
+            style={{ backgroundColor: accent }}
           >
-            <span>Shop Black Friday Deals &rarr;</span>
+            <span>{offer.ctaText || "Shop Now"} &rarr;</span>
           </Link>
         </div>
       </div>

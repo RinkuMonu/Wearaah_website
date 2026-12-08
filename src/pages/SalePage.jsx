@@ -22,7 +22,7 @@ import {
 } from "../features/Wishlist/wishlistSlice";
 import { fetchProducts } from "../features/Productlist/ProductSlice";
 import { useAuth } from "../components/service/AuthContext";
-import { getCartItems, setCartItems } from "../utils/cartStorage";
+import { addProductToCart } from "../utils/cartActions";
 import { getAllReduxProducts } from "../utils/normalizeProduct";
 import CategorySubNav, { matchesSubcategory } from "../components/common/CategorySubNav";
 import { normalizeCategory, isCategoryMatch } from "./MensPage";
@@ -90,6 +90,7 @@ export default function SalePage() {
   }, [dispatch]);
 
   const reduxProductsState = useSelector((state) => state.products?.products || {});
+  const reduxCartItems = useSelector((state) => state.cart?.cartItems || []);
   const wishlistItems = useSelector(selectWishlistItems) || [];
 
   // Filter States
@@ -286,29 +287,17 @@ export default function SalePage() {
   };
 
   // Quick Add to Bag
-  const handleQuickAdd = (e, product) => {
+  const handleQuickAdd = async (e, product) => {
     e.preventDefault();
     e.stopPropagation();
 
-    const existingCart = getCartItems();
     const pid = product.id || product._id;
     const chosenColor = productColorSelection[pid] || product.colors?.[0] || "Standard";
     const chosenSize = product.sizes?.[0] || "M";
 
-    const idx = existingCart.findIndex(
-      (item) =>
-        (item.productId === pid || item.id === pid) &&
-        item.size === chosenSize &&
-        item.color === chosenColor
-    );
-
-    if (idx > -1) {
-      existingCart[idx].quantity += 1;
-    } else {
-      existingCart.push({
-        lineId: `${pid}-${chosenSize}-${chosenColor}-${Date.now()}`,
-        productId: pid,
-        id: pid,
+    try {
+      await addProductToCart({
+        product,
         quantity: 1,
         size: chosenSize,
         color: chosenColor,
@@ -316,13 +305,18 @@ export default function SalePage() {
         mrp: product.originalPrice,
         name: product.name,
         image: product.front,
+        stock: product.stock ?? null,
+        user,
+        dispatch,
+        reduxCartItems,
       });
-    }
 
-    setCartItems(existingCart);
-    setAddedAnimationId(pid);
-    toast.success(`Added ${product.name.slice(0, 24)}... to bag`);
-    setTimeout(() => setAddedAnimationId(null), 1800);
+      setAddedAnimationId(pid);
+      toast.success(`Added ${product.name.slice(0, 24)}... to bag`);
+      setTimeout(() => setAddedAnimationId(null), 1800);
+    } catch (err) {
+      toast.error(err?.message || "Failed to add item to bag");
+    }
   };
 
   // Toggle Filters

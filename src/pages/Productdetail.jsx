@@ -22,6 +22,7 @@ import {
   selectWishlistItems,
 } from "../features/Wishlist/wishlistSlice";
 import { fetchCartItems } from "../features/Cart/cartSlice";
+import { addProductToCart } from "../utils/cartActions";
 import { getAllReduxProducts } from "../utils/normalizeProduct";
 import { resolveImageUrl, handleImageFallback } from "../utils/resolveImage";
 import api from "../components/service/axios";
@@ -47,8 +48,9 @@ export default function ProductDetailPage() {
   const productId = paramId || searchParams.get("id");
   const nameHint = searchParams.get("name") || "";
 
-  // Redux Products & Wishlist
+  // Redux Products, Cart & Wishlist
   const reduxProductsState = useSelector((state) => state.products?.products || {});
+  const reduxCartItems = useSelector((state) => state.cart?.cartItems || []);
   const wishlistItems = useSelector(selectWishlistItems) || [];
 
   // Local State
@@ -537,7 +539,7 @@ export default function ProductDetailPage() {
   };
 
   // Add to Cart
-  const handleAddToCart = () => {
+  const handleAddToCart = async () => {
     if (!product) return;
 
     if (product.isSoldOut || availableStock === 0) {
@@ -551,61 +553,31 @@ export default function ProductDetailPage() {
       return;
     }
 
-    const pid = product.id || product._id;
-    const variantId = selectedVariant?._id || product.variantId;
-    const existing = getCartItems();
+    const variantId = selectedVariant?._id || product.variantId || "";
 
-    const existingIndex = existing.findIndex(
-      (item) =>
-        (variantId && item.variantId === variantId) ||
-        ((item.productId === pid || item.id === pid) &&
-          item.size === selectedSize &&
-          item.color === selectedColor)
-    );
-
-    const existingQty = existingIndex > -1 ? Number(existing[existingIndex].quantity || 0) : 0;
-    if (availableStock !== null && existingQty + quantity > availableStock) {
-      const remaining = Math.max(0, availableStock - existingQty);
-      toast.error(
-        remaining > 0
-          ? `Only ${availableStock} item(s) available in stock (${existingQty} already in cart)`
-          : `Maximum available stock (${availableStock}) already in cart`
-      );
-      return;
-    }
-
-    if (existingIndex > -1) {
-      existing[existingIndex].quantity = existingQty + quantity;
-      if (availableStock !== null) existing[existingIndex].stock = availableStock;
-      if (variantId) existing[existingIndex].variantId = variantId;
-    } else {
-      existing.push({
-        lineId: `${pid}-${selectedSize}-${selectedColor}-${Date.now()}`,
-        productId: pid,
-        id: pid,
+    try {
+      await addProductToCart({
+        product,
         variantId,
-        quantity: quantity,
+        quantity,
         size: selectedSize,
         color: selectedColor,
         price: product.price,
         mrp: product.originalPrice,
         name: product.name,
         image: selectedImage || product.front,
-        ...(availableStock !== null ? { stock: availableStock } : {}),
+        stock: availableStock,
+        user,
+        dispatch,
+        reduxCartItems,
       });
+
+      setIsAddedToCart(true);
+      toast.success(`Added ${quantity} x ${product.name} to your cart`);
+      setTimeout(() => setIsAddedToCart(false), 2000);
+    } catch (err) {
+      toast.error(err?.message || "Failed to add item to cart");
     }
-
-    setCartItems(existing);
-
-    // Dispatch update event so CartTrigger badge in navbar updates immediately
-    window.dispatchEvent(new Event(CART_UPDATED_EVENT));
-    if (user) {
-      dispatch(fetchCartItems());
-    }
-
-    setIsAddedToCart(true);
-    toast.success(`Added ${quantity} x ${product.name} to your cart`);
-    setTimeout(() => setIsAddedToCart(false), 2000);
   };
 
   // Pincode Delivery Check

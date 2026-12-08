@@ -19,6 +19,7 @@ import {
   restoreCartItem,
 } from "../../features/Cart/cartSlice";
 import YouMayAlsoLike from "../cart/YouMayAlsoLike";
+import { handleImageFallback } from "../../utils/resolveImage";
 
 export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
   const dispatch = useDispatch();
@@ -58,10 +59,10 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
   // Helper function to get stock from item
   const getItemStock = (item) => {
     if (user && item.variant) {
-      return item.variant.stock || 0;
+      return item.variant.stock ?? 0;
     }
     // For guest users, you might want to store stock in localStorage or fetch it
-    return item.stock || 999; // Default high number if not available
+    return item.stock ?? 999; // Default high number if not available
   };
 
   // Function to normalize items for guest users
@@ -82,7 +83,7 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
       image: item.image || "/placeholder-image.jpg",
       size: item.size || "M",
       color: item.color || "Black",
-      stock: item.stock || 999,
+      stock: item.stock ?? 999,
     }));
   };
 
@@ -187,7 +188,7 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
         item.variant?._id === variantId || item.variantId === variantId
       );
       
-      const currentStock = currentItem?.variant?.stock || 0;
+      const currentStock = currentItem?.variant?.stock ?? 0;
       const currentQuantity = currentItem?.quantity || 0;
       
       // Check if stock is available
@@ -230,7 +231,7 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
       const currentItem = localCartItems.find(
         (item) => (item.lineId || item.variantId) === targetKey
       );
-      const currentStock = currentItem?.stock || 999;
+      const currentStock = currentItem?.stock ?? 999;
       const currentQuantity = currentItem?.quantity || 0;
       
       // Check if stock is available
@@ -462,9 +463,7 @@ export default function CartOffCanvas({ isOpen, onClose, isFullPage = false }) {
                           <div className="shrink-0">
                             <img
                               src={resolveCartImageUrl(imageUrl)}
-                              onError={(e) => {
-                                e.currentTarget.src = "/images/placeholder.png";
-                              }}
+                              onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
                               className="w-20 h-24 lg:w-24 lg:h-28 rounded-2xl object-cover shadow-lg group-hover:scale-[1.02] transition-transform duration-200"
                               alt={name}
                             />

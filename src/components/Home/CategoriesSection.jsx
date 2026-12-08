@@ -1,86 +1,26 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fatchSubCategory } from "../../features/subCategory/subCategorySlice";
 import { Link } from "react-router-dom";
+import { fetchCategories } from "../../features/Category/categorySlice";
 import { fetchBanner } from "../../features/Banner/bannerSlice";
 import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import { FiArrowRight } from "react-icons/fi";
 import { resolveImageUrl, handleImageFallback } from "../../utils/resolveImage";
 import {
   getAllReduxProducts,
-  hasProductsForSubCategory,
+  hasProductsForCategory,
 } from "../../utils/normalizeProduct";
 
-const FALLBACK_CATEGORIES = [
-  {
-    _id: "cat-1",
-    name: "Tailored Blazers",
-    slug: "tailored-blazers",
-    image: "/images/1.jpg",
-    itemCount: "48+ Styles",
-  },
-  {
-    _id: "cat-2",
-    name: "Luxury Trousers",
-    slug: "luxury-trousers",
-    image: "/images/3.jpg",
-    itemCount: "62+ Styles",
-  },
-  {
-    _id: "cat-3",
-    name: "Artisan Shirts",
-    slug: "artisan-shirts",
-    image: "/images/shirt1.jpg",
-    itemCount: "75+ Styles",
-  },
-  {
-    _id: "cat-4",
-    name: "Heritage Kurta Sets",
-    slug: "heritage-kurta-sets",
-    image: "/images/23.jpg",
-    itemCount: "34+ Styles",
-  },
-  {
-    _id: "cat-5",
-    name: "Contemporary Denim",
-    slug: "contemporary-denim",
-    image: "/images/jeans.jpg",
-    itemCount: "29+ Styles",
-  },
-  {
-    _id: "cat-6",
-    name: "Fine Knitwear",
-    slug: "fine-knitwear",
-    image: "/images/14.webp",
-    itemCount: "41+ Styles",
-  },
-  {
-    _id: "cat-7",
-    name: "Signature Tees",
-    slug: "signature-tees",
-    image: "/images/tee1.jpg",
-    itemCount: "50+ Styles",
-  },
-  {
-    _id: "cat-8",
-    name: "Evening Tuxedos",
-    slug: "evening-tuxedos",
-    image: "/images/5.jpg",
-    itemCount: "18+ Styles",
-  },
-];
-
 export default function CategoriesSection() {
-  const BASE_URL = import.meta.env.VITE_BASE_URL || "";
   const dispatch = useDispatch();
-  const { subcategories } = useSelector((state) => state.subCategory || {});
+  const { categories } = useSelector((state) => state.category || {});
   const reduxProductsState = useSelector((state) => state.products?.products || {});
   const banners = useSelector(
     (state) => state.banner?.banners?.["delivery"] || []
   );
 
   useEffect(() => {
-    dispatch(fatchSubCategory());
+    dispatch(fetchCategories());
     dispatch(fetchProducts({}));
     dispatch(
       fetchBanner({
@@ -90,29 +30,42 @@ export default function CategoriesSection() {
     );
   }, [dispatch]);
 
-  const cleanImageUrl = (path) => {
-    if (!path) return "/images/placeholder.png";
-    if (path.startsWith("http") || path.startsWith("/images/")) return path;
-    const base = BASE_URL.replace(/\/api\/?$/, "").replace(/\/+$/, "");
-    return `${base}${path.startsWith("/") ? "" : "/"}${path}`;
-  };
-
   const categoriesToRender = React.useMemo(() => {
-    if (!Array.isArray(subcategories) || subcategories.length === 0) return [];
+    const rawList = Array.isArray(categories)
+      ? categories
+      : Array.isArray(categories?.categories)
+      ? categories.categories
+      : [];
+    if (rawList.length === 0) return [];
     const liveProducts = getAllReduxProducts(reduxProductsState);
     if (liveProducts.length === 0) return [];
 
-    return subcategories
-      .filter((cat) => cat && cat._id && cat.name && hasProductsForSubCategory(liveProducts, cat))
+    return rawList
+      .filter(
+        (cat) =>
+          cat &&
+          cat._id &&
+          cat.name &&
+          cat.isActive !== false &&
+          hasProductsForCategory(liveProducts, cat)
+      )
+      .slice()
+      .sort(
+        (a, b) =>
+          Number(a.displayOrder ?? 999) - Number(b.displayOrder ?? 999)
+      )
       .slice(0, 8)
       .map((cat) => ({
         _id: cat._id,
         name: cat.name,
         slug: cat.slug || cat.name?.toLowerCase().replace(/\s+/g, "-"),
-        image: cat.smallimage ? cleanImageUrl(cat.smallimage) : "/images/placeholder.png",
+        image: resolveImageUrl(
+          cat.smallimage || cat.bannerimage || cat.image,
+          "/images/placeholder.png"
+        ),
         itemCount: "Shop Now",
       }));
-  }, [subcategories, reduxProductsState, BASE_URL]);
+  }, [categories, reduxProductsState]);
 
   if (categoriesToRender.length === 0 && (!banners || banners.length === 0)) {
     return null;
@@ -151,11 +104,7 @@ export default function CategoriesSection() {
           {categoriesToRender.map((category) => (
             <Link
               key={category._id}
-              to={
-                category._id?.startsWith("cat-")
-                  ? `/productlist?category=${category.slug}`
-                  : `/productlist?subCategoryId=${category._id}&subCategory=${category.slug}`
-              }
+              to={`/productlist?category=${encodeURIComponent(category.slug)}&ctd=${category._id}`}
               className="group relative block aspect-[3/4] overflow-hidden bg-neutral-900 shadow-sm hover:shadow-lg transition-all duration-500 border border-neutral-200"
             >
               <img
@@ -164,9 +113,7 @@ export default function CategoriesSection() {
                 className="w-full h-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
                 loading="lazy"
                 decoding="async"
-                onError={(e) => {
-                  e.currentTarget.src = "/images/1.jpg";
-                }}
+                onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
               />
 
               {/* Gradient Vignette */}
@@ -188,16 +135,14 @@ export default function CategoriesSection() {
 
       {/* Editorial Delivery Banner if present */}
       {centerBanner && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16">
-          <div className="relative overflow-hidden shadow-lg border border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
+          <div className="relative overflow-hidden shadow-sm">
             <img
               src={centerBanner}
-              className="w-full h-44 sm:h-64 object-cover"
-              alt="Wearaah Express Nationwide Delivery"
+              alt="Express Delivery Banner"
+              className="w-full h-48 sm:h-64 object-cover"
               loading="lazy"
-              onError={(e) => {
-                e.currentTarget.style.display = "none";
-              }}
+              onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
             />
           </div>
         </div>

@@ -144,3 +144,23 @@ export function hasProductsForSubCategory(liveProducts = [], cat = {}) {
     );
   });
 }
+
+/**
+ * Returns true if at least one live product belongs to the given top-level category.
+ */
+export function hasProductsForCategory(liveProducts = [], cat = {}) {
+  if (!Array.isArray(liveProducts) || liveProducts.length === 0 || !cat) return false;
+  const catId = String(cat._id || cat.id || "");
+  const catName = String(cat.name || "").trim().toLowerCase();
+  const catSlug = String(cat.slug || "").trim().toLowerCase();
+
+  return liveProducts.some((p) => {
+    const pCatId = String(p.categoryId?._id || p.categoryId || "");
+    const pCat = String(p.category || "").trim().toLowerCase();
+    return (
+      (catId && pCatId === catId) ||
+      (catName && pCat === catName) ||
+      (catSlug && pCat === catSlug)
+    );
+  });
+}
