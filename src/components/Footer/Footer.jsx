@@ -14,11 +14,19 @@ export default function Footer() {
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
+  const handleTrackOrderClick = (e) => {
+    scrollToTop();
+    if (!isAuthenticated) {
+      e.preventDefault();
+      navigate("/login?redirect=/track-order");
+    }
+  };
+
   const handleReturnOrderClick = (e) => {
     scrollToTop();
     if (!isAuthenticated) {
       e.preventDefault();
-      navigate("/login?redirect=/refund");
+      navigate("/login?redirect=/return-order");
     }
   };
 
@@ -82,8 +90,8 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/userprofile"
-                  onClick={scrollToTop}
+                  to="/track-order"
+                  onClick={handleTrackOrderClick}
                   className="hover:text-[#08266B] transition-colors block"
                 >
                   Track Your Order
@@ -91,7 +99,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/refund"
+                  to="/return-order"
                   onClick={handleReturnOrderClick}
                   className="hover:text-[#08266B] transition-colors block"
                 >

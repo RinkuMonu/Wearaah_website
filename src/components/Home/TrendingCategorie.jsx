@@ -14,7 +14,7 @@ import {
 } from "react-icons/fi";
 import { OUTFIT_LOOKS } from "../../data/outfitLooks";
 
-function TrendingVideoCard({ item }) {
+export function TrendingVideoCard({ item }) {
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(true);
 
@@ -118,7 +118,7 @@ export default function TrendingCategorie() {
             </p>
           </div>
           <Link
-            to="/mens"
+            to="/shop-the-look"
             className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#ED1C24] pb-0.5 border-b border-neutral-900 hover:border-[#ED1C24] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>

@@ -25,6 +25,7 @@ import OurStory from "./pages/OurStory.jsx";
 import StoreLocator from "./pages/StoreLocator.jsx";
 import ShippingPolicy from "./pages/ShippingPolicy.jsx";
 import TrackOrder from "./pages/TrackOrder.jsx";
+import ReturnOrder from "./pages/ReturnOrder.jsx";
 import FranchisePage from "./pages/FranchisePage.jsx";
 import ContactUs from "./pages/ContactUs.jsx";
 import ComboDetailPage from "./pages/ComboDetailPage.jsx";
@@ -36,6 +37,7 @@ import ReviewPage from "./components/Reviewpage.jsx";
 import SearchProductPage from "./components/SearchProductPage.jsx";
 import CartPage from "./pages/Cart.jsx";
 import OutfitDetailsPage from "./pages/OutfitDetailsPage.jsx";
+import ShopTheLookPage from "./pages/ShopTheLookPage.jsx";
 
 // Keep QueryClient singleton outside component to avoid cache loss on re-renders
 const queryClient = new QueryClient({
@@ -96,6 +98,7 @@ function App() {
           <Route path="product/:id" element={<ProductDetailPage />} />
           <Route path="combo/:comboId" element={<ComboDetailPage />} />
           <Route path="outfit/:outfitId" element={<OutfitDetailsPage />} />
+          <Route path="shop-the-look" element={<ShopTheLookPage />} />
           <Route path="checkout" element={<CheckoutPage />} />
           <Route path="privacy" element={<PrivacyPolicy />} />
           <Route path="terms" element={<TermsConditions />} />
@@ -126,6 +129,8 @@ function App() {
           <Route path="track-order" element={<TrackOrder />} />
           <Route path="pages/track-order" element={<TrackOrder />} />
           <Route path="order-status" element={<TrackOrder />} />
+          <Route path="return-order" element={<ReturnOrder />} />
+          <Route path="pages/return-order" element={<ReturnOrder />} />
           <Route path="becomeapartner" element={<BecomeAPartner />} />
           <Route path="becomearider" element={<BecomeARider />} />
           <Route path="franchise" element={<FranchisePage />} />
