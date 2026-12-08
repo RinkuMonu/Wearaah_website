@@ -1,8 +1,11 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import {
   FiAlertCircle,
   FiCheck,
+  FiChevronDown,
+  FiChevronUp,
   FiExternalLink,
   FiPackage,
   FiSearch,
@@ -10,6 +13,7 @@ import {
 } from "react-icons/fi";
 import api from "../components/service/axios";
 import { useAuth } from "../components/service/AuthContext";
+import { getProductByIdOrSlug } from "../data/allProducts";
 import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../utils/resolveImage";
 
 const TIMELINE_STAGES = [
@@ -54,25 +58,39 @@ function formatDate(value) {
   });
 }
 
-function getItemImage(item) {
+function getItemImage(item, reduxProductsState) {
   const raw =
     item?.image ||
     item?.productImage?.[0] ||
     item?.variant?.variantImages?.[0] ||
     item?.productId?.productImage?.[0];
-  return resolveImageUrl(raw, DEFAULT_PRODUCT_IMAGES[0]);
+  if (raw) return resolveImageUrl(raw, DEFAULT_PRODUCT_IMAGES[0]);
+
+  const pid =
+    typeof item?.productId === "object" ? item?.productId?._id : item?.productId;
+  const catalogMatch = getProductByIdOrSlug(
+    pid,
+    item?.productName || "",
+    reduxProductsState
+  );
+  if (catalogMatch?.front) {
+    return resolveImageUrl(catalogMatch.front, DEFAULT_PRODUCT_IMAGES[0]);
+  }
+  return DEFAULT_PRODUCT_IMAGES[0];
 }
 
 export default function TrackOrder() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, loading: authLoading } = useAuth();
+  const reduxProductsState = useSelector((state) => state.products?.products || {});
   const isAuthenticated = Boolean(user?.user || user);
 
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [expandedOrderIds, setExpandedOrderIds] = useState({});
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -108,6 +126,13 @@ export default function TrackOrder() {
       loadOrders();
     }
   }, [authLoading, isAuthenticated, loadOrders]);
+
+  const toggleTrackingTimeline = (orderId) => {
+    setExpandedOrderIds((prev) => ({
+      ...prev,
+      [orderId]: !prev[orderId],
+    }));
+  };
 
   const filteredOrders = orders.filter((order) => {
     const q = searchQuery.trim().toLowerCase();
@@ -212,7 +237,7 @@ export default function TrackOrder() {
             No orders match "{searchQuery}".
           </div>
         ) : (
-          <div className="space-y-8">
+          <div className="space-y-6">
             {filteredOrders.map((order) => {
               const rawStatus = String(order.orderStatus || "pending").toLowerCase();
               const isCancelled = rawStatus === "cancelled";
@@ -225,6 +250,7 @@ export default function TrackOrder() {
                 order.trackingUrl || order.trackingNumber || order.courierName
               );
               const isShippedOrLater = activeStageIdx >= 3;
+              const isExpanded = Boolean(expandedOrderIds[order._id]);
 
               return (
                 <article
@@ -232,7 +258,7 @@ export default function TrackOrder() {
                   className="border border-neutral-200 bg-white overflow-hidden"
                 >
                   {/* Order Summary Header */}
-                  <div className="bg-neutral-50 px-4 sm:px-6 py-4 border-b border-neutral-200 grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs">
+                  <div className="bg-neutral-50 px-4 sm:px-6 py-4 border-b border-neutral-200 grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs items-center">
                     <div>
                       <span className="text-[10px] uppercase tracking-wider text-neutral-500 block">
                         Order ID
@@ -259,18 +285,22 @@ export default function TrackOrder() {
                     </div>
                     <div>
                       <span className="text-[10px] uppercase tracking-wider text-neutral-500 block">
-                        Payment Status
+                        {order.estimatedDeliveryDate
+                          ? "Estimated Delivery"
+                          : "Payment Status"}
                       </span>
-                      <span className="font-medium uppercase text-neutral-800">
-                        {order.paymentStatus || "pending"} ({order.paymentMethod || "UPI"})
+                      <span className="font-medium text-neutral-800 uppercase">
+                        {order.estimatedDeliveryDate
+                          ? formatDate(order.estimatedDeliveryDate)
+                          : `${order.paymentStatus || "pending"} (${order.paymentMethod || "UPI"})`}
                       </span>
                     </div>
-                    <div>
-                      <span className="text-[10px] uppercase tracking-wider text-neutral-500 block">
-                        Current Status
+                    <div className="sm:text-right">
+                      <span className="text-[10px] uppercase tracking-wider text-neutral-500 block mb-0.5">
+                        Order Status
                       </span>
                       <span
-                        className={`inline-block mt-0.5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
+                        className={`inline-block px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${
                           isCancelled
                             ? "bg-red-50 text-red-700 border border-red-200"
                             : "bg-[#08266B] text-white"
@@ -281,142 +311,186 @@ export default function TrackOrder() {
                     </div>
                   </div>
 
-                  {/* Estimated Delivery & Courier Tracking */}
-                  <div className="px-4 sm:px-6 py-4 border-b border-neutral-100 flex flex-wrap items-center justify-between gap-4 bg-white">
-                    <div className="space-y-1 text-xs">
-                      {order.estimatedDeliveryDate && (
-                        <p className="text-neutral-700">
-                          <span className="font-semibold">Estimated Delivery:</span>{" "}
-                          {formatDate(order.estimatedDeliveryDate)}
-                        </p>
-                      )}
-                      {hasCourierTracking ? (
-                        <p className="text-neutral-700">
-                          {order.courierName && (
-                            <span>
-                              <span className="font-semibold">Courier:</span>{" "}
-                              {order.courierName}{" "}
-                            </span>
-                          )}
-                          {order.trackingNumber && (
-                            <span>
-                              · <span className="font-semibold">Tracking ID:</span>{" "}
-                              <span className="font-mono">{order.trackingNumber}</span>
-                            </span>
-                          )}
-                        </p>
-                      ) : (
-                        <p className="text-neutral-500 flex items-center gap-1.5">
-                          <FiTruck size={14} className="shrink-0" />
-                          <span>
-                            {isCancelled
-                              ? "This order was cancelled."
-                              : isShippedOrLater
-                                ? "Courier tracking details are not yet available for this shipment."
-                                : "Order has not shipped yet. Tracking details will appear once dispatched."}
-                          </span>
-                        </p>
-                      )}
-                    </div>
-
-                    {order.trackingUrl && (
-                      <a
-                        href={order.trackingUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2 bg-[#08266B] hover:bg-black text-white text-xs font-semibold uppercase tracking-wider transition-colors"
-                      >
-                        <span>TRACK WITH COURIER</span>
-                        <FiExternalLink size={13} />
-                      </a>
-                    )}
-                  </div>
-
-                  {/* 6-Stage Order Tracking Timeline */}
-                  {!isCancelled && (
-                    <div className="px-4 sm:px-6 py-5 border-b border-neutral-100 bg-neutral-50/50">
-                      <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
-                        {TIMELINE_STAGES.map((stage, idx) => {
-                          const isCompleted = idx < activeStageIdx || (idx === 5 && activeStageIdx === 5);
-                          const isActive = idx === activeStageIdx && !isCompleted;
-                          return (
-                            <div key={stage.id} className="flex items-center gap-2.5 sm:flex-col sm:items-start">
-                              <div
-                                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 border ${
-                                  isCompleted
-                                    ? "bg-green-600 text-white border-green-600"
-                                    : isActive
-                                      ? "bg-[#08266B] text-white border-[#08266B] ring-4 ring-blue-100"
-                                      : "bg-white text-neutral-400 border-neutral-300"
-                                }`}
-                              >
-                                {isCompleted ? <FiCheck size={13} /> : idx + 1}
-                              </div>
-                              <div>
-                                <p
-                                  className={`text-xs font-medium ${
-                                    isCompleted || isActive
-                                      ? "text-neutral-900"
-                                      : "text-neutral-400"
-                                  }`}
-                                >
-                                  {stage.label}
-                                </p>
-                                <span className="text-[10px] uppercase tracking-wider text-neutral-400">
-                                  {isCompleted
-                                    ? "Completed"
-                                    : isActive
-                                      ? "In Progress"
-                                      : "Pending"}
-                                </span>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                      {isReturned && (
-                        <p className="mt-3 text-xs font-medium text-[#08266B]">
-                          Status: Order Returned
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Product Details */}
+                  {/* Product Details & TRACK ORDER Action */}
                   <div className="divide-y divide-neutral-100">
                     {(order.items || []).map((item, idx) => (
                       <div
                         key={`${order._id}-${item.variantId || idx}`}
-                        className="px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4"
+                        className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                       >
-                        <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="flex items-start gap-4 sm:gap-5 min-w-0">
                           <img
-                            src={getItemImage(item)}
+                            src={getItemImage(item, reduxProductsState)}
                             alt={item.productName}
                             onError={(e) => {
                               e.currentTarget.src = DEFAULT_PRODUCT_IMAGES[0];
                             }}
-                            className="w-12 h-16 object-cover bg-neutral-100 border border-neutral-200 shrink-0"
+                            className="w-20 h-24 sm:w-24 sm:h-28 object-cover object-top bg-neutral-100 border border-neutral-200 shrink-0"
                           />
-                          <div className="min-w-0">
-                            <p className="text-xs sm:text-sm font-medium text-neutral-900 truncate">
+                          <div className="min-w-0 flex-1">
+                            <h3 className="text-sm sm:text-base font-medium text-neutral-900 leading-snug">
                               {item.productName}
-                            </p>
-                            <p className="text-[11px] text-neutral-500 mt-0.5">
-                              Size: {item.size} · Colour: {item.color} · Qty:{" "}
-                              {item.quantity}
+                            </h3>
+                            <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-neutral-700">
+                              {item.size && (
+                                <span className="px-2 py-0.5 bg-neutral-100 border border-neutral-200">
+                                  Size: <strong>{item.size}</strong>
+                                </span>
+                              )}
+                              {item.color && (
+                                <span className="px-2 py-0.5 bg-neutral-100 border border-neutral-200">
+                                  Colour: <strong>{item.color}</strong>
+                                </span>
+                              )}
+                              <span className="px-2 py-0.5 bg-neutral-100 border border-neutral-200">
+                                Qty: <strong>{item.quantity}</strong>
+                              </span>
+                            </div>
+                            <p className="mt-2 text-xs font-semibold text-neutral-900">
+                              ₹
+                              {CURRENCY_FORMATTER.format(
+                                Number(item.totalAmountofqty ?? item.sellingPrice ?? 0)
+                              )}
                             </p>
                           </div>
                         </div>
-                        <span className="text-xs font-semibold text-neutral-900 shrink-0">
-                          ₹
-                          {CURRENCY_FORMATTER.format(
-                            Number(item.totalAmountofqty ?? item.sellingPrice ?? 0)
-                          )}
-                        </span>
+
+                        {idx === 0 && (
+                          <div className="shrink-0 sm:pl-4">
+                            <button
+                              type="button"
+                              onClick={() => toggleTrackingTimeline(order._id)}
+                              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#08266B] hover:bg-black text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                            >
+                              <FiTruck size={14} />
+                              <span>{isExpanded ? "HIDE TRACKING" : "TRACK ORDER"}</span>
+                              {isExpanded ? (
+                                <FiChevronUp size={14} />
+                              ) : (
+                                <FiChevronDown size={14} />
+                              )}
+                            </button>
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
+
+                  {/* Expanded Tracking Timeline & Courier Info */}
+                  {isExpanded && (
+                    <div className="border-t border-neutral-200 bg-neutral-50/60 px-4 sm:px-6 py-5 space-y-5">
+                      {!isCancelled ? (
+                        <div>
+                          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-700 mb-4">
+                            Order Tracking Timeline
+                          </p>
+                          <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
+                            {TIMELINE_STAGES.map((stage, idx) => {
+                              const isCompleted =
+                                idx < activeStageIdx ||
+                                (idx === 5 && activeStageIdx === 5);
+                              const isActive = idx === activeStageIdx && !isCompleted;
+                              return (
+                                <div
+                                  key={stage.id}
+                                  className="flex items-center gap-2.5 sm:flex-col sm:items-start"
+                                >
+                                  <div
+                                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 border ${
+                                      isCompleted
+                                        ? "bg-green-600 text-white border-green-600"
+                                        : isActive
+                                          ? "bg-[#08266B] text-white border-[#08266B] ring-4 ring-blue-100"
+                                          : "bg-white text-neutral-400 border-neutral-300"
+                                    }`}
+                                  >
+                                    {isCompleted ? <FiCheck size={13} /> : idx + 1}
+                                  </div>
+                                  <div>
+                                    <p
+                                      className={`text-xs font-medium ${
+                                        isCompleted || isActive
+                                          ? "text-neutral-900"
+                                          : "text-neutral-400"
+                                      }`}
+                                    >
+                                      {stage.label}
+                                    </p>
+                                    <span className="text-[10px] uppercase tracking-wider text-neutral-400">
+                                      {isCompleted
+                                        ? "Completed"
+                                        : isActive
+                                          ? "Current"
+                                          : "Pending"}
+                                    </span>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                          {isReturned && (
+                            <p className="mt-3 text-xs font-medium text-[#08266B]">
+                              Status: Order Returned
+                            </p>
+                          )}
+                        </div>
+                      ) : (
+                        <p className="text-xs font-medium text-red-700">
+                          This order was cancelled.
+                        </p>
+                      )}
+
+                      <div className="pt-4 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4 text-xs">
+                        <div className="space-y-1">
+                          {order.estimatedDeliveryDate && (
+                            <p className="text-neutral-700">
+                              <span className="font-semibold">Estimated Delivery:</span>{" "}
+                              {formatDate(order.estimatedDeliveryDate)}
+                            </p>
+                          )}
+                          {hasCourierTracking ? (
+                            <p className="text-neutral-700">
+                              {order.courierName && (
+                                <span>
+                                  <span className="font-semibold">Courier:</span>{" "}
+                                  {order.courierName}{" "}
+                                </span>
+                              )}
+                              {order.trackingNumber && (
+                                <span>
+                                  · <span className="font-semibold">Tracking ID:</span>{" "}
+                                  <span className="font-mono">{order.trackingNumber}</span>
+                                </span>
+                              )}
+                            </p>
+                          ) : (
+                            !isCancelled && (
+                              <p className="text-neutral-500 flex items-center gap-1.5">
+                                <FiTruck size={14} className="shrink-0" />
+                                <span>
+                                  {isShippedOrLater
+                                    ? "Courier tracking details are not yet available for this shipment."
+                                    : "Order has not shipped yet. Tracking details will appear once dispatched."}
+                                </span>
+                              </p>
+                            )
+                          )}
+                        </div>
+
+                        {order.trackingUrl && (
+                          <a
+                            href={order.trackingUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-4 py-2 bg-black hover:bg-[#08266B] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+                          >
+                            <span>TRACK WITH COURIER</span>
+                            <FiExternalLink size={13} />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </article>
               );
             })}

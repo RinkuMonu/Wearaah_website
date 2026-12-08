@@ -12,6 +12,8 @@ import {
 import { toast } from "react-toastify";
 import api from "../components/service/axios";
 import { useAuth } from "../components/service/AuthContext";
+import { useSelector } from "react-redux";
+import { getProductByIdOrSlug } from "../data/allProducts";
 import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../utils/resolveImage";
 
 const RETURN_REASONS = [
@@ -87,19 +89,32 @@ function getReturnEligibility(order) {
   return { eligible: true, reason: "Eligible within 7-day return policy" };
 }
 
-function getItemImage(item) {
+function getItemImage(item, reduxProductsState) {
   const raw =
     item?.image ||
     item?.productImage?.[0] ||
     item?.variant?.variantImages?.[0] ||
     item?.productId?.productImage?.[0];
-  return resolveImageUrl(raw, DEFAULT_PRODUCT_IMAGES[0]);
+  if (raw) return resolveImageUrl(raw, DEFAULT_PRODUCT_IMAGES[0]);
+
+  const pid =
+    typeof item?.productId === "object" ? item?.productId?._id : item?.productId;
+  const catalogMatch = getProductByIdOrSlug(
+    pid,
+    item?.productName || "",
+    reduxProductsState
+  );
+  if (catalogMatch?.front) {
+    return resolveImageUrl(catalogMatch.front, DEFAULT_PRODUCT_IMAGES[0]);
+  }
+  return DEFAULT_PRODUCT_IMAGES[0];
 }
 
 export default function ReturnOrder() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, loading: authLoading } = useAuth();
+  const reduxProductsState = useSelector((state) => state.products?.products || {});
   const isAuthenticated = Boolean(user?.user || user);
 
   const [orders, setOrders] = useState([]);
@@ -453,36 +468,44 @@ export default function ReturnOrder() {
                   className="border border-neutral-200 bg-white overflow-hidden"
                 >
                   {/* Order Header */}
-                  <div className="bg-neutral-50 px-4 sm:px-6 py-3.5 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-3 text-xs">
-                    <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-                      <div>
-                        <span className="text-neutral-500 uppercase tracking-wider block text-[10px]">
-                          Order ID
-                        </span>
-                        <span className="font-semibold text-neutral-900">
-                          {order.orderNumber || order._id}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-neutral-500 uppercase tracking-wider block text-[10px]">
-                          Order Date
-                        </span>
-                        <span className="font-medium text-neutral-800">
-                          {formatDate(order.createdAt)}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-neutral-500 uppercase tracking-wider block text-[10px]">
-                          Order Amount
-                        </span>
-                        <span className="font-semibold text-neutral-900">
-                          ₹{CURRENCY_FORMATTER.format(Number(orderTotal))}
-                        </span>
-                      </div>
+                  <div className="bg-neutral-50 px-4 sm:px-6 py-4 border-b border-neutral-200 grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs items-center">
+                    <div>
+                      <span className="text-neutral-500 uppercase tracking-wider block text-[10px]">
+                        Order ID
+                      </span>
+                      <span className="font-semibold text-neutral-900">
+                        {order.orderNumber || order._id}
+                      </span>
                     </div>
-
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider border border-neutral-300 bg-white text-neutral-800">
+                    <div>
+                      <span className="text-neutral-500 uppercase tracking-wider block text-[10px]">
+                        Order Date
+                      </span>
+                      <span className="font-medium text-neutral-800">
+                        {formatDate(order.createdAt)}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-neutral-500 uppercase tracking-wider block text-[10px]">
+                        Delivery Date
+                      </span>
+                      <span className="font-medium text-neutral-800">
+                        {order.deliveredAt ? formatDate(order.deliveredAt) : "—"}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-neutral-500 uppercase tracking-wider block text-[10px]">
+                        Order Amount
+                      </span>
+                      <span className="font-semibold text-neutral-900">
+                        ₹{CURRENCY_FORMATTER.format(Number(orderTotal))}
+                      </span>
+                    </div>
+                    <div className="sm:text-right">
+                      <span className="text-neutral-500 uppercase tracking-wider block text-[10px] mb-0.5">
+                        Order Status
+                      </span>
+                      <span className="inline-block px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider border border-neutral-300 bg-white text-neutral-900">
                         {String(order.orderStatus || "pending").replace(/_/g, " ")}
                       </span>
                     </div>
@@ -510,41 +533,53 @@ export default function ReturnOrder() {
                       return (
                         <div
                           key={`${order._id}-${vid || pid}-${idx}`}
-                          className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                          className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-neutral-50/40 transition-colors"
                         >
-                          <div className="flex items-start gap-4 min-w-0">
+                          <div className="flex items-start gap-4 sm:gap-5 min-w-0">
                             <img
-                              src={getItemImage(item)}
+                              src={getItemImage(item, reduxProductsState)}
                               alt={item.productName}
                               onError={(e) => {
                                 e.currentTarget.src = DEFAULT_PRODUCT_IMAGES[0];
                               }}
-                              className="w-16 h-20 sm:w-20 sm:h-24 object-cover bg-neutral-100 border border-neutral-200 shrink-0"
+                              className="w-20 h-24 sm:w-24 sm:h-28 object-cover object-top bg-neutral-100 border border-neutral-200 shrink-0"
                             />
-                            <div className="min-w-0">
-                              <h3 className="text-sm font-medium text-neutral-900">
+                            <div className="min-w-0 flex-1">
+                              <h3 className="text-sm sm:text-base font-medium text-neutral-900 leading-snug">
                                 {item.productName}
                               </h3>
-                              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-neutral-500">
-                                {item.size && <span>Size: {item.size}</span>}
-                                {item.color && <span>Colour: {item.color}</span>}
-                                <span>Qty: {item.quantity}</span>
-                              </div>
-                              <p className="mt-1.5 text-xs font-semibold text-neutral-900">
-                                ₹
-                                {CURRENCY_FORMATTER.format(
-                                  Number(item.totalAmountofqty ?? item.sellingPrice ?? 0)
+                              <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-neutral-700">
+                                {item.size && (
+                                  <span className="px-2 py-0.5 bg-neutral-100 border border-neutral-200">
+                                    Size: <strong>{item.size}</strong>
+                                  </span>
                                 )}
-                              </p>
-                              <p className="mt-1 text-[11px] text-neutral-500">
-                                {alreadyRequested >= Number(item.quantity || 1)
-                                  ? "Return already requested for all units"
-                                  : eligibility.reason}
-                              </p>
+                                {item.color && (
+                                  <span className="px-2 py-0.5 bg-neutral-100 border border-neutral-200">
+                                    Colour: <strong>{item.color}</strong>
+                                  </span>
+                                )}
+                                <span className="px-2 py-0.5 bg-neutral-100 border border-neutral-200">
+                                  Qty: <strong>{item.quantity}</strong>
+                                </span>
+                              </div>
+                              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                                <span className="font-semibold text-neutral-900">
+                                  ₹
+                                  {CURRENCY_FORMATTER.format(
+                                    Number(item.totalAmountofqty ?? item.sellingPrice ?? 0)
+                                  )}
+                                </span>
+                                <span className="text-neutral-500">
+                                  {alreadyRequested >= Number(item.quantity || 1)
+                                    ? "Return already requested for all units"
+                                    : eligibility.reason}
+                                </span>
+                              </div>
                             </div>
                           </div>
 
-                          <div className="shrink-0">
+                          <div className="shrink-0 sm:pl-4">
                             {canReturnItem ? (
                               <button
                                 type="button"
@@ -554,7 +589,7 @@ export default function ReturnOrder() {
                                 RETURN ITEM
                               </button>
                             ) : (
-                              <span className="inline-block px-4 py-2 border border-neutral-200 bg-neutral-50 text-[11px] uppercase tracking-wider text-neutral-400">
+                              <span className="inline-block w-full sm:w-auto text-center px-4 py-2 border border-neutral-200 bg-neutral-50 text-[11px] uppercase tracking-wider text-neutral-400">
                                 Not Eligible
                               </span>
                             )}
@@ -600,7 +635,7 @@ export default function ReturnOrder() {
               <form onSubmit={handleSubmitReturn} className="mt-4 space-y-4">
                 <div className="flex items-center gap-3 bg-neutral-50 p-3 border border-neutral-200">
                   <img
-                    src={getItemImage(selectedTarget.item)}
+                    src={getItemImage(selectedTarget.item, reduxProductsState)}
                     alt={selectedTarget.item.productName}
                     className="w-12 h-16 object-cover bg-white border border-neutral-200 shrink-0"
                   />
