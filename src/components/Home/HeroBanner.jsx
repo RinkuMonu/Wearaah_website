@@ -105,7 +105,7 @@ const HeroBanner = React.memo(function HeroBanner() {
                   <img
                     src={bgUrl}
                     alt={heading || "Wearaah Banner"}
-                    loading="eager"
+                    loading={idx === 0 ? "eager" : "lazy"}
                     fetchPriority={idx === 0 ? "high" : "low"}
                     decoding="async"
                     onError={(e) => handleImageFallback(e, "/images/placeholder.png")}

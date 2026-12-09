@@ -194,18 +194,29 @@ const ProductCard = React.memo(function ProductCard({
       className="absolute inset-0 flex transition-transform duration-500 ease-out"
       style={{ transform: `translateX(-${activeImageIndex * 100}%)` }}
     >
-      {productImages.map((image, imageIndex) => (
-        <img
-          key={`${image}-${imageIndex}`}
-          src={image}
-          alt={imageIndex === 0 ? name : `${name} alternative angle`}
-          aria-hidden={imageIndex !== activeImageIndex}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full shrink-0 object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-          onError={handleImageError}
-        />
-      ))}
+      {productImages.map((image, imageIndex) => {
+        const shouldRenderImage =
+          imageIndex === 0 || isCardHovered || activeImageIndex > 0;
+        return shouldRenderImage ? (
+          <img
+            key={`${image}-${imageIndex}`}
+            src={image}
+            alt={imageIndex === 0 ? name : `${name} alternative angle`}
+            aria-hidden={imageIndex !== activeImageIndex}
+            loading={imageIndex === 0 ? "lazy" : "eager"}
+            fetchPriority={imageIndex === 0 ? "auto" : "low"}
+            decoding="async"
+            className="h-full w-full shrink-0 object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            onError={handleImageError}
+          />
+        ) : (
+          <div
+            key={`${image}-${imageIndex}`}
+            aria-hidden="true"
+            className="h-full w-full shrink-0 bg-neutral-100"
+          />
+        );
+      })}
     </div>
   );
 

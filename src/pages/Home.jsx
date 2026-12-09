@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import HeroBanner from "../components/Home/HeroBanner";
 import CategoryStories from "../components/Home/CategoryStories";
 import TopProducts from "../components/Home/TopProducts";
@@ -14,8 +14,9 @@ import Discount from "../components/Home/Discount";
 import Home_FAQ from "../components/FAQ/Home_FAQ";
 import ComboOffers from "../components/ComboOffers";
 import TrendingCategorie from "../components/Home/TrendingCategorie";
-import WearaahRack from "../components/Home/WearaahRack";
 import api from "../components/service/axios";
+
+const WearaahRack = lazy(() => import("../components/Home/WearaahRack"));
 
 export default function Home() {
   const [festivalOffer, setFestivalOffer] = useState(undefined);
@@ -59,7 +60,9 @@ export default function Home() {
       <JoggersSection />
       {renderFestivalOffer("after-joggers")}
       <TrendingCategorie />
-      <WearaahRack />
+      <Suspense fallback={null}>
+        <WearaahRack />
+      </Suspense>
       <HoddiesSection />
       {renderFestivalOffer("after-hoodies")}
       <CasualTrousers />

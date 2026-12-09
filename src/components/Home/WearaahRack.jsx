@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { FiArrowRight, FiChevronLeft, FiChevronRight, FiEye, FiX } from "react-icons/fi";
 import { ALL_PRODUCTS, getProductByIdOrSlug } from "../../data/allProducts";
 import { DEFAULT_PRODUCT_IMAGES } from "../../utils/resolveImage";
-import { preloadRackAssets } from "./RackScene3D";
 
 const RackScene3D = lazy(() => import("./RackScene3D"));
 
@@ -115,12 +114,17 @@ export default function WearaahRack() {
 
   useEffect(() => {
     setWebglSupported(checkWebGLSupport());
-    // Preload all active categories so SHIRTS <-> JEANS transitions are instant with no blank frames
-    const allUrls = ACTIVE_RACK_CATEGORIES.flatMap((cat) =>
-      cat.items.map((item) => item.rackImage)
-    );
-    preloadRackAssets(allUrls);
   }, []);
+
+  useEffect(() => {
+    const currentCat =
+      ACTIVE_RACK_CATEGORIES[activeCategoryIndex] || ACTIVE_RACK_CATEGORIES[0];
+    if (!currentCat) return;
+    const urls = currentCat.items.map((item) => item.rackImage);
+    import("./RackScene3D")
+      .then((mod) => mod.preloadRackAssets?.(urls))
+      .catch(() => {});
+  }, [activeCategoryIndex]);
 
   const activeCategory =
     ACTIVE_RACK_CATEGORIES[activeCategoryIndex] || ACTIVE_RACK_CATEGORIES[0];
