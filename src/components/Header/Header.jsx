@@ -33,8 +33,9 @@ const MENU_LINKS = [
 ];
 
 const ANNOUNCEMENT_MESSAGES = [
-  { text: "UPGRADE YOUR STYLE WITH WEARAAH", to: "/new-arrivals" },
-  { text: "DISCOVER THE LATEST MEN'S COLLECTION", to: "/mens" },
+  { text: "DISCOVER THE LATEST MEN'S COLLECTION", to: "/shop-the-look" },
+  { text: "UPGRADE YOUR STYLE WITH WEARAAH", to: "/mens" },
+  { text: "BUY JEANS ONLY ₹2599", to: "/mens?category=jeans" },
 ];
 
 export default function Header() {

@@ -218,24 +218,35 @@ export default function Footer() {
             <p className="text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.14em] text-neutral-600 mb-3">
               FOLLOW US ON SOCIAL MEDIA
             </p>
-            <div className="flex items-center gap-4 text-neutral-900">
+            <div className="flex items-center gap-4">
+              <svg width="0" height="0" className="absolute" aria-hidden="true">
+                <defs>
+                  <linearGradient id="wearaah-ig-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#f09433" />
+                    <stop offset="25%" stopColor="#e6683c" />
+                    <stop offset="50%" stopColor="#dc2743" />
+                    <stop offset="75%" stopColor="#cc2366" />
+                    <stop offset="100%" stopColor="#bc1888" />
+                  </linearGradient>
+                </defs>
+              </svg>
               <a
                 href="https://facebook.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-neutral-900 hover:text-[#08266B] transition-colors p-1"
+                className="text-[#1877F2] transition-transform duration-200 hover:scale-110 p-1 cursor-pointer"
                 aria-label="Facebook"
               >
                 <FaFacebookF size={18} />
               </a>
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/wearaah_com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-neutral-900 hover:text-[#08266B] transition-colors p-1"
+                className="transition-transform duration-200 hover:scale-110 p-1 cursor-pointer"
                 aria-label="Instagram"
               >
-                <FaInstagram size={20} />
+                <FaInstagram size={20} style={{ fill: "url(#wearaah-ig-gradient)" }} />
               </a>
             </div>
           </div>
