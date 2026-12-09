@@ -20,7 +20,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchCategories } from "../../features/Category/categorySlice";
 import { fatchSubCategory } from "../../features/subCategory/subCategorySlice";
 import { fatchBrands } from "../../features/Brands/brandSlice";
-import api from "../service/axios";
+import api, { getApiOrigin } from "../service/axios";
 import { selectWishlistItems } from "../../features/Wishlist/wishlistSlice";
 import { getAllReduxProducts } from "../../utils/normalizeProduct";
 import { isCategoryMatch } from "../../pages/MensPage";
@@ -72,6 +72,49 @@ export default function Header() {
   // Active mega menu hover & click dismissal states
   const [hoveredMenu, setHoveredMenu] = useState(null);
   const [suppressedMenu, setSuppressedMenu] = useState(null);
+  const [navbarBanners, setNavbarBanners] = useState({
+    mens: "",
+    newArrivals: "",
+    sale: "",
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+    const resolveBannerUrl = (raw) => {
+      if (!raw || typeof raw !== "string") return "";
+      if (/^https?:\/\//i.test(raw) || raw.startsWith("data:")) return raw;
+      const origin = getApiOrigin();
+      return `${origin}${raw.startsWith("/") ? "" : "/"}${raw}`;
+    };
+
+    api
+      .get("/banner/active", {
+        params: { position: "navbar-mens,navbar-new-arrivals,navbar-sale" },
+      })
+      .then(({ data }) => {
+        if (cancelled) return;
+        const list = Array.isArray(data?.banners) ? data.banners : [];
+        const next = { mens: "", newArrivals: "", sale: "" };
+        for (const item of list) {
+          const img = Array.isArray(item.images) ? item.images[0] : item.images;
+          const url = resolveBannerUrl(img);
+          if (!url) continue;
+          if (item.position === "navbar-mens" && !next.mens) next.mens = url;
+          if (item.position === "navbar-new-arrivals" && !next.newArrivals) {
+            next.newArrivals = url;
+          }
+          if (item.position === "navbar-sale" && !next.sale) next.sale = url;
+        }
+        setNavbarBanners(next);
+      })
+      .catch(() => {
+        // Keep default fallback mega menu images if banner fetch fails
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Automatically dismiss any active mega-menu when location changes
   useEffect(() => {
@@ -491,9 +534,14 @@ export default function Header() {
                             className="w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 shadow-sm block"
                           >
                             <img
-                              src="/images/15.jpg"
+                              src={navbarBanners.mens || "/images/15.jpg"}
                               alt="Men's Fashion"
                               className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+                              onError={(e) => {
+                                if (!e.currentTarget.src.endsWith("/images/15.jpg")) {
+                                  e.currentTarget.src = "/images/15.jpg";
+                                }
+                              }}
                             />
                           </Link>
                         </div>
@@ -624,11 +672,13 @@ export default function Header() {
                             className="w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 shadow-sm block"
                           >
                             <img
-                              src="/images/1.jpg"
+                              src={navbarBanners.newArrivals || "/images/1.jpg"}
                               alt="New Arrivals Collection"
                               className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                               onError={(e) => {
-                                e.currentTarget.src = "/images/15.jpg";
+                                if (!e.currentTarget.src.endsWith("/images/15.jpg")) {
+                                  e.currentTarget.src = "/images/15.jpg";
+                                }
                               }}
                             />
                           </Link>
@@ -753,11 +803,13 @@ export default function Header() {
                             className="w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 shadow-sm block"
                           >
                             <img
-                              src="/images/12.webp"
+                              src={navbarBanners.sale || "/images/12.webp"}
                               alt="Sale Collection"
                               className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                               onError={(e) => {
-                                e.currentTarget.src = "/images/10.webp";
+                                if (!e.currentTarget.src.endsWith("/images/10.webp")) {
+                                  e.currentTarget.src = "/images/10.webp";
+                                }
                               }}
                             />
                           </Link>
