@@ -14,6 +14,7 @@ import Discount from "../components/Home/Discount";
 import Home_FAQ from "../components/FAQ/Home_FAQ";
 import ComboOffers from "../components/ComboOffers";
 import TrendingCategorie from "../components/Home/TrendingCategorie";
+import WearaahRack from "../components/Home/WearaahRack";
 import api from "../components/service/axios";
 
 export default function Home() {
@@ -58,6 +59,7 @@ export default function Home() {
       <JoggersSection />
       {renderFestivalOffer("after-joggers")}
       <TrendingCategorie />
+      <WearaahRack />
       <HoddiesSection />
       {renderFestivalOffer("after-hoodies")}
       <CasualTrousers />
