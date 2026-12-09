@@ -3,9 +3,15 @@ import api from "../../components/service/axios";
 
 export const fatchSubCategoryByCategoryId = createAsyncThunk(
   "subcategory/fetchSubCategoriesByCategoryId",
-  async ({categoryId, gender}, { rejectWithValue }) => {
+  async ({ categoryId, gender }, { rejectWithValue }) => {
     try {
-      const response = await api.get(`/subcategory/by-category/${categoryId}?gender=${gender}`);
+      const params =
+        gender && gender !== "undefined" && gender !== "all"
+          ? { gender }
+          : undefined;
+      const response = await api.get(`/subcategory/by-category/${categoryId}`, {
+        params,
+      });
       return response.data.subcategories;
     } catch (error) {
       return rejectWithValue(error.message);
@@ -16,7 +22,7 @@ export const fatchSubCategory = createAsyncThunk(
   "subcategory/fetchSubCategories",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await api.get(`/subcategory`);
+      const response = await api.get(`/subcategory`, { params: { limit: 100 } });
       return response.data.categories;
     } catch (error) {
       return rejectWithValue(error.message);
