@@ -5,6 +5,7 @@ import "swiper/css";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fatchBrands } from "../../features/Brands/brandSlice";
+import { resolveImageUrl } from "../../utils/resolveImage";
 
 
 export default function BrandsSection() {
@@ -46,7 +47,7 @@ export default function BrandsSection() {
                             <div className="overflow-hiddenflex items-center justify-center p-2 sm:p-3 hover:scale-110 transition-all duration-300 cursor-pointer mx-auto">
                               <Link to={`/productlist?brand=${logo.slug}&brandId=${logo._id}`}>
                                 <img
-                                   src={`${BASE_URL}${logo?.banner}`}
+                                   src={resolveImageUrl(logo?.banner, "/images/placeholder.png")}
                                     alt="Brand"
                                     className="w-50 h-50 object-contain rounded-full"
                                     loading="lazy"

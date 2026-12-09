@@ -1,45 +1,39 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import { useNavigate, Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { FiArrowRight } from "react-icons/fi";
-
-const HERO_BANNERS = [
-  {
-    _id: "wearaah-denim-collage",
-    image: "/assets/wearaah-denim-collage.png",
-    heading: "OWN YOUR STYLE.",
-    subheading: "Everyday fits. Extraordinary confidence.",
-    cta: "Shop The Collection",
-    link: "/productlist?category=men",
-  },
-  {
-    _id: "wearaah-denim-details",
-    image: "/assets/wearaah-denim-details.png",
-    heading: "DENIM THAT DEFINES YOU.",
-    subheading: "Find your fit. Make your statement.",
-    cta: "Explore New In",
-    link: "/productlist?isNewArrival=true",
-  },
-  {
-    _id: "wearaah-three-models",
-    image: "/assets/wearaah-three-models.png",
-    heading: "MADE TO STAND OUT.",
-    subheading: "Elevate your everyday wardrobe.",
-    cta: "Discover More",
-    link: "/productlist?subCategory=jeans",
-  },
-];
+import { fetchBanner } from "../../features/Banner/bannerSlice";
+import { resolveImageUrl, handleImageFallback } from "../../utils/resolveImage";
 
 const HeroBanner = React.memo(function HeroBanner() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [swiper, setSwiper] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const rawBanners = useSelector(
+    (state) => state.banner?.banners?.["homepage-top"] || []
+  );
+
+  useEffect(() => {
+    const deviceType =
+      typeof window !== "undefined" && window.innerWidth < 768
+        ? "mobile"
+        : "desktop";
+    dispatch(fetchBanner({ position: "homepage-top", deviceType }));
+  }, [dispatch]);
+
   const handleBannerClick = (banner) => {
-    if (banner.link) {
-      navigate(banner.link);
+    const directLink = banner.ctaLink || banner.link;
+    if (directLink) {
+      if (/^https?:\/\//i.test(directLink)) {
+        window.open(directLink, "_blank");
+      } else {
+        navigate(directLink);
+      }
       return;
     }
 
@@ -70,7 +64,14 @@ const HeroBanner = React.memo(function HeroBanner() {
     }
   };
 
-  const activeSlides = HERO_BANNERS;
+  const activeSlides = (Array.isArray(rawBanners) ? rawBanners : []).filter(
+    (slide) => {
+      const img = String(slide?.images || slide?.image || "").trim();
+      return img && !/your-domain\.com/i.test(img);
+    }
+  );
+
+  if (activeSlides.length === 0) return null;
 
   return (
     <section className="relative w-full overflow-hidden bg-neutral-950">
@@ -89,7 +90,10 @@ const HeroBanner = React.memo(function HeroBanner() {
         className="w-full min-h-[380px] h-[58vh] sm:h-[72vh] lg:h-[82vh]"
       >
         {activeSlides.map((slide, idx) => {
-          const bgUrl = slide.image;
+          const bgUrl = resolveImageUrl(slide.images || slide.image, "");
+          const heading = slide.heading || slide.title || slide.bannerName || "";
+          const subheading = slide.subheading || slide.subtitle || slide.description || "";
+          const ctaLabel = slide.ctaText || slide.cta || "Shop Now";
           return (
             <SwiperSlide key={slide._id || idx} className="relative w-full h-full">
               <div
@@ -97,47 +101,58 @@ const HeroBanner = React.memo(function HeroBanner() {
                 className="relative w-full h-full cursor-pointer flex items-center justify-center overflow-hidden"
               >
                 {/* Background Image with subtle scale */}
-                <img
-                  src={bgUrl}
-                  alt={slide.heading}
-                  loading="eager"
-                  fetchPriority={idx === 0 ? "high" : "low"}
-                  decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
-                />
+                {bgUrl && (
+                  <img
+                    src={bgUrl}
+                    alt={heading || "Wearaah Banner"}
+                    loading="eager"
+                    fetchPriority={idx === 0 ? "high" : "low"}
+                    decoding="async"
+                    onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
+                  />
+                )}
 
                 {/* Dark Cinematic Vignette */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/35" />
+                {!slide.hideOverlayContent && (
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/35" />
+                )}
 
                 {/* Content Overlay */}
-                <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-4 text-center text-white sm:px-6 lg:px-8">
-                  <h1 className="mb-3 max-w-full break-words text-3xl font-semibold uppercase leading-[1.05] tracking-[0.06em] drop-shadow-lg sm:mb-4 sm:text-4xl sm:tracking-[0.1em] md:text-5xl lg:text-6xl">
-                    {slide.heading}
-                  </h1>
-                  <p className="mb-6 max-w-xl break-words text-sm font-light tracking-wide text-neutral-100 drop-shadow sm:mb-7 sm:text-base md:text-lg">
-                    {slide.subheading}
-                  </p>
+                {!slide.hideOverlayContent && (
+                  <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-4 text-center text-white sm:px-6 lg:px-8">
+                    {heading && (
+                      <h1 className="mb-3 max-w-full break-words text-3xl font-semibold uppercase leading-[1.05] tracking-[0.06em] drop-shadow-lg sm:mb-4 sm:text-4xl sm:tracking-[0.1em] md:text-5xl lg:text-6xl">
+                        {heading}
+                      </h1>
+                    )}
+                    {subheading && (
+                      <p className="mb-6 max-w-xl break-words text-sm font-light tracking-wide text-neutral-100 drop-shadow sm:mb-7 sm:text-base md:text-lg">
+                        {subheading}
+                      </p>
+                    )}
 
-                  <div className="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleBannerClick(slide);
-                      }}
-                      className="min-h-[44px] max-w-full px-6 sm:px-7 py-3 bg-[#ED1C24] text-white hover:bg-black transition-all duration-300 text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] shadow-md flex items-center justify-center gap-2 group cursor-pointer"
-                    >
-                      <span>{slide.cta || "Shop Now"}</span>
-                      <FiArrowRight className="transition-transform group-hover:translate-x-1" />
-                    </button>
-                    <Link
-                      to="/productlist"
-                      onClick={(e) => e.stopPropagation()}
-                      className="min-h-[44px] px-6 py-3 border border-white hover:bg-white hover:text-black text-white transition-colors duration-300 text-xs font-medium uppercase tracking-[0.16em] hidden md:inline-flex items-center justify-center cursor-pointer"
-                    >
-                      View All Catalog
-                    </Link>
+                    <div className="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleBannerClick(slide);
+                        }}
+                        className="min-h-[44px] max-w-full px-6 sm:px-7 py-3 bg-[#ED1C24] text-white hover:bg-black transition-all duration-300 text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] shadow-md flex items-center justify-center gap-2 group cursor-pointer"
+                      >
+                        <span>{ctaLabel}</span>
+                        <FiArrowRight className="transition-transform group-hover:translate-x-1" />
+                      </button>
+                      <Link
+                        to="/productlist"
+                        onClick={(e) => e.stopPropagation()}
+                        className="min-h-[44px] px-6 py-3 border border-white hover:bg-white hover:text-black text-white transition-colors duration-300 text-xs font-medium uppercase tracking-[0.16em] hidden md:inline-flex items-center justify-center cursor-pointer"
+                      >
+                        View All Catalog
+                      </Link>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             </SwiperSlide>
           );

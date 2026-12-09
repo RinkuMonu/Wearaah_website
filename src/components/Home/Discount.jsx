@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import ProductCard from "../common/ProductCard";
 import { FiArrowRight } from "react-icons/fi";
-import { resolveImageUrl } from "../../utils/resolveImage";
+import { normalizeBackendProduct } from "../../utils/normalizeProduct";
 
 const FALLBACK_TRENDING = [
   {
@@ -62,7 +62,6 @@ const FALLBACK_TRENDING = [
 ];
 
 export default function Discount() {
-  const BASE_URL = import.meta.env.VITE_BASE_URL || "";
   const dispatch = useDispatch();
   const key = JSON.stringify({ isTrending: true });
   const rawProducts = useSelector((state) => state.products?.products?.[key]);
@@ -72,30 +71,14 @@ export default function Discount() {
   }, [dispatch]);
 
   const displayProducts = React.useMemo(() => {
-    if (Array.isArray(rawProducts) && rawProducts.length > 0) {
-      return rawProducts.slice(0, 4).map((p, idx) => {
-        const fallbackFront = FALLBACK_TRENDING[idx % FALLBACK_TRENDING.length].front;
-        const rawFront = Array.isArray(p.productImage) ? p.productImage[0] : p.productImage;
-        const rawBack = Array.isArray(p.productImage) ? p.productImage[1] : null;
-        const front = resolveImageUrl(rawFront, fallbackFront);
-        const back = rawBack ? resolveImageUrl(rawBack, front) : front;
-        return {
-          id: p._id,
-          _id: p._id,
-          name: p.name || "Trending Style",
-          brand: p.brand?.name || p.brand || "Wearaah Studio",
-          price: p.startingPrice || p.price || 0,
-          originalPrice: p.mrp || p.originalPrice || 0,
-          front,
-          back,
-          sizes: p.sizes?.length ? p.sizes : ["M"],
-          colors: p.colors?.length ? p.colors : ["Standard"],
-          isNewArrival: true,
-        };
-      });
-    }
-    return FALLBACK_TRENDING;
+    if (!Array.isArray(rawProducts) || rawProducts.length === 0) return [];
+    return rawProducts
+      .slice(0, 4)
+      .map(normalizeBackendProduct)
+      .filter(Boolean);
   }, [rawProducts]);
+
+  if (displayProducts.length === 0) return null;
 
   return (
     <section className="py-12 sm:py-16 bg-white border-b border-neutral-100 cv-auto">

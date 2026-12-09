@@ -22,9 +22,8 @@ import {
 } from "../features/Wishlist/wishlistSlice";
 import { fetchProducts } from "../features/Productlist/ProductSlice";
 import { useAuth } from "../components/service/AuthContext";
-import { getCartItems, setCartItems } from "../utils/cartStorage";
-import { ALL_PRODUCTS } from "../data/allProducts";
-import { MENS_PRODUCTS } from "../data/mensProducts";
+import { addProductToCart } from "../utils/cartActions";
+import { getAllReduxProducts } from "../utils/normalizeProduct";
 import CategorySubNav, { matchesSubcategory } from "../components/common/CategorySubNav";
 import { normalizeCategory, isCategoryMatch } from "./MensPage";
 
@@ -86,6 +85,7 @@ export default function NewArrivalsPage() {
   }, [dispatch]);
 
   const reduxProductsState = useSelector((state) => state.products?.products || {});
+  const reduxCartItems = useSelector((state) => state.cart?.cartItems || []);
   const wishlistItems = useSelector(selectWishlistItems) || [];
 
   // Filter States
@@ -119,73 +119,15 @@ export default function NewArrivalsPage() {
     setSelectedSubcategory("all");
   }, [categorySlug, searchParams]);
 
-  // Extract ONLY verified New Arrivals from catalog
+  useEffect(() => {
+    dispatch(fetchProducts({ isNewArrival: true }));
+  }, [dispatch]);
+
+  // Extract ONLY verified New Arrivals from live backend products
   const verifiedNewArrivals = useMemo(() => {
-    const map = new Map();
-
-    // Scan master unified catalog
-    ALL_PRODUCTS.forEach((p) => {
-      if (p.isNewArrival) {
-        const id = p.id || p._id;
-        if (!map.has(id)) {
-          map.set(id, {
-            ...p,
-            id,
-            _id: p._id || id,
-            front: p.front || p.image || "/images/1.jpg",
-            back: p.back || null,
-          });
-        }
-      }
-    });
-
-    // Scan curated menswear catalog for verified new arrivals
-    MENS_PRODUCTS.forEach((p) => {
-      if (p.isNewArrival) {
-        const id = p.id || p._id;
-        if (!map.has(id)) {
-          map.set(id, {
-            ...p,
-            id,
-            _id: p._id || id,
-            front: p.front || p.image || "/images/1.jpg",
-            back: p.back || null,
-          });
-        }
-      }
-    });
-
-    // Merge any redux new arrivals
-    Object.values(reduxProductsState).forEach((val) => {
-      if (Array.isArray(val)) {
-        val.forEach((p) => {
-          if (p && p.isNewArrival) {
-            const id = p.id || p._id;
-            if (!map.has(id)) {
-              map.set(id, {
-                id,
-                _id: id,
-                name: p.name || p.title || "Wearaah Men's Apparel",
-                price: Number(p.price || p.sellingPrice || 999),
-                originalPrice: Number(p.originalPrice || p.mrp || 1499),
-                discountPercent:
-                  p.mrp && p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0,
-                front: p.front || p.image || "/images/1.jpg",
-                back: p.back || null,
-                category: (p.category || "shirts").toLowerCase(),
-                colors: p.colors || ["Black", "Blue"],
-                sizes: p.sizes || ["M", "L", "XL"],
-                isNewArrival: true,
-                isSoldOut: p.stock === 0,
-              });
-            }
-          }
-        });
-      }
-    });
-
     const forbidden = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
-    return Array.from(map.values()).filter((p) => {
+    return getAllReduxProducts(reduxProductsState).filter((p) => {
+      if (!p.isNewArrival) return false;
       const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
       return !forbidden.some((f) => text.includes(f));
     });
@@ -287,29 +229,17 @@ export default function NewArrivalsPage() {
   };
 
   // Quick Add to Bag
-  const handleQuickAdd = (e, product) => {
+  const handleQuickAdd = async (e, product) => {
     e.preventDefault();
     e.stopPropagation();
 
-    const existingCart = getCartItems();
     const pid = product.id || product._id;
     const chosenColor = productColorSelection[pid] || product.colors?.[0] || "Standard";
     const chosenSize = product.sizes?.[0] || "M";
 
-    const idx = existingCart.findIndex(
-      (item) =>
-        (item.productId === pid || item.id === pid) &&
-        item.size === chosenSize &&
-        item.color === chosenColor
-    );
-
-    if (idx > -1) {
-      existingCart[idx].quantity += 1;
-    } else {
-      existingCart.push({
-        lineId: `${pid}-${chosenSize}-${chosenColor}-${Date.now()}`,
-        productId: pid,
-        id: pid,
+    try {
+      await addProductToCart({
+        product,
         quantity: 1,
         size: chosenSize,
         color: chosenColor,
@@ -317,13 +247,18 @@ export default function NewArrivalsPage() {
         mrp: product.originalPrice,
         name: product.name,
         image: product.front,
+        stock: product.stock ?? null,
+        user,
+        dispatch,
+        reduxCartItems,
       });
-    }
 
-    setCartItems(existingCart);
-    setAddedAnimationId(pid);
-    toast.success(`Added ${product.name.slice(0, 24)}... to bag`);
-    setTimeout(() => setAddedAnimationId(null), 1800);
+      setAddedAnimationId(pid);
+      toast.success(`Added ${product.name.slice(0, 24)}... to bag`);
+      setTimeout(() => setAddedAnimationId(null), 1800);
+    } catch (err) {
+      toast.error(err?.message || "Failed to add item to bag");
+    }
   };
 
   // Toggle Filters

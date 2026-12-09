@@ -9,24 +9,33 @@ import {
   selectWishlistItems,
 } from "../../features/Wishlist/wishlistSlice";
 import { useAuth } from "../service/AuthContext";
-import { getCartItems, setCartItems } from "../../utils/cartStorage";
-import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../../utils/resolveImage";
+import { addProductToCart } from "../../utils/cartActions";
+import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES, handleImageFallback } from "../../utils/resolveImage";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
 function getProductImages(product) {
+  const cvImages = Array.isArray(product?.colorVariants)
+    ? product.colorVariants.flatMap((cv) =>
+        (cv?.images || [])
+          .slice()
+          .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+          .map((img) => img?.url || img)
+      )
+    : [];
   const productImages = Array.isArray(product?.productImage)
     ? product.productImage
     : [product?.productImage];
   const images = Array.isArray(product?.images) ? product.images : [];
   const firstImage =
-    product?.front || product?.image || productImages[0] || images[0];
+    product?.front || product?.image || cvImages[0] || productImages[0] || images[0];
   const fallbackImage = resolveImageUrl(firstImage, DEFAULT_PRODUCT_IMAGES[0]);
   const rawImages = [
     firstImage,
-    product?.back || productImages[1] || images[1],
+    product?.back || cvImages[1] || productImages[1] || images[1],
+    ...cvImages,
     ...productImages,
     ...images,
   ];
@@ -55,6 +64,7 @@ const ProductCard = React.memo(function ProductCard({
   const dispatch = useDispatch();
   const { user } = useAuth();
   const wishlistItems = useSelector(selectWishlistItems) || [];
+  const reduxCartItems = useSelector((state) => state.cart?.cartItems || []);
   const [addedAnim, setAddedAnim] = useState(false);
   const [isCardHovered, setIsCardHovered] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -140,7 +150,7 @@ const ProductCard = React.memo(function ProductCard({
     }
   };
 
-  const handleQuickAdd = (e) => {
+  const handleQuickAdd = async (e) => {
     if (onQuickAddOverride) {
       onQuickAddOverride(e, product);
       return;
@@ -148,24 +158,12 @@ const ProductCard = React.memo(function ProductCard({
     e.preventDefault();
     e.stopPropagation();
 
-    const existing = getCartItems();
     const selectedSize = product.sizes?.[0] || "M";
     const selectedColor = product.colors?.[0] || "Standard";
 
-    const currentIndex = existing.findIndex(
-      (item) =>
-        (item.productId === id || item.id === id) &&
-        item.size === selectedSize &&
-        item.color === selectedColor
-    );
-
-    if (currentIndex > -1) {
-      existing[currentIndex].quantity += 1;
-    } else {
-      existing.push({
-        lineId: `${id}-${selectedSize}-${selectedColor}-${Date.now()}`,
-        productId: id,
-        id,
+    try {
+      await addProductToCart({
+        product,
         quantity: 1,
         size: selectedSize,
         color: selectedColor,
@@ -173,24 +171,22 @@ const ProductCard = React.memo(function ProductCard({
         mrp,
         name,
         image: frontImage,
+        stock: product.stock ?? null,
+        user,
+        dispatch,
+        reduxCartItems,
       });
-    }
 
-    setCartItems(existing);
-    window.dispatchEvent(new Event("cart-updated"));
-    setAddedAnim(true);
-    toast.success(`Added ${name.slice(0, 24)}... to bag`);
-    setTimeout(() => setAddedAnim(false), 1800);
+      setAddedAnim(true);
+      toast.success(`Added ${name.slice(0, 24)}... to bag`);
+      setTimeout(() => setAddedAnim(false), 1800);
+    } catch (err) {
+      toast.error(err?.message || "Failed to add item to bag");
+    }
   };
 
   const handleImageError = (e) => {
-    const el = e.currentTarget;
-    if (!el.dataset.fallbackTried) {
-      el.dataset.fallbackTried = "true";
-      // Pick a consistent fallback based on product id
-      const idx = Math.abs((id || "").toString().split("").reduce((acc, c) => acc + c.charCodeAt(0), 0)) % DEFAULT_PRODUCT_IMAGES.length;
-      el.src = DEFAULT_PRODUCT_IMAGES[idx] || "/images/1.jpg";
-    }
+    handleImageFallback(e, "/images/placeholder.png");
   };
 
   const imageTrack = (

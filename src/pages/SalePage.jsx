@@ -22,9 +22,8 @@ import {
 } from "../features/Wishlist/wishlistSlice";
 import { fetchProducts } from "../features/Productlist/ProductSlice";
 import { useAuth } from "../components/service/AuthContext";
-import { getCartItems, setCartItems } from "../utils/cartStorage";
-import { ALL_PRODUCTS } from "../data/allProducts";
-import { MENS_PRODUCTS } from "../data/mensProducts";
+import { addProductToCart } from "../utils/cartActions";
+import { getAllReduxProducts } from "../utils/normalizeProduct";
 import CategorySubNav, { matchesSubcategory } from "../components/common/CategorySubNav";
 import { normalizeCategory, isCategoryMatch } from "./MensPage";
 
@@ -91,6 +90,7 @@ export default function SalePage() {
   }, [dispatch]);
 
   const reduxProductsState = useSelector((state) => state.products?.products || {});
+  const reduxCartItems = useSelector((state) => state.cart?.cartItems || []);
   const wishlistItems = useSelector(selectWishlistItems) || [];
 
   // Filter States
@@ -149,107 +149,24 @@ export default function SalePage() {
     else if (maxP === "2999") setSelectedPriceRange("2000-2999");
   }, [categorySlug, searchParams]);
 
-  // Automatically filter master catalog for ONLY products with an active discount
+  useEffect(() => {
+    dispatch(fetchProducts({}));
+  }, [dispatch]);
+
+  // Automatically filter live backend products for ONLY products with an active discount
   const verifiedSaleProducts = useMemo(() => {
-    const map = new Map();
-
-    // 1. Scan master index
-    ALL_PRODUCTS.forEach((p) => {
-      const orig = Number(p.originalPrice || p.mrp || 0);
-      const curr = Number(p.price || p.sellingPrice || 0);
-      const discountPercent =
-        orig > curr && curr > 0
-          ? Math.round(((orig - curr) / orig) * 100)
-          : Number(p.discountPercent || 0);
-
-      // ONLY include products that have an active discount
-      if (discountPercent > 0 && orig > curr) {
-        const id = p.id || p._id;
-        if (!map.has(id)) {
-          map.set(id, {
-            ...p,
-            id,
-            _id: id,
-            originalPrice: orig,
-            price: curr,
-            discountPercent,
-            collection: "Sale",
-            collectionLink: "/sale",
-          });
-        }
-      }
-    });
-
-    // 1b. Scan curated menswear catalog for discounted products
-    MENS_PRODUCTS.forEach((p) => {
-      const orig = Number(p.originalPrice || p.mrp || 0);
-      const curr = Number(p.price || p.sellingPrice || 0);
-      const discountPercent =
-        orig > curr && curr > 0
-          ? Math.round(((orig - curr) / orig) * 100)
-          : Number(p.discountPercent || 0);
-
-      if (discountPercent > 0 && orig > curr) {
-        const id = p.id || p._id;
-        if (!map.has(id)) {
-          map.set(id, {
-            ...p,
-            id,
-            _id: id,
-            originalPrice: orig,
-            price: curr,
-            discountPercent,
-            collection: "Sale",
-            collectionLink: "/sale",
-          });
-        }
-      }
-    });
-
-    // 2. Scan Redux backend products
-    Object.values(reduxProductsState).forEach((val) => {
-      if (Array.isArray(val)) {
-        val.forEach((p) => {
-          if (p) {
-            const id = p._id || p.id;
-            const orig = Number(p.mrp || p.originalPrice || 0);
-            const curr = Number(p.price || p.sellingPrice || 0);
-            const discountPercent =
-              orig > curr && curr > 0
-                ? Math.round(((orig - curr) / orig) * 100)
-                : 0;
-
-            if (discountPercent > 0 && !map.has(id)) {
-              map.set(id, {
-                id,
-                _id: id,
-                name: p.name || "Wearaah Men's Apparel",
-                brand: p.brand?.name || p.brand || "Wearaah",
-                price: curr,
-                originalPrice: orig,
-                discountPercent,
-                front: p.front || p.image || (Array.isArray(p.productImage) ? p.productImage[0] : "/images/1.jpg"),
-                back: p.back || (Array.isArray(p.productImage) && p.productImage[1] ? p.productImage[1] : null),
-                category: (p.category || "clothing").toLowerCase(),
-                categoryLabel: p.categoryLabel || "Clothing",
-                collection: "Sale",
-                collectionLink: "/sale",
-                colors: p.colors || ["Black", "Grey"],
-                sizes: p.sizes || ["M", "L", "XL"],
-                isNewArrival: p.isNewArrival ?? false,
-                isSoldOut: p.stock === 0,
-              });
-            }
-          }
-        });
-      }
-    });
-
     const forbidden = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
-    return Array.from(map.values()).filter((p) => {
-      const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
-      return !forbidden.some((f) => text.includes(f));
-    });
+    return getAllReduxProducts(reduxProductsState)
+      .filter((p) => {
+        if (!(p.discountPercent > 0 && p.originalPrice > p.price)) return false;
+        const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
+        return !forbidden.some((f) => text.includes(f));
+      })
+      .map((p) => ({
+        ...p,
+        collection: "Sale",
+        collectionLink: "/sale",
+      }));
   }, [reduxProductsState]);
 
   // Categories that have active discounted products (automatically hides empty categories)
@@ -370,29 +287,17 @@ export default function SalePage() {
   };
 
   // Quick Add to Bag
-  const handleQuickAdd = (e, product) => {
+  const handleQuickAdd = async (e, product) => {
     e.preventDefault();
     e.stopPropagation();
 
-    const existingCart = getCartItems();
     const pid = product.id || product._id;
     const chosenColor = productColorSelection[pid] || product.colors?.[0] || "Standard";
     const chosenSize = product.sizes?.[0] || "M";
 
-    const idx = existingCart.findIndex(
-      (item) =>
-        (item.productId === pid || item.id === pid) &&
-        item.size === chosenSize &&
-        item.color === chosenColor
-    );
-
-    if (idx > -1) {
-      existingCart[idx].quantity += 1;
-    } else {
-      existingCart.push({
-        lineId: `${pid}-${chosenSize}-${chosenColor}-${Date.now()}`,
-        productId: pid,
-        id: pid,
+    try {
+      await addProductToCart({
+        product,
         quantity: 1,
         size: chosenSize,
         color: chosenColor,
@@ -400,13 +305,18 @@ export default function SalePage() {
         mrp: product.originalPrice,
         name: product.name,
         image: product.front,
+        stock: product.stock ?? null,
+        user,
+        dispatch,
+        reduxCartItems,
       });
-    }
 
-    setCartItems(existingCart);
-    setAddedAnimationId(pid);
-    toast.success(`Added ${product.name.slice(0, 24)}... to bag`);
-    setTimeout(() => setAddedAnimationId(null), 1800);
+      setAddedAnimationId(pid);
+      toast.success(`Added ${product.name.slice(0, 24)}... to bag`);
+      setTimeout(() => setAddedAnimationId(null), 1800);
+    } catch (err) {
+      toast.error(err?.message || "Failed to add item to bag");
+    }
   };
 
   // Toggle Filters

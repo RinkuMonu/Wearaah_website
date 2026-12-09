@@ -14,6 +14,7 @@ import {
   selectWishlistLoading 
 } from '../features/Wishlist/wishlistSlice';
 import { useAuth } from '../components/service/AuthContext';
+import { resolveImageUrl } from '../utils/resolveImage';
 
 const Wishlist = () => {
   const dispatch = useDispatch();
@@ -198,13 +199,7 @@ const Wishlist = () => {
               const discount = calculateDiscount(variantData?.mrp, variantData?.price);
               
               const getImageUrl = (imagePath) => {
-                if (!imagePath) return '/images/placeholder.png';
-                if (imagePath.startsWith('http') || imagePath.startsWith('/images/')) return imagePath;
-                if (imagePath.startsWith('/uploads')) {
-                  const BASE_URL = import.meta.env.VITE_BASE_URL || '';
-                  return `${BASE_URL}${imagePath}`;
-                }
-                return imagePath;
+                return resolveImageUrl(imagePath, '/images/placeholder.png');
               };
 
               const productImage = getImageUrl(variantData?.image || productData?.image || productData?.productImage?.[0]);

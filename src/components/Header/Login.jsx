@@ -9,9 +9,29 @@ import { useDispatch } from "react-redux";
 import { fetchWishlist } from "../../features/Wishlist/wishlistSlice";
 import { syncLocalWishlistToAPI } from "../../utils/wishlistSync";
 
-const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+const envGoogleClientId = (import.meta.env.VITE_GOOGLE_CLIENT_ID || "").trim();
 
 export default function LoginModal(props) {
+  const [googleClientId, setGoogleClientId] = useState(envGoogleClientId);
+
+  useEffect(() => {
+    let active = true;
+    api
+      .get("/auth/google/config")
+      .then((res) => {
+        const backendClientId = String(res.data?.clientId || "").trim();
+        if (active && backendClientId) {
+          setGoogleClientId(backendClientId);
+        }
+      })
+      .catch(() => {
+        // Keep envGoogleClientId fallback if config endpoint is unavailable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return googleClientId ? (
     <GoogleOAuthProvider clientId={googleClientId}>
       <LoginModalContent {...props} />

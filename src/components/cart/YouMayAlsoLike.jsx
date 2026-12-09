@@ -1,15 +1,14 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { ShoppingBag, Check } from "lucide-react";
-import { MENS_PRODUCTS } from "../../data/mensProducts";
-import { ALL_PRODUCTS, HOME_DESIGNER_SHIRTS } from "../../data/allProducts";
+import { getAllReduxProducts } from "../../utils/normalizeProduct";
 import { isCategoryMatch } from "../../pages/MensPage";
-import { getCartItems, setCartItems } from "../../utils/cartStorage";
-import { addToCart } from "../../features/Cart/CartSlice";
+import { addProductToCart } from "../../utils/cartActions";
+import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import { useAuth } from "../service/AuthContext";
-import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../../utils/resolveImage";
+import { resolveImageUrl, handleImageFallback } from "../../utils/resolveImage";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
@@ -26,16 +25,12 @@ const CATEGORY_CHIPS = [
   { id: "designer-shirts", label: "Designer Shirts" },
 ];
 
-const DESIGNER_SHIRT_IDS = new Set(HOME_DESIGNER_SHIRTS.map((p) => String(p.id || p._id)));
-
 function matchesChipCategory(product, chipId) {
   if (chipId === "all") return true;
-  const pid = String(product.id || product._id || "");
   if (chipId === "designer-shirts") {
     const name = (product.name || "").toLowerCase();
     const collection = (product.collection || "").toLowerCase();
     return (
-      DESIGNER_SHIRT_IDS.has(pid) ||
       collection.includes("designer shirt") ||
       (isCategoryMatch(product, "shirts") &&
         (name.includes("silk") ||
@@ -71,6 +66,15 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
     return set;
   }, [cartItems]);
 
+  const reduxProductsState = useSelector((state) => state.products?.products || {});
+  const reduxCartItems = useSelector((state) => state.cart?.cartItems || []);
+
+  useEffect(() => {
+    if (Object.keys(reduxProductsState).length === 0) {
+      dispatch(fetchProducts({}));
+    }
+  }, [dispatch, reduxProductsState]);
+
   const availableProducts = useMemo(() => {
     const forbidden = [
       "innerwear",
@@ -88,7 +92,7 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
     const merged = [];
     const seen = new Set();
 
-    [...MENS_PRODUCTS, ...ALL_PRODUCTS].forEach((p) => {
+    getAllReduxProducts(reduxProductsState).forEach((p) => {
       if (!p || p.isSoldOut) return;
       const pid = String(p.id || p._id || "").toLowerCase();
       const pName = String(p.name || "").trim().toLowerCase();
@@ -105,7 +109,7 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
     });
 
     return merged;
-  }, [cartIdentifiers]);
+  }, [cartIdentifiers, reduxProductsState]);
 
   const visibleChips = useMemo(() => {
     return CATEGORY_CHIPS.filter((chip) => {
@@ -140,39 +144,11 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
       product.front ||
       product.image ||
       (Array.isArray(product.productImage) ? product.productImage[0] : product.productImage);
-    const frontImage = resolveImageUrl(rawFront, DEFAULT_PRODUCT_IMAGES[0]);
+    const frontImage = resolveImageUrl(rawFront, "/images/placeholder.png");
 
-    // If logged in and product has a backend variant ObjectId, use Redux cart API
-    const backendVariantId = product.variants?.[0]?._id;
-    if (user && backendVariantId && /^[0-9a-fA-F]{24}$/.test(String(backendVariantId))) {
-      try {
-        await dispatch(addToCart({ variantId: backendVariantId, quantity: 1 })).unwrap();
-        setAddedId(id);
-        toast.success(`Added ${product.name} to bag`);
-        setTimeout(() => setAddedId((prev) => (prev === id ? "" : prev)), 1500);
-        return;
-      } catch (err) {
-        toast.error(err?.message || "Unable to add item to bag");
-        return;
-      }
-    }
-
-    // Existing guest/catalog localStorage cart logic (matches ProductCard.jsx)
-    const existing = getCartItems();
-    const currentIndex = existing.findIndex(
-      (item) =>
-        (item.productId === id || item.id === id) &&
-        item.size === selectedSize &&
-        item.color === selectedColor
-    );
-
-    if (currentIndex > -1) {
-      existing[currentIndex].quantity += 1;
-    } else {
-      existing.push({
-        lineId: `${id}-${selectedSize}-${selectedColor}-${Date.now()}`,
-        productId: id,
-        id,
+    try {
+      await addProductToCart({
+        product,
         quantity: 1,
         size: selectedSize,
         color: selectedColor,
@@ -180,14 +156,18 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
         mrp,
         name: product.name,
         image: frontImage,
+        stock: product.stock ?? null,
+        user,
+        dispatch,
+        reduxCartItems,
       });
-    }
 
-    setCartItems(existing);
-    window.dispatchEvent(new Event("cart-updated"));
-    setAddedId(id);
-    toast.success(`Added ${product.name} to bag`);
-    setTimeout(() => setAddedId((prev) => (prev === id ? "" : prev)), 1500);
+      setAddedId(id);
+      toast.success(`Added ${product.name} to bag`);
+      setTimeout(() => setAddedId((prev) => (prev === id ? "" : prev)), 1500);
+    } catch (err) {
+      toast.error(err?.message || "Unable to add item to bag");
+    }
   };
 
   return (
@@ -240,7 +220,7 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
             (Array.isArray(product.productImage)
               ? product.productImage[0]
               : product.productImage);
-          const imageUrl = resolveImageUrl(rawFront, DEFAULT_PRODUCT_IMAGES[0]);
+          const imageUrl = resolveImageUrl(rawFront, "/images/placeholder.png");
           const isAdded = addedId === pid;
 
           return (
@@ -257,9 +237,7 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
                   src={imageUrl}
                   alt={product.name}
                   loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.src = DEFAULT_PRODUCT_IMAGES[0];
-                  }}
+                  onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </Link>
