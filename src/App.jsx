@@ -38,6 +38,7 @@ import SearchProductPage from "./components/SearchProductPage.jsx";
 import CartPage from "./pages/Cart.jsx";
 import OutfitDetailsPage from "./pages/OutfitDetailsPage.jsx";
 import ShopTheLookPage from "./pages/ShopTheLookPage.jsx";
+import GoogleCallback from "./pages/GoogleCallback.jsx";
 
 // Keep QueryClient singleton outside component to avoid cache loss on re-renders
 const queryClient = new QueryClient({
@@ -88,6 +89,7 @@ function App() {
               />
             }
           />
+          <Route path="auth/google/callback" element={<GoogleCallback />} />
           <Route path="userprofile" element={<UserProfilePage />} />
           <Route path="reviews" element={<ReviewPage />} />
           <Route path="wishlist" element={<Wishlist />} />

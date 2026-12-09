@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
 import { FcGoogle } from "react-icons/fc";
-import api from "../service/axios";
+import api, { getBaseURL } from "../service/axios";
 import { useAuth } from "../service/AuthContext";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -67,6 +67,23 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
       navigate(safeRedirect || "/", { replace: true });
     }
   }, [isOpen, location.pathname, user, safeRedirect, navigate]);
+
+  useEffect(() => {
+    if (searchParams.get("googleStep") === "phone") {
+      try {
+        const raw = sessionStorage.getItem("wearaah_pending_google");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.credential) {
+            setGoogleCredential(parsed.credential);
+            setStep("google-phone");
+          }
+        }
+      } catch {
+        // Ignore invalid pending google state
+      }
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     const container = googleLoginContainerRef.current;
@@ -181,6 +198,7 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
             otp: Number(otp),
           });
       await finishLogin(res.data);
+      sessionStorage.removeItem("wearaah_pending_google");
       setGoogleCredential("");
       setStep("phone");
       setOtp("");
@@ -322,7 +340,7 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
                           type="button"
                           onClick={() =>
                             setError(
-                              "Google sign-in is not configured. Set VITE_GOOGLE_CLIENT_ID in the website environment and GOOGLE_CLIENT_ID in the backend environment to the same Google OAuth Web client ID.",
+                              "Google sign-in is not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in the backend environment.",
                             )
                           }
                           className="w-full min-h-12 flex items-center justify-center gap-3 border border-neutral-300 bg-white text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors"
@@ -331,23 +349,20 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
                           Continue with Google
                         </button>
                       ) : (
-                        <div
-                          ref={googleLoginContainerRef}
-                          className="w-full min-w-0 flex justify-center overflow-hidden"
-                        >
-                          <GoogleLogin
-                            onSuccess={handleGoogleSuccess}
-                            onError={() =>
-                              setError(
-                                "Google sign-in was cancelled or could not be completed. Please try again.",
-                              )
-                            }
-                            text="continue_with"
-                            theme="outline"
-                            shape="rectangular"
-                            size="large"
-                            width={String(googleButtonWidth)}
-                          />
+                        <div className="space-y-2.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const target = `${getBaseURL()}/auth/google/redirect?frontendUrl=${encodeURIComponent(
+                                window.location.origin
+                              )}&redirect=${encodeURIComponent(safeRedirect || "/")}`;
+                              window.location.assign(target);
+                            }}
+                            className="w-full min-h-12 flex items-center justify-center gap-3 border border-neutral-300 bg-white text-sm font-medium text-neutral-800 hover:bg-neutral-50 hover:border-neutral-400 transition-colors cursor-pointer"
+                          >
+                            <FcGoogle size={20} aria-hidden="true" />
+                            Continue with Google
+                          </button>
                         </div>
                       )}
                     </>
