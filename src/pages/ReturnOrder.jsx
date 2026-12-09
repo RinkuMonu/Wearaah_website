@@ -15,6 +15,7 @@ import { useAuth } from "../components/service/AuthContext";
 import { useSelector } from "react-redux";
 import { getProductByIdOrSlug } from "../data/allProducts";
 import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../utils/resolveImage";
+import AccountSidebar from "../components/Account/AccountSidebar";
 
 const RETURN_REASONS = [
   "Size Issue",
@@ -276,44 +277,53 @@ export default function ReturnOrder() {
   }
 
   return (
-    <section className="min-h-[75vh] bg-white py-8 sm:py-12 font-sans text-neutral-900">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-xs text-neutral-500 mb-4"
-        >
-          <Link to="/" className="hover:text-black transition-colors">
-            Home
-          </Link>
-          <span className="text-neutral-300">/</span>
-          <span className="text-neutral-900 font-medium">Return Your Order</span>
-        </nav>
+    <section className="min-h-screen bg-white px-3 py-6 sm:px-6 lg:px-8 font-sans text-neutral-900">
+      <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
+        <AccountSidebar activeId="return-order" />
 
-        {/* Page Header */}
-        <div className="mb-8 pb-4 border-b border-neutral-200 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#08266B]">
-              Order Returns &amp; Exchanges
-            </span>
-            <h1 className="mt-1 text-2xl sm:text-3xl font-normal uppercase tracking-[0.12em] text-neutral-900">
-              Return Your Order
-            </h1>
-            <p className="mt-1.5 text-xs sm:text-sm text-neutral-500">
-              Select an eligible delivered item from your orders to initiate a return.{" "}
-              <Link
-                to="/refund"
-                className="text-[#08266B] font-medium underline hover:text-black"
-              >
-                View Return &amp; Refund Policy
-              </Link>
-            </p>
+        <div className="flex-1 min-w-0">
+          {/* Breadcrumb */}
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-1.5 text-xs text-neutral-500 mb-3"
+          >
+            <Link to="/" className="hover:text-black transition-colors">
+              Home
+            </Link>
+            <span className="text-neutral-300">/</span>
+            <Link to="/userprofile" className="hover:text-black transition-colors">
+              My Account
+            </Link>
+            <span className="text-neutral-300">/</span>
+            <span className="text-neutral-900 font-medium">Return Your Order</span>
+          </nav>
+
+          {/* Page Header */}
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#08266B] shrink-0 mt-0.5">
+              <FiRefreshCw size={18} />
+            </div>
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900">
+                Return Your Order
+              </h1>
+              <p className="mt-1 text-xs sm:text-sm text-neutral-500">
+                Select an eligible delivered item from your orders to initiate a return.{" "}
+                <Link
+                  to="/refund"
+                  className="text-[#08266B] font-medium hover:underline"
+                >
+                  View Return &amp; Refund Policy
+                </Link>
+              </p>
+            </div>
           </div>
           <Link
             to="/track-order"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-800 hover:text-[#08266B] border border-neutral-300 px-4 py-2 transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-xs font-medium text-neutral-800 hover:border-[#08266B] hover:text-[#08266B] transition-colors"
           >
-            <FiPackage size={14} />
+            <FiPackage size={15} />
             <span>Track Your Order</span>
           </Link>
         </div>
@@ -439,24 +449,26 @@ export default function ReturnOrder() {
             </button>
           </div>
         ) : orders.length === 0 ? (
-          <div className="border border-neutral-200 bg-neutral-50 p-10 sm:p-14 text-center">
-            <FiRefreshCw className="mx-auto text-neutral-400 mb-3" size={32} />
-            <h2 className="text-base sm:text-lg font-medium uppercase tracking-wider text-neutral-900">
+          <div className="rounded-2xl border border-neutral-200 bg-white p-10 sm:p-14 text-center">
+            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#08266B] flex items-center justify-center mx-auto mb-3">
+              <FiRefreshCw size={22} />
+            </div>
+            <h2 className="text-base sm:text-lg font-semibold text-neutral-900">
               No Orders Found
             </h2>
-            <p className="mt-2 text-xs sm:text-sm text-neutral-500 max-w-md mx-auto">
+            <p className="mt-1.5 text-xs sm:text-sm text-neutral-500 max-w-md mx-auto">
               You have not placed any orders yet. Delivered orders eligible under
               our 7-day return policy will appear here.
             </p>
             <Link
               to="/mens"
-              className="mt-6 inline-block bg-[#08266B] text-white px-6 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-colors"
+              className="mt-6 inline-block rounded-xl bg-[#08266B] text-white px-6 py-2.5 text-xs font-medium hover:bg-black transition-colors"
             >
               Explore Collection
             </Link>
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-5">
             {orders.map((order) => {
               const eligibility = getReturnEligibility(order);
               const orderTotal =
@@ -465,12 +477,12 @@ export default function ReturnOrder() {
               return (
                 <article
                   key={order._id}
-                  className="border border-neutral-200 bg-white overflow-hidden"
+                  className="rounded-2xl border border-neutral-200 bg-white overflow-hidden transition-colors hover:border-neutral-300"
                 >
                   {/* Order Header */}
-                  <div className="bg-neutral-50 px-4 sm:px-6 py-4 border-b border-neutral-200 grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs items-center">
+                  <div className="bg-neutral-50/70 px-5 sm:px-6 py-4 border-b border-neutral-200/80 grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs items-center">
                     <div>
-                      <span className="text-neutral-500 uppercase tracking-wider block text-[10px]">
+                      <span className="text-neutral-400 text-[11px] block">
                         Order ID
                       </span>
                       <span className="font-semibold text-neutral-900">
@@ -478,7 +490,7 @@ export default function ReturnOrder() {
                       </span>
                     </div>
                     <div>
-                      <span className="text-neutral-500 uppercase tracking-wider block text-[10px]">
+                      <span className="text-neutral-400 text-[11px] block">
                         Order Date
                       </span>
                       <span className="font-medium text-neutral-800">
@@ -486,7 +498,7 @@ export default function ReturnOrder() {
                       </span>
                     </div>
                     <div>
-                      <span className="text-neutral-500 uppercase tracking-wider block text-[10px]">
+                      <span className="text-neutral-400 text-[11px] block">
                         Delivery Date
                       </span>
                       <span className="font-medium text-neutral-800">
@@ -494,7 +506,7 @@ export default function ReturnOrder() {
                       </span>
                     </div>
                     <div>
-                      <span className="text-neutral-500 uppercase tracking-wider block text-[10px]">
+                      <span className="text-neutral-400 text-[11px] block">
                         Order Amount
                       </span>
                       <span className="font-semibold text-neutral-900">
@@ -502,10 +514,10 @@ export default function ReturnOrder() {
                       </span>
                     </div>
                     <div className="sm:text-right">
-                      <span className="text-neutral-500 uppercase tracking-wider block text-[10px] mb-0.5">
-                        Order Status
+                      <span className="text-neutral-400 text-[11px] block mb-1">
+                        Delivery Status
                       </span>
-                      <span className="inline-block px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider border border-neutral-300 bg-white text-neutral-900">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium capitalize bg-blue-50 text-[#08266B] border border-blue-200/70">
                         {String(order.orderStatus || "pending").replace(/_/g, " ")}
                       </span>
                     </div>
@@ -533,7 +545,7 @@ export default function ReturnOrder() {
                       return (
                         <div
                           key={`${order._id}-${vid || pid}-${idx}`}
-                          className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-neutral-50/40 transition-colors"
+                          className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-neutral-50/40 transition-colors"
                         >
                           <div className="flex items-start gap-4 sm:gap-5 min-w-0">
                             <img
@@ -542,29 +554,29 @@ export default function ReturnOrder() {
                               onError={(e) => {
                                 e.currentTarget.src = DEFAULT_PRODUCT_IMAGES[0];
                               }}
-                              className="w-20 h-24 sm:w-24 sm:h-28 object-cover object-top bg-neutral-100 border border-neutral-200 shrink-0"
+                              className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl object-cover object-top bg-neutral-100 border border-neutral-200 shrink-0"
                             />
                             <div className="min-w-0 flex-1">
-                              <h3 className="text-sm sm:text-base font-medium text-neutral-900 leading-snug">
+                              <h3 className="text-sm sm:text-base font-semibold text-neutral-900 leading-snug">
                                 {item.productName}
                               </h3>
-                              <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-neutral-700">
+                              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-neutral-600">
                                 {item.size && (
-                                  <span className="px-2 py-0.5 bg-neutral-100 border border-neutral-200">
-                                    Size: <strong>{item.size}</strong>
+                                  <span className="px-2.5 py-0.5 rounded-lg bg-neutral-50 border border-neutral-200">
+                                    Size: <strong className="text-neutral-900">{item.size}</strong>
                                   </span>
                                 )}
                                 {item.color && (
-                                  <span className="px-2 py-0.5 bg-neutral-100 border border-neutral-200">
-                                    Colour: <strong>{item.color}</strong>
+                                  <span className="px-2.5 py-0.5 rounded-lg bg-neutral-50 border border-neutral-200">
+                                    Colour: <strong className="text-neutral-900">{item.color}</strong>
                                   </span>
                                 )}
-                                <span className="px-2 py-0.5 bg-neutral-100 border border-neutral-200">
-                                  Qty: <strong>{item.quantity}</strong>
+                                <span className="px-2.5 py-0.5 rounded-lg bg-neutral-50 border border-neutral-200">
+                                  Qty: <strong className="text-neutral-900">{item.quantity}</strong>
                                 </span>
                               </div>
-                              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-                                <span className="font-semibold text-neutral-900">
+                              <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                                <span className="text-sm font-semibold text-neutral-900">
                                   ₹
                                   {CURRENCY_FORMATTER.format(
                                     Number(item.totalAmountofqty ?? item.sellingPrice ?? 0)
@@ -584,12 +596,12 @@ export default function ReturnOrder() {
                               <button
                                 type="button"
                                 onClick={() => openReturnForm(order, item, remainingQty)}
-                                className="w-full sm:w-auto px-5 py-2.5 bg-[#08266B] hover:bg-black text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                                className="w-full sm:w-auto rounded-xl px-5 py-2.5 bg-[#08266B] hover:bg-black text-white text-xs font-medium tracking-wide transition-colors cursor-pointer"
                               >
-                                RETURN ITEM
+                                Return Item
                               </button>
                             ) : (
-                              <span className="inline-block w-full sm:w-auto text-center px-4 py-2 border border-neutral-200 bg-neutral-50 text-[11px] uppercase tracking-wider text-neutral-400">
+                              <span className="inline-block w-full sm:w-auto text-center rounded-xl px-4 py-2 border border-neutral-200 bg-neutral-50 text-xs text-neutral-400">
                                 Not Eligible
                               </span>
                             )}
@@ -754,12 +766,13 @@ export default function ReturnOrder() {
 
         <div className="mt-8">
           <Link
-            to="/"
+            to="/userprofile"
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-600 hover:text-black"
           >
             <FiArrowLeft size={14} />
-            <span>Back to Home</span>
+            <span>Back to My Account</span>
           </Link>
+        </div>
         </div>
       </div>
     </section>

@@ -11,6 +11,7 @@ import { LuUserRoundCheck, LuUserRound } from "react-icons/lu";
 import { IoIosNotificationsOutline } from "react-icons/io";
 import { CiDiscount1, CiWallet } from "react-icons/ci";
 import { TbMessageReport } from "react-icons/tb";
+import { FiRefreshCw, FiTruck } from "react-icons/fi";
 import { RiLogoutCircleLine } from "react-icons/ri";
 import {
   MdArrowForward,
@@ -36,6 +37,8 @@ const SIDEBAR_ITEMS = [
   { id: "profile", label: "Profile", icon: LuUserRound },
   { id: "address", label: "Addresses", icon: MdLocationOn },
   { id: "Orders", label: "Orders", icon: BsArrowClockwise },
+  { id: "track-order", label: "Track Order", icon: FiTruck },
+  { id: "return-order", label: "Return Order", icon: FiRefreshCw },
   { id: "Reviews", label: "Reviews", icon: VscPreview },
   {
     id: "offers",
@@ -73,7 +76,10 @@ export default function UserProfilePage() {
   const [editMode, setEditMode] = useState(false);
   const [formData, setFormData] = useState(mapUserToForm(user));
   const [loading, setLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState("Overview");
+  const [activeTab, setActiveTab] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("tab") || "Overview";
+  });
   const [avatarFile, setAvatarFile] = useState(null);
 
   // Address state
@@ -249,6 +255,14 @@ export default function UserProfilePage() {
     }
     if (tabId === "Reviews") {
       navigate("/reviews"); // ✅ THIS IS MISSING
+      return;
+    }
+    if (tabId === "track-order") {
+      navigate("/track-order");
+      return;
+    }
+    if (tabId === "return-order") {
+      navigate("/return-order");
       return;
     }
     setActiveTab(tabId);
@@ -762,7 +776,7 @@ export default function UserProfilePage() {
                     <div className="relative shrink-0">
                       <img
                         src={avatarSrc}
-                        alt={user?.user?.name || "Lionies User"}
+                        alt={user?.user?.name || "Wearaah User"}
                         className="h-24 w-24 rounded-3xl border-4 border-white object-cover shadow-md ring-2 ring-gray-200/50"
                       />
                     </div>
@@ -770,7 +784,7 @@ export default function UserProfilePage() {
                     <div className="flex w-full flex-col justify-between gap-3 sm:flex-row sm:gap-4">
                       <div>
                         <h1 className="mb-2 truncate text-2xl font-bold text-gray-900 sm:text-3xl">
-                          {user?.user?.name || "Lionies User"}
+                          {user?.user?.name || "Wearaah User"}
                         </h1>
                         <p className="mb-0 text-md text-gray-600">
                           {user?.user?.email || "user@example.com"}

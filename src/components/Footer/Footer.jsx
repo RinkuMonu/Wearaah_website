@@ -308,7 +308,7 @@ export default function Footer() {
         {/* ─── 3. COPYRIGHT BAR ─── */}
         <div className="pt-8 sm:pt-10 border-t border-neutral-200/90 mt-8 sm:mt-10 text-center">
           <p className="text-[12px] sm:text-[13px] text-neutral-800 font-normal">
-            &copy; 2026 <strong className="font-bold text-neutral-900">Wearaah</strong> - All Rights Reserved.
+            &copy; 2026 <strong className="font-bold text-neutral-900">Wearaah</strong>. Powered by Finunique Small Pvt. Ltd.
           </p>
         </div>
 

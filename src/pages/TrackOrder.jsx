@@ -15,6 +15,7 @@ import api from "../components/service/axios";
 import { useAuth } from "../components/service/AuthContext";
 import { getProductByIdOrSlug } from "../data/allProducts";
 import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../utils/resolveImage";
+import AccountSidebar from "../components/Account/AccountSidebar";
 
 const TIMELINE_STAGES = [
   { id: "placed", label: "Order Placed" },
@@ -153,43 +154,55 @@ export default function TrackOrder() {
   }
 
   return (
-    <section className="min-h-[75vh] bg-white py-8 sm:py-12 font-sans text-neutral-900">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="text-xs text-neutral-500 mb-4 flex items-center gap-1.5"
-        >
-          <Link to="/" className="hover:text-black transition-colors">
-            Home
-          </Link>
-          <span className="text-neutral-300">/</span>
-          <span className="text-neutral-900 font-medium">Track Your Order</span>
-        </nav>
+    <section className="min-h-screen bg-white px-3 py-6 sm:px-6 lg:px-8 font-sans text-neutral-900">
+      <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
+        <AccountSidebar activeId="track-order" />
 
-        {/* Page Heading */}
-        <div className="border-b border-neutral-200 pb-4 mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#08266B]">
-              Order Status &amp; Delivery Updates
-            </span>
-            <h1 className="mt-1 text-2xl sm:text-3xl font-normal uppercase tracking-[0.12em] text-neutral-900">
-              Track Your Order
-            </h1>
+        <div className="flex-1 min-w-0">
+          {/* Breadcrumb */}
+          <nav
+            aria-label="Breadcrumb"
+            className="text-xs text-neutral-500 mb-3 flex items-center gap-1.5"
+          >
+            <Link to="/" className="hover:text-black transition-colors">
+              Home
+            </Link>
+            <span className="text-neutral-300">/</span>
+            <Link to="/userprofile" className="hover:text-black transition-colors">
+              My Account
+            </Link>
+            <span className="text-neutral-300">/</span>
+            <span className="text-neutral-900 font-medium">Track Your Order</span>
+          </nav>
+
+          {/* Page Heading */}
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#08266B] shrink-0 mt-0.5">
+              <FiTruck size={18} />
+            </div>
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900">
+                Track Your Order
+              </h1>
+              <p className="mt-1 text-xs sm:text-sm text-neutral-500">
+                View live order progress, delivery updates, and shipment details
+              </p>
+            </div>
           </div>
 
           {orders.length > 0 && (
             <div className="relative w-full sm:w-72">
               <FiSearch
                 size={15}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400"
               />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by Order ID or product..."
-                className="w-full pl-9 pr-3 py-2 border border-neutral-300 text-xs focus:border-black outline-none"
+                className="w-full rounded-xl pl-10 pr-3.5 py-2.5 border border-neutral-200 text-xs focus:border-[#08266B] outline-none transition-colors"
               />
             </div>
           )}
@@ -216,28 +229,30 @@ export default function TrackOrder() {
             </button>
           </div>
         ) : orders.length === 0 ? (
-          <div className="border border-neutral-200 bg-neutral-50 p-10 sm:p-14 text-center">
-            <FiPackage className="mx-auto text-neutral-400 mb-3" size={32} />
-            <h2 className="text-base sm:text-lg font-medium uppercase tracking-wider text-neutral-900">
+          <div className="rounded-2xl border border-neutral-200 bg-white p-10 sm:p-14 text-center">
+            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#08266B] flex items-center justify-center mx-auto mb-3">
+              <FiPackage size={22} />
+            </div>
+            <h2 className="text-base sm:text-lg font-semibold text-neutral-900">
               No Orders Found
             </h2>
-            <p className="mt-2 text-xs sm:text-sm text-neutral-500 max-w-md mx-auto">
+            <p className="mt-1.5 text-xs sm:text-sm text-neutral-500 max-w-md mx-auto">
               You have not placed any orders yet. Once you place an order, live
               delivery stages and tracking updates will appear here.
             </p>
             <Link
               to="/mens"
-              className="mt-6 inline-block bg-[#08266B] text-white px-6 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-black transition-colors"
+              className="mt-6 inline-block rounded-xl bg-[#08266B] text-white px-6 py-2.5 text-xs font-medium hover:bg-black transition-colors"
             >
               Start Shopping
             </Link>
           </div>
         ) : filteredOrders.length === 0 ? (
-          <div className="border border-neutral-200 p-8 text-center text-sm text-neutral-600">
+          <div className="rounded-2xl border border-neutral-200 p-8 text-center text-sm text-neutral-600">
             No orders match "{searchQuery}".
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-5">
             {filteredOrders.map((order) => {
               const rawStatus = String(order.orderStatus || "pending").toLowerCase();
               const isCancelled = rawStatus === "cancelled";
@@ -255,12 +270,12 @@ export default function TrackOrder() {
               return (
                 <article
                   key={order._id}
-                  className="border border-neutral-200 bg-white overflow-hidden"
+                  className="rounded-2xl border border-neutral-200 bg-white overflow-hidden transition-colors hover:border-neutral-300"
                 >
                   {/* Order Summary Header */}
-                  <div className="bg-neutral-50 px-4 sm:px-6 py-4 border-b border-neutral-200 grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs items-center">
+                  <div className="bg-neutral-50/70 px-5 sm:px-6 py-4 border-b border-neutral-200/80 grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs items-center">
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-neutral-500 block">
+                      <span className="text-[11px] text-neutral-400 block">
                         Order ID
                       </span>
                       <span className="font-semibold text-neutral-900">
@@ -268,7 +283,7 @@ export default function TrackOrder() {
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-neutral-500 block">
+                      <span className="text-[11px] text-neutral-400 block">
                         Order Date
                       </span>
                       <span className="font-medium text-neutral-800">
@@ -276,34 +291,34 @@ export default function TrackOrder() {
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-neutral-500 block">
-                        Total Amount
+                      <span className="text-[11px] text-neutral-400 block">
+                        Order Amount
                       </span>
                       <span className="font-semibold text-neutral-900">
                         ₹{CURRENCY_FORMATTER.format(Number(totalAmount))}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-neutral-500 block">
+                      <span className="text-[11px] text-neutral-400 block">
                         {order.estimatedDeliveryDate
                           ? "Estimated Delivery"
                           : "Payment Status"}
                       </span>
-                      <span className="font-medium text-neutral-800 uppercase">
+                      <span className="font-medium text-neutral-800 capitalize">
                         {order.estimatedDeliveryDate
                           ? formatDate(order.estimatedDeliveryDate)
                           : `${order.paymentStatus || "pending"} (${order.paymentMethod || "UPI"})`}
                       </span>
                     </div>
                     <div className="sm:text-right">
-                      <span className="text-[10px] uppercase tracking-wider text-neutral-500 block mb-0.5">
+                      <span className="text-[11px] text-neutral-400 block mb-1">
                         Order Status
                       </span>
                       <span
-                        className={`inline-block px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${
+                        className={`inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium capitalize ${
                           isCancelled
                             ? "bg-red-50 text-red-700 border border-red-200"
-                            : "bg-[#08266B] text-white"
+                            : "bg-blue-50 text-[#08266B] border border-blue-200/70"
                         }`}
                       >
                         {rawStatus.replace(/_/g, " ")}
@@ -316,7 +331,7 @@ export default function TrackOrder() {
                     {(order.items || []).map((item, idx) => (
                       <div
                         key={`${order._id}-${item.variantId || idx}`}
-                        className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                        className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-neutral-50/40 transition-colors"
                       >
                         <div className="flex items-start gap-4 sm:gap-5 min-w-0">
                           <img
@@ -325,28 +340,28 @@ export default function TrackOrder() {
                             onError={(e) => {
                               e.currentTarget.src = DEFAULT_PRODUCT_IMAGES[0];
                             }}
-                            className="w-20 h-24 sm:w-24 sm:h-28 object-cover object-top bg-neutral-100 border border-neutral-200 shrink-0"
+                            className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl object-cover object-top bg-neutral-100 border border-neutral-200 shrink-0"
                           />
                           <div className="min-w-0 flex-1">
-                            <h3 className="text-sm sm:text-base font-medium text-neutral-900 leading-snug">
+                            <h3 className="text-sm sm:text-base font-semibold text-neutral-900 leading-snug">
                               {item.productName}
                             </h3>
-                            <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-neutral-700">
+                            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-neutral-600">
                               {item.size && (
-                                <span className="px-2 py-0.5 bg-neutral-100 border border-neutral-200">
-                                  Size: <strong>{item.size}</strong>
+                                <span className="px-2.5 py-0.5 rounded-lg bg-neutral-50 border border-neutral-200">
+                                  Size: <strong className="text-neutral-900">{item.size}</strong>
                                 </span>
                               )}
                               {item.color && (
-                                <span className="px-2 py-0.5 bg-neutral-100 border border-neutral-200">
-                                  Colour: <strong>{item.color}</strong>
+                                <span className="px-2.5 py-0.5 rounded-lg bg-neutral-50 border border-neutral-200">
+                                  Colour: <strong className="text-neutral-900">{item.color}</strong>
                                 </span>
                               )}
-                              <span className="px-2 py-0.5 bg-neutral-100 border border-neutral-200">
-                                Qty: <strong>{item.quantity}</strong>
+                              <span className="px-2.5 py-0.5 rounded-lg bg-neutral-50 border border-neutral-200">
+                                Qty: <strong className="text-neutral-900">{item.quantity}</strong>
                               </span>
                             </div>
-                            <p className="mt-2 text-xs font-semibold text-neutral-900">
+                            <p className="mt-2.5 text-sm font-semibold text-neutral-900">
                               ₹
                               {CURRENCY_FORMATTER.format(
                                 Number(item.totalAmountofqty ?? item.sellingPrice ?? 0)
@@ -360,10 +375,10 @@ export default function TrackOrder() {
                             <button
                               type="button"
                               onClick={() => toggleTrackingTimeline(order._id)}
-                              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#08266B] hover:bg-black text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 bg-[#08266B] hover:bg-black text-white text-xs font-medium tracking-wide transition-colors cursor-pointer"
                             >
                               <FiTruck size={14} />
-                              <span>{isExpanded ? "HIDE TRACKING" : "TRACK ORDER"}</span>
+                              <span>{isExpanded ? "Hide Tracking" : "Track Order"}</span>
                               {isExpanded ? (
                                 <FiChevronUp size={14} />
                               ) : (
@@ -378,10 +393,10 @@ export default function TrackOrder() {
 
                   {/* Expanded Tracking Timeline & Courier Info */}
                   {isExpanded && (
-                    <div className="border-t border-neutral-200 bg-neutral-50/60 px-4 sm:px-6 py-5 space-y-5">
+                    <div className="border-t border-neutral-200/80 bg-neutral-50/50 px-5 sm:px-6 py-5 space-y-5">
                       {!isCancelled ? (
                         <div>
-                          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-700 mb-4">
+                          <p className="text-xs font-semibold text-neutral-700 mb-4">
                             Order Tracking Timeline
                           </p>
                           <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
@@ -393,15 +408,15 @@ export default function TrackOrder() {
                               return (
                                 <div
                                   key={stage.id}
-                                  className="flex items-center gap-2.5 sm:flex-col sm:items-start"
+                                  className="flex items-center gap-2.5 sm:flex-col sm:items-start rounded-xl bg-white border border-neutral-200/80 p-3"
                                 >
                                   <div
-                                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 border ${
+                                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 border ${
                                       isCompleted
-                                        ? "bg-green-600 text-white border-green-600"
+                                        ? "bg-emerald-600 text-white border-emerald-600"
                                         : isActive
                                           ? "bg-[#08266B] text-white border-[#08266B] ring-4 ring-blue-100"
-                                          : "bg-white text-neutral-400 border-neutral-300"
+                                          : "bg-neutral-50 text-neutral-400 border-neutral-200"
                                     }`}
                                   >
                                     {isCompleted ? <FiCheck size={13} /> : idx + 1}
@@ -416,7 +431,15 @@ export default function TrackOrder() {
                                     >
                                       {stage.label}
                                     </p>
-                                    <span className="text-[10px] uppercase tracking-wider text-neutral-400">
+                                    <span
+                                      className={`text-[11px] ${
+                                        isCompleted
+                                          ? "text-emerald-600 font-medium"
+                                          : isActive
+                                            ? "text-[#08266B] font-medium"
+                                            : "text-neutral-400"
+                                      }`}
+                                    >
                                       {isCompleted
                                         ? "Completed"
                                         : isActive
@@ -440,7 +463,7 @@ export default function TrackOrder() {
                         </p>
                       )}
 
-                      <div className="pt-4 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4 text-xs">
+                      <div className="pt-4 border-t border-neutral-200/80 flex flex-wrap items-center justify-between gap-4 text-xs">
                         <div className="space-y-1">
                           {order.estimatedDeliveryDate && (
                             <p className="text-neutral-700">
@@ -466,7 +489,7 @@ export default function TrackOrder() {
                           ) : (
                             !isCancelled && (
                               <p className="text-neutral-500 flex items-center gap-1.5">
-                                <FiTruck size={14} className="shrink-0" />
+                                <FiTruck size={14} className="shrink-0 text-[#08266B]" />
                                 <span>
                                   {isShippedOrLater
                                     ? "Courier tracking details are not yet available for this shipment."
@@ -482,9 +505,9 @@ export default function TrackOrder() {
                             href={order.trackingUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-black hover:bg-[#08266B] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+                            className="inline-flex items-center gap-2 rounded-xl px-4 py-2 bg-[#08266B] hover:bg-black text-white text-xs font-medium transition-colors"
                           >
-                            <span>TRACK WITH COURIER</span>
+                            <span>Track With Courier</span>
                             <FiExternalLink size={13} />
                           </a>
                         )}
@@ -496,6 +519,7 @@ export default function TrackOrder() {
             })}
           </div>
         )}
+        </div>
       </div>
     </section>
   );
