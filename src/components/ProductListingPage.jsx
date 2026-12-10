@@ -821,32 +821,67 @@ const ProductListingPage = () => {
           <div className="overflow-x-auto mb-6 -mx-4 sm:-mx-6 lg:mx-0 lg:pb-0 lg:overflow-visible">
             <div className="flex gap-4 px-4 sm:px-6 lg:px-0 min-w-max">
               {!isSubCategoryOnlyPage &&
-                SubCategory?.map((tile) => (
-                  <button
-                    key={tile._id}
-                    type="button"
-                    className="flex flex-col items-center gap-2 px-2 py-1 shrink-0"
-                    onClick={() => toggleSubCategory(tile)}
-                  >
-                    <span className="w-14 h-14 rounded-full overflow-hidden shadow">
-                      <img
-                        src={resolveImageUrl(tile?.smallimage, "/images/jeans.jpg")}
-                        alt={tile.name}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                        onError={(e) => {
-                          if (!e.currentTarget.dataset.failed) {
-                            e.currentTarget.dataset.failed = "true";
-                            e.currentTarget.src = "/images/jeans.jpg";
-                          }
-                        }}
-                      />
-                    </span>
-                    <span className="text-xs font-normal uppercase tracking-wider text-gray-700">
-                      {tile.name}
-                    </span>
-                  </button>
-                ))}
+                SubCategory?.map((tile) => {
+                  const tileSubId = String(tile?._id || "");
+                  const tileSlug = String(tile?.slug || "").toLowerCase();
+                  const tileName = String(tile?.name || "").toLowerCase();
+                  const matchingProduct = (products || []).find((p) => {
+                    const pSubId = String(p?.subCategoryId?._id || p?.subCategoryId || "");
+                    const pSubName = String(p?.subCategoryId?.name || p?.subCategory || "").toLowerCase();
+                    return (
+                      (tileSubId && pSubId === tileSubId) ||
+                      (tileSlug && pSubName === tileSlug) ||
+                      (tileName && pSubName === tileName)
+                    );
+                  });
+                  const fallbackProductImg =
+                    matchingProduct?.image ||
+                    matchingProduct?.productImage?.[0] ||
+                    matchingProduct?.images?.[0] ||
+                    "";
+                  const tileImgSrc = resolveImageUrl(
+                    tile?.smallimage || tile?.image || tile?.bannerimage || fallbackProductImg,
+                    "/images/placeholder.png"
+                  );
+                  const isActiveTile =
+                    (tileSubId && filters.subCategoryId === tileSubId) ||
+                    (tileSlug && filters.subCategory === tileSlug);
+
+                  return (
+                    <button
+                      key={tile._id}
+                      type="button"
+                      className="flex flex-col items-center gap-2 px-2 py-1 shrink-0 cursor-pointer"
+                      onClick={() => toggleSubCategory(tile)}
+                    >
+                      <span
+                        className={`w-14 h-14 rounded-full overflow-hidden shadow transition-all ${
+                          isActiveTile ? "ring-2 ring-black ring-offset-2" : "border border-gray-200"
+                        }`}
+                      >
+                        <img
+                          src={tileImgSrc}
+                          alt={tile.name}
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                          onError={(e) => {
+                            if (!e.currentTarget.dataset.failed) {
+                              e.currentTarget.dataset.failed = "true";
+                              e.currentTarget.src = "/images/placeholder.png";
+                            }
+                          }}
+                        />
+                      </span>
+                      <span
+                        className={`text-xs uppercase tracking-wider ${
+                          isActiveTile ? "font-semibold text-black" : "font-normal text-gray-700"
+                        }`}
+                      >
+                        {tile.name}
+                      </span>
+                    </button>
+                  );
+                })}
             </div>
           </div>
           <div className="flex items-center justify-between w-full lg:w-auto gap-3">

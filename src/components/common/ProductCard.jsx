@@ -113,13 +113,15 @@ const ProductCard = React.memo(function ProductCard({
     setActiveImageIndex(0);
   };
 
+  const matchedWishlistItem = wishlistItems.find(
+    (item) =>
+      (item.product?._id || item.productId || item.variant?._id || item.variantId || item._id) === id
+  );
+
   const isWishlisted =
     typeof isWishlistedOverride === "boolean"
       ? isWishlistedOverride
-      : wishlistItems.some(
-          (item) =>
-            (item.product?._id || item.productId || item.variant?._id || item.variantId || item._id) === id
-        );
+      : Boolean(matchedWishlistItem);
 
   const isAdded =
     typeof isAddedOverride === "boolean" ? isAddedOverride : addedAnim;
@@ -137,16 +139,24 @@ const ProductCard = React.memo(function ProductCard({
       return;
     }
 
+    const resolvedVariantId =
+      matchedWishlistItem?.variant?._id ||
+      matchedWishlistItem?.variantId ||
+      product?.defaultVariantId ||
+      product?.variantId ||
+      product?.variants?.[0]?._id ||
+      id;
+
     try {
       if (isWishlisted) {
-        await dispatch(removeFromWishlist({ variantId: id, productId: id })).unwrap();
+        await dispatch(removeFromWishlist({ variantId: resolvedVariantId, productId: id })).unwrap();
         toast.success("Removed from wishlist");
       } else {
-        await dispatch(addToWishlist({ variantId: id, productId: id })).unwrap();
+        await dispatch(addToWishlist({ variantId: resolvedVariantId, productId: id })).unwrap();
         toast.success("Added to your wishlist");
       }
     } catch (err) {
-      toast.info(isWishlisted ? "Item removed" : "Saved to wishlist");
+      toast.error(typeof err === "string" ? err : err?.message || "Failed to update wishlist");
     }
   };
 

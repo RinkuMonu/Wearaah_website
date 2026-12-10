@@ -16,9 +16,10 @@ export const fetchWishlist = createAsyncThunk(
 
 export const addToWishlist = createAsyncThunk(
   'wishlist/addToWishlist',
-  async ({ variantId }, { rejectWithValue }) => {
+  async ({ variantId, productId }, { rejectWithValue, dispatch }) => {
     try {
-      const response = await api.post('/wishlist', { variantId });
+      const response = await api.post('/wishlist', { variantId, productId });
+      dispatch(fetchWishlist());
       return response.data;
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || 'Failed to add to wishlist');
@@ -28,10 +29,11 @@ export const addToWishlist = createAsyncThunk(
 
 export const removeFromWishlist = createAsyncThunk(
   'wishlist/removeFromWishlist',
-  async ({ variantId }, { rejectWithValue }) => {
+  async ({ variantId, productId }, { rejectWithValue, dispatch }) => {
     try {
-      const response = await api.post("/wishlist",{variantId});
-      return { variantId, data: response.data };
+      const response = await api.post("/wishlist", { variantId, productId });
+      dispatch(fetchWishlist());
+      return { variantId, productId, data: response.data };
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || 'Failed to remove from wishlist');
     }
@@ -43,7 +45,7 @@ export const moveToCart = createAsyncThunk(
   async ({ variantId, quantity }, { rejectWithValue, dispatch }) => {
     try {
       const response = await api.post('/wishlist/move-to-cart', { variantId, quantity });
-      // After moving to cart, refresh cart and wishlist
+      dispatch(fetchWishlist());
       return { variantId, data: response.data };
     } catch (error) {
       return rejectWithValue(error.response?.data?.message || 'Failed to move to cart');
@@ -126,8 +128,12 @@ const wishlistSlice = createSlice({
         state.error = null;
       })
       .addCase(removeFromWishlist.fulfilled, (state, action) => {
-        const { variantId } = action.payload;
-        state.items = state.items.filter(item => item.variantId !== variantId);
+        const { variantId, productId } = action.payload;
+        state.items = state.items.filter(
+          (item) =>
+            (item.variant?._id || item.variantId) !== variantId &&
+            (item.product?._id || item.productId) !== productId
+        );
         state.totalItems = state.items.length;
       })
       .addCase(removeFromWishlist.rejected, (state, action) => {
@@ -140,7 +146,9 @@ const wishlistSlice = createSlice({
       })
       .addCase(moveToCart.fulfilled, (state, action) => {
         const { variantId } = action.payload;
-        state.items = state.items.filter(item => item.variantId !== variantId);
+        state.items = state.items.filter(
+          (item) => (item.variant?._id || item.variantId) !== variantId
+        );
         state.totalItems = state.items.length;
       })
       .addCase(moveToCart.rejected, (state, action) => {
