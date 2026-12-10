@@ -24,6 +24,7 @@ import { toast } from "react-toastify";
 import {
   addToWishlist,
   removeFromWishlist,
+  fetchWishlist,
   selectWishlistItems,
 } from "../features/Wishlist/wishlistSlice";
 import { useAuth } from "./service/AuthContext";
@@ -75,9 +76,11 @@ const NewArrivalItemCard = ({ product }) => {
     try {
       if (isWishlisted) {
         await dispatch(removeFromWishlist({ variantId: targetVariantId })).unwrap();
+        dispatch(fetchWishlist());
         toast.success("Removed from wishlist");
       } else {
         await dispatch(addToWishlist({ variantId: targetVariantId })).unwrap();
+        dispatch(fetchWishlist());
         toast.success("Added to your wishlist");
       }
     } catch (err) {
