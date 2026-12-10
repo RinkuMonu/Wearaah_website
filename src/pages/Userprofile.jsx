@@ -31,6 +31,7 @@ import SimilerProduct from "../components/Home/SimilerProduct";
 import TopProducts from "../components/Home/TopProducts";
 import UserOffer from "../components/UserOffer";
 import MyCoins from "../components/MyCoins";
+import MyTransactions from "../components/MyTransactions";
 import AddressBook from "../components/AddressBook";
 
 const SIDEBAR_ITEMS = [
@@ -38,6 +39,7 @@ const SIDEBAR_ITEMS = [
   { id: "profile", label: "Profile", icon: LuUserRound },
   { id: "address", label: "Addresses", icon: MdLocationOn },
   { id: "Orders", label: "Orders", icon: BsArrowClockwise },
+  { id: "transactions", label: "Transactions", icon: CiWallet },
   { id: "track-order", label: "Track Order", icon: FiTruck },
   { id: "return-order", label: "Return Order", icon: FiRefreshCw },
   { id: "Reviews", label: "Reviews", icon: VscPreview },
@@ -869,6 +871,7 @@ export default function UserProfilePage() {
             )}
 
             {activeTab === "Orders" && <OrdersList />}
+            {activeTab === "transactions" && <MyTransactions />}
             {activeTab === "address" && (
               <AddressBook
                 addresses={addresses}

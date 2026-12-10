@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { FiPackage, FiHome, FiList, FiArrowRight, FiCopy, FiCheck, FiShoppingBag, FiCreditCard } from "react-icons/fi";
+import api from "./service/axios";
 
 /* ── Canvas confetti ─────────────────────────────────────────── */
 const COLORS = ["#e4a156", "#927f68", "#d4854a", "#f5c18a", "#fef3e2", "#a0856c"];
@@ -151,8 +152,25 @@ const OrderSuccess = () => {
   const canvasRef = useRef(null);
   const searchParams = new URLSearchParams(location.search);
   const orderId = location.state?.orderId || searchParams.get("orderId") || null;
-  const orderData = location.state?.orderData || null;
+  const [fetchedOrderData, setFetchedOrderData] = useState(null);
+  const orderData = location.state?.orderData || fetchedOrderData;
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!orderId || location.state?.orderData) return;
+    let active = true;
+    api
+      .get(`/order/${orderId}`)
+      .then((res) => {
+        if (active && res.data?.success && res.data?.order) {
+          setFetchedOrderData(res.data.order);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [orderId, location.state?.orderData]);
 
   useConfetti(canvasRef);
 
