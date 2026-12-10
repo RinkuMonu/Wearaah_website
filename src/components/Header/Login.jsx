@@ -6,6 +6,7 @@ import api, { getBaseURL } from "../service/axios";
 import { useAuth } from "../service/AuthContext";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
+import { toast } from "react-toastify";
 import { fetchWishlist } from "../../features/Wishlist/wishlistSlice";
 import { syncLocalWishlistToAPI } from "../../utils/wishlistSync";
 
@@ -47,9 +48,12 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const dispatch = useDispatch();
-  const [step, setStep] = useState("phone"); // "phone" | "otp"
+  const [step, setStep] = useState("phone"); // "phone" | "otp" | "profile" | "google-phone" | "google-otp"
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [pendingAuth, setPendingAuth] = useState(null);
   const [googleCredential, setGoogleCredential] = useState("");
   const [googleButtonWidth, setGoogleButtonWidth] = useState(320);
   const googleLoginContainerRef = useRef(null);
@@ -63,10 +67,16 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
       : null;
 
   useEffect(() => {
-    if (isOpen && location.pathname === "/login" && (user?.user || user)) {
+    if (
+      isOpen &&
+      location.pathname === "/login" &&
+      (user?.user || user) &&
+      step !== "profile" &&
+      !step.startsWith("google-")
+    ) {
       navigate(safeRedirect || "/", { replace: true });
     }
-  }, [isOpen, location.pathname, user, safeRedirect, navigate]);
+  }, [isOpen, location.pathname, user, step, safeRedirect, navigate]);
 
   useEffect(() => {
     if (searchParams.get("googleStep") === "phone") {
@@ -197,12 +207,29 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
             mobile: phone,
             otp: Number(otp),
           });
-      await finishLogin(res.data);
+      const wasGoogle = Boolean(googleCredential);
       sessionStorage.removeItem("wearaah_pending_google");
       setGoogleCredential("");
-      setStep("phone");
       setOtp("");
 
+      const loggedUser = res.data?.user;
+      const needsProfile =
+        !wasGoogle &&
+        (res.data?.isNewUser || !loggedUser?.name || !loggedUser?.email);
+
+      if (needsProfile) {
+        if (res.data?.token) {
+          localStorage.setItem("token", res.data.token);
+        }
+        setPendingAuth(res.data);
+        setFullName(loggedUser?.name || "");
+        setEmail(loggedUser?.email || "");
+        setStep("profile");
+        return;
+      }
+
+      await finishLogin(res.data);
+      setStep("phone");
       if (safeRedirect) {
         navigate(safeRedirect, { replace: true });
         if (location.pathname !== "/login") {
@@ -216,6 +243,70 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
       }
     } catch (err) {
       setError(err.response?.data?.message || "Invalid verification code");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const completeSignupProfile = async (e) => {
+    e?.preventDefault();
+    const trimmedName = fullName.trim();
+    const trimmedEmail = email.trim().toLowerCase();
+
+    if (!/^[a-zA-Z\s]{2,50}$/.test(trimmedName)) {
+      setError("Please enter a valid full name (2-50 letters).");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setError("");
+      const activeToken = pendingAuth?.token || localStorage.getItem("token") || "";
+      const res = await api.put(
+        "/auth/update",
+        {
+          name: trimmedName,
+          email: trimmedEmail,
+        },
+        activeToken
+          ? { headers: { Authorization: `Bearer ${activeToken}` } }
+          : undefined
+      );
+
+      const updatedUser = res.data?.user || {
+        ...(pendingAuth?.user || {}),
+        name: trimmedName,
+        email: trimmedEmail,
+      };
+
+      await finishLogin({
+        ...(pendingAuth || {}),
+        token: activeToken,
+        user: updatedUser,
+      });
+
+      setPendingAuth(null);
+      setStep("phone");
+      toast.success("Account completed! Welcome to Wearaah.");
+      if (safeRedirect) {
+        navigate(safeRedirect, { replace: true });
+        if (location.pathname !== "/login") {
+          onClose?.();
+        }
+      } else if (location.pathname === "/login") {
+        navigate("/", { replace: true });
+      } else {
+        navigate("/");
+        onClose?.();
+      }
+    } catch (err) {
+      setError(
+        err.response?.data?.message || "Failed to save profile details. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -271,16 +362,18 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
                   Client Portal
                 </div>
                 <h3 className="text-2xl font-serif font-normal text-neutral-900">
-                  {step.startsWith("google-")
+                  {step === "profile" || step.startsWith("google-")
                     ? "Complete Your Account"
                     : "Welcome to Wearaah"}
                 </h3>
                 <p className="text-xs text-neutral-500 mt-1 font-light">
                   {step === "phone"
                     ? "Enter your mobile number to receive a one-time passcode"
-                    : step === "google-phone"
-                      ? "Verify your mobile number to finish creating your account"
-                      : `Enter the 6-digit code sent to +91 ${phone}`}
+                    : step === "profile"
+                      ? "Tell us your name and email to finish creating your account"
+                      : step === "google-phone"
+                        ? "Verify your mobile number to finish creating your account"
+                        : `Enter the 6-digit code sent to +91 ${phone}`}
                 </p>
               </div>
 
@@ -368,6 +461,72 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
                     </>
                   )}
                 </div>
+              )}
+
+              {step === "profile" && (
+                <form onSubmit={completeSignupProfile} className="space-y-4">
+                  <div>
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
+                      Full Name
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Enter your full name"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      maxLength={50}
+                      className="w-full px-3.5 py-3 text-sm border border-neutral-300 focus:border-[#c5a059] transition-colors outline-none rounded-xs"
+                      autoFocus
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
+                      Email Address
+                    </label>
+                    <input
+                      type="email"
+                      placeholder="you@example.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full px-3.5 py-3 text-sm border border-neutral-300 focus:border-[#c5a059] transition-colors outline-none rounded-xs"
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
+                      Verified Mobile Number
+                    </label>
+                    <div className="flex border border-neutral-200 bg-neutral-50 rounded-xs">
+                      <span className="inline-flex items-center px-3.5 text-sm font-medium text-neutral-600 border-r border-neutral-200">
+                        +91
+                      </span>
+                      <input
+                        type="tel"
+                        value={phone}
+                        readOnly
+                        disabled
+                        className="w-full px-3.5 py-3 text-sm text-neutral-600 bg-transparent outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  {error && (
+                    <p className="text-xs text-red-600 p-2.5 bg-red-50 border border-red-200 rounded-xs">
+                      {error}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={loading || !fullName.trim() || !email.trim()}
+                    className="w-full py-3.5 px-4 bg-neutral-950 hover:bg-[#c5a059] hover:text-black text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md cursor-pointer"
+                  >
+                    {loading ? "Saving..." : "Complete Signup"}
+                  </button>
+                </form>
               )}
 
               {(step === "otp" || step === "google-otp") && (
