@@ -270,7 +270,7 @@ export default function TrackOrder() {
               return (
                 <article
                   key={order._id}
-                  className="rounded-2xl border border-neutral-200 bg-white overflow-hidden transition-colors hover:border-neutral-300"
+                  className="rounded-2xl border border-neutral-200 bg-white overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#08266B]/30"
                 >
                   {/* Order Summary Header */}
                   <div className="bg-neutral-50/70 px-5 sm:px-6 py-4 border-b border-neutral-200/80 grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs items-center">
@@ -331,7 +331,7 @@ export default function TrackOrder() {
                     {(order.items || []).map((item, idx) => (
                       <div
                         key={`${order._id}-${item.variantId || idx}`}
-                        className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-neutral-50/40 transition-colors"
+                        className="group p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-neutral-50/70 transition-colors duration-200"
                       >
                         <div className="flex items-start gap-4 sm:gap-5 min-w-0">
                           <img
@@ -340,7 +340,7 @@ export default function TrackOrder() {
                             onError={(e) => {
                               e.currentTarget.src = DEFAULT_PRODUCT_IMAGES[0];
                             }}
-                            className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl object-cover object-top bg-neutral-100 border border-neutral-200 shrink-0"
+                            className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl object-cover object-top bg-neutral-100 border border-neutral-200 shrink-0 transition-transform duration-300 group-hover:scale-105"
                           />
                           <div className="min-w-0 flex-1">
                             <h3 className="text-sm sm:text-base font-semibold text-neutral-900 leading-snug">
@@ -375,7 +375,7 @@ export default function TrackOrder() {
                             <button
                               type="button"
                               onClick={() => toggleTrackingTimeline(order._id)}
-                              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 bg-[#08266B] hover:bg-black text-white text-xs font-medium tracking-wide transition-colors cursor-pointer"
+                              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 bg-[#08266B] hover:bg-black hover:-translate-y-0.5 hover:shadow-md text-white text-xs font-medium tracking-wide transition-all duration-200 cursor-pointer"
                             >
                               <FiTruck size={14} />
                               <span>{isExpanded ? "Hide Tracking" : "Track Order"}</span>

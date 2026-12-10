@@ -231,7 +231,7 @@ export default function Footer() {
                 </defs>
               </svg>
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/share/1KUqJy9e25/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#1877F2] transition-transform duration-200 hover:scale-110 p-1 cursor-pointer"

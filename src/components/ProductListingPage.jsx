@@ -56,8 +56,13 @@ const NewArrivalItemCard = ({ product }) => {
   const wishlistItems = useSelector(selectWishlistItems) || [];
   const [isHovered, setIsHovered] = useState(false);
 
+  const targetVariantId =
+    product.variantId || product.variants?.[0]?._id || product.id || product._id;
+
   const isWishlisted = wishlistItems.some(
-    (item) => (item.product?._id || item.productId || item._id) === product.id
+    (item) =>
+      (item.variantId?._id || item.variantId || item.product?._id || item.productId || item._id) ===
+      targetVariantId
   );
 
   const handleWishlist = async (e) => {
@@ -69,14 +74,14 @@ const NewArrivalItemCard = ({ product }) => {
     }
     try {
       if (isWishlisted) {
-        await dispatch(removeFromWishlist({ productId: product.id })).unwrap();
+        await dispatch(removeFromWishlist({ variantId: targetVariantId })).unwrap();
         toast.success("Removed from wishlist");
       } else {
-        await dispatch(addToWishlist({ productId: product.id })).unwrap();
+        await dispatch(addToWishlist({ variantId: targetVariantId })).unwrap();
         toast.success("Added to your wishlist");
       }
     } catch (err) {
-      toast.info(isWishlisted ? "Item removed" : "Saved to wishlist");
+      toast.error(typeof err === "string" ? err : "Failed to update wishlist");
     }
   };
 

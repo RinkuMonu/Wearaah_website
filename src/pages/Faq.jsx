@@ -199,9 +199,9 @@ const Faq = () => {
                                     Our support team is ready to assist you.
                                 </p>
                                 <div className="space-y-2 text-xs uppercase tracking-wider text-neutral-800">
-                                    <a href="tel:+919876543210" className="flex items-center gap-2.5 hover:text-black">
+                                    <a href="tel:+918306216137" className="flex items-center gap-2.5 hover:text-black">
                                         <FaPhoneAlt className="w-3.5 h-3.5 text-neutral-500" />
-                                        +91 12345 67890
+                                        +91 83062 16137
                                     </a>
                                     <a href="mailto:support@wearaah.com" className="flex items-center gap-2.5 hover:text-black">
                                         <RiCustomerService2Fill className="w-4 h-4 text-neutral-500" />
