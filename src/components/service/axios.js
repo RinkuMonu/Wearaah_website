@@ -4,30 +4,29 @@ const LIVE_API_URL = "https://api.wearaah.com/api";
 const LOCAL_API_URL = "http://localhost:5001/api";
 
 // Determine the API base URL dynamically from environment variables and host
+
 export const getBaseURL = () => {
   const isBrowser = typeof window !== "undefined";
+
   const isLocalHost =
     isBrowser &&
     /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
 
-  const envUrl = (import.meta.env.VITE_BASE_URL || "").trim().replace(/\/+$/, "");
-  const normalizedEnv = envUrl
-    ? envUrl.endsWith("/api")
-      ? envUrl
-      : `${envUrl}/api`
-    : "";
-
-  // On a live/deployed domain, never fall back to localhost
-  if (isBrowser && !isLocalHost) {
-    if (normalizedEnv && !/localhost|127\.0\.0\.1/i.test(normalizedEnv)) {
-      return normalizedEnv;
-    }
-    return LIVE_API_URL;
+  // Local website always uses local backend
+  if (isLocalHost) {
+    return "http://localhost:5001/api";
   }
 
-  if (normalizedEnv) return normalizedEnv;
-  return import.meta.env.PROD ? LIVE_API_URL : LOCAL_API_URL;
+  // Deployed website uses production backend
+  const envUrl = (import.meta.env.VITE_BASE_URL || "").trim().replace(/\/+$/, "");
+
+  if (envUrl && !/localhost|127\.0\.0\.1/i.test(envUrl)) {
+    return envUrl.endsWith("/api") ? envUrl : `${envUrl}/api`;
+  }
+
+  return "https://api.wearaah.com/api";
 };
+
 
 export const getApiOrigin = () =>
   getBaseURL().replace(/\/api\/?$/, "").replace(/\/+$/, "");
@@ -37,6 +36,9 @@ const api = axios.create({
   timeout: 15000,
 });
 
+console.log("CURRENT API BASE URL:", api.defaults.baseURL);
+console.log("VITE BASE URL:", import.meta.env.VITE_BASE_URL);
+console.log("CURRENT HOST:", window.location.hostname);
 /* =====================
    REQUEST INTERCEPTOR
 ===================== */

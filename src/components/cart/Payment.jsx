@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { 
-  MdCreditCard, 
-  MdAccountBalance,  
-  MdWallet, 
-  MdSmartphone, 
+import {
+  MdCreditCard,
+  MdAccountBalance,
+  MdWallet,
+  MdSmartphone,
   MdPayments,
   MdSecurity,
-  MdCheckCircle 
+  MdCheckCircle
 } from "react-icons/md";
 import { SiRazorpay, SiPaypal } from "react-icons/si";
 
@@ -24,27 +24,27 @@ const Payment = ({ onPaymentChange }) => {
     onPaymentChange?.({ method });
   };
   const paymentMethods = [
-    { 
-      id: "card", 
-      title: "Credit/Debit Card", 
+    {
+      id: "card",
+      title: "Credit/Debit Card",
       icon: MdCreditCard,
       desc: "Visa, Mastercard, RuPay"
     },
-    { 
-      id: "upi", 
-      title: "UPI", 
+    {
+      id: "upi",
+      title: "UPI",
       icon: MdSmartphone,
       desc: "PhonePe, GPay, Paytm"
     },
-    { 
-      id: "wallet", 
-      title: "Wallets", 
+    {
+      id: "wallet",
+      title: "Wallets",
       icon: MdWallet,
       desc: "Wining Coins"
     },
-    { 
-      id: "netbanking", 
-      title: "Net Banking", 
+    {
+      id: "netbanking",
+      title: "Net Banking",
       icon: MdAccountBalance,
       desc: "All Major Banks"
     },
@@ -53,11 +53,11 @@ const Payment = ({ onPaymentChange }) => {
   const handleCardInput = (e) => {
     const { name, value } = e.target;
     let formattedValue = value;
-    
+
     if (name === "number") {
       formattedValue = value.replace(/\s/g, '').replace(/(.{4})/g, '$1 ').trim();
     }
-    
+
     setCardData(prev => ({ ...prev, [name]: formattedValue }));
   };
 
@@ -79,18 +79,17 @@ const Payment = ({ onPaymentChange }) => {
           return (
             <label
               key={method.id}
-              className={`group cursor-pointer p-5 border-2 border-gray-200 rounded-xl hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center h-full bg-white ${
-                selectedMethod === method.id
+              className={`group cursor-pointer p-5 border-2 border-gray-200 rounded-xl hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center h-full bg-white ${selectedMethod === method.id
                   ? "border-[#927f68] bg-linear-to-br from-[#927f68]/5 to-[#927f68]/10 ring-4 ring-[#927f68]/20 shadow-md"
                   : "hover:border-[#927f68]/50 hover:shadow-md"
-              }`}
+                }`}
             >
               <input
                 type="radio"
                 name="payment"
                 value={method.id}
                 checked={selectedMethod === method.id}
-                onChange={() => setSelectedMethod(method.id)}
+                onChange={() => handleMethodChange(method.id)}
                 className="sr-only peer"
               />
               <div className={`p-3 bg-linear-to-br from-gray-100 to-gray-200 rounded-full mb-3 transition-all group-hover:scale-110 ${selectedMethod === method.id ? 'bg-[#927f68]/20 from-[#927f68]/20' : ''}`}>
