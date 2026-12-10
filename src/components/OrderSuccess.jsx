@@ -149,7 +149,8 @@ const OrderSuccess = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const canvasRef = useRef(null);
-  const orderId = location.state?.orderId || null;
+  const searchParams = new URLSearchParams(location.search);
+  const orderId = location.state?.orderId || searchParams.get("orderId") || null;
   const orderData = location.state?.orderData || null;
   const [copied, setCopied] = useState(false);
 
