@@ -143,7 +143,7 @@ export default function ShippingPolicy() {
               <ul className="list-disc pl-5 space-y-1">
                 <li>Please do NOT accept the delivery from the courier agent.</li>
                 <li>Take photos or video of the parcel condition.</li>
-                <li>Notify our support team immediately within 24 hours at <a href="mailto:support@wearaah.com" className="text-[#08266B] font-semibold">support@wearaah.com</a>.</li>
+                <li>Notify our support team immediately within 24 hours at <a href="mailto:wearaahsupport@gmail.com" className="text-[#08266B] font-semibold">wearaahsupport@gmail.com</a>.</li>
               </ul>
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function ShippingPolicy() {
               Have questions about your delivery status or need expedited shipping support? Reach out to our dedicated support team:
             </p>
             <div className="mt-3 p-4 bg-neutral-50 border border-neutral-200 text-xs sm:text-sm space-y-1">
-              <p><strong>Email:</strong> support@wearaah.com</p>
+              <p><strong>Email:</strong> wearaahsupport@gmail.com</p>
               <p><strong>Phone:</strong> +91 83062 16137 (Mon – Sat, 10:30 AM – 8:30 PM)</p>
               <p><strong>Warehouse Address:</strong> URS Tower, Plot No. 4, Floor-1, Anand Nagar, Sirsi Road, Khatipura, Jaipur, Rajasthan 302012</p>
             </div>

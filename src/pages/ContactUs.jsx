@@ -17,7 +17,7 @@ const CONTACT_DETAILS = {
   supportTitle: "Customer Support",
   supportHours: "Mon – Sat: 10:30 AM – 8:30 PM",
   sundayHours: "Sun: 11:00 AM – 8:00 PM",
-  email: import.meta.env.VITE_SUPPORT_EMAIL || "support@wearaah.com",
+  email: import.meta.env.VITE_SUPPORT_EMAIL || "wearaahsupport@gmail.com",
   phone: import.meta.env.VITE_SUPPORT_PHONE || "+91 83062 16137",
   businessName: "Rahul Enterprise (Wearaah)",
   address:

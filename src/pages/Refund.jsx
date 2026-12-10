@@ -152,7 +152,7 @@ export default function RefundPolicy() {
               Our customer care desk is always here to assist you with order status, pickups, or sizing concerns:
             </p>
             <div className="mt-3 p-4 bg-neutral-50 border border-neutral-200 text-xs sm:text-sm space-y-1">
-              <p><strong>Email:</strong> support@wearaah.com</p>
+              <p><strong>Email:</strong> wearaahsupport@gmail.com</p>
               <p><strong>Helpline:</strong> +91 83062 16137 (Mon – Sat, 10:30 AM – 8:30 PM)</p>
             </div>
           </div>

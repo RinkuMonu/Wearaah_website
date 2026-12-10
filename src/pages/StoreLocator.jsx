@@ -29,7 +29,7 @@ export default function StoreLocator() {
     state: "Rajasthan",
     pincode: "302012",
     phone: "+91 83062 16137",
-    email: "support@wearaah.com",
+    email: "wearaahsupport@gmail.com",
     hours: [
       { days: "Monday – Saturday", time: "10:30 AM – 8:30 PM" },
       { days: "Sunday", time: "11:00 AM – 8:00 PM" },
@@ -37,7 +37,7 @@ export default function StoreLocator() {
     fullAddress:
       "URS Tower, Plot No. 4, Floor-1, Anand Nagar, Sirsi Road, Khatipura, Jaipur, Rajasthan 302012",
     mapEmbedUrl:
-      "https://www.google.com/maps?q=URS+Tower,+Plot+No.+4,+Floor-1,+Anand+Nagar,+Sirsi+Road,+Khatipura,+Jaipur,+Rajasthan+302012&z=17&output=embed",
+      "https://www.google.com/maps?q=URS+Tower,+Anand+Nagar,+Sirsi+Road,+Khatipura,+Jaipur,+Rajasthan+302012&z=18&output=embed",
     directionsUrl:
       "https://www.google.com/maps/dir/?api=1&destination=URS+Tower,+Plot+No.+4,+Floor-1,+Anand+Nagar,+Sirsi+Road,+Khatipura,+Jaipur,+Rajasthan+302012",
   };

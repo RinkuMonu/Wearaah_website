@@ -117,7 +117,7 @@ export default function TermsConditions() {
             </p>
             <div className="mt-3 p-4 bg-neutral-50 border border-neutral-200 text-xs sm:text-sm space-y-1">
               <p><strong>Legal Entity:</strong> Wearaah Menswear</p>
-              <p><strong>Email:</strong> support@wearaah.com</p>
+              <p><strong>Email:</strong> wearaahsupport@gmail.com</p>
               <p><strong>Store Address:</strong> URS Tower, Plot No. 4, Floor-1, Anand Nagar, Sirsi Road, Khatipura, Jaipur, Rajasthan 302012</p>
             </div>
           </div>

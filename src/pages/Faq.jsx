@@ -203,9 +203,9 @@ const Faq = () => {
                                         <FaPhoneAlt className="w-3.5 h-3.5 text-neutral-500" />
                                         +91 83062 16137
                                     </a>
-                                    <a href="mailto:support@wearaah.com" className="flex items-center gap-2.5 hover:text-black">
+                                    <a href="mailto:wearaahsupport@gmail.com" className="flex items-center gap-2.5 hover:text-black">
                                         <RiCustomerService2Fill className="w-4 h-4 text-neutral-500" />
-                                        support@wearaah.com
+                                        wearaahsupport@gmail.com
                                     </a>
                                 </div>
                             </div>
