@@ -9,9 +9,30 @@ export default function PrivacyPolicy() {
 
   return (
     <div className="w-full bg-white text-neutral-900 font-sans">
+      <style>{`
+        @keyframes fadeUpIn {
+          from {
+            opacity: 0;
+            transform: translateY(16px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .privacy-fade-up {
+          animation: fadeUpIn 0.55s ease-out both;
+        }
+        .privacy-fade-up-1 {
+          animation: fadeUpIn 0.55s ease-out 0.1s both;
+        }
+        .privacy-fade-up-2 {
+          animation: fadeUpIn 0.55s ease-out 0.2s both;
+        }
+      `}</style>
       {/* ─── HEADER ─── */}
       <section className="bg-neutral-50 border-b border-neutral-200 py-12 sm:py-16 px-6 sm:px-8 text-center">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto privacy-fade-up">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#08266B]">
             Legal &amp; Compliance
           </span>
@@ -28,14 +49,14 @@ export default function PrivacyPolicy() {
       <section className="max-w-4xl mx-auto px-6 sm:px-8 py-12 sm:py-16">
         <div className="space-y-10 text-neutral-700">
           
-          <div className="text-sm sm:text-[15px] leading-relaxed border-l-2 border-[#08266B] pl-4 py-1 bg-neutral-50/60">
+          <div className="text-sm sm:text-[15px] leading-relaxed border-l-2 border-[#08266B] pl-4 py-3 bg-neutral-50/60 rounded-r-sm privacy-fade-up-1 transition-all duration-300 hover:shadow-sm">
             <p>
               At <strong>Wearaah</strong>, your privacy and personal data security are of utmost importance. This Privacy Policy outlines the information we collect, how we protect it, and your rights concerning your personal data when using <strong>www.wearaah.com</strong>.
             </p>
           </div>
 
           {/* Section 1 */}
-          <div>
+          <div className="p-6 sm:p-7 rounded-sm border border-neutral-200/80 bg-white privacy-fade-up-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#08266B]/30">
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
               <span className="text-[#08266B]">1.</span> Personal Information We Collect
             </h2>
@@ -54,7 +75,7 @@ export default function PrivacyPolicy() {
           </div>
 
           {/* Section 2 */}
-          <div>
+          <div className="p-6 sm:p-7 rounded-sm border border-neutral-200/80 bg-white privacy-fade-up-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#08266B]/30">
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
               <span className="text-[#08266B]">2.</span> How We Use Your Information
             </h2>
@@ -71,7 +92,7 @@ export default function PrivacyPolicy() {
           </div>
 
           {/* Section 3 */}
-          <div>
+          <div className="p-6 sm:p-7 rounded-sm border border-neutral-200/80 bg-white privacy-fade-up-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#08266B]/30">
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
               <span className="text-[#08266B]">3.</span> Sharing With Trusted Third Parties
             </h2>
@@ -124,8 +145,8 @@ export default function PrivacyPolicy() {
             </p>
             <div className="mt-3 p-4 bg-neutral-50 border border-neutral-200 text-xs sm:text-sm space-y-1">
               <p><strong>Brand:</strong> Wearaah (A Unit for Menswear Excellence)</p>
-              <p><strong>Email:</strong> support@wearaah.com</p>
-              <p><strong>Registered Address:</strong> B-10/159, Sector-10, Chitrakoot Yojna, Near Roll Junction, Vaishali Nagar, Jaipur, Rajasthan - 302021</p>
+              <p><strong>Email:</strong> wearaahsupport@gmail.com</p>
+              <p><strong>Registered Address:</strong> URS Tower, Plot No. 4, Floor-1, Anand Nagar, Sirsi Road, Khatipura, Jaipur, Rajasthan 302012</p>
             </div>
           </div>
 

@@ -236,6 +236,7 @@ export default function Header() {
     if (term.trim()) {
       navigate(`/productSearch?search=${encodeURIComponent(term.trim())}`);
       setShowSuggestions(false);
+      setDesktopSearchOpen(false);
       setMobileSearchOpen(false);
     }
   };
@@ -929,18 +930,25 @@ export default function Header() {
                 </div>
                 {showSuggestions && suggestions.length > 0 && (
                   <div className="absolute top-full left-4 right-4 mt-1 bg-white border border-neutral-200 shadow-lg z-50 max-h-60 overflow-y-auto">
-                    {suggestions.map((item, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => {
-                          setSearchQuery(item);
-                          handleSearchSubmit(item);
-                        }}
-                        className="w-full text-left px-4 py-2 hover:bg-neutral-50 text-xs text-neutral-800 transition-colors"
-                      >
-                        {item}
-                      </button>
-                    ))}
+                    {suggestions.map((item, idx) => {
+                      const label =
+                        typeof item === "string"
+                          ? item
+                          : item?.name || item?.title || "";
+                      if (!label) return null;
+                      return (
+                        <button
+                          key={idx}
+                          onClick={() => {
+                            setSearchQuery(label);
+                            handleSearchSubmit(label);
+                          }}
+                          className="w-full text-left px-4 py-2 hover:bg-neutral-50 text-xs text-neutral-800 transition-colors"
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
               </div>

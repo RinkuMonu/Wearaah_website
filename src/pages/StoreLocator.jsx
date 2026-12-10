@@ -19,27 +19,27 @@ export default function StoreLocator() {
     businessName: "Rahul Enterprise",
     brandName: "Wearaah",
     storeType: "Official Store",
-    buildingNo: "B-10/159",
-    buildingName: "SECTOR-10",
-    roadStreet: "CHITRAKOOT YOJNA",
-    landmark: "Near Roll Junction",
-    locality: "Vaishali Nagar",
+    buildingNo: "Plot No. 4, Floor-1",
+    buildingName: "URS Tower",
+    roadStreet: "Sirsi Road",
+    landmark: "Anand Nagar",
+    locality: "Khatipura",
     city: "Jaipur",
     district: "Jaipur",
     state: "Rajasthan",
-    pincode: "302021",
-    phone: "+91 98765 43210",
-    email: "support@wearaah.com",
+    pincode: "302012",
+    phone: "+91 83062 16137",
+    email: "wearaahsupport@gmail.com",
     hours: [
       { days: "Monday – Saturday", time: "10:30 AM – 8:30 PM" },
       { days: "Sunday", time: "11:00 AM – 8:00 PM" },
     ],
     fullAddress:
-      "B-10/159, SECTOR-10, CHITRAKOOT YOJNA, Near Roll Junction, Vaishali Nagar, Jaipur, Rajasthan - 302021",
+      "URS Tower, Plot No. 4, Floor-1, Anand Nagar, Sirsi Road, Khatipura, Jaipur, Rajasthan 302012",
     mapEmbedUrl:
-      "https://www.google.com/maps?q=B-10/159,+Sector-10,+Chitrakoot+Yojna,+Vaishali+Nagar,+Jaipur,+Rajasthan+302021&output=embed",
+      "https://www.google.com/maps?q=URS+Tower,+Anand+Nagar,+Sirsi+Road,+Khatipura,+Jaipur,+Rajasthan+302012&z=18&output=embed",
     directionsUrl:
-      "https://www.google.com/maps/dir/?api=1&destination=B-10/159,+Sector-10,+Chitrakoot+Yojna,+Near+Roll+Junction,+Vaishali+Nagar,+Jaipur,+Rajasthan+302021",
+      "https://www.google.com/maps/dir/?api=1&destination=URS+Tower,+Plot+No.+4,+Floor-1,+Anand+Nagar,+Sirsi+Road,+Khatipura,+Jaipur,+Rajasthan+302012",
   };
 
   return (

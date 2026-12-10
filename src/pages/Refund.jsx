@@ -137,7 +137,7 @@ export default function RefundPolicy() {
               </p>
               <div className="bg-neutral-50 p-4 border border-neutral-200 rounded-xs text-xs sm:text-sm">
                 <p className="font-bold text-neutral-900">Wearaah Flagship Store</p>
-                <p className="text-neutral-600 mt-0.5">B-10/159, Sector-10, Chitrakoot Yojna, Vaishali Nagar, Jaipur, Rajasthan - 302021</p>
+                <p className="text-neutral-600 mt-0.5">URS Tower, Plot No. 4, Floor-1, Anand Nagar, Sirsi Road, Khatipura, Jaipur, Rajasthan 302012</p>
                 <p className="text-neutral-600 mt-1">Open All 7 Days: 10:30 AM – 8:30 PM</p>
               </div>
             </div>
@@ -152,8 +152,8 @@ export default function RefundPolicy() {
               Our customer care desk is always here to assist you with order status, pickups, or sizing concerns:
             </p>
             <div className="mt-3 p-4 bg-neutral-50 border border-neutral-200 text-xs sm:text-sm space-y-1">
-              <p><strong>Email:</strong> support@wearaah.com</p>
-              <p><strong>Helpline:</strong> +91 98765 43210 (Mon – Sat, 10:30 AM – 8:30 PM)</p>
+              <p><strong>Email:</strong> wearaahsupport@gmail.com</p>
+              <p><strong>Helpline:</strong> +91 83062 16137 (Mon – Sat, 10:30 AM – 8:30 PM)</p>
             </div>
           </div>
 
