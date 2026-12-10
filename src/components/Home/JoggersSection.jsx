@@ -5,7 +5,7 @@ import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import { fatchSubCategory } from "../../features/subCategory/subCategorySlice";
 import ProductCard from "../common/ProductCard";
 import { FiArrowRight } from "react-icons/fi";
-import { getAllReduxProducts } from "../../utils/normalizeProduct";
+import { getAllReduxProducts, normalizeBackendProduct } from "../../utils/normalizeProduct";
 
 export default function JoggersSection() {
   const dispatch = useDispatch();
@@ -33,14 +33,27 @@ export default function JoggersSection() {
   }, [dispatch, jeansSubCat?._id]);
 
   const displayProducts = useMemo(() => {
-    return getAllReduxProducts(reduxProductsState)
+    const subCatKey = jeansSubCat?._id
+      ? JSON.stringify({ subCategory: jeansSubCat._id })
+      : null;
+    const subCatList =
+      subCatKey && Array.isArray(reduxProductsState[subCatKey])
+        ? reduxProductsState[subCatKey].map(normalizeBackendProduct).filter(Boolean)
+        : [];
+
+    const sourceList =
+      subCatList.length > 0 ? subCatList : getAllReduxProducts(reduxProductsState);
+
+    return sourceList
       .filter((p) => {
-        const catText = `${p.category || ""} ${p.categoryId?.name || ""} ${p.categoryId?.slug || ""}`.toLowerCase();
+        const catText = `${p.category || ""} ${p.categoryId?.name || ""} ${p.categoryId?.slug || ""} ${p.subCategory || ""} ${p.subCategoryId?.name || ""} ${p.subCategoryId?.slug || ""}`.toLowerCase();
         const nameText = String(p.name || "").toLowerCase();
-        return catText.includes("jeans") || /\bjeans?\b|\bdenim\b/.test(nameText);
+        const isNonJeansApparel = /\b(shirt|t-shirt|tshirt|tee|jacket|hoodie|blazer|coat|kurta)\b/.test(nameText);
+        if (isNonJeansApparel) return false;
+        return catText.includes("jean") || /\bjeans?\b/.test(nameText);
       })
       .slice(0, 4);
-  }, [reduxProductsState]);
+  }, [reduxProductsState, jeansSubCat?._id]);
 
   if (displayProducts.length === 0) return null;
 

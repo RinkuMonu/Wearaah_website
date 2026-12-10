@@ -37,6 +37,10 @@ const transformOrderData = (apiOrder) => {
     brand: firstItem?.productName?.split(' ')[0] || 'Brand',
     rating: 4.0, // You'll need to add rating to your API or calculate from reviews
     status: statusMap[apiOrder.orderStatus] || apiOrder.orderStatus,
+    paymentStatus: (apiOrder.paymentStatus || 'pending').toLowerCase(),
+    paymentGateway: apiOrder.paymentGateway || (apiOrder.paymentMethod === 'COD' ? 'COD' : 'ZaakPay'),
+    transactionId: apiOrder.paymentTransactionId || apiOrder.pgOrderId || '',
+    totalItems,
     date: apiOrder.createdAt ? new Date(apiOrder.createdAt).toLocaleDateString() : '',
     price: apiOrder.finalAmoutAfterCoinDeliverycharges || apiOrder.totalAmount,
     items: apiOrder.items?.map(item => ({
@@ -734,7 +738,10 @@ const OrderCard = memo(({ order, onClick }) => (
         </div>
         <div className="flex-1 min-w-0">
           <div className="font-semibold text-gray-900 text-sm leading-tight truncate">{order.product}</div>
-          <div className="text-xs text-gray-500">{order.items.length} item{order.items.length !== 1 ? 's' : ''}</div>
+          <div className="text-xs text-gray-500">
+            {order.totalItems} product{order.totalItems !== 1 ? 's' : ''} bought
+            {order.paymentStatus ? ` • Payment: ${order.paymentStatus.toUpperCase()}` : ''}
+          </div>
         </div>
       </div>
 

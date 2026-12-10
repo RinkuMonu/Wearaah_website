@@ -61,7 +61,7 @@ const CheckoutPage = () => {
     method: "standard",
     price: 0,
   });
-  const [paymentData, setPaymentData] = useState({ method: "card" });
+  const [paymentData, setPaymentData] = useState({ method: "online" });
   const lottieTimeoutRef = useRef(null);
 
   // ─── Cart initialisation ────────────────────────────────────────────────────
@@ -180,6 +180,17 @@ const CheckoutPage = () => {
   };
 
   // ─── Effects ─────────────────────────────────────────────────────────────────
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const paymentError = params.get("paymentError");
+    if (paymentError) {
+      setToast({ type: "error", message: paymentError });
+      const timer = setTimeout(() => setToast(null), 5000);
+      navigate(location.pathname, { replace: true });
+      return () => clearTimeout(timer);
+    }
+  }, [location.search, location.pathname, navigate]);
 
   useEffect(() => {
     if (user) getWallet();
@@ -441,8 +452,9 @@ const CheckoutPage = () => {
       }));
 
       const methodMap = {
+        online: "CARD",
+        cod: "COD",
         card: "CARD",
-        upi: "UPI",
         netbanking: "NETBANKING",
         wallet: "WALLET",
       };
@@ -459,7 +471,7 @@ const CheckoutPage = () => {
           pincode: addressPayload.pincode,
           coordinates: [longitude, latitude],
         },
-        paymentMethod: methodMap[paymentData?.method] || "UPI",
+        paymentMethod: methodMap[paymentData?.method] || "CARD",
         deliveryMethod: deliveryData?.method || "standard",
         coinUsed: usedCoins,
         walletUsed: usedWallet,
@@ -473,8 +485,33 @@ const CheckoutPage = () => {
           response.data?.order &&
           response?.data?.paymentRequired
         ) {
-          window.location.href =
-            response?.data?.paymentOptions?.data?.redirectEx;
+          const paymentOptions = response?.data?.paymentOptions;
+          if (paymentOptions?.actionUrl && paymentOptions?.params) {
+            const form = document.createElement("form");
+            form.method = paymentOptions.method || "POST";
+            form.action = paymentOptions.actionUrl;
+            Object.entries(paymentOptions.params).forEach(([key, value]) => {
+              if (value !== undefined && value !== null) {
+                const input = document.createElement("input");
+                input.type = "hidden";
+                input.name = key;
+                input.value = String(value);
+                form.appendChild(input);
+              }
+            });
+            document.body.appendChild(form);
+            form.submit();
+            return;
+          } else if (paymentOptions?.data?.redirectEx) {
+            window.location.href = paymentOptions.data.redirectEx;
+            return;
+          } else {
+            setToast({
+              type: "error",
+              message: "Payment gateway checkout URL missing. Please try again.",
+            });
+            return;
+          }
         }
 
         if (
@@ -499,6 +536,13 @@ const CheckoutPage = () => {
         }
       } catch (error) {
         console.error("Order error:", error);
+        setToast({
+          type: "error",
+          message:
+            error?.response?.data?.error ||
+            error?.response?.data?.message ||
+            "Failed to place order. Please try again.",
+        });
       }
     } catch (error) {
       console.error("Order error:", error);
