@@ -103,7 +103,7 @@ export function normalizeBackendProduct(p) {
     sizes,
     isNewArrival: Boolean(p.isNewArrival),
     isTrending: Boolean(p.isTrending),
-    isSoldOut: totalStock !== undefined ? totalStock <= 0 : Boolean(p.isSoldOut),
+    isSoldOut: false,
   };
 }
 

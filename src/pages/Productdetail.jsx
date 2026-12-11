@@ -527,25 +527,12 @@ export default function ProductDetailPage() {
 
   // Quantity Stepper
   const handleQuantityChange = (delta) => {
-    setQuantity((prev) => {
-      const next = Math.max(1, prev + delta);
-      if (availableStock === 0) return 1;
-      if (availableStock !== null && next > availableStock) {
-        toast.error(`Only ${availableStock} item(s) available in stock`);
-        return availableStock;
-      }
-      return next;
-    });
+    setQuantity((prev) => Math.max(1, prev + delta));
   };
 
   // Add to Cart
   const handleAddToCart = async () => {
     if (!product) return;
-
-    if (product.isSoldOut || availableStock === 0) {
-      toast.error("This item is out of stock");
-      return;
-    }
 
     if (!selectedSize && product.sizes && product.sizes.length > 0) {
       setSizeError(true);
@@ -938,13 +925,6 @@ export default function ProductDetailPage() {
                   <FiPlus size={13} />
                 </button>
               </div>
-              {availableStock !== null && (
-                <span className="ml-3 text-xs text-neutral-500">
-                  {availableStock === 0
-                    ? "Out of stock"
-                    : `${availableStock} available`}
-                </span>
-              )}
             </div>
 
             {/* 6. Prominent ADD TO CART Button (Exact Screenshot 2) */}
@@ -952,18 +932,13 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={handleAddToCart}
-                disabled={product.isSoldOut || availableStock === 0}
                 className={`w-full py-3.5 sm:py-4 px-6 text-sm font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-xs ${
-                  product.isSoldOut || availableStock === 0
-                    ? "bg-neutral-300 text-neutral-500 cursor-not-allowed"
-                    : isAddedToCart
+                  isAddedToCart
                     ? "bg-green-700 text-white"
                     : "bg-[#08266B] hover:bg-[#061d52] text-white"
                 }`}
               >
-                {product.isSoldOut || availableStock === 0 ? (
-                  "OUT OF STOCK"
-                ) : isAddedToCart ? (
+                {isAddedToCart ? (
                   <>
                     <FiCheck size={18} /> ADDED TO CART
                   </>

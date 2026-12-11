@@ -80,27 +80,6 @@ export async function addProductToCart({
       throw new Error("Could not find an available product variant to add to cart.");
     }
 
-    const existingBackendItem = (reduxCartItems || []).find(
-      (item) =>
-        String(item.variant?._id || item.variantId || "") ===
-        String(resolvedVariantId)
-    );
-    const existingQty = Number(existingBackendItem?.quantity || 0);
-    const backendStock = existingBackendItem?.variant?.stock ?? stock;
-
-    if (
-      backendStock !== null &&
-      backendStock !== undefined &&
-      existingQty + qty > Number(backendStock)
-    ) {
-      const remaining = Math.max(0, Number(backendStock) - existingQty);
-      throw new Error(
-        remaining > 0
-          ? `Only ${backendStock} item(s) available in stock (${existingQty} already in cart)`
-          : `Maximum available stock (${backendStock}) already in cart`
-      );
-    }
-
     await dispatch(
       addToCart({ variantId: resolvedVariantId, quantity: qty })
     ).unwrap();
@@ -120,15 +99,6 @@ export async function addProductToCart({
 
   const existingQty =
     existingIndex > -1 ? Number(existing[existingIndex].quantity || 0) : 0;
-
-  if (stock !== null && stock !== undefined && existingQty + qty > Number(stock)) {
-    const remaining = Math.max(0, Number(stock) - existingQty);
-    throw new Error(
-      remaining > 0
-        ? `Only ${stock} item(s) available in stock (${existingQty} already in cart)`
-        : `Maximum available stock (${stock}) already in cart`
-    );
-  }
 
   if (existingIndex > -1) {
     existing[existingIndex].quantity = existingQty + qty;

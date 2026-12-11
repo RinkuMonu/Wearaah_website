@@ -256,29 +256,7 @@ export default function CartOffCanvas({
           item.variantId === variantId
       );
 
-      const currentStock = currentItem?.variant?.stock ?? 0;
       const currentQuantity = currentItem?.quantity || 0;
-
-      if (currentStock === 0) {
-        setToast({
-          type: "error",
-          message: "This item is out of stock",
-        });
-
-        setTimeout(() => setToast(null), 3000);
-        return;
-      }
-
-      if (currentQuantity >= currentStock) {
-        setToast({
-          type: "error",
-          message: `Only ${currentStock} item(s) available in stock`,
-        });
-
-        setTimeout(() => setToast(null), 3000);
-        return;
-      }
-
       const newQuantity = currentQuantity + 1;
 
       dispatch(
@@ -302,29 +280,6 @@ export default function CartOffCanvas({
       const currentItem = localCartItems.find(
         (item) => (item.lineId || item.variantId) === targetKey
       );
-
-      const currentStock = currentItem?.stock ?? 999;
-      const currentQuantity = currentItem?.quantity || 0;
-
-      if (currentStock === 0) {
-        setToast({
-          type: "error",
-          message: "This item is out of stock",
-        });
-
-        setTimeout(() => setToast(null), 3000);
-        return;
-      }
-
-      if (currentQuantity >= currentStock) {
-        setToast({
-          type: "error",
-          message: `Only ${currentStock} item(s) available in stock`,
-        });
-
-        setTimeout(() => setToast(null), 3000);
-        return;
-      }
 
       const updatedItems = localCartItems.map((item) =>
         (item.lineId || item.variantId) === targetKey
@@ -930,27 +885,6 @@ export default function CartOffCanvas({
                   onClick={() => {
                     if (!currentCartItems?.length) return;
 
-                    const hasOutOfStock = currentCartItems.some(
-                      (item) => {
-                        const stock = user
-                          ? item.variant?.stock || 0
-                          : item.stock || 0;
-
-                        return stock === 0;
-                      }
-                    );
-
-                    if (hasOutOfStock) {
-                      setToast({
-                        type: "error",
-                        message:
-                          "Some items in your cart are out of stock. Please remove them to proceed.",
-                      });
-
-                      setTimeout(() => setToast(null), 3000);
-                      return;
-                    }
-
                     if (!user) {
                       setLoginOpen(true);
 
@@ -1041,17 +975,9 @@ export default function CartOffCanvas({
                 >
                   {isLoading
                     ? "Loading..."
-                    : currentCartItems?.some((item) => {
-                      const stock = user
-                        ? item.variant?.stock || 0
-                        : item.stock || 0;
-
-                      return stock === 0;
-                    })
-                      ? "Out of Stock Items in Cart"
-                      : currentCartItems?.length
-                        ? "Proceed to Checkout →"
-                        : "Proceed to Checkout"}
+                    : currentCartItems?.length
+                    ? "Proceed to Checkout →"
+                    : "Proceed to Checkout"}
                 </button>
 
                 {/* Coupon Section */}
