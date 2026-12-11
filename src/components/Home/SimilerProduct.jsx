@@ -52,14 +52,14 @@ const SimilerProduct = () => {
     };
 
     return (
-        <section className="py-16 bg-white">
+        <section className="py-16 bg-[#08266B]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between mb-8">
                     <div>
-                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Similer Product</h2>
-                        <span className="text-sm text-gray-500">Trending Pieces You'll Want</span>
+                        <h2 className="text-2xl md:text-3xl font-bold text-white">Similer Product</h2>
+                        <span className="text-sm text-white/80">Trending Pieces You'll Want</span>
                     </div>
-                    <Link to="/productlist" className="text-[#633426] font-semibold text-sm hover:text-orange-600 transition">
+                    <Link to="/productlist" className="text-white font-semibold text-sm hover:text-white/80 transition">
                         View All
                     </Link>
                 </div>

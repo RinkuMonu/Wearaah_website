@@ -409,3 +409,64 @@ aside.bg-white {
 aside.bg-white * {
   color: #FFFFFF !important;
 }
+
+.bg-\[\#08266B\] .bg-white label[for="profile-avatar-upload"],
+.bg-\[\#08266B\] .bg-white label[for="profile-avatar-upload"] * {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+.bg-\[\#08266B\] button:not(.bg-white),
+.bg-\[\#08266B\] button:not(.bg-white) * {
+  color: #FFFFFF !important;
+}
+
+.bg-\[\#08266B\] button:not(.bg-white):hover,
+.bg-\[\#08266B\] button:not(.bg-white):hover * {
+  color: #000000 !important;
+}
+
+.bg-\[\#08266B\] > div h2,
+.bg-\[\#08266B\] > div > p {
+  color: #FFFFFF !important;
+}
+
+.bg-\[\#08266B\] button[class*="bg-red-"],
+.bg-\[\#08266B\] button[class*="bg-red-"] *,
+.bg-\[\#08266B\] button[class*="bg-red-"]:hover,
+.bg-\[\#08266B\] button[class*="bg-red-"]:hover * {
+  color: #000000 !important;
+}
+
+section.bg-white h2,
+section.bg-white span,
+section.bg-white a {
+  color: #FFFFFF !important;
+}
+
+article.bg-white,
+article.bg-white span,
+article.bg-white h3,
+article.bg-white p,
+a.bg-white,
+a.bg-white * {
+  color: #08266B !important;
+}
+
+article.bg-white button[class*="bg-[#08266B]"] span {
+  color: #FFFFFF !important;
+}
+
+section.bg-white a.bg-white span {
+  color: #08266B !important;
+}
+
+header input,
+header input::placeholder {
+  color: #111827 !important;
+}
+
+.bg-\[\#08266B\] .bg-white button,
+.bg-\[\#08266B\] .bg-white button * {
+  color: #08266B !important;
+}

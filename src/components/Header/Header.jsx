@@ -58,6 +58,17 @@ export default function Header() {
   const [isVisible, setIsVisible] = useState(true);
   const [isSticky, setIsSticky] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [profileAvatar, setProfileAvatar] = useState(
+    () => localStorage.getItem("wearaah_profile_avatar") || ""
+  );
+
+  useEffect(() => {
+    const handleAvatarUpdate = (e) => {
+      setProfileAvatar(e.detail || localStorage.getItem("wearaah_profile_avatar") || "");
+    };
+    window.addEventListener("profile-avatar-updated", handleAvatarUpdate);
+    return () => window.removeEventListener("profile-avatar-updated", handleAvatarUpdate);
+  }, []);
   const [suggestions, setSuggestions] = useState([]);
   const [searchLoading, setSearchLoading] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -896,7 +907,15 @@ export default function Header() {
                 className="p-1.5 hover:text-[#08266B] transition-colors"
                 aria-label="User profile"
               >
-                <LuUser size={20} strokeWidth={1.5} />
+                {profileAvatar ? (
+                  <img
+                    src={profileAvatar}
+                    alt="Profile"
+                    className="w-6 h-6 rounded-full object-cover border border-white/70"
+                  />
+                ) : (
+                  <LuUser size={20} strokeWidth={1.5} />
+                )}
               </Link>
             ) : (
               <button
@@ -904,7 +923,15 @@ export default function Header() {
                 className="p-1.5 hover:text-[#08266B] transition-colors cursor-pointer"
                 aria-label="Sign In"
               >
-                <LuUser size={20} strokeWidth={1.5} />
+                {profileAvatar ? (
+                  <img
+                    src={profileAvatar}
+                    alt="Profile"
+                    className="w-6 h-6 rounded-full object-cover border border-white/70"
+                  />
+                ) : (
+                  <LuUser size={20} strokeWidth={1.5} />
+                )}
               </button>
             )}
           </div>

@@ -308,7 +308,7 @@ export default function ReturnOrder() {
               <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900">
                 Return Your Order
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-neutral-500">
+              <p className="mt-1 text-xs sm:text-sm text-white/85">
                 Select an eligible delivered item from your orders to initiate a return.{" "}
                 <Link
                   to="/refund"
