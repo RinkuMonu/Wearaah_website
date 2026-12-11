@@ -214,8 +214,14 @@ const CheckoutPage = () => {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const paymentError = params.get("paymentError");
-    if (paymentError) {
-      setToast({ type: "error", message: paymentError });
+    const paymentStatus = params.get("payment");
+    if (paymentError || paymentStatus === "failed") {
+      setToast({
+        type: "error",
+        message:
+          paymentError ||
+          "Payment failed or was cancelled. Please try again.",
+      });
       const timer = setTimeout(() => setToast(null), 5000);
       navigate(location.pathname, { replace: true });
       return () => clearTimeout(timer);
