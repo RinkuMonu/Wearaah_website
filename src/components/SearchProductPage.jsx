@@ -27,22 +27,55 @@ export default function SearchProductPage() {
   );
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
+  const apiSearch = searchQuery
+    .trim()
+    .split(/\s+/)
+    .map((w) =>
+      w.length > 3 && w.toLowerCase().endsWith("s") && w.toLowerCase() !== "jeans"
+        ? w.slice(0, -1)
+        : w
+    )
+    .join(" ");
+
+  const queryParams = {
+    search: apiSearch,
+    brand: selectedBrands,
+    page: 1,
+    limit: 40,
+  };
+  const queryKey = JSON.stringify(queryParams);
+  const currentStatus = status?.[queryKey];
+
   const forbiddenKeywords = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
-  const products = (allProducts["search"] || []).filter((p) => {
-    const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
-    return !forbiddenKeywords.some((f) => text.includes(f));
+  const searchTerms = searchQuery
+    .toLowerCase()
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const isSearchingTshirt = searchTerms.some((t) => t.includes("t-shirt") || t.includes("tshirt"));
+
+  const products = (allProducts[queryKey] || []).filter((p) => {
+    const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""} ${p.brand?.name || p.brand || ""}`.toLowerCase();
+    if (forbiddenKeywords.some((f) => text.includes(f))) return false;
+    if (searchTerms.length === 0) return true;
+    return searchTerms.every((term) => {
+      const stem = term.length > 3 && term.endsWith("s") ? term.slice(0, -1) : term;
+      if (stem === "shirt" && !isSearchingTshirt && /\bt-?shirts?\b/i.test(text)) {
+        return false;
+      }
+      return new RegExp(`\\b${escapeRegex(stem)}s?\\b`, "i").test(text);
+    });
   });
 
   useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [searchQuery, selectedBrands]);
+
+  useEffect(() => {
     if (searchQuery) {
-      dispatch(
-        fetchProducts({
-          search: searchQuery,
-          brand: selectedBrands,
-          page: 1,
-          limit: 40,
-        })
-      );
+      dispatch(fetchProducts(queryParams));
     }
   }, [searchQuery, selectedBrands, dispatch]);
 
@@ -124,14 +157,14 @@ export default function SearchProductPage() {
 
         {/* PRODUCTS GRID */}
         <main className="flex-1">
-          {status === "loading" && (
+          {currentStatus === "loading" && (
             <div className="text-center py-16">
               <div className="w-8 h-8 border-2 border-black border-t-transparent rounded-full animate-spin mx-auto mb-3" />
               <p className="text-xs uppercase tracking-wider text-neutral-400">Loading Products...</p>
             </div>
           )}
 
-          {status !== "loading" && products.length === 0 ? (
+          {currentStatus !== "loading" && products.length === 0 ? (
             <div className="text-center py-20 border border-dashed border-neutral-200">
               <FiSearch className="mx-auto w-10 h-10 text-neutral-300" strokeWidth={1.5} />
               <h3 className="mt-4 text-sm font-normal uppercase tracking-wider text-neutral-800">

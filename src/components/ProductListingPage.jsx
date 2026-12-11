@@ -1,3 +1,4 @@
+
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams, useNavigate } from "react-router-dom";
 import {
@@ -7,11 +8,9 @@ import {
   FiHeart,
   FiList,
   FiSearch,
-  FiStar,
   FiShoppingBag,
 } from "react-icons/fi";
 import { CiFilter } from "react-icons/ci";
-import api from "./service/axios";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../features/Productlist/ProductSlice";
 import {
@@ -24,6 +23,7 @@ import { toast } from "react-toastify";
 import {
   addToWishlist,
   removeFromWishlist,
+  fetchWishlist,
   selectWishlistItems,
 } from "../features/Wishlist/wishlistSlice";
 import { useAuth } from "./service/AuthContext";
@@ -32,12 +32,17 @@ import {
   setCartItems,
   CART_UPDATED_EVENT,
 } from "../utils/cartStorage";
-import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../utils/resolveImage";
+import {
+  resolveImageUrl,
+  DEFAULT_PRODUCT_IMAGES,
+} from "../utils/resolveImage";
 import { normalizeBackendProduct } from "../utils/normalizeProduct";
 
 const PAGE_SIZE = 8;
 
-const parseArray = (v) => (v ? v.split(",").filter(Boolean) : []);
+const parseArray = (value) =>
+  value ? value.split(",").filter(Boolean) : [];
+
 const emptyFilters = () => ({
   subCategoryId: "",
   brand: [],
@@ -50,64 +55,137 @@ const emptyFilters = () => ({
   minRating: "",
 });
 
+// ----------------------------------------------------
+// NEW ARRIVAL PRODUCT CARD
+// ----------------------------------------------------
+
 const NewArrivalItemCard = ({ product }) => {
   const dispatch = useDispatch();
   const { user } = useAuth();
+
   const wishlistItems = useSelector(selectWishlistItems) || [];
+
   const [isHovered, setIsHovered] = useState(false);
 
-  const isWishlisted = wishlistItems.some(
-    (item) => (item.product?._id || item.productId || item._id) === product.id
+  const productId = product.id || product._id;
+
+  const productPrice = Number(
+    product.price ??
+    product.startingPrice ??
+    product.pricing?.sellingPrice ??
+    0
   );
+
+  const originalPrice = Number(
+    product.originalPrice ??
+    product.mrp ??
+    product.pricing?.mrp ??
+    0
+  );
+
+  // Actual ProductVariant ID only
+  const targetVariantId =
+    product.variants?.[0]?._id ||
+    product.rawVariants?.[0]?._id ||
+    null;
+
+  const isWishlisted = wishlistItems.some((item) => {
+    const itemVariantId =
+      item.variantId?._id ||
+      item.variantId ||
+      null;
+
+    return (
+      String(itemVariantId || "") ===
+      String(targetVariantId || "")
+    );
+  });
 
   const handleWishlist = async (e) => {
     e.preventDefault();
     e.stopPropagation();
+
     if (!user) {
       toast.info("Please sign in to save items to your wishlist");
       return;
     }
+
+    if (!targetVariantId) {
+      toast.error(
+        "Product variant ID is missing. Please try again later."
+      );
+      return;
+    }
+
     try {
       if (isWishlisted) {
-        await dispatch(removeFromWishlist({ productId: product.id })).unwrap();
+        await dispatch(
+          removeFromWishlist({
+            variantId: targetVariantId,
+          })
+        ).unwrap();
+
+        dispatch(fetchWishlist());
+
         toast.success("Removed from wishlist");
       } else {
-        await dispatch(addToWishlist({ productId: product.id })).unwrap();
+        await dispatch(
+          addToWishlist({
+            variantId: targetVariantId,
+          })
+        ).unwrap();
+
+        dispatch(fetchWishlist());
+
         toast.success("Added to your wishlist");
       }
     } catch (err) {
-      toast.info(isWishlisted ? "Item removed" : "Saved to wishlist");
+      toast.error(
+        typeof err === "string"
+          ? err
+          : "Failed to update wishlist"
+      );
     }
   };
 
   const handleQuickAdd = (e) => {
     e.preventDefault();
     e.stopPropagation();
+
     const existing = getCartItems();
+
     const size = product.sizes?.[0] || "32";
     const color = product.colors?.[0] || "Standard";
 
     const idx = existing.findIndex(
-      (item) => (item.productId === product.id || item.id === product.id) && item.size === size
+      (item) =>
+        String(item.productId || item.id) === String(productId) &&
+        item.size === size
     );
+
     if (idx > -1) {
       existing[idx].quantity += 1;
     } else {
       existing.push({
-        lineId: `${product.id}-${size}-${Date.now()}`,
-        productId: product.id,
-        id: product.id,
+        lineId: `${productId}-${size}-${Date.now()}`,
+        productId,
+        id: productId,
         quantity: 1,
         size,
         color,
-        price: product.price,
-        mrp: product.originalPrice,
+        price: productPrice,
+        mrp: originalPrice,
         name: product.name,
         image: product.front,
       });
     }
+
     setCartItems(existing);
-    window.dispatchEvent(new Event(CART_UPDATED_EVENT));
+
+    window.dispatchEvent(
+      new Event(CART_UPDATED_EVENT)
+    );
+
     toast.success(`Added ${product.name} to cart`);
   };
 
@@ -115,11 +193,17 @@ const NewArrivalItemCard = ({ product }) => {
     product.category === "shirts"
       ? "/images/shirts.avif"
       : product.category === "t-shirts"
-      ? "/images/polo.webp"
-      : "/images/jeans.jpg";
+        ? "/images/polo.webp"
+        : "/images/jeans.jpg";
 
-  const frontImg = resolveImageUrl(product.front, categoryFallback);
-  const backImg = product.back ? resolveImageUrl(product.back, frontImg) : frontImg;
+  const frontImg = resolveImageUrl(
+    product.front,
+    categoryFallback
+  );
+
+  const backImg = product.back
+    ? resolveImageUrl(product.back, frontImg)
+    : frontImg;
 
   return (
     <div
@@ -128,17 +212,18 @@ const NewArrivalItemCard = ({ product }) => {
       onMouseLeave={() => setIsHovered(false)}
     >
       <Link
-        to={`/productdetail?id=${product.id}&name=${encodeURIComponent(product.name)}`}
+        to={`/productdetail?id=${productId}&name=${encodeURIComponent(
+          product.name || ""
+        )}`}
         className="block relative aspect-[3/4] bg-[#f4f4f4] overflow-hidden"
       >
         <img
           src={frontImg}
           alt={product.name}
-          className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out ${
-            backImg && backImg !== frontImg && isHovered
+          className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out ${backImg && backImg !== frontImg && isHovered
               ? "opacity-0 scale-105"
               : "opacity-100 scale-100"
-          }`}
+            }`}
           onError={(e) => {
             if (!e.currentTarget.dataset.failed) {
               e.currentTarget.dataset.failed = "true";
@@ -151,9 +236,10 @@ const NewArrivalItemCard = ({ product }) => {
           <img
             src={backImg}
             alt={`${product.name} alternate view`}
-            className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out ${
-              isHovered ? "opacity-100 scale-105" : "opacity-0 scale-100"
-            }`}
+            className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out ${isHovered
+                ? "opacity-100 scale-105"
+                : "opacity-0 scale-100"
+              }`}
             onError={(e) => {
               if (!e.currentTarget.dataset.failed) {
                 e.currentTarget.dataset.failed = "true";
@@ -163,27 +249,30 @@ const NewArrivalItemCard = ({ product }) => {
           />
         )}
 
-        {/* Wishlist Heart Icon Top-Right */}
         <button
+          type="button"
           onClick={handleWishlist}
           className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-neutral-800 hover:text-[#08266B] flex items-center justify-center transition-all shadow-xs cursor-pointer z-10"
           aria-label="Wishlist"
         >
           <FiHeart
             size={16}
-            className={isWishlisted ? "fill-[#08266B] text-[#08266B]" : ""}
+            className={
+              isWishlisted
+                ? "fill-[#08266B] text-[#08266B]"
+                : ""
+            }
           />
         </button>
 
-        {/* Bottom Left Badge */}
         {product.badge && (
           <span className="absolute bottom-3 left-3 bg-black text-white text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 select-none pointer-events-none">
             {product.badge}
           </span>
         )}
 
-        {/* Bottom Right Cart Trigger */}
         <button
+          type="button"
           onClick={handleQuickAdd}
           className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-neutral-900 hover:text-[#08266B] flex items-center justify-center transition-all shadow-xs cursor-pointer opacity-90 group-hover:opacity-100 z-10"
           aria-label="Add to bag"
@@ -192,21 +281,24 @@ const NewArrivalItemCard = ({ product }) => {
         </button>
       </Link>
 
-      {/* Info below image */}
       <div className="pt-3">
         <Link
-          to={`/productdetail?id=${product.id}&name=${encodeURIComponent(product.name)}`}
+          to={`/productdetail?id=${productId}&name=${encodeURIComponent(
+            product.name || ""
+          )}`}
           className="block text-xs sm:text-[13px] font-medium uppercase tracking-wider text-neutral-900 hover:text-[#08266B] transition-colors truncate"
         >
           {product.name}
         </Link>
+
         <div className="mt-1 flex items-center gap-2">
           <span className="text-xs sm:text-[13px] font-normal text-neutral-900">
-            Rs. {product.price.toLocaleString("en-IN")}.00
+            Rs. {productPrice.toLocaleString("en-IN")}.00
           </span>
-          {product.originalPrice > product.price && (
+
+          {originalPrice > productPrice && (
             <span className="text-[11px] text-neutral-400 line-through">
-              Rs. {product.originalPrice.toLocaleString("en-IN")}.00
+              Rs. {originalPrice.toLocaleString("en-IN")}.00
             </span>
           )}
         </div>
@@ -215,83 +307,64 @@ const NewArrivalItemCard = ({ product }) => {
   );
 };
 
+// ----------------------------------------------------
+// PRODUCT LISTING PAGE
+// ----------------------------------------------------
+
 const ProductListingPage = () => {
   const isInitialLoad = useRef(true);
-  const BASE_URL = import.meta.env.VITE_BASE_URL;
+  const sentinelRef = useRef(null);
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { status } = useSelector((state) => state.products);
-
-  const { brands } = useSelector((state) => state.brands);
-  const { subcategoriesById, dynamicFilters, subcategories } = useSelector(
-    (state) => state.subCategory,
-  );
 
   const location = useLocation();
+
   const [searchParams, setSearchParams] = useSearchParams();
-  const isNewArrivalParam = searchParams.get("isNewArrival");
 
-  // Smoothly forward any legacy URLs to dedicated collection pages
-  useEffect(() => {
-    if (isNewArrivalParam === "true") {
-      const cat = searchParams.get("category");
-      if (cat) {
-        navigate(`/new-arrivals?category=${encodeURIComponent(cat)}`, { replace: true });
-      } else {
-        navigate("/new-arrivals", { replace: true });
-      }
-      return;
-    }
+  const { status } = useSelector(
+    (state) => state.products
+  );
 
-    const catParam = (searchParams.get("category") || searchParams.get("subCategory") || "").toLowerCase();
-    const discountParam = searchParams.get("discount") || searchParams.get("isSale");
+  const allProducts = useSelector(
+    (state) => state.products.products
+  );
 
-    if (discountParam) {
-      navigate("/sale", { replace: true });
-      return;
-    }
+  const { brands } = useSelector(
+    (state) => state.brands
+  );
 
-    if (catParam) {
-      if (catParam.includes("t-shirt") || catParam.includes("tshirt") || catParam.includes("tee")) {
-        navigate("/mens?category=t-shirts", { replace: true });
-      } else if (catParam.includes("jean") || catParam.includes("denim")) {
-        navigate("/mens?category=jeans", { replace: true });
-      } else if (catParam.includes("shirt") || catParam.includes("kurta") || catParam.includes("ceremonial")) {
-        navigate("/mens?category=shirts", { replace: true });
-      } else if (catParam.includes("formal") || catParam.includes("trouser") || catParam.includes("chino") || catParam.includes("sartorial")) {
-        navigate("/mens?category=formal-wear", { replace: true });
-      } else if (catParam.includes("blazer") || catParam.includes("suit") || catParam.includes("coat") || catParam.includes("tuxedo") || catParam.includes("tailoring")) {
-        navigate("/mens?category=blazers", { replace: true });
-      } else if (catParam.includes("jogger") || catParam.includes("track")) {
-        navigate("/mens?category=joggers", { replace: true });
-      } else if (catParam.includes("hoodie") || catParam.includes("sweatshirt")) {
-        navigate("/mens?category=hoodies-sweatshirts", { replace: true });
-      } else if (catParam.includes("jacket") || catParam.includes("outerwear")) {
-        navigate("/mens?category=jackets", { replace: true });
-      } else if (catParam.includes("sweater") || catParam.includes("knit")) {
-        navigate("/mens?category=sweaters", { replace: true });
-      } else if (catParam.includes("cargo")) {
-        navigate("/mens?category=cargo", { replace: true });
-      } else if (catParam.includes("short")) {
-        navigate("/mens?category=shorts", { replace: true });
-      } else if (catParam === "men" || catParam === "mens" || catParam === "western-wear") {
-        navigate("/mens", { replace: true });
-      } else if (catParam === "sale") {
-        navigate("/sale", { replace: true });
-      }
-    }
-  }, [isNewArrivalParam, searchParams, navigate]);
+  const {
+    subcategoriesById,
+    dynamicFilters,
+    subcategories,
+  } = useSelector((state) => state.subCategory);
+
   const category = searchParams.get("category");
   const categoryId = searchParams.get("ctd");
   const subCategoryId = searchParams.get("subCategoryId");
 
   const brandId = searchParams.get("brandId");
-  const hasBrand = !!brandId;
-  const hasCategory = !!searchParams.get("ctd");
-  const hasSubCategory = !!searchParams.get("subCategoryId");
-  const isSubCategoryOnlyPage = !hasCategory && hasSubCategory;
 
-  const [sortBy, setSortBy] = useState(searchParams.get("sort"));
+  const isNewArrivalParam = searchParams.get("isNewArrival");
+
+  const hasCategory = !!categoryId;
+  const hasSubCategory = !!subCategoryId;
+
+  const isSubCategoryOnlyPage =
+    !hasCategory && hasSubCategory;
+
+  const SubCategory = categoryId
+    ? subcategoriesById
+    : subcategories;
+
+  const showSubCategoryFilter =
+    SubCategory?.length > 0;
+
+  const [sortBy, setSortBy] = useState(
+    searchParams.get("sort")
+  );
+
   const [viewMode, setViewMode] = useState("grid");
 
   const [openFilters, setOpenFilters] = useState({
@@ -303,12 +376,21 @@ const ProductListingPage = () => {
     rating: true,
     discount: true,
   });
-  const [showMobileFilters, setShowMobileFilters] = useState(false);
-  const loadState = status;
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const [showLoginModal, setShowLoginModal] = useState(false);
-  const SubCategory = categoryId ? subcategoriesById : subcategories;
-  const showSubCategoryFilter = SubCategory?.length > 0 ? true : false;
+
+  const [showMobileFilters, setShowMobileFilters] =
+    useState(false);
+
+  const [visibleCount, setVisibleCount] =
+    useState(PAGE_SIZE);
+
+  const [showLoginModal, setShowLoginModal] =
+    useState(false);
+
+  const [activeNewArrivalTab, setActiveNewArrivalTab] =
+    useState("all");
+
+  const [newArrivalSort, setNewArrivalSort] =
+    useState("featured");
 
   const [filters, setFilters] = useState(() => ({
     ...emptyFilters(),
@@ -318,97 +400,316 @@ const ProductListingPage = () => {
     brand: parseArray(brandId),
     size: parseArray(searchParams.get("size")),
     color: parseArray(searchParams.get("color")),
-    isNewArrival: searchParams.get("isNewArrival") === "true",
+    isNewArrival:
+      searchParams.get("isNewArrival") === "true",
     minPrice: searchParams.get("minPrice") || "",
     maxPrice: searchParams.get("maxPrice") || "",
     minDiscount: searchParams.get("discount") || "",
     minRating: searchParams.get("rating") || "",
   }));
 
-  const allProducts = useSelector((state) => state.products.products);
-  console.log(allProducts);
+  // ----------------------------------------------------
+  // LEGACY URL REDIRECTS
+  // ----------------------------------------------------
 
-  const hasGender = filters.gender?.length || searchParams.get("gender");
+  useEffect(() => {
+    if (isNewArrivalParam === "true") {
+      const cat = searchParams.get("category");
 
-  const sentinelRef = useRef(null);
+      if (cat) {
+        navigate(
+          `/new-arrivals?category=${encodeURIComponent(cat)}`,
+          { replace: true }
+        );
+      } else {
+        navigate("/new-arrivals", {
+          replace: true,
+        });
+      }
+
+      return;
+    }
+
+    const catParam = (
+      searchParams.get("category") ||
+      searchParams.get("subCategory") ||
+      ""
+    ).toLowerCase();
+
+    const discountParam =
+      searchParams.get("discount") ||
+      searchParams.get("isSale");
+
+    if (discountParam) {
+      navigate("/sale", { replace: true });
+      return;
+    }
+
+    if (catParam) {
+      if (
+        catParam.includes("t-shirt") ||
+        catParam.includes("tshirt") ||
+        catParam.includes("tee")
+      ) {
+        navigate("/mens?category=t-shirts", {
+          replace: true,
+        });
+      } else if (
+        catParam.includes("jean") ||
+        catParam.includes("denim")
+      ) {
+        navigate("/mens?category=jeans", {
+          replace: true,
+        });
+      } else if (
+        catParam.includes("shirt") ||
+        catParam.includes("kurta") ||
+        catParam.includes("ceremonial")
+      ) {
+        navigate("/mens?category=shirts", {
+          replace: true,
+        });
+      } else if (
+        catParam.includes("formal") ||
+        catParam.includes("trouser") ||
+        catParam.includes("chino") ||
+        catParam.includes("sartorial")
+      ) {
+        navigate("/mens?category=formal-wear", {
+          replace: true,
+        });
+      } else if (
+        catParam.includes("blazer") ||
+        catParam.includes("suit") ||
+        catParam.includes("coat") ||
+        catParam.includes("tuxedo") ||
+        catParam.includes("tailoring")
+      ) {
+        navigate("/mens?category=blazers", {
+          replace: true,
+        });
+      } else if (
+        catParam.includes("jogger") ||
+        catParam.includes("track")
+      ) {
+        navigate("/mens?category=joggers", {
+          replace: true,
+        });
+      } else if (
+        catParam.includes("hoodie") ||
+        catParam.includes("sweatshirt")
+      ) {
+        navigate("/mens?category=hoodies-sweatshirts", {
+          replace: true,
+        });
+      } else if (
+        catParam.includes("jacket") ||
+        catParam.includes("outerwear")
+      ) {
+        navigate("/mens?category=jackets", {
+          replace: true,
+        });
+      } else if (
+        catParam.includes("sweater") ||
+        catParam.includes("knit")
+      ) {
+        navigate("/mens?category=sweaters", {
+          replace: true,
+        });
+      } else if (catParam.includes("cargo")) {
+        navigate("/mens?category=cargo", {
+          replace: true,
+        });
+      } else if (catParam.includes("short")) {
+        navigate("/mens?category=shorts", {
+          replace: true,
+        });
+      } else if (
+        ["men", "mens", "western-wear"].includes(catParam)
+      ) {
+        navigate("/mens", { replace: true });
+      } else if (catParam === "sale") {
+        navigate("/sale", { replace: true });
+      }
+    }
+  }, [
+    isNewArrivalParam,
+    searchParams,
+    navigate,
+  ]);
+
+  // ----------------------------------------------------
+  // BUILD API PARAMS
+  // ----------------------------------------------------
+
   const buildParams = () => {
     const params = {
       category: categoryId,
       subCategory: subCategoryId,
-      brand: filters.brand.length ? filters.brand : [],
-      gender: filters.gender.length ? filters.gender : [],
+      brand: filters.brand.length
+        ? filters.brand
+        : [],
+      gender: filters.gender.length
+        ? filters.gender
+        : [],
       minPrice: filters.minPrice,
       maxPrice: filters.maxPrice,
       sort: sortBy,
       page: 1,
       limit: 10,
     };
-    if (filters.isNewArrival) {
+
+    if (
+      filters.isNewArrival ||
+      location.pathname === "/new-arrivals"
+    ) {
       params.isNewArrival = true;
     }
 
-    Object.entries(filters).forEach(([key, value]) => {
-      if (!value || (Array.isArray(value) && value.length === 0)) return;
+    Object.entries(filters).forEach(
+      ([key, value]) => {
+        if (
+          !value ||
+          (Array.isArray(value) && value.length === 0)
+        ) {
+          return;
+        }
 
-      // skip already handled keys
-      if (["categoryId", "subCategoryId", "subCategory"].includes(key)) return;
+        if (
+          [
+            "categoryId",
+            "subCategoryId",
+            "subCategory",
+          ].includes(key)
+        ) {
+          return;
+        }
 
-      params[key] = Array.isArray(value) ? value : value;
-    });
+        params[key] = value;
+      }
+    );
+
     return params;
   };
 
   const key = JSON.stringify(buildParams());
-  const reduxProducts = allProducts[key] || [];
+
+  const reduxProducts = allProducts?.[key] || [];
 
   const products = useMemo(() => {
-    const forbidden = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
-    return (Array.isArray(reduxProducts) ? reduxProducts : []).filter((p) => {
-      const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
-      return !forbidden.some((f) => text.includes(f));
+    const forbidden = [
+      "innerwear",
+      "footwear",
+      "sleepwear",
+      "shoes",
+      "shoe",
+      "boxer",
+      "trunk",
+      "brief",
+      "sandal",
+      "slipper",
+    ];
+
+    return (
+      Array.isArray(reduxProducts)
+        ? reduxProducts
+        : []
+    ).filter((product) => {
+      const text = `
+        ${product.name || ""}
+        ${product.category || ""}
+        ${product.subCategory || ""}
+      `.toLowerCase();
+
+      return !forbidden.some((word) =>
+        text.includes(word)
+      );
     });
   }, [reduxProducts]);
+
   const isLoading = status[key] === "loading";
+
+  const loadState = status;
 
   const params = useMemo(
     () => buildParams(),
-    [filters, sortBy, categoryId, subCategoryId],
+    [
+      filters,
+      sortBy,
+      categoryId,
+      subCategoryId,
+      location.pathname,
+    ]
   );
+
+  // ----------------------------------------------------
+  // FETCH PRODUCTS AND FILTER DATA
+  // ----------------------------------------------------
 
   useEffect(() => {
     dispatch(fetchProducts(params));
-  }, [params]);
+  }, [dispatch, params]);
 
   useEffect(() => {
     dispatch(fatchBrands());
-  }, []);
+  }, [dispatch]);
 
   useEffect(() => {
     if (categoryId) {
       dispatch(
-        fatchSubCategoryByCategoryId({ categoryId, gender: filters.gender }),
+        fatchSubCategoryByCategoryId({
+          categoryId,
+          gender: filters.gender,
+        })
       );
     }
-  }, [categoryId, filters]);
+  }, [
+    dispatch,
+    categoryId,
+    filters.gender,
+  ]);
+
   useEffect(() => {
     if (!categoryId) {
       dispatch(fatchSubCategory());
     }
-  }, [filters, category, sortBy]);
+  }, [
+    dispatch,
+    categoryId,
+    filters,
+    category,
+    sortBy,
+  ]);
+
+  // ----------------------------------------------------
+  // SYNC URL FILTERS
+  // ----------------------------------------------------
 
   useEffect(() => {
-    const subCategoryIdFromURL = searchParams.get("subCategoryId");
-    const subCategoryFromURL = searchParams.get("subCategory");
-    const brandIdFromURL = searchParams.get("brandId");
-    const genderFromURL = searchParams.get("gender");
+    const subCategoryIdFromURL =
+      searchParams.get("subCategoryId");
+
+    const subCategoryFromURL =
+      searchParams.get("subCategory");
+
+    const brandIdFromURL =
+      searchParams.get("brandId");
+
+    const genderFromURL =
+      searchParams.get("gender");
 
     setFilters((prev) => ({
       ...prev,
-      subCategoryId: subCategoryIdFromURL || "",
-      subCategory: subCategoryFromURL || "",
-
-      brand: brandIdFromURL ? brandIdFromURL.split(",") : [],
-      gender: genderFromURL ? genderFromURL.split(",") : [],
+      subCategoryId:
+        subCategoryIdFromURL || "",
+      subCategory:
+        subCategoryFromURL || "",
+      brand: brandIdFromURL
+        ? brandIdFromURL.split(",")
+        : [],
+      gender: genderFromURL
+        ? genderFromURL.split(",")
+        : [],
       size: parseArray(searchParams.get("size")),
       color: parseArray(searchParams.get("color")),
       price: "",
@@ -422,90 +723,169 @@ const ProductListingPage = () => {
       isInitialLoad.current = false;
       return;
     }
+
     const params = new URLSearchParams();
 
-    // ✅ category
-    if (category) params.set("category", category);
-    if (categoryId) params.set("ctd", categoryId);
-
-    // ✅ subcategory
-    if (filters.subCategoryId) {
-      params.set("subCategoryId", filters.subCategoryId);
-      params.set("subCategory", filters.subCategory);
+    if (category) {
+      params.set("category", category);
     }
-    if (filters.isNewArrival) {
+
+    if (categoryId) {
+      params.set("ctd", categoryId);
+    }
+
+    if (filters.subCategoryId) {
+      params.set(
+        "subCategoryId",
+        filters.subCategoryId
+      );
+
+      params.set(
+        "subCategory",
+        filters.subCategory
+      );
+    }
+
+    if (
+      filters.isNewArrival ||
+      location.pathname === "/new-arrivals"
+    ) {
       params.set("isNewArrival", "true");
     }
+
     if (filters.brand?.length) {
-      if (filters.brand?.length) {
-        const selectedBrands = brands.filter((b) =>
-          filters.brand.includes(b._id),
-        );
+      const selectedBrands = (brands || []).filter(
+        (brand) =>
+          filters.brand.includes(brand._id)
+      );
 
-        params.set("brand", selectedBrands.map((b) => b.slug).join(","));
+      params.set(
+        "brand",
+        selectedBrands
+          .map((brand) => brand.slug)
+          .join(",")
+      );
 
-        params.set("brandId", selectedBrands.map((b) => b._id).join(","));
-      }
+      params.set(
+        "brandId",
+        selectedBrands
+          .map((brand) => brand._id)
+          .join(",")
+      );
     }
-    // 🔥 ALL FILTERS (dynamic + static)
-    Object.entries(filters).forEach(([key, value]) => {
-      if (!value || (Array.isArray(value) && value.length === 0)) return;
 
-      if (
-        [
-          "categoryId",
-          "subCategoryId",
-          "subCategory",
-          "brand",
-          "isNewArrival",
-        ].includes(key)
-      )
-        return;
+    Object.entries(filters).forEach(
+      ([key, value]) => {
+        if (
+          !value ||
+          (Array.isArray(value) && value.length === 0)
+        ) {
+          return;
+        }
 
-      if (Array.isArray(value)) {
-        params.set(key, value.join(","));
-      } else {
-        params.set(key, value);
+        if (
+          [
+            "categoryId",
+            "subCategoryId",
+            "subCategory",
+            "brand",
+            "isNewArrival",
+          ].includes(key)
+        ) {
+          return;
+        }
+
+        if (Array.isArray(value)) {
+          params.set(key, value.join(","));
+        } else {
+          params.set(key, value);
+        }
       }
+    );
+
+    if (sortBy) {
+      params.set("sort", sortBy);
+    }
+
+    setSearchParams(params, {
+      replace: true,
     });
-
-    // ✅ sort
-    if (sortBy) params.set("sort", sortBy);
-
-    setSearchParams(params, { replace: true });
-  }, [filters, sortBy, category, categoryId, brands]);
-
-  useEffect(() => setVisibleCount(PAGE_SIZE), [filters, sortBy]);
+  }, [
+    filters,
+    sortBy,
+    category,
+    categoryId,
+    brands,
+    location.pathname,
+    setSearchParams,
+  ]);
 
   useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [filters, sortBy]);
+
+  // ----------------------------------------------------
+  // LOAD MORE OBSERVER
+  // ----------------------------------------------------
+
+  useEffect(() => {
+    const node = sentinelRef.current;
+
+    if (!node) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting)
-          setVisibleCount((n) => Math.min(n + PAGE_SIZE));
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((count) =>
+            Math.min(
+              count + PAGE_SIZE,
+              products.length
+            )
+          );
+        }
       },
-      { rootMargin: "220px" },
+      {
+        rootMargin: "220px",
+      }
     );
+
+    observer.observe(node);
+
     return () => observer.disconnect();
-  }, [visibleCount]);
+  }, [products.length]);
+
+  // ----------------------------------------------------
+  // FILTER HANDLERS
+  // ----------------------------------------------------
 
   const toggleFilter = (key, value) => {
-    console.log(key, value);
-
     setFilters((prev) => {
       if (Array.isArray(prev[key])) {
         const exists = prev[key].includes(value);
+
         const next = exists
-          ? prev[key].filter((v) => v !== value)
+          ? prev[key].filter((item) => item !== value)
           : [...prev[key], value];
-        return { ...prev, [key]: next };
+
+        return {
+          ...prev,
+          [key]: next,
+        };
       }
-      const next = prev[key] === value ? "" : value;
-      return { ...prev, [key]: next };
+
+      const next =
+        prev[key] === value ? "" : value;
+
+      return {
+        ...prev,
+        [key]: next,
+      };
     });
   };
 
   const toggleSubCategory = (item) => {
-    const isSelected = filters.subCategoryId === item._id;
+    const isSelected =
+      filters.subCategoryId === item._id;
 
     if (isSelected) {
       setFilters((prev) => ({
@@ -517,8 +897,10 @@ const ProductListingPage = () => {
 
       setSearchParams((prev) => {
         const params = new URLSearchParams(prev);
+
         params.delete("subCategory");
         params.delete("subCategoryId");
+
         return params;
       });
     } else {
@@ -531,24 +913,27 @@ const ProductListingPage = () => {
 
       setSearchParams((prev) => {
         const params = new URLSearchParams(prev);
+
         params.set("subCategory", item.slug);
         params.set("subCategoryId", item._id);
+
         return params;
       });
     }
   };
 
   const toggleBrand = (brand) => {
-    const isSelected = filters.brand.includes(brand._id);
+    const isSelected =
+      filters.brand.includes(brand._id);
 
     if (isSelected) {
-      // ❌ remove
       setFilters((prev) => ({
         ...prev,
-        brand: prev.brand.filter((id) => id !== brand._id),
+        brand: prev.brand.filter(
+          (id) => id !== brand._id
+        ),
       }));
     } else {
-      // ✅ add
       setFilters((prev) => ({
         ...prev,
         brand: [...prev.brand, brand._id],
@@ -561,7 +946,11 @@ const ProductListingPage = () => {
       ...prev,
       ...emptyFilters(),
     }));
-    setSearchParams({ category, ctd: categoryId });
+
+    setSearchParams({
+      category,
+      ctd: categoryId,
+    });
   };
 
   const formatCategory = (slug) => {
@@ -569,123 +958,203 @@ const ProductListingPage = () => {
 
     return slug
       .split("-")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .map(
+        (word) =>
+          word.charAt(0).toUpperCase() +
+          word.slice(1)
+      )
       .join(" ");
   };
 
-  const selectedSubCategory = SubCategory?.find(
-    (item) => item._id === filters.subCategoryId,
-  );
+  const selectedSubCategory =
+    SubCategory?.find(
+      (item) =>
+        item._id === filters.subCategoryId
+    );
 
   const dynamicSizes = useMemo(() => {
-    const sizeType = selectedSubCategory?.sizeType;
+    const sizeType =
+      selectedSubCategory?.sizeType;
 
     if (sizeType === "alpha") {
-      return ["XS", "S", "M", "L", "XL", "XXL"];
+      return [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+      ];
     }
 
     if (sizeType === "numeric") {
-      return ["28", "30", "32", "34", "36", "38", "40"];
+      return [
+        "28",
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+      ];
     }
 
     return [];
   }, [selectedSubCategory]);
 
   const isNewArrivalPage =
-    filters.isNewArrival || searchParams.get("isNewArrival") === "true";
-  const [activeNewArrivalTab, setActiveNewArrivalTab] = useState("all");
-  const [newArrivalSort, setNewArrivalSort] = useState("featured");
+    location.pathname === "/new-arrivals" ||
+    filters.isNewArrival ||
+    searchParams.get("isNewArrival") === "true";
+
+  // ----------------------------------------------------
+  // NEW ARRIVAL SORTING
+  // ----------------------------------------------------
 
   const displayedNewArrivals = useMemo(() => {
     let list = [...(products || [])];
+
     if (activeNewArrivalTab !== "all") {
-      list = list.filter(
-        (p) =>
-          String(p.category?.name || p.category || "")
-            .toLowerCase()
-            .includes(activeNewArrivalTab)
+      list = list.filter((product) =>
+        String(
+          product.category?.name ||
+          product.category ||
+          ""
+        )
+          .toLowerCase()
+          .includes(activeNewArrivalTab)
       );
     }
+
     if (newArrivalSort === "price-low") {
       list.sort(
         (a, b) =>
-          Number(a.startingPrice ?? a.price ?? 0) -
-          Number(b.startingPrice ?? b.price ?? 0)
+          Number(
+            a.startingPrice ?? a.price ?? 0
+          ) -
+          Number(
+            b.startingPrice ?? b.price ?? 0
+          )
       );
     } else if (newArrivalSort === "price-high") {
       list.sort(
         (a, b) =>
-          Number(b.startingPrice ?? b.price ?? 0) -
-          Number(a.startingPrice ?? a.price ?? 0)
+          Number(
+            b.startingPrice ?? b.price ?? 0
+          ) -
+          Number(
+            a.startingPrice ?? a.price ?? 0
+          )
       );
     } else if (newArrivalSort === "name") {
       list.sort((a, b) =>
-        String(a.name || "").localeCompare(String(b.name || ""))
+        String(a.name || "").localeCompare(
+          String(b.name || "")
+        )
       );
     }
-    return list;
-  }, [products, activeNewArrivalTab, newArrivalSort]);
 
-  if ((loadState === "error" || loadState === "offline") && !products.length && !isNewArrivalPage) {
+    return list;
+  }, [
+    products,
+    activeNewArrivalTab,
+    newArrivalSort,
+  ]);
+
+  // ----------------------------------------------------
+  // ERROR SCREEN
+  // ----------------------------------------------------
+
+  if (
+    (loadState === "error" ||
+      loadState === "offline") &&
+    !products.length &&
+    !isNewArrivalPage
+  ) {
     return (
       <section className="min-h-screen bg-white p-8 text-center">
         <FiAlertCircle className="mx-auto w-12 h-12 text-[#995d37]" />
+
         <h2 className="mt-4 text-2xl font-bold">
-          {loadState === "offline" ? "No internet" : "API error"}
+          {loadState === "offline"
+            ? "No internet"
+            : "API error"}
         </h2>
+
         <p className="mt-2 text-gray-600">
           Retry or continue with fallback products.
         </p>
+
         <button
-          onClick={() => dispatch(fetchProducts(buildParams()))}
+          onClick={() =>
+            dispatch(fetchProducts(buildParams()))
+          }
           className="mt-6 px-6 py-2.5 bg-black hover:bg-[#ED1C24] text-white text-xs uppercase tracking-wider font-medium transition-colors"
         >
           Retry
         </button>
+
         <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">
           {isLoading
             ? "Loading..."
-            : products.slice(0, 4).map((p) => (
-                <div key={p.id} className="border rounded-xl p-3">
-                  <img
-                    src={resolveImageUrl(Array.isArray(p.productImage) ? p.productImage[0] : p.productImage, DEFAULT_PRODUCT_IMAGES[0])}
-                    className="h-32 w-full rounded object-cover"
-                    alt={p.name || "Product"}
-                    onError={(e) => {
-                      if (!e.currentTarget.dataset.failed) {
-                        e.currentTarget.dataset.failed = "true";
-                        e.currentTarget.src = DEFAULT_PRODUCT_IMAGES[0];
-                      }
-                    }}
-                  />
-                  <p className="text-sm mt-2">{p.name}</p>
-                </div>
-              ))}
+            : products.slice(0, 4).map((product) => (
+              <div
+                key={product._id || product.id}
+                className="border rounded-xl p-3"
+              >
+                <img
+                  src={resolveImageUrl(
+                    Array.isArray(product.productImage)
+                      ? product.productImage[0]
+                      : product.productImage,
+                    DEFAULT_PRODUCT_IMAGES[0]
+                  )}
+                  className="h-32 w-full rounded object-cover"
+                  alt={product.name || "Product"}
+                  onError={(e) => {
+                    if (!e.currentTarget.dataset.failed) {
+                      e.currentTarget.dataset.failed = "true";
+                      e.currentTarget.src =
+                        DEFAULT_PRODUCT_IMAGES[0];
+                    }
+                  }}
+                />
+
+                <p className="text-sm mt-2">
+                  {product.name}
+                </p>
+              </div>
+            ))}
         </div>
       </section>
     );
   }
 
+  // ----------------------------------------------------
+  // NEW ARRIVALS PAGE
+  // ----------------------------------------------------
+
   if (isNewArrivalPage) {
     return (
       <section className="min-h-screen bg-white pb-16 font-sans">
-        {/* ─── 1. FIRST SCREEN HERO BANNER (Exact Screenshot 4) ─── */}
         <div className="relative w-full bg-[#f6f5f3] overflow-hidden min-h-[360px] sm:min-h-[460px] md:min-h-[520px] flex items-center border-b border-neutral-200">
           <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 py-10 flex flex-col md:flex-row items-center justify-between relative z-10">
-            
-            {/* Left Typography */}
             <div className="max-w-xl text-neutral-900 mb-8 md:mb-0">
               <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[1.08] font-display">
-                LIGHT,<br />
-                BREEZY AND PERFECT<br />
-                <span className="text-[#08266B]">FOR THE SEASON!</span>
+                LIGHT,
+                <br />
+                BREEZY AND PERFECT
+                <br />
+                <span className="text-[#08266B]">
+                  FOR THE SEASON!
+                </span>
               </h2>
+
               <p className="mt-4 text-xs sm:text-sm uppercase tracking-[0.2em] text-neutral-500 font-medium">
                 Summer • Denim &amp; Contemporary Collection 2026
               </p>
             </div>
 
-            {/* Right Editorial Model */}
             <div className="w-full md:w-auto flex justify-center md:justify-end">
               <div className="w-72 sm:w-80 md:w-96 aspect-[3/4] overflow-hidden shadow-2xl rounded-xs bg-neutral-200">
                 <img
@@ -695,34 +1164,37 @@ const ProductListingPage = () => {
                 />
               </div>
             </div>
-
           </div>
 
-          {/* Large Background Watermark Typography */}
           <div className="absolute right-4 sm:right-10 bottom-2 sm:bottom-4 select-none pointer-events-none opacity-20">
             <span className="text-5xl sm:text-7xl md:text-8xl font-black tracking-wider uppercase text-neutral-900 leading-none block text-right font-display">
-              NEW<br />ARRIVALS
+              NEW
+              <br />
+              ARRIVALS
             </span>
           </div>
         </div>
 
-        {/* ─── 2. SUBHEADER BAR (Exact Screenshot 1) ─── */}
         <div className="border-b border-neutral-200 bg-white sticky top-[64px] sm:top-[80px] z-30 shadow-xs">
           <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-4 flex flex-wrap items-center justify-between gap-4">
-            
-            {/* Left: Breadcrumbs & Product Count */}
             <div>
               <div className="text-[11px] uppercase tracking-widest text-neutral-400 font-medium mb-0.5">
-                <Link to="/" className="hover:text-black">Home</Link>
+                <Link to="/" className="hover:text-black">
+                  Home
+                </Link>
+
                 <span className="mx-1.5">/</span>
-                <span className="text-neutral-800 font-semibold">New Arrivals</span>
+
+                <span className="text-neutral-800 font-semibold">
+                  New Arrivals
+                </span>
               </div>
+
               <span className="text-xs sm:text-sm uppercase tracking-[0.16em] font-bold text-neutral-900">
                 {displayedNewArrivals.length} PRODUCTS
               </span>
             </div>
 
-            {/* Center: Category Filter Tabs */}
             <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto py-1">
               {[
                 { id: "all", label: "ALL PRODUCTS" },
@@ -732,61 +1204,141 @@ const ProductListingPage = () => {
               ].map((tab) => (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveNewArrivalTab(tab.id)}
-                  className={`px-4 py-1.5 text-xs font-semibold tracking-wider uppercase transition-all rounded-full cursor-pointer whitespace-nowrap ${
-                    activeNewArrivalTab === tab.id
+                  onClick={() =>
+                    setActiveNewArrivalTab(tab.id)
+                  }
+                  className={`px-4 py-1.5 text-xs font-semibold tracking-wider uppercase transition-all rounded-full cursor-pointer whitespace-nowrap ${activeNewArrivalTab === tab.id
                       ? "bg-[#08266B] text-white shadow-xs"
                       : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
-                  }`}
+                    }`}
                 >
                   {tab.label}
                 </button>
               ))}
             </div>
 
-            {/* Right: Filter & Sort Toggle */}
             <div className="flex items-center gap-4">
               <select
                 value={newArrivalSort}
-                onChange={(e) => setNewArrivalSort(e.target.value)}
+                onChange={(e) =>
+                  setNewArrivalSort(e.target.value)
+                }
                 className="text-xs uppercase tracking-wider font-semibold border-b border-black py-1 px-1 bg-transparent outline-none cursor-pointer"
               >
-                <option value="featured">FILTER &amp; SORT: FEATURED</option>
-                <option value="price-low">PRICE: LOW TO HIGH</option>
-                <option value="price-high">PRICE: HIGH TO LOW</option>
-                <option value="name">NAME (A-Z)</option>
+                <option value="featured">
+                  FILTER &amp; SORT: FEATURED
+                </option>
+                <option value="price-low">
+                  PRICE: LOW TO HIGH
+                </option>
+                <option value="price-high">
+                  PRICE: HIGH TO LOW
+                </option>
+                <option value="name">
+                  NAME (A-Z)
+                </option>
               </select>
             </div>
-
           </div>
         </div>
 
-        {/* ─── 3. 3-COLUMN PRODUCT GRID (Exact Screenshots 1, 2, 3, 5) ─── */}
         <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
-            {displayedNewArrivals.map((prod) => (
-              <NewArrivalItemCard key={prod.id} product={prod} />
-            ))}
-          </div>
+          {isLoading && displayedNewArrivals.length === 0 ? (
+            <p className="text-center py-12 text-gray-500">
+              Loading products...
+            </p>
+          ) : displayedNewArrivals.length === 0 ? (
+            <div className="text-center py-16">
+              <h3 className="text-xl font-semibold">
+                No new arrivals found
+              </h3>
+              <p className="mt-2 text-sm text-gray-500">
+                Please check again later.
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
+              {displayedNewArrivals.map((prod) => {
+                const normalized =
+                  normalizeBackendProduct(prod) || {};
+
+                const productData = {
+                  ...prod,
+                  ...normalized,
+
+                  id: prod._id || prod.id,
+                  _id: prod._id || prod.id,
+
+                  name: prod.name || normalized.name,
+
+                  price:
+                    prod.startingPrice ??
+                    prod.price ??
+                    prod.pricing?.sellingPrice ??
+                    normalized.price ??
+                    0,
+
+                  originalPrice:
+                    prod.mrp ??
+                    prod.originalPrice ??
+                    prod.pricing?.mrp ??
+                    normalized.originalPrice ??
+                    0,
+
+                  front:
+                    normalized.front ||
+                    resolveImageUrl(
+                      Array.isArray(prod.productImage)
+                        ? prod.productImage[0]
+                        : prod.productImage,
+                      DEFAULT_PRODUCT_IMAGES[0]
+                    ),
+
+                  back:
+                    normalized.back ||
+                    (Array.isArray(prod.productImage) &&
+                      prod.productImage[1]
+                      ? resolveImageUrl(
+                        prod.productImage[1],
+                        DEFAULT_PRODUCT_IMAGES[0]
+                      )
+                      : null),
+
+                  variants: prod.variants || [],
+                  rawVariants: prod.variants || [],
+
+                  sizes:
+                    prod.sizesAvailable?.length
+                      ? prod.sizesAvailable
+                      : normalized.sizes || [],
+
+                  colors:
+                    normalized.colors?.length
+                      ? normalized.colors
+                      : prod.colors || [],
+                };
+
+                return (
+                  <NewArrivalItemCard
+                    key={productData.id}
+                    product={productData}
+                  />
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
     );
   }
 
+  // ----------------------------------------------------
+  // NORMAL PRODUCT LISTING PAGE
+  // ----------------------------------------------------
+
   return (
     <section className="min-h-screen bg-white pb-8">
-      <div className="">
-        {/* <div className="w-full h-48 sm:h-64 lg:h-80 mb-6 overflow-hidden">
-          <img
-            src={
-              bannerImage?.startsWith("/uploads")
-                ? `${BASE_URL}${bannerImage}`
-                : bannerImage
-            }
-            className="w-full h-full object-cover"
-            alt="Banner"
-          />
-        </div> */}
+      <div>
         <div className="border-b border-gray-200 my-6 py-6 sm:px-6 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-0 items-start lg:items-center">
             <nav className="text-sm text-gray-500 flex items-center gap-1 lg:gap-2 flex-wrap">
@@ -796,11 +1348,15 @@ const ProductListingPage = () => {
               >
                 Home
               </Link>
+
               <span className="hidden sm:inline">/</span>
               <span>Men</span>
+
               <span className="hidden sm:inline">/</span>
               <span>Clothing</span>
+
               <span className="hidden sm:inline">/</span>
+
               <span className="text-gray-900 font-semibold truncate max-w-[200px] sm:max-w-none">
                 {category}
               </span>
@@ -810,6 +1366,7 @@ const ProductListingPage = () => {
               <h1 className="text-xl sm:text-2xl font-normal text-gray-900 uppercase tracking-widest leading-tight">
                 {formatCategory(category)}
               </h1>
+
               <p className="text-xs text-gray-500 uppercase tracking-widest font-normal">
                 {products?.length || 0} products
               </p>
@@ -821,41 +1378,118 @@ const ProductListingPage = () => {
           <div className="overflow-x-auto mb-6 -mx-4 sm:-mx-6 lg:mx-0 lg:pb-0 lg:overflow-visible">
             <div className="flex gap-4 px-4 sm:px-6 lg:px-0 min-w-max">
               {!isSubCategoryOnlyPage &&
-                SubCategory?.map((tile) => (
-                  <button
-                    key={tile._id}
-                    type="button"
-                    className="flex flex-col items-center gap-2 px-2 py-1 shrink-0"
-                    onClick={() => toggleSubCategory(tile)}
-                  >
-                    <span className="w-14 h-14 rounded-full overflow-hidden shadow">
-                      <img
-                        src={resolveImageUrl(tile?.smallimage, "/images/jeans.jpg")}
-                        alt={tile.name}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                        onError={(e) => {
-                          if (!e.currentTarget.dataset.failed) {
-                            e.currentTarget.dataset.failed = "true";
-                            e.currentTarget.src = "/images/jeans.jpg";
-                          }
-                        }}
-                      />
-                    </span>
-                    <span className="text-xs font-normal uppercase tracking-wider text-gray-700">
-                      {tile.name}
-                    </span>
-                  </button>
-                ))}
+                SubCategory?.map((tile) => {
+                  const tileSubId = String(
+                    tile?._id || ""
+                  );
+
+                  const tileSlug = String(
+                    tile?.slug || ""
+                  ).toLowerCase();
+
+                  const tileName = String(
+                    tile?.name || ""
+                  ).toLowerCase();
+
+                  const matchingProduct = (
+                    products || []
+                  ).find((product) => {
+                    const pSubId = String(
+                      product?.subCategoryId?._id ||
+                      product?.subCategoryId ||
+                      ""
+                    );
+
+                    const pSubName = String(
+                      product?.subCategoryId?.name ||
+                      product?.subCategory ||
+                      ""
+                    ).toLowerCase();
+
+                    return (
+                      (tileSubId &&
+                        pSubId === tileSubId) ||
+                      (tileSlug &&
+                        pSubName === tileSlug) ||
+                      (tileName &&
+                        pSubName === tileName)
+                    );
+                  });
+
+                  const fallbackProductImg =
+                    matchingProduct?.image ||
+                    matchingProduct?.productImage?.[0] ||
+                    matchingProduct?.images?.[0] ||
+                    "";
+
+                  const tileImgSrc = resolveImageUrl(
+                    tile?.smallimage ||
+                    tile?.image ||
+                    tile?.bannerimage ||
+                    fallbackProductImg,
+                    "/images/placeholder.png"
+                  );
+
+                  const isActiveTile =
+                    (tileSubId &&
+                      filters.subCategoryId === tileSubId) ||
+                    (tileSlug &&
+                      filters.subCategory === tileSlug);
+
+                  return (
+                    <button
+                      key={tile._id}
+                      type="button"
+                      className="flex flex-col items-center gap-2 px-2 py-1 shrink-0 cursor-pointer"
+                      onClick={() =>
+                        toggleSubCategory(tile)
+                      }
+                    >
+                      <span
+                        className={`w-14 h-14 rounded-full overflow-hidden shadow transition-all ${isActiveTile
+                            ? "ring-2 ring-black ring-offset-2"
+                            : "border border-gray-200"
+                          }`}
+                      >
+                        <img
+                          src={tileImgSrc}
+                          alt={tile.name}
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                          onError={(e) => {
+                            if (!e.currentTarget.dataset.failed) {
+                              e.currentTarget.dataset.failed = "true";
+                              e.currentTarget.src =
+                                "/images/placeholder.png";
+                            }
+                          }}
+                        />
+                      </span>
+
+                      <span
+                        className={`text-xs uppercase tracking-wider ${isActiveTile
+                            ? "font-semibold text-black"
+                            : "font-normal text-gray-700"
+                          }`}
+                      >
+                        {tile.name}
+                      </span>
+                    </button>
+                  );
+                })}
             </div>
           </div>
+
           <div className="flex items-center justify-between w-full lg:w-auto gap-3">
             <button
               className="lg:hidden px-4 py-2 bg-black hover:bg-[#ED1C24] text-white text-xs uppercase tracking-wider font-medium"
-              onClick={() => setShowMobileFilters((v) => !v)}
+              onClick={() =>
+                setShowMobileFilters((value) => !value)
+              }
             >
               Filter &amp; Sort
             </button>
+
             <div className="flex items-center gap-2 sm:gap-3 ml-auto">
               <div className="flex gap-1 p-1 rounded-sm border border-neutral-200 bg-white">
                 <button
@@ -863,29 +1497,33 @@ const ProductListingPage = () => {
                   onClick={() => setViewMode("grid")}
                   aria-label="Grid view"
                   title="Grid View"
-                  className={`p-2 rounded transition-colors cursor-pointer ${
-                    viewMode === "grid" ? "bg-black text-white" : "text-gray-600 hover:text-black"
-                  }`}
+                  className={`p-2 rounded transition-colors cursor-pointer ${viewMode === "grid"
+                      ? "bg-black text-white"
+                      : "text-gray-600 hover:text-black"
+                    }`}
                 >
                   <FiGrid size={15} />
                 </button>
+
                 <button
                   type="button"
                   onClick={() => setViewMode("list")}
                   aria-label="List view"
                   title="List View"
-                  className={`p-2 rounded transition-colors cursor-pointer ${
-                    viewMode === "list" ? "bg-black text-white" : "text-gray-600 hover:text-black"
-                  }`}
+                  className={`p-2 rounded transition-colors cursor-pointer ${viewMode === "list"
+                      ? "bg-black text-white"
+                      : "text-gray-600 hover:text-black"
+                    }`}
                 >
                   <FiList size={15} />
                 </button>
               </div>
+
               <select
                 value={sortBy || "recommended"}
-                onChange={(e) => {
-                  setSortBy(e.target.value);
-                }}
+                onChange={(e) =>
+                  setSortBy(e.target.value)
+                }
                 className="px-3 py-2 border rounded-md text-xs sm:text-sm"
               >
                 {[
@@ -908,105 +1546,146 @@ const ProductListingPage = () => {
 
         <div className="flex flex-col lg:flex-row gap-8 lg:px-5 px-6">
           <aside
-            className={`w-full lg:w-64 ${showMobileFilters ? "block" : "hidden lg:block"}`}
+            className={`w-full lg:w-64 ${showMobileFilters
+                ? "block"
+                : "hidden lg:block"
+              }`}
           >
             <div className="bg-white p-6 border-r border-gray-200 lg:sticky lg:top-4">
               <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
                 <CiFilter />
                 Filters
               </h2>
+
               {[
                 ...(showSubCategoryFilter
                   ? [["subCategory", SubCategory]]
                   : []),
+
                 ...(filters.subCategoryId
-                  ? Object.entries(dynamicFilters).filter(
-                      ([key]) => !["size", "color"].includes(key),
-                    )
+                  ? Object.entries(dynamicFilters || {}).filter(
+                    ([key]) =>
+                      !["size", "color"].includes(key)
+                  )
                   : []),
 
-                ...(filters.subCategoryId ? [["size", dynamicSizes]] : []),
+                ...(filters.subCategoryId
+                  ? [["size", dynamicSizes]]
+                  : []),
 
                 [
                   "color",
-                  ["Black", "White", "Grey", "Blue", "Red", "Navy", "Green"],
+                  [
+                    "Black",
+                    "White",
+                    "Grey",
+                    "Blue",
+                    "Red",
+                    "Navy",
+                    "Green",
+                  ],
                 ],
-              ].map((item, index) => {
-                return (
-                  <div
-                    key={index}
-                    className="mb-5 border-b pb-4 border-gray-200"
+              ].map((item, index) => (
+                <div
+                  key={index}
+                  className="mb-5 border-b pb-4 border-gray-200"
+                >
+                  <button
+                    className="w-full flex items-center justify-between font-semibold"
+                    onClick={() =>
+                      setOpenFilters((state) => ({
+                        ...state,
+                        [item[0]]: !state[item[0]],
+                      }))
+                    }
                   >
-                    <button
-                      className="w-full flex items-center justify-between font-semibold"
-                      onClick={() =>
-                        setOpenFilters((s) => ({
-                          ...s,
-                          [item[0]]: !s[item[0]],
-                        }))
+                    {item[0].toUpperCase()}
+
+                    <FiChevronDown
+                      className={
+                        openFilters[item[0]]
+                          ? "rotate-180"
+                          : ""
                       }
-                    >
-                      {item[0].toUpperCase()}
-                      <FiChevronDown
-                        className={openFilters[item[0]] ? "rotate-180" : ""}
-                      />
-                    </button>
+                    />
+                  </button>
 
-                    {openFilters[item[0]] && (
-                      <div className="mt-3 space-y-2">
-                        {item[1]?.map((op) => {
-                          const value = typeof op === "string" ? op : op.name;
+                  {openFilters[item[0]] && (
+                    <div className="mt-3 space-y-2">
+                      {item[1]?.map((option) => {
+                        const value =
+                          typeof option === "string"
+                            ? option
+                            : option.name;
 
-                          return (
-                            <label
-                              key={value}
-                              className="flex items-center text-sm"
-                            >
-                              <input
-                                type="checkbox"
-                                className="mr-2"
-                                checked={
+                        return (
+                          <label
+                            key={value}
+                            className="flex items-center text-sm"
+                          >
+                            <input
+                              type="checkbox"
+                              className="mr-2"
+                              checked={
+                                item[0] === "subCategory"
+                                  ? filters.subCategoryId ===
+                                  option._id
+                                  : item[0] === "brand"
+                                    ? filters.brand.includes(
+                                      option._id
+                                    )
+                                    : filters[item[0]]?.includes(
+                                      value
+                                    )
+                              }
+                              onChange={() => {
+                                if (
                                   item[0] === "subCategory"
-                                    ? filters.subCategoryId === op._id
-                                    : item[0] === "brand"
-                                      ? filters.brand.includes(op._id)
-                                      : filters[item[0]]?.includes(value)
+                                ) {
+                                  toggleSubCategory(option);
+                                } else if (
+                                  item[0] === "brand"
+                                ) {
+                                  toggleBrand(option);
+                                } else {
+                                  toggleFilter(
+                                    item[0],
+                                    value
+                                  );
                                 }
-                                onChange={() => {
-                                  if (item[0] === "subCategory") {
-                                    toggleSubCategory(op);
-                                  } else if (item[0] === "brand") {
-                                    toggleBrand(op);
-                                  } else {
-                                    toggleFilter(item[0], value);
-                                  }
-                                }}
-                              />
-                              {value}
-                            </label>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+                              }}
+                            />
+
+                            {value}
+                          </label>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </aside>
 
           <main className="w-full lg:flex-1 relative">
             {loadState === "loading" && (
               <div className="absolute inset-0 bg-white/60 flex items-center justify-center z-10">
-                <div className="h-10 w-10 border-4 border-[#ED1C24] border-t-transparent rounded-full animate-spin"></div>
+                <div className="h-10 w-10 border-4 border-[#ED1C24] border-t-transparent rounded-full animate-spin" />
               </div>
             )}
+
             {products?.length === 0 ? (
               <div className="text-center py-20 border rounded-2xl">
                 <FiSearch className="mx-auto w-10 h-10 text-gray-400" />
-                <h3 className="mt-4 text-2xl font-bold">No products found</h3>
+
+                <h3 className="mt-4 text-2xl font-bold">
+                  No products found
+                </h3>
+
                 <p className="text-gray-600 mt-2">
                   Try removing filters or view trending items.
                 </p>
+
                 <div className="mt-6 flex justify-center gap-3">
                   <button
                     onClick={clearAll}
@@ -1014,10 +1693,17 @@ const ProductListingPage = () => {
                   >
                     Remove filters
                   </button>
+
                   <button
                     onClick={() => {
-                      setFilters({ ...emptyFilters(), isTrending: true });
-                      setSearchParams({ isTrending: "true" });
+                      setFilters({
+                        ...emptyFilters(),
+                        isTrending: true,
+                      });
+
+                      setSearchParams({
+                        isTrending: "true",
+                      });
                     }}
                     className="px-5 py-2 border border-black hover:border-[#ED1C24] hover:text-[#ED1C24] text-black text-xs uppercase tracking-wider transition-colors"
                   >
@@ -1027,48 +1713,123 @@ const ProductListingPage = () => {
               </div>
             ) : (
               <div
-                className={`grid ${
-                  viewMode === "grid"
+                className={`grid ${viewMode === "grid"
                     ? "gap-4 sm:gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
                     : "gap-4 grid-cols-1"
-                }`}
+                  }`}
               >
                 {isLoading
                   ? "Loading..."
-                  : products?.slice(0, visibleCount).map((p, idx) => {
-                      const normalized = normalizeBackendProduct(p);
+                  : products
+                    ?.slice(0, visibleCount)
+                    .map((product, index) => {
+                      const normalized =
+                        normalizeBackendProduct(product);
+
                       const frontImg =
                         normalized?.front ||
                         resolveImageUrl(
-                          Array.isArray(p.productImage) ? p.productImage[0] : (p.front || p.productImage),
-                          DEFAULT_PRODUCT_IMAGES[idx % DEFAULT_PRODUCT_IMAGES.length]
+                          Array.isArray(product.productImage)
+                            ? product.productImage[0]
+                            : product.front ||
+                            product.productImage,
+                          DEFAULT_PRODUCT_IMAGES[
+                          index %
+                          DEFAULT_PRODUCT_IMAGES.length
+                          ]
                         );
+
                       const backImg =
                         normalized?.back ||
                         resolveImageUrl(
-                          Array.isArray(p.productImage) && p.productImage[1] ? p.productImage[1] : (p.back || null),
+                          Array.isArray(product.productImage) &&
+                            product.productImage[1]
+                            ? product.productImage[1]
+                            : product.back || null,
                           frontImg
                         );
+
                       const cardData = {
                         ...(normalized || {}),
-                        id: p.id || p._id,
-                        _id: p._id || p.id,
-                        name: p.name,
-                        brand: normalized?.brand || p.brand?.name || p.brand || "Wearaah Studio",
-                        categoryLabel: p.categoryLabel,
-                        description: p.description,
-                        price: p.startingPrice || p.price || 0,
-                        originalPrice: p.mrp || p.originalPrice || 0,
+
+                        id:
+                          product.id ||
+                          product._id,
+
+                        _id:
+                          product._id ||
+                          product.id,
+
+                        name: product.name,
+
+                        brand:
+                          normalized?.brand ||
+                          product.brand?.name ||
+                          product.brand ||
+                          "Wearaah Studio",
+
+                        categoryLabel:
+                          product.categoryLabel,
+
+                        description:
+                          product.description,
+
+                        price:
+                          product.startingPrice ||
+                          product.price ||
+                          0,
+
+                        originalPrice:
+                          product.mrp ||
+                          product.originalPrice ||
+                          0,
+
                         front: frontImg,
                         back: backImg,
-                        sizes: p.sizesAvailable?.length ? p.sizesAvailable : (normalized?.sizes?.length ? normalized.sizes : (p.sizes || ["M"])),
-                        colors: normalized?.colors?.length ? normalized.colors : (p.colors?.length ? p.colors : ["Standard"]),
-                        isNewArrival: p.isNew || p.isNewArrival,
-                        isSoldOut: p.isSoldOut || p.stock === 0,
+
+                        variants:
+                          product.variants || [],
+
+                        rawVariants:
+                          product.variants || [],
+
+                        sizes:
+                          product.sizesAvailable?.length
+                            ? product.sizesAvailable
+                            : normalized?.sizes?.length
+                              ? normalized.sizes
+                              : product.sizes || ["M"],
+
+                        colors:
+                          normalized?.colors?.length
+                            ? normalized.colors
+                            : product.colors?.length
+                              ? product.colors
+                              : ["Standard"],
+
+                        isNewArrival:
+                          product.isNew ||
+                          product.isNewArrival,
+
+                        isSoldOut:
+                          product.isSoldOut === true ||
+                          product.stock === 0 ||
+                          product.totalStock === 0 ||
+                          (Array.isArray(product.variants) &&
+                            product.variants.length > 0 &&
+                            product.variants.every(
+                              (variant) =>
+                                Number(variant.stock || 0) <= 0
+                            )),
                       };
+
                       return (
                         <ProductCard
-                          key={p._id || p.id || idx}
+                          key={
+                            product._id ||
+                            product.id ||
+                            index
+                          }
                           product={cardData}
                           viewMode={viewMode}
                         />
@@ -1076,13 +1837,21 @@ const ProductListingPage = () => {
                     })}
               </div>
             )}
-            <div ref={sentinelRef} className="h-6" />
+
+            <div
+              ref={sentinelRef}
+              className="h-6"
+            />
+
             {visibleCount < products?.length && (
               <div className="text-center mt-8">
                 <button
                   onClick={() =>
-                    setVisibleCount((n) =>
-                      Math.min(n + PAGE_SIZE, products.length),
+                    setVisibleCount((count) =>
+                      Math.min(
+                        count + PAGE_SIZE,
+                        products.length
+                      )
                     )
                   }
                   className="px-6 py-2.5 border border-black hover:border-[#ED1C24] hover:text-[#ED1C24] text-black text-xs uppercase tracking-wider font-medium transition-colors"
@@ -1097,16 +1866,23 @@ const ProductListingPage = () => {
         {showLoginModal && (
           <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
             <div className="bg-white rounded-xl p-6 w-full max-w-sm">
-              <h4 className="text-xl font-bold">Login required</h4>
+              <h4 className="text-xl font-bold">
+                Login required
+              </h4>
+
               <p className="mt-2 text-gray-600">
                 Please login to add wishlist items.
               </p>
+
               <div className="mt-5 flex gap-3">
                 <button className="w-full py-2.5 bg-black hover:bg-[#ED1C24] text-white text-xs uppercase tracking-wider font-medium transition-colors">
                   Login
                 </button>
+
                 <button
-                  onClick={() => setShowLoginModal(false)}
+                  onClick={() =>
+                    setShowLoginModal(false)
+                  }
                   className="w-full py-2 rounded-lg border"
                 >
                   Cancel

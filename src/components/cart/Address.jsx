@@ -1,12 +1,22 @@
-import { useState, useRef, useLayoutEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import api from "../service/axios";
+import { useAuth } from "../service/AuthContext";
 
 const Address = ({ onAddressChange }) => {
+  const { user } = useAuth();
+  const profile = user?.user || user || {};
+  const fullNameParts = String(profile?.name || "").trim().split(/\s+/).filter(Boolean);
+  const profileFirstName = fullNameParts[0] || "";
+  const profileLastName = fullNameParts.slice(1).join(" ") || "";
+  const profileEmail = profile?.email || "";
+  const profilePhone = profile?.mobile ? String(profile.mobile) : "";
+
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
+    firstName: profileFirstName,
+    lastName: profileLastName,
+    email: profileEmail,
+    phone: profilePhone,
+    alternatePhone: "",
     address: "",
     landmark: "",
     city: "",
@@ -17,9 +27,48 @@ const Address = ({ onAddressChange }) => {
   const [savedAddresses, setSavedAddresses] = useState([]);
   const [useSaved, setUseSaved] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState(null);
-  const [saveAddressForNextTime, setSaveAddressForNextTime] = useState(false); 
+  const [saveAddressForNextTime, setSaveAddressForNextTime] = useState(false);
   const autocompleteRef = useRef(null);
-  console.log(savedAddresses, "saved address from address component");
+
+  const buildAddressUpdate = (address, emailFallback = profileEmail) => {
+    const parts = String(address?.name || "").trim().split(/\s+/).filter(Boolean);
+    return {
+      firstName: parts[0] || profileFirstName || "",
+      lastName: parts.slice(1).join(" ") || profileLastName || "",
+      email: emailFallback || "",
+      phone: address?.phone ? String(address.phone) : profilePhone || "",
+      alternatePhone: address?.altPhone ? String(address.altPhone) : "",
+      alternateMobile: address?.altPhone ? String(address.altPhone) : "",
+      address: address?.address || "",
+      city: address?.city || "",
+      landmark: address?.landmark || "",
+      state: address?.state || "",
+      zip: address?.zip || "",
+      country: address?.country || "India",
+      coordinates: Array.isArray(address?.coordinates) ? address.coordinates : [],
+    };
+  };
+
+  // Prefill from DB user profile as soon as user loads
+  useEffect(() => {
+    if (!profileFirstName && !profileLastName && !profileEmail && !profilePhone) return;
+    setFormData((prev) => {
+      const updated = {
+        ...prev,
+        firstName: prev.firstName || profileFirstName,
+        lastName: prev.lastName || profileLastName,
+        email: prev.email || profileEmail,
+        phone: prev.phone || profilePhone,
+      };
+      onAddressChange &&
+        onAddressChange({
+          ...updated,
+          alternateMobile: updated.alternatePhone || "",
+          saveAddress: saveAddressForNextTime,
+        });
+      return updated;
+    });
+  }, [profileFirstName, profileLastName, profileEmail, profilePhone]);
 
   const fetchAddresses = async () => {
     try {
@@ -36,17 +85,35 @@ const Address = ({ onAddressChange }) => {
         zip: item.pincode,
         country: item.country,
         isDefault: item.isDefault,
+        coordinates: Array.isArray(item.coordinates)
+          ? item.coordinates
+          : Array.isArray(item.location?.coordinates)
+          ? item.location.coordinates
+          : [],
 
         full: `${item.street}, ${item.city}, ${item.state} - ${item.pincode}`,
       }));
 
       setSavedAddresses(mappedData);
+
+      if (mappedData.length > 0) {
+        const defaultAddr = mappedData.find((a) => a.isDefault) || mappedData[0];
+        setSelectedAddress(defaultAddr);
+        setUseSaved(true);
+        const updatedData = buildAddressUpdate(defaultAddr);
+        setFormData(updatedData);
+        onAddressChange &&
+          onAddressChange({
+            ...updatedData,
+            saveAddress: false,
+          });
+      }
     } catch (err) {
       console.error(err);
     }
   };
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     fetchAddresses();
   }, []);
 
@@ -57,7 +124,12 @@ const Address = ({ onAddressChange }) => {
       const updated = { ...prev, [name]: value };
 
       // ✅ send to parent
-      onAddressChange && onAddressChange(updated);
+      onAddressChange &&
+        onAddressChange({
+          ...updated,
+          alternateMobile: updated.alternatePhone || "",
+          saveAddress: saveAddressForNextTime,
+        });
 
       return updated;
     });
@@ -68,25 +140,15 @@ const Address = ({ onAddressChange }) => {
     setSelectedAddress(address);
     setUseSaved(true);
 
-    const updatedData = {
-      firstName: address.name?.split(" ")[0] || "",
-      lastName: address.name?.split(" ")[1] || "",
-      phone: address.phone || "",
-      address: address.address || "",
-      city: address.city || "",
-      landmark: address.landmark || "",
-      state: address.state || "",
-      zip: address.zip || "",
-      country: address.country || "India",
-    };
-console.log("Selected address data:", updatedData);
+    const updatedData = buildAddressUpdate(address);
     setFormData(updatedData);
 
     // ✅ send selected address also
-    onAddressChange && onAddressChange({
-      ...updatedData,
-      saveAddress: false
-    });
+    onAddressChange &&
+      onAddressChange({
+        ...updatedData,
+        saveAddress: false,
+      });
   };
 
    const handleSaveAddressToggle = (e) => {

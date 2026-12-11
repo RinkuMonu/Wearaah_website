@@ -5,6 +5,7 @@ import { FaRegStar, FaRegCopy, FaFileDownload, FaStar, FaCheck, FaChevronRight, 
 import { PiMapPinSimpleArea, PiArrowLeft } from 'react-icons/pi';
 import api from './service/axios';
 import { Link } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 // API service function
 const fetchMyOrders = async ({ page = 1, limit = 10 }) => {
@@ -37,6 +38,10 @@ const transformOrderData = (apiOrder) => {
     brand: firstItem?.productName?.split(' ')[0] || 'Brand',
     rating: 4.0, // You'll need to add rating to your API or calculate from reviews
     status: statusMap[apiOrder.orderStatus] || apiOrder.orderStatus,
+    paymentStatus: (apiOrder.paymentStatus || 'pending').toLowerCase(),
+    paymentGateway: apiOrder.paymentGateway || (apiOrder.paymentMethod === 'COD' ? 'COD' : 'ZaakPay'),
+    transactionId: apiOrder.paymentTransactionId || apiOrder.pgOrderId || '',
+    totalItems,
     date: apiOrder.createdAt ? new Date(apiOrder.createdAt).toLocaleDateString() : '',
     price: apiOrder.finalAmoutAfterCoinDeliverycharges || apiOrder.totalAmount,
     items: apiOrder.items?.map(item => ({
@@ -326,6 +331,7 @@ const OrderDetailsPage = ({ order, onBack }) => {
         setRating(0);
         setReviewText('');
         setReviewTitle('');
+        toast.success('Review submitted successfully!');
       }
     } catch (err) {
       setReviewError(err?.response?.data?.message || 'Failed to submit review. Please try again.');
@@ -391,8 +397,66 @@ const OrderDetailsPage = ({ order, onBack }) => {
   };
 
   const handleDownloadInvoice = () => {
-    // Implement invoice download logic here
-    console.log('Download invoice for order:', order.id);
+    const itemsRows = (order.items || [])
+      .map(
+        (item, idx) => `
+        <tr>
+          <td style="padding:8px;border-bottom:1px solid #e5e7eb;">${idx + 1}</td>
+          <td style="padding:8px;border-bottom:1px solid #e5e7eb;">${item.productName || "Product"} ${item.size ? `(${item.size})` : ""}</td>
+          <td style="padding:8px;border-bottom:1px solid #e5e7eb;text-align:center;">${item.quantity || 1}</td>
+          <td style="padding:8px;border-bottom:1px solid #e5e7eb;text-align:right;">₹${Number(item.totalAmountofqty ?? item.sellingPrice ?? 0).toLocaleString("en-IN")}</td>
+        </tr>`
+      )
+      .join("");
+
+    const addr = order.shippingAddress || {};
+    const invoiceHtml = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Invoice - ${order.id}</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #111827; padding: 32px; max-width: 760px; margin: auto; }
+    h1 { color: #08266B; margin: 0; font-size: 22px; }
+    .meta { margin: 16px 0 24px; font-size: 13px; color: #4b5563; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+    th { background: #f3f4f6; text-align: left; padding: 10px 8px; border-bottom: 2px solid #d1d5db; }
+    .total { margin-top: 20px; text-align: right; font-size: 16px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>WEARAAH — Tax Invoice</h1>
+  <div class="meta">
+    <div><strong>Order ID:</strong> ${order.id}</div>
+    <div><strong>Order Date:</strong> ${order.date || ""}</div>
+    <div><strong>Payment:</strong> ${order.paymentMethod || "N/A"} (${order.paymentStatus || "Pending"})</div>
+    ${addr.fullName ? `<div><strong>Ship To:</strong> ${addr.fullName}, ${addr.addressLine1 || ""}, ${addr.city || ""}, ${addr.state || ""} ${addr.pincode || ""}</div>` : ""}
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Item</th>
+        <th style="text-align:center;">Qty</th>
+        <th style="text-align:right;">Amount</th>
+      </tr>
+    </thead>
+    <tbody>${itemsRows}</tbody>
+  </table>
+  <div class="total">Total Amount: ₹${Number(order.amount || 0).toLocaleString("en-IN")}</div>
+  <script>window.onload = function() { window.print(); };</script>
+</body>
+</html>`;
+
+    const win = window.open("", "_blank");
+    if (win) {
+      win.document.open();
+      win.document.write(invoiceHtml);
+      win.document.close();
+      toast.success("Invoice opened for download/print");
+    } else {
+      toast.error("Please allow popups to download the invoice.");
+    }
   };
 
   return (
@@ -734,7 +798,10 @@ const OrderCard = memo(({ order, onClick }) => (
         </div>
         <div className="flex-1 min-w-0">
           <div className="font-semibold text-gray-900 text-sm leading-tight truncate">{order.product}</div>
-          <div className="text-xs text-gray-500">{order.items.length} item{order.items.length !== 1 ? 's' : ''}</div>
+          <div className="text-xs text-gray-500">
+            {order.totalItems} product{order.totalItems !== 1 ? 's' : ''} bought
+            {order.paymentStatus ? ` • Payment: ${order.paymentStatus.toUpperCase()}` : ''}
+          </div>
         </div>
       </div>
 

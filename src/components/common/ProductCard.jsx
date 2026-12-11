@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiHeart, FiShoppingBag, FiCheck } from "react-icons/fi";
@@ -19,19 +20,24 @@ const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
 function getProductImages(product) {
   const cvImages = Array.isArray(product?.colorVariants)
     ? product.colorVariants.flatMap((cv) =>
-        (cv?.images || [])
-          .slice()
-          .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
-          .map((img) => img?.url || img)
-      )
+      (cv?.images || [])
+        .slice()
+        .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+        .map((img) => img?.url || img)
+    )
     : [];
+
   const productImages = Array.isArray(product?.productImage)
     ? product.productImage
     : [product?.productImage];
+
   const images = Array.isArray(product?.images) ? product.images : [];
+
   const firstImage =
     product?.front || product?.image || cvImages[0] || productImages[0] || images[0];
+
   const fallbackImage = resolveImageUrl(firstImage, DEFAULT_PRODUCT_IMAGES[0]);
+
   const rawImages = [
     firstImage,
     product?.back || cvImages[1] || productImages[1] || images[1],
@@ -39,6 +45,7 @@ function getProductImages(product) {
     ...productImages,
     ...images,
   ];
+
   const resolvedImages = [
     ...new Set(
       rawImages
@@ -63,11 +70,14 @@ const ProductCard = React.memo(function ProductCard({
 }) {
   const dispatch = useDispatch();
   const { user } = useAuth();
+
   const wishlistItems = useSelector(selectWishlistItems) || [];
   const reduxCartItems = useSelector((state) => state.cart?.cartItems || []);
+
   const [addedAnim, setAddedAnim] = useState(false);
   const [isCardHovered, setIsCardHovered] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+
   const id = product?.id || product?._id;
   const productImages = getProductImages(product);
 
@@ -80,7 +90,9 @@ const ProductCard = React.memo(function ProductCard({
     if (!isCardHovered || productImages.length < 2) return undefined;
 
     const intervalId = window.setInterval(() => {
-      setActiveImageIndex((currentIndex) => (currentIndex + 1) % productImages.length);
+      setActiveImageIndex(
+        (currentIndex) => (currentIndex + 1) % productImages.length
+      );
     }, 1000);
 
     return () => window.clearInterval(intervalId);
@@ -90,13 +102,24 @@ const ProductCard = React.memo(function ProductCard({
 
   const linkTo = detailUrl || `/product/${id}`;
   const name = product.name || "Contemporary Style";
+
   const price = Number(product.price || product.startingPrice || 0);
   const mrp = Number(product.originalPrice || product.mrp || 0);
+
   const discountPercent =
     product.discountPercent ||
     (mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0);
 
   const frontImage = productImages[0];
+
+  // Check whether product is out of stock
+  const isSoldOut =
+    product.isSoldOut === true ||
+    (product.stock != null && Number(product.stock) <= 0) ||
+    (product.totalStock != null && Number(product.totalStock) <= 0) ||
+    (Array.isArray(product.variants) &&
+      product.variants.length > 0 &&
+      product.variants.every((variant) => Number(variant.stock || 0) <= 0));
 
   const handleCardMouseEnter = () => {
     if (
@@ -113,13 +136,19 @@ const ProductCard = React.memo(function ProductCard({
     setActiveImageIndex(0);
   };
 
+  const matchedWishlistItem = wishlistItems.find(
+    (item) =>
+      (item.product?._id ||
+        item.productId ||
+        item.variant?._id ||
+        item.variantId ||
+        item._id) === id
+  );
+
   const isWishlisted =
     typeof isWishlistedOverride === "boolean"
       ? isWishlistedOverride
-      : wishlistItems.some(
-          (item) =>
-            (item.product?._id || item.productId || item.variant?._id || item.variantId || item._id) === id
-        );
+      : Boolean(matchedWishlistItem);
 
   const isAdded =
     typeof isAddedOverride === "boolean" ? isAddedOverride : addedAnim;
@@ -129,6 +158,7 @@ const ProductCard = React.memo(function ProductCard({
       onToggleWishlistOverride(e, product);
       return;
     }
+
     e.preventDefault();
     e.stopPropagation();
 
@@ -137,26 +167,64 @@ const ProductCard = React.memo(function ProductCard({
       return;
     }
 
+    const resolvedVariantId =
+      matchedWishlistItem?.variant?._id ||
+      matchedWishlistItem?.variantId ||
+      product?.defaultVariantId ||
+      product?.variantId ||
+      product?.variants?.[0]?._id ||
+      id;
+
     try {
       if (isWishlisted) {
-        await dispatch(removeFromWishlist({ variantId: id, productId: id })).unwrap();
+        await dispatch(
+          removeFromWishlist({
+            variantId: resolvedVariantId,
+            productId: id,
+          })
+        ).unwrap();
+
         toast.success("Removed from wishlist");
       } else {
-        await dispatch(addToWishlist({ variantId: id, productId: id })).unwrap();
+        await dispatch(
+          addToWishlist({
+            variantId: resolvedVariantId,
+            productId: id,
+          })
+        ).unwrap();
+
         toast.success("Added to your wishlist");
       }
     } catch (err) {
-      toast.info(isWishlisted ? "Item removed" : "Saved to wishlist");
+      toast.error(
+        typeof err === "string"
+          ? err
+          : err?.message || "Failed to update wishlist"
+      );
     }
   };
 
   const handleQuickAdd = async (e) => {
     if (onQuickAddOverride) {
+      if (isSoldOut) {
+        e.preventDefault();
+        e.stopPropagation();
+        toast.error("This product is out of stock");
+        return;
+      }
+
       onQuickAddOverride(e, product);
       return;
     }
+
     e.preventDefault();
     e.stopPropagation();
+
+    // Prevent adding out-of-stock products
+    if (isSoldOut) {
+      toast.error("This product is out of stock");
+      return;
+    }
 
     const selectedSize = product.sizes?.[0] || "M";
     const selectedColor = product.colors?.[0] || "Standard";
@@ -179,6 +247,7 @@ const ProductCard = React.memo(function ProductCard({
 
       setAddedAnim(true);
       toast.success(`Added ${name.slice(0, 24)}... to bag`);
+
       setTimeout(() => setAddedAnim(false), 1800);
     } catch (err) {
       toast.error(err?.message || "Failed to add item to bag");
@@ -197,11 +266,14 @@ const ProductCard = React.memo(function ProductCard({
       {productImages.map((image, imageIndex) => {
         const shouldRenderImage =
           imageIndex === 0 || isCardHovered || activeImageIndex > 0;
+
         return shouldRenderImage ? (
           <img
             key={`${image}-${imageIndex}`}
             src={image}
-            alt={imageIndex === 0 ? name : `${name} alternative angle`}
+            alt={
+              imageIndex === 0 ? name : `${name} alternative angle`
+            }
             aria-hidden={imageIndex !== activeImageIndex}
             loading={imageIndex === 0 ? "lazy" : "eager"}
             fetchPriority={imageIndex === 0 ? "auto" : "low"}
@@ -220,6 +292,7 @@ const ProductCard = React.memo(function ProductCard({
     </div>
   );
 
+  // LIST VIEW
   if (viewMode === "list") {
     return (
       <div
@@ -227,16 +300,14 @@ const ProductCard = React.memo(function ProductCard({
         onMouseEnter={handleCardMouseEnter}
         onMouseLeave={handleCardMouseLeave}
       >
-        {/* Compact Left Product Image */}
         <Link
           to={linkTo}
           className="relative w-28 sm:w-36 md:w-40 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 block"
         >
           {imageTrack}
 
-          {/* Badge */}
           <div className="absolute bottom-2 left-2 flex flex-col gap-1 z-10 pointer-events-none">
-            {product.isSoldOut ? (
+            {isSoldOut ? (
               <span className="px-2 py-0.5 bg-black text-white text-[9px] sm:text-[10px] font-normal tracking-widest uppercase">
                 SOLD OUT
               </span>
@@ -256,7 +327,6 @@ const ProductCard = React.memo(function ProductCard({
           </div>
         </Link>
 
-        {/* Right Details Column */}
         <div className="flex-1 min-w-0 p-3.5 sm:p-5 flex flex-col justify-between gap-2">
           <div>
             <div className="flex items-start justify-between gap-3">
@@ -266,6 +336,7 @@ const ProductCard = React.memo(function ProductCard({
                     {product.categoryLabel || product.brand}
                   </p>
                 )}
+
                 <Link
                   to={linkTo}
                   className="text-xs sm:text-sm md:text-base font-medium text-neutral-900 hover:text-black line-clamp-2 leading-snug transition-colors block"
@@ -275,7 +346,6 @@ const ProductCard = React.memo(function ProductCard({
                 </Link>
               </div>
 
-              {/* Wishlist Button */}
               <button
                 type="button"
                 onClick={handleToggleWishlist}
@@ -308,17 +378,18 @@ const ProductCard = React.memo(function ProductCard({
             )}
           </div>
 
-          {/* Bottom Pricing & Action Row */}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-neutral-100">
             <div className="flex items-baseline flex-wrap gap-x-2 gap-y-0.5">
               <span className="text-sm sm:text-base font-bold text-[#ED1C24]">
                 ₹{CURRENCY_FORMATTER.format(price)}
               </span>
+
               {mrp > price && (
                 <span className="text-xs text-neutral-400 line-through font-normal">
                   ₹{CURRENCY_FORMATTER.format(mrp)}
                 </span>
               )}
+
               {discountPercent > 0 && (
                 <span className="text-xs font-semibold text-red-600">
                   ({discountPercent}% OFF)
@@ -329,14 +400,13 @@ const ProductCard = React.memo(function ProductCard({
             <button
               type="button"
               onClick={handleQuickAdd}
-              disabled={product.isSoldOut}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-medium uppercase tracking-wider transition-colors cursor-pointer ${
-                product.isSoldOut
+              disabled={isSoldOut}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-medium uppercase tracking-wider transition-colors ${isSoldOut
                   ? "bg-neutral-200 text-neutral-500 cursor-not-allowed"
                   : isAdded
-                  ? "bg-green-600 text-white"
-                  : "bg-black hover:bg-[#ED1C24] text-white"
-              }`}
+                    ? "bg-green-600 text-white"
+                    : "bg-black hover:bg-[#ED1C24] text-white cursor-pointer"
+                }`}
             >
               {isAdded ? (
                 <>
@@ -346,7 +416,7 @@ const ProductCard = React.memo(function ProductCard({
               ) : (
                 <>
                   <FiShoppingBag size={13} strokeWidth={1.6} />
-                  <span>{product.isSoldOut ? "Sold Out" : "Add to Bag"}</span>
+                  <span>{isSoldOut ? "Sold Out" : "Add to Bag"}</span>
                 </>
               )}
             </button>
@@ -356,22 +426,21 @@ const ProductCard = React.memo(function ProductCard({
     );
   }
 
+  // GRID VIEW
   return (
     <div
       className="group relative flex flex-col bg-white"
       onMouseEnter={handleCardMouseEnter}
       onMouseLeave={handleCardMouseLeave}
     >
-      {/* Image Container */}
       <Link
-        to={`/product/${id}`}
+        to={linkTo}
         className="relative block w-full aspect-[3/4] overflow-hidden bg-neutral-100"
       >
         {imageTrack}
 
-        {/* Badge: Bottom Left on Image (Matching Killer Jeans) */}
         <div className="absolute bottom-3 left-3 flex flex-col gap-1 z-10 pointer-events-none">
-          {product.isSoldOut ? (
+          {isSoldOut ? (
             <span className="px-2.5 py-0.5 bg-black text-white text-[10px] font-normal tracking-widest uppercase">
               SOLD OUT
             </span>
@@ -386,8 +455,8 @@ const ProductCard = React.memo(function ProductCard({
           ) : null}
         </div>
 
-        {/* Wishlist Heart: Top Right (Delicate Outline) */}
         <button
+          type="button"
           onClick={handleToggleWishlist}
           className="absolute top-3 right-3 p-1.5 text-neutral-600 hover:text-black transition-transform duration-200 hover:scale-110 z-20"
           aria-label="Add to wishlist"
@@ -403,13 +472,20 @@ const ProductCard = React.memo(function ProductCard({
           />
         </button>
 
-        {/* Quick Add Bag Button: Bottom Right on Image */}
+        {/* Quick Add Button */}
         <button
+          type="button"
           onClick={handleQuickAdd}
-          className="absolute bottom-3 right-3 w-8 h-8 bg-white/90 hover:bg-white text-neutral-800 hover:text-black flex items-center justify-center shadow-xs transition-all duration-200 z-20 group/btn"
-          aria-label="Quick add to bag"
+          disabled={isSoldOut}
+          className={`absolute bottom-3 right-3 w-8 h-8 flex items-center justify-center shadow-xs transition-all duration-200 z-20 ${isSoldOut
+              ? "bg-neutral-300 text-neutral-500 cursor-not-allowed"
+              : "bg-white/90 hover:bg-white text-neutral-800 hover:text-black cursor-pointer"
+            }`}
+          aria-label={isSoldOut ? "Sold out" : "Quick add to bag"}
         >
-          {addedAnim ? (
+          {isSoldOut ? (
+            <span className="text-[8px] font-semibold">OUT</span>
+          ) : addedAnim ? (
             <FiCheck size={14} className="text-[#ED1C24]" />
           ) : (
             <FiShoppingBag size={14} strokeWidth={1.5} />
@@ -417,10 +493,9 @@ const ProductCard = React.memo(function ProductCard({
         </button>
       </Link>
 
-      {/* Details: Simple, Clean & Elegant (Screenshot 5) */}
       <div className="pt-2.5 pb-2 flex flex-col">
         <Link
-          to={`/product/${id}`}
+          to={linkTo}
           className="text-[12px] sm:text-[13px] uppercase tracking-wide font-normal text-neutral-800 line-clamp-1 hover:text-black transition-colors mb-1"
           title={name}
         >
@@ -431,6 +506,7 @@ const ProductCard = React.memo(function ProductCard({
           <span className="text-[13px] sm:text-[14px] font-normal sm:font-medium text-[#ED1C24]">
             ₹{CURRENCY_FORMATTER.format(price)}
           </span>
+
           {mrp > price && (
             <span className="text-[11px] sm:text-xs text-neutral-400 line-through font-normal">
               ₹{CURRENCY_FORMATTER.format(mrp)}

@@ -17,11 +17,11 @@ const CONTACT_DETAILS = {
   supportTitle: "Customer Support",
   supportHours: "Mon – Sat: 10:30 AM – 8:30 PM",
   sundayHours: "Sun: 11:00 AM – 8:00 PM",
-  email: import.meta.env.VITE_SUPPORT_EMAIL || "support@wearaah.com",
-  phone: import.meta.env.VITE_SUPPORT_PHONE || "+91 98765 43210",
+  email: import.meta.env.VITE_SUPPORT_EMAIL || "wearaahsupport@gmail.com",
+  phone: import.meta.env.VITE_SUPPORT_PHONE || "+91 83062 16137",
   businessName: "Rahul Enterprise (Wearaah)",
   address:
-    "B-10/159, Sector-10, Chitrakoot Yojna, Near Roll Junction, Vaishali Nagar, Jaipur, Rajasthan - 302021",
+    "URS Tower, Plot No. 4, Floor-1, Anand Nagar, Sirsi Road, Khatipura, Jaipur, Rajasthan 302012",
 };
 
 export default function ContactUs() {

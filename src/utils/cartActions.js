@@ -1,3 +1,4 @@
+
 import api from "../components/service/axios";
 import { addToCart } from "../features/Cart/cartSlice";
 import {
@@ -8,51 +9,107 @@ import {
 
 const OBJECT_ID_RE = /^[0-9a-fA-F]{24}$/;
 
-/**
- * Resolves a backend variantId for a product, fetching variants if needed.
- */
-async function resolveBackendVariantId(product, preferredColor = "", preferredSize = "") {
-  const direct =
-    product?.defaultVariantId ||
-    product?.variantId ||
-    product?.variants?.[0]?._id ||
-    product?.rawVariants?.[0]?._id;
-  if (direct) return String(direct);
+const normalize = (value) =>
+  String(value ?? "").trim().toLowerCase();
 
+const getValidStock = (stock) => {
+  if (stock === null || stock === undefined || stock === "") {
+    throw new Error("Stock information unavailable. Please try again.");
+  }
+
+  const parsedStock = Number(stock);
+
+  if (!Number.isFinite(parsedStock) || parsedStock <= 0) {
+    throw new Error("Sorry! This product is currently out of stock.");
+  }
+
+  return parsedStock;
+};
+
+/**
+ * Resolves a backend variantId for a product.
+ */
+async function resolveBackendVariantId(
+  product,
+  preferredColor = "",
+  preferredSize = ""
+) {
   const pid = String(product?._id || product?.id || "");
-  if (!OBJECT_ID_RE.test(pid)) return "";
+
+  const variants = Array.isArray(product?.rawVariants)
+    ? product.rawVariants
+    : Array.isArray(product?.variants)
+      ? product.variants
+      : [];
+
+  const color = normalize(preferredColor);
+  const size = normalize(preferredSize);
+
+  const matchingVariant = variants.find((variant) => {
+    const variantColor = normalize(
+      variant.color || variant.attributes?.color
+    );
+    const variantSize = normalize(
+      variant.size || variant.attributes?.size
+    );
+
+    return (
+      (!color || variantColor === color) &&
+      (!size || variantSize === size)
+    );
+  });
+
+  if (matchingVariant?._id) {
+    return String(matchingVariant._id);
+  }
+
+  const directVariantId =
+    product?.defaultVariantId ||
+    product?.variantId;
+
+  if (directVariantId) {
+    return String(directVariantId);
+  }
+
+  if (!OBJECT_ID_RE.test(pid)) {
+    return "";
+  }
 
   try {
-    const res = await api.get(`/variant/products/${pid}/variants`);
-    const list = Array.isArray(res.data?.variants)
-      ? res.data.variants
-      : Array.isArray(res.data)
-      ? res.data
-      : [];
-    if (list.length === 0) return "";
+    const response = await api.get(
+      `/variant/products/${pid}/variants`
+    );
 
-    const norm = (v) => String(v ?? "").trim().toLowerCase();
-    const targetColor = norm(preferredColor);
-    const targetSize = norm(preferredSize);
+    const list = Array.isArray(response.data?.variants)
+      ? response.data.variants
+      : Array.isArray(response.data)
+        ? response.data
+        : [];
 
-    const match =
-      list.find(
-        (v) =>
-          Number(v.stock ?? 1) > 0 &&
-          (!targetColor || norm(v.color || v.attributes?.color) === targetColor) &&
-          (!targetSize || norm(v.size || v.attributes?.size) === targetSize)
-      ) ||
-      list.find((v) => Number(v.stock ?? 1) > 0) ||
-      list[0];
+    if (!list.length) return "";
 
-    return match?._id ? String(match._id) : "";
+    const matched = list.find((variant) => {
+      const variantColor = normalize(
+        variant.color || variant.attributes?.color
+      );
+      const variantSize = normalize(
+        variant.size || variant.attributes?.size
+      );
+
+      return (
+        (!color || variantColor === color) &&
+        (!size || variantSize === size)
+      );
+    });
+
+    return matched?._id ? String(matched._id) : "";
   } catch {
     return "";
   }
 }
 
 /**
- * Adds a product to either the backend cart (when logged in) or localStorage (when guest).
+ * Adds a product to backend cart or guest localStorage.
  */
 export async function addProductToCart({
   product,
@@ -72,12 +129,33 @@ export async function addProductToCart({
   const pid = String(product?.id || product?._id || "");
   const qty = Math.max(1, Number(quantity || 1));
 
+  if (!pid) {
+    throw new Error("Product information is missing.");
+  }
+
+  if (!Number.isFinite(qty)) {
+    throw new Error("Please enter a valid quantity.");
+  }
+
+  // Strict stock validation for both guest and logged-in users.
+  const currentStock = getValidStock(stock);
+
+  if (qty > currentStock) {
+    throw new Error(
+      `Only ${currentStock} item(s) available in stock`
+    );
+  }
+
+  // Logged-in user -> backend cart
   if (user && dispatch) {
     const resolvedVariantId =
-      variantId || (await resolveBackendVariantId(product, color, size));
+      variantId ||
+      (await resolveBackendVariantId(product, color, size));
 
     if (!resolvedVariantId) {
-      throw new Error("Could not find an available product variant to add to cart.");
+      throw new Error(
+        "Could not find the selected product variant."
+      );
     }
 
     const existingBackendItem = (reduxCartItems || []).find(
@@ -85,55 +163,81 @@ export async function addProductToCart({
         String(item.variant?._id || item.variantId || "") ===
         String(resolvedVariantId)
     );
-    const existingQty = Number(existingBackendItem?.quantity || 0);
-    const backendStock = existingBackendItem?.variant?.stock ?? stock;
 
-    if (
-      backendStock !== null &&
-      backendStock !== undefined &&
-      existingQty + qty > Number(backendStock)
-    ) {
-      const remaining = Math.max(0, Number(backendStock) - existingQty);
+    const existingQty = Number(
+      existingBackendItem?.quantity || 0
+    );
+
+    const backendStock =
+      existingBackendItem?.variant?.stock ?? currentStock;
+
+    const validatedBackendStock = getValidStock(backendStock);
+
+    if (existingQty + qty > validatedBackendStock) {
+      const remaining = Math.max(
+        0,
+        validatedBackendStock - existingQty
+      );
+
       throw new Error(
         remaining > 0
-          ? `Only ${backendStock} item(s) available in stock (${existingQty} already in cart)`
-          : `Maximum available stock (${backendStock}) already in cart`
+          ? `Only ${remaining} item(s) can be added. ${existingQty} already in your cart.`
+          : "Maximum available stock is already in your cart."
       );
     }
 
     await dispatch(
-      addToCart({ variantId: resolvedVariantId, quantity: qty })
+      addToCart({
+        variantId: resolvedVariantId,
+        quantity: qty,
+      })
     ).unwrap();
 
-    return { ok: true, mode: "api", variantId: resolvedVariantId };
+    return {
+      ok: true,
+      mode: "api",
+      variantId: resolvedVariantId,
+    };
   }
 
-  // Guest user -> localStorage
+  // Guest user -> localStorage cart
   const existing = getCartItems();
+
   const existingIndex = existing.findIndex(
     (item) =>
       (variantId && item.variantId === variantId) ||
-      ((item.productId === pid || item.id === pid) &&
+      (
+        (item.productId === pid || item.id === pid) &&
         item.size === size &&
-        item.color === color)
+        item.color === color
+      )
   );
 
   const existingQty =
-    existingIndex > -1 ? Number(existing[existingIndex].quantity || 0) : 0;
+    existingIndex > -1
+      ? Number(existing[existingIndex].quantity || 0)
+      : 0;
 
-  if (stock !== null && stock !== undefined && existingQty + qty > Number(stock)) {
-    const remaining = Math.max(0, Number(stock) - existingQty);
+  if (existingQty + qty > currentStock) {
+    const remaining = Math.max(
+      0,
+      currentStock - existingQty
+    );
+
     throw new Error(
       remaining > 0
-        ? `Only ${stock} item(s) available in stock (${existingQty} already in cart)`
-        : `Maximum available stock (${stock}) already in cart`
+        ? `Only ${remaining} item(s) can be added. ${existingQty} already in your cart.`
+        : "Maximum available stock is already in your cart."
     );
   }
 
   if (existingIndex > -1) {
     existing[existingIndex].quantity = existingQty + qty;
-    if (stock !== null && stock !== undefined) existing[existingIndex].stock = stock;
-    if (variantId) existing[existingIndex].variantId = variantId;
+    existing[existingIndex].stock = currentStock;
+
+    if (variantId) {
+      existing[existingIndex].variantId = variantId;
+    }
   } else {
     existing.push({
       lineId: `${pid}-${size}-${color}-${Date.now()}`,
@@ -147,11 +251,15 @@ export async function addProductToCart({
       mrp,
       name,
       image,
-      ...(stock !== null && stock !== undefined ? { stock } : {}),
+      stock: currentStock,
     });
   }
 
   setCartItems(existing);
   window.dispatchEvent(new Event(CART_UPDATED_EVENT));
-  return { ok: true, mode: "guest" };
+
+  return {
+    ok: true,
+    mode: "guest",
+  };
 }

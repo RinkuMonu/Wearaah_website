@@ -610,8 +610,8 @@ export default function CartOffCanvas({
         <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
           <div
             className={`grid grid-cols-1 gap-8 ${currentCartItems?.length > 0
-                ? "lg:grid-cols-12"
-                : ""
+              ? "lg:grid-cols-12"
+              : ""
               }`}
           >
             {/* Items List */}
@@ -1012,6 +1012,19 @@ export default function CartOffCanvas({
                       navigate("/checkout", {
                         state: {
                           cartData: checkoutCartData,
+
+                          couponData: couponApplied
+                            ? {
+                              code: appliedCoupon?.code || coupon,
+                              discount: couponDiscount,
+                              coupon: appliedCoupon,
+                              subtotal,
+                              tax,
+                              automaticDiscount,
+                              shipping,
+                              total,
+                            }
+                            : null,
                         },
                       });
                     }
@@ -1027,16 +1040,16 @@ export default function CartOffCanvas({
                     })
                   }
                   className={`block w-full text-center py-3.5 px-8 text-xs font-normal uppercase tracking-[0.16em] transition-all duration-300 ${currentCartItems?.length &&
-                      !isLoading &&
-                      !currentCartItems?.some((item) => {
-                        const stock = user
-                          ? item.variant?.stock || 0
-                          : item.stock || 0;
+                    !isLoading &&
+                    !currentCartItems?.some((item) => {
+                      const stock = user
+                        ? item.variant?.stock || 0
+                        : item.stock || 0;
 
-                        return stock === 0;
-                      })
-                      ? "bg-[#ED1C24] hover:bg-black text-white shadow-sm cursor-pointer"
-                      : "bg-gray-200 text-gray-400 cursor-not-allowed shadow-none"
+                      return stock === 0;
+                    })
+                    ? "bg-[#ED1C24] hover:bg-black text-white shadow-sm cursor-pointer"
+                    : "bg-gray-200 text-gray-400 cursor-not-allowed shadow-none"
                     }`}
                 >
                   {isLoading

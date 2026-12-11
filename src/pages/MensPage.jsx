@@ -37,7 +37,7 @@ export const CATEGORIES = [
   { id: "trousers", label: "Trousers" },
   { id: "formal-wear", label: "Formal Wear" },
   { id: "blazers", label: "Blazers & Suits" },
-  { id: "joggers", label: "Track Pants & Joggers" },
+  { id: "joggers", label: "Lowers" },
   { id: "shorts", label: "Shorts" },
   { id: "hoodies-sweatshirts", label: "Hoodies & Sweatshirts" },
   { id: "jackets", label: "Jackets" },

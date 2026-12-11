@@ -13,6 +13,7 @@ import {
   FiList,
 } from "react-icons/fi";
 import ProductCard from "../components/common/ProductCard";
+import { resolveImageUrl } from "../utils/resolveImage";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import {
@@ -23,7 +24,7 @@ import {
 import { fetchProducts } from "../features/Productlist/ProductSlice";
 import { useAuth } from "../components/service/AuthContext";
 import { addProductToCart } from "../utils/cartActions";
-import { getAllReduxProducts } from "../utils/normalizeProduct";
+import { getAllReduxProducts, normalizeBackendProduct } from "../utils/normalizeProduct";
 import CategorySubNav, { matchesSubcategory } from "../components/common/CategorySubNav";
 import { normalizeCategory, isCategoryMatch } from "./MensPage";
 
@@ -84,7 +85,10 @@ export default function NewArrivalsPage() {
     dispatch(fetchProducts({ isNewArrival: true }));
   }, [dispatch]);
 
+  const newArrivalKey = JSON.stringify({ isNewArrival: true });
   const reduxProductsState = useSelector((state) => state.products?.products || {});
+  const liveNewArrivals = useSelector((state) => state.products?.products?.[newArrivalKey]);
+  const isLoading = useSelector((state) => state.products?.status?.[newArrivalKey] === "loading");
   const reduxCartItems = useSelector((state) => state.cart?.cartItems || []);
   const wishlistItems = useSelector(selectWishlistItems) || [];
 
@@ -119,19 +123,31 @@ export default function NewArrivalsPage() {
     setSelectedSubcategory("all");
   }, [categorySlug, searchParams]);
 
-  useEffect(() => {
-    dispatch(fetchProducts({ isNewArrival: true }));
-  }, [dispatch]);
-
   // Extract ONLY verified New Arrivals from live backend products
   const verifiedNewArrivals = useMemo(() => {
     const forbidden = ["innerwear", "footwear", "sleepwear", "shoes", "shoe", "boxer", "trunk", "brief", "sandal", "slipper"];
-    return getAllReduxProducts(reduxProductsState).filter((p) => {
-      if (!p.isNewArrival) return false;
+    const map = new Map();
+
+    if (Array.isArray(liveNewArrivals)) {
+      liveNewArrivals.forEach((raw) => {
+        const normalized = normalizeBackendProduct(raw);
+        if (normalized && !map.has(normalized.id)) {
+          map.set(normalized.id, normalized);
+        }
+      });
+    }
+
+    getAllReduxProducts(reduxProductsState).forEach((p) => {
+      if (p.isNewArrival && !map.has(p.id)) {
+        map.set(p.id, p);
+      }
+    });
+
+    return [...map.values()].filter((p) => {
       const text = `${p.name || ""} ${p.category || ""} ${p.subCategory || ""}`.toLowerCase();
       return !forbidden.some((f) => text.includes(f));
     });
-  }, [reduxProductsState]);
+  }, [liveNewArrivals, reduxProductsState]);
 
   const categoryBaseProducts = useMemo(() => {
     if (selectedCategory === "all") return verifiedNewArrivals;
@@ -484,7 +500,17 @@ export default function NewArrivalsPage() {
         )}
 
         {/* ─── 5. PRODUCT GRID OR COMPACT LIST VIEW ─── */}
-        {filteredProducts.length > 0 ? (
+        {isLoading && filteredProducts.length === 0 ? (
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10">
+            {Array.from({ length: 8 }).map((_, idx) => (
+              <div key={idx} className="animate-pulse flex flex-col">
+                <div className="w-full aspect-[3/4] bg-neutral-200 mb-3" />
+                <div className="h-3.5 bg-neutral-200 w-3/4 mb-2" />
+                <div className="h-3.5 bg-neutral-200 w-1/3" />
+              </div>
+            ))}
+          </div>
+        ) : filteredProducts.length > 0 ? (
           <div
             className={
               viewMode === "grid"
@@ -520,7 +546,7 @@ export default function NewArrivalsPage() {
                   <div className="relative w-full aspect-[3/4] bg-neutral-100 overflow-hidden">
                     <Link to={`/product/${pid}?from=new-arrivals`} className="block w-full h-full">
                       <img
-                        src={product.front}
+                        src={resolveImageUrl(product.front, "/images/1.jpg")}
                         alt={product.name}
                         className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${
                           product.back ? "group-hover:opacity-0" : ""
@@ -532,7 +558,7 @@ export default function NewArrivalsPage() {
                       />
                       {product.back && (
                         <img
-                          src={product.back}
+                          src={resolveImageUrl(product.back, "/images/1.jpg")}
                           alt={`${product.name} alternate view`}
                           className="w-full h-full object-cover absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 group-hover:scale-105"
                           loading="lazy"

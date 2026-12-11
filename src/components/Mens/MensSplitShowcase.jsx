@@ -64,6 +64,10 @@ export default function MensSplitShowcase() {
       toast.info("Please sign in to save items to your wishlist");
       return;
     }
+    console.log("FULL PRODUCT DATA:", product);
+    console.log("PRODUCT ID:", product._id || product.id);
+    console.log("TARGET VARIANT ID:", targetVariantId);
+    console.log("PRODUCT VARIANTS:", product.variants);
     try {
       if (isWishlisted) {
         await dispatch(removeFromWishlist({ productId: currentItem.id })).unwrap();
@@ -81,10 +85,10 @@ export default function MensSplitShowcase() {
     <section className="w-full py-12 sm:py-16 bg-white border-b border-neutral-200">
       <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
+
           {/* Left Column: Interactive Product Card Carousel (Exact Screenshot 5 ~38%) */}
           <div className="lg:col-span-5 relative flex items-center justify-center">
-            
+
             {/* Outer Left Arrow */}
             <button
               onClick={handlePrev}
@@ -173,7 +177,7 @@ export default function MensSplitShowcase() {
                 e.currentTarget.src = "/images/1.jpg";
               }}
             />
-            
+
             {/* Subtle Gradient for Typography Readability */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
 

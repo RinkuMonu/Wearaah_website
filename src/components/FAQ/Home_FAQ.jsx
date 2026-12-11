@@ -86,11 +86,11 @@ export default function Home_FAQ() {
                 Our customer assistance team is available Monday through Saturday.
               </p>
               <a
-                href="mailto:support@wearaah.com"
+                href="mailto:wearaahsupport@gmail.com"
                 className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#ED1C24] hover:underline"
               >
                 <FiMail size={14} />
-                <span>support@wearaah.com</span>
+                <span>wearaahsupport@gmail.com</span>
               </a>
             </div>
           </div>

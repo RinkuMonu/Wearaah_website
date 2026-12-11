@@ -14,7 +14,7 @@ import {
   selectWishlistLoading 
 } from '../features/Wishlist/wishlistSlice';
 import { useAuth } from '../components/service/AuthContext';
-import { resolveImageUrl } from '../utils/resolveImage';
+import { resolveImageUrl, handleImageFallback, DEFAULT_PRODUCT_IMAGES } from '../utils/resolveImage';
 
 const Wishlist = () => {
   const dispatch = useDispatch();
@@ -198,11 +198,17 @@ const Wishlist = () => {
               const isOutOfStock = item.isOutOfStock;
               const discount = calculateDiscount(variantData?.mrp, variantData?.price);
               
-              const getImageUrl = (imagePath) => {
-                return resolveImageUrl(imagePath, '/images/placeholder.png');
-              };
-
-              const productImage = getImageUrl(variantData?.image || productData?.image || productData?.productImage?.[0]);
+              const cvFirstImg =
+                productData?.colorVariants?.[0]?.images?.[0]?.url ||
+                productData?.colorVariants?.[0]?.images?.[0] ||
+                '';
+              const rawImage =
+                variantData?.image ||
+                variantData?.variantImages?.[0] ||
+                productData?.image ||
+                productData?.productImage?.[0] ||
+                cvFirstImg;
+              const productImage = resolveImageUrl(rawImage, DEFAULT_PRODUCT_IMAGES[0]);
               const productName = variantData?.title || productData?.name || 'Wearaah Product';
               const productPrice = variantData?.price || productData?.price || 0;
               const productMrp = variantData?.mrp || productData?.mrp || productPrice;
@@ -233,9 +239,7 @@ const Wishlist = () => {
                       alt={productName}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                       loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.src = "/images/placeholder.png";
-                      }}
+                      onError={(e) => handleImageFallback(e, DEFAULT_PRODUCT_IMAGES[0])}
                     />
                     
                     {/* Badge */}

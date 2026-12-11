@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { addToCart } from "../features/Cart/cartSlice";
+import { fetchProducts } from "../features/Productlist/ProductSlice";
 import { COMBO_OFFERS } from "../data/comboOffers";
 import { useAuth } from "./service/AuthContext";
 import { getCartItems, setCartItems } from "../utils/cartStorage";
@@ -141,9 +142,47 @@ export default function ComboOffers({ mode, cartItems = [] }) {
   const { user } = useAuth();
   const [selections, setSelections] = useState({});
   const [addingComboId, setAddingComboId] = useState("");
+  const allProductsMap = useSelector((state) => state.products.products);
+  const liveQueryParams = useMemo(() => ({ page: 1, limit: 40 }), []);
+  const liveQueryKey = useMemo(() => JSON.stringify(liveQueryParams), [liveQueryParams]);
+  const liveProducts = allProductsMap?.[liveQueryKey] || [];
+
+  useEffect(() => {
+    if (!liveProducts.length) {
+      dispatch(fetchProducts(liveQueryParams));
+    }
+  }, [dispatch, liveProducts.length, liveQueryParams]);
 
   const visibleCombos = useMemo(() => {
-    const activeCombos = COMBO_OFFERS.filter((combo) => combo.active);
+    const liveByCategory = {};
+    for (const lp of liveProducts) {
+      const cat = getCategory(lp);
+      if (cat && !liveByCategory[cat]) {
+        liveByCategory[cat] = lp;
+      }
+    }
+
+    const activeCombos = COMBO_OFFERS.filter((combo) => combo.active).map((combo) => ({
+      ...combo,
+      products: combo.products.map((product) => {
+        const lp = liveByCategory[product.category];
+        if (!lp) return product;
+        const liveImg =
+          (Array.isArray(lp.productImage) ? lp.productImage[0] : lp.productImage) ||
+          (Array.isArray(lp.variants?.[0]?.images)
+            ? lp.variants[0].images[0]
+            : lp.variants?.[0]?.images);
+        return {
+          ...product,
+          productId: lp._id || product.productId,
+          name: lp.name || product.name,
+          fallbackImage: product.image,
+          image: resolveImageUrl(liveImg, product.image),
+          price: Number(lp.startingPrice || lp.price || product.price),
+          variants: lp.variants?.length ? lp.variants : product.variants,
+        };
+      }),
+    }));
 
     if (mode === "cart" && cartItems.length > 0) {
       const idsInCart = new Set(cartItems.map(getProductId));
@@ -164,7 +203,7 @@ export default function ComboOffers({ mode, cartItems = [] }) {
       ...combo,
       visibleProducts: combo.products,
     }));
-  }, [cartItems, mode]);
+  }, [cartItems, mode, liveProducts]);
 
   const heading =
     mode === "home"
@@ -351,6 +390,12 @@ export default function ComboOffers({ mode, cartItems = [] }) {
                           src={resolveImageUrl(product.image)}
                           alt={product.name}
                           loading="lazy"
+                          onError={(e) => {
+                            if (product.fallbackImage) {
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = resolveImageUrl(product.fallbackImage);
+                            }
+                          }}
                           className={`block aspect-[3/4] w-full bg-neutral-100 object-cover object-top ${
                             mode === "cart" ? "mx-auto max-w-[180px]" : ""
                           }`}

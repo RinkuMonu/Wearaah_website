@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FiChevronRight } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa6";
 import { toast } from "react-toastify";
+import api from "../components/service/axios";
 
 // =========================================================================
 // CONFIGURABLE WHATSAPP BUSINESS NUMBER
@@ -129,7 +130,7 @@ export default function FranchisePage() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!validate()) {
@@ -139,36 +140,64 @@ export default function FranchisePage() {
 
     setIsSubmitting(true);
 
-    // Format clean message for WhatsApp
-    const messageLines = [
-      "*New Franchise Partner Enquiry - Wearaah*",
-      "",
-      `*Full Name:* ${formData.fullName.trim()}`,
-      `*Mobile Number:* ${formData.mobile.trim()}`,
-      `*Email Address:* ${formData.email.trim()}`,
-      `*City:* ${formData.city.trim()}`,
-      `*State:* ${formData.state}`,
-      `*Preferred Location:* ${formData.preferredLocation.trim()}`,
-      `*Investment Budget:* ${formData.budget}`,
-    ];
+    try {
+      await api.post("/franchise", {
+        fullName: formData.fullName.trim(),
+        mobile: formData.mobile.trim(),
+        email: formData.email.trim(),
+        city: formData.city.trim(),
+        state: formData.state,
+        preferredLocation: formData.preferredLocation.trim(),
+        budget: formData.budget,
+        message: formData.message.trim(),
+      });
 
-    if (formData.message.trim()) {
-      messageLines.push(`*Additional Message:* ${formData.message.trim()}`);
+      toast.success("Franchise enquiry submitted successfully!");
+
+      // Format clean message for WhatsApp
+      const messageLines = [
+        "*New Franchise Partner Enquiry - Wearaah*",
+        "",
+        `*Full Name:* ${formData.fullName.trim()}`,
+        `*Mobile Number:* ${formData.mobile.trim()}`,
+        `*Email Address:* ${formData.email.trim()}`,
+        `*City:* ${formData.city.trim()}`,
+        `*State:* ${formData.state}`,
+        `*Preferred Location:* ${formData.preferredLocation.trim()}`,
+        `*Investment Budget:* ${formData.budget}`,
+      ];
+
+      if (formData.message.trim()) {
+        messageLines.push(`*Additional Message:* ${formData.message.trim()}`);
+      }
+
+      messageLines.push("");
+      messageLines.push("Sent via Wearaah Franchise Portal");
+
+      const fullMessage = messageLines.join("\n");
+      const encodedMessage = encodeURIComponent(fullMessage);
+      const whatsappUrl = `https://wa.me/${FRANCHISE_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+      setFormData({
+        fullName: "",
+        mobile: "",
+        email: "",
+        city: "",
+        state: "",
+        preferredLocation: "",
+        budget: "",
+        message: "",
+      });
+    } catch (err) {
+      toast.error(
+        err.response?.data?.message ||
+          "Failed to submit enquiry. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
     }
-
-    messageLines.push("");
-    messageLines.push("Sent via Wearaah Franchise Portal");
-
-    const fullMessage = messageLines.join("\n");
-    const encodedMessage = encodeURIComponent(fullMessage);
-    const whatsappUrl = `https://wa.me/${FRANCHISE_WHATSAPP_NUMBER}?text=${encodedMessage}`;
-
-    // Open WhatsApp in a new tab so user can review and send the pre-filled message
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-
-    // Do NOT display a fake submission success; inform the user to send the WhatsApp message
-    toast.info("WhatsApp opened with your enquiry details. Please hit send to connect with our team.");
-    setIsSubmitting(false);
   };
 
   return (

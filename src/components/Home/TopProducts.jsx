@@ -64,7 +64,7 @@ const TopProducts = React.memo(function TopProducts() {
             </p>
           </div>
           <Link
-            to="/productlist?isNewArrival=true"
+            to="/new-arrivals"
             className="min-h-[44px] lg:min-h-0 shrink-0 text-xs font-normal uppercase tracking-[0.12em] sm:tracking-[0.15em] text-neutral-900 hover:text-[#ED1C24] pb-0.5 border-b border-neutral-900 hover:border-[#ED1C24] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>

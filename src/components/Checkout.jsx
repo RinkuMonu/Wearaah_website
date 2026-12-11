@@ -1,8 +1,7 @@
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Address from "../components/cart/Address.jsx";
-import Payment from "../components/cart/Payment.jsx";
 import Delivery from "../components/cart/Delivery.jsx";
 import { useDispatch, useSelector } from "react-redux";
 import { FiCheck } from "react-icons/fi";
@@ -34,6 +33,53 @@ const resolveCheckoutImageUrl = (img) => {
   return img.startsWith("/") ? img : `/${img}`;
 };
 
+const extractSizeFromVariant = (variantName) => {
+  if (!variantName) return "M";
+
+  const match = variantName.match(/\b(S|M|L|XL|XXL|XS)\b/i);
+  return match ? match[0].toUpperCase() : "M";
+};
+
+const extractColorFromVariant = (variantName) => {
+  if (!variantName) return "Black";
+
+  const colors = [
+    "Black",
+    "Blue",
+    "Red",
+    "Green",
+    "White",
+    "Gray",
+    "Brown",
+    "Maroon",
+    "Cream",
+    "Burgundy",
+  ];
+
+  return (
+    colors.find((color) =>
+      variantName.toLowerCase().includes(color.toLowerCase())
+    ) || "Black"
+  );
+};
+
+const normalizeGuestItems = (items) => {
+  if (!Array.isArray(items)) return [];
+
+  return items.map((item, index) => ({
+    lineId: item.lineId || `guest-item-${index}`,
+    productId: item.productId,
+    variantId: item.variantId,
+    quantity: Number(item.quantity || 1),
+    name: item.name || "Product",
+    price: Number(item.price || 0),
+    mrp: Number(item.mrp || 0),
+    image: item.image || "/images/placeholder.png",
+    size: item.size || "M",
+    color: item.color || "Black",
+  }));
+};
+
 const CheckoutPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -49,6 +95,13 @@ const CheckoutPage = () => {
   const checkoutMode = location.state?.checkoutMode;
   const isBuyNow = checkoutMode === "buynow";
 
+  // Coupon received from Cart page
+  const couponData = !isBuyNow
+    ? location.state?.couponData
+    : null;
+
+  const couponDiscount = Number(couponData?.discount || 0);
+
   const [toast, setToast] = useState(null);
   const [localCartItems, setLocalCartItems] = useState([]);
   const [addressData, setAddressData] = useState(null);
@@ -56,25 +109,10 @@ const CheckoutPage = () => {
   const [loading, setLoading] = useState(false);
   const [useCoins, setUseCoins] = useState(false);
 
-  // Coupon states
-  const [coupon, setCoupon] = useState("");
-  const [discount, setDiscount] = useState(0);
-  const [couponApplied, setCouponApplied] = useState(false);
-  const [couponLoading, setCouponLoading] = useState(false);
-  const [appliedCoupon, setAppliedCoupon] = useState(null);
-
-  const [showLottie, setShowLottie] = useState(false);
-
   const [deliveryData, setDeliveryData] = useState({
     method: "standard",
     price: 0,
   });
-
-  const [paymentData, setPaymentData] = useState({
-    method: "card",
-  });
-
-  const lottieTimeoutRef = useRef(null);
 
   // Initial cart
   const [cart, setCart] = useState(() => {
@@ -85,17 +123,19 @@ const CheckoutPage = () => {
         if (raw) {
           const parsed = JSON.parse(raw);
 
-          return [{
-            id: parsed.id,
-            name: parsed.name,
-            price: parsed.price,
-            qty: parsed.qty,
-            image: parsed.image,
-            size: parsed.size,
-            color: parsed.color,
-            variantId: parsed.variantId,
-            productId: parsed.productId,
-          }];
+          return [
+            {
+              id: parsed.id,
+              name: parsed.name,
+              price: Number(parsed.price || 0),
+              qty: Number(parsed.qty || 1),
+              image: parsed.image,
+              size: parsed.size,
+              color: parsed.color,
+              variantId: parsed.variantId,
+              productId: parsed.productId,
+            },
+          ];
         }
       } catch (error) {
         console.error("Buy now cart error:", error);
@@ -104,30 +144,6 @@ const CheckoutPage = () => {
 
     return location.state?.cartData || [];
   });
-
-  // Variant helpers
-  const extractSizeFromVariant = (variantName) => {
-    if (!variantName) return "M";
-
-    const match = variantName.match(/\b(S|M|L|XL|XXL|XS)\b/i);
-    return match ? match[0].toUpperCase() : "M";
-  };
-
-  const extractColorFromVariant = (variantName) => {
-    if (!variantName) return "Black";
-
-    const colors = [
-      "Black", "Blue", "Red", "Green",
-      "White", "Gray", "Brown", "Maroon",
-      "Cream", "Burgundy",
-    ];
-
-    return (
-      colors.find((color) =>
-        variantName.toLowerCase().includes(color.toLowerCase())
-      ) || "Black"
-    );
-  };
 
   // Transform Redux cart into checkout display format
   const transformReduxCartToDisplay = useCallback((reduxItems) => {
@@ -165,24 +181,7 @@ const CheckoutPage = () => {
     });
   }, []);
 
-  // Guest cart
-  const normalizeGuestItems = (items) => {
-    if (!Array.isArray(items)) return [];
-
-    return items.map((item, index) => ({
-      lineId: item.lineId || `guest-item-${index}`,
-      productId: item.productId,
-      variantId: item.variantId,
-      quantity: Number(item.quantity || 1),
-      name: item.name || "Product",
-      price: Number(item.price || 0),
-      mrp: Number(item.mrp || 0),
-      image: item.image || "/images/placeholder.png",
-      size: item.size || "M",
-      color: item.color || "Black",
-    }));
-  };
-
+  // Update guest cart
   const updateGuestCart = (updatedItems) => {
     const itemsToStore = updatedItems.map((item) => ({
       variantId: item.variantId,
@@ -215,6 +214,25 @@ const CheckoutPage = () => {
     setCart(displayCart);
     window.dispatchEvent(new Event(CART_UPDATED_EVENT));
   };
+
+  // Payment error message
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const paymentError = params.get("paymentError");
+
+    if (paymentError) {
+      setToast({
+        type: "error",
+        message: paymentError,
+      });
+
+      const timer = setTimeout(() => setToast(null), 5000);
+
+      navigate(location.pathname, { replace: true });
+
+      return () => clearTimeout(timer);
+    }
+  }, [location.search, location.pathname, navigate]);
 
   // Wallet details
   useEffect(() => {
@@ -298,15 +316,6 @@ const CheckoutPage = () => {
     transformReduxCartToDisplay,
   ]);
 
-  // Clear animation timeout
-  useEffect(() => {
-    return () => {
-      if (lottieTimeoutRef.current) {
-        clearTimeout(lottieTimeoutRef.current);
-      }
-    };
-  }, []);
-
   // Remove item
   const removeItem = (productId, variantId) => {
     if (isBuyNow) return;
@@ -321,7 +330,6 @@ const CheckoutPage = () => {
           });
 
           dispatch(fetchCartItems());
-          removeCoupon();
         })
         .catch((error) => {
           setToast({
@@ -335,7 +343,6 @@ const CheckoutPage = () => {
       );
 
       updateGuestCart(updatedItems);
-      removeCoupon();
 
       setToast({
         type: "success",
@@ -366,7 +373,6 @@ const CheckoutPage = () => {
         .unwrap()
         .then(() => {
           dispatch(fetchCartItems());
-          removeCoupon();
         })
         .catch((error) => {
           setToast({
@@ -382,7 +388,6 @@ const CheckoutPage = () => {
       );
 
       updateGuestCart(updatedItems);
-      removeCoupon();
     }
   };
 
@@ -411,7 +416,6 @@ const CheckoutPage = () => {
         .unwrap()
         .then(() => {
           dispatch(fetchCartItems());
-          removeCoupon();
         })
         .catch((error) => {
           setToast({
@@ -427,12 +431,10 @@ const CheckoutPage = () => {
       );
 
       updateGuestCart(updatedItems);
-      removeCoupon();
     }
   };
 
-  // Correct subtotal: calculate from actual cart items.
-  // Do not use Redux grandTotal here because it may initially be zero.
+  // Subtotal
   const subtotal = useMemo(() => {
     const calculatedSubtotal = (cart || []).reduce(
       (total, item) =>
@@ -444,14 +446,31 @@ const CheckoutPage = () => {
     return Math.max(0, calculatedSubtotal);
   }, [cart]);
 
-  // Final amount calculation
-  const { finalTotal, usedWallet, usedCoins } = useMemo(() => {
+  // Same GST and automatic discount as Cart page
+  const tax = useMemo(
+    () => Math.round(subtotal * 0.18),
+    [subtotal]
+  );
+
+  const automaticDiscount = subtotal > 4000 ? 250 : 0;
+
+  // Final amount calculation including coupon discount
+  const {
+    finalTotal,
+    usedWallet,
+    usedCoins,
+    amountBeforeWallet,
+  } = useMemo(() => {
     let baseTotal =
       subtotal +
-      Number(deliveryData?.price || 0) -
-      Number(discount || 0);
+      tax -
+      automaticDiscount -
+      couponDiscount +
+      Number(deliveryData?.price || 0);
 
     baseTotal = Math.max(0, baseTotal);
+
+    const amountBeforeWallet = baseTotal;
 
     const walletBalance = Number(
       wallet1?.availableBalance || 0
@@ -478,145 +497,17 @@ const CheckoutPage = () => {
       finalTotal: Math.max(0, baseTotal),
       usedWallet: walletAmount,
       usedCoins: coinAmount,
+      amountBeforeWallet,
     };
   }, [
     subtotal,
+    tax,
+    automaticDiscount,
+    couponDiscount,
     deliveryData,
-    discount,
     wallet1,
     useWallet,
     useCoins,
-  ]);
-
-  // Remove coupon
-  const removeCoupon = () => {
-    setCoupon("");
-    setDiscount(0);
-    setCouponApplied(false);
-    setAppliedCoupon(null);
-    setShowLottie(false);
-
-    if (lottieTimeoutRef.current) {
-      clearTimeout(lottieTimeoutRef.current);
-    }
-  };
-
-  // Apply Coupon API
-  const applyCoupon = useCallback(async () => {
-    if (!user) {
-      setToast({
-        type: "error",
-        message: "Please login to apply coupon",
-      });
-      return;
-    }
-
-    if (!coupon.trim()) {
-      setToast({
-        type: "error",
-        message: "Please enter coupon code",
-      });
-      return;
-    }
-
-    if (couponApplied || couponLoading) return;
-
-    if (!cart.length) {
-      setToast({
-        type: "error",
-        message: "Your cart is empty",
-      });
-      return;
-    }
-
-    try {
-      setCouponLoading(true);
-      setToast(null);
-
-      const productIds = cart
-        .map((item) => item.productId)
-        .filter(Boolean);
-
-      const response = await api.post("/coupon/apply", {
-        code: coupon.trim().toUpperCase(),
-        subtotal,
-        productIds,
-        deliveryCharge: Number(deliveryData?.price || 0),
-      });
-
-      const result = response.data;
-
-      if (!result?.success) {
-        throw new Error(
-          result?.message || "Unable to apply coupon"
-        );
-      }
-
-      // Backend may return discountAmount or totalDiscount.
-      const discountAmount = Number(
-        result.discountAmount ??
-        result.totalDiscount ??
-        0
-      );
-
-      if (discountAmount <= 0) {
-        throw new Error(
-          result.message || "This coupon does not provide a discount"
-        );
-      }
-
-      setDiscount(Math.min(discountAmount, subtotal));
-      setCouponApplied(true);
-      setAppliedCoupon(result.coupon || {
-        code: coupon.trim().toUpperCase(),
-      });
-
-      setCoupon(
-        result.coupon?.code || coupon.trim().toUpperCase()
-      );
-
-      setToast({
-        type: "success",
-        message: result.message || "Coupon applied successfully!",
-      });
-
-      setShowLottie(true);
-
-      if (lottieTimeoutRef.current) {
-        clearTimeout(lottieTimeoutRef.current);
-      }
-
-      lottieTimeoutRef.current = setTimeout(() => {
-        setShowLottie(false);
-      }, 2500);
-    } catch (error) {
-      console.error(
-        "Coupon Apply Error:",
-        error?.response?.data || error
-      );
-
-      setDiscount(0);
-      setCouponApplied(false);
-      setAppliedCoupon(null);
-
-      setToast({
-        type: "error",
-        message:
-          error?.response?.data?.message ||
-          error?.message ||
-          "Unable to apply coupon",
-      });
-    } finally {
-      setCouponLoading(false);
-    }
-  }, [
-    user,
-    coupon,
-    couponApplied,
-    couponLoading,
-    cart,
-    subtotal,
-    deliveryData,
   ]);
 
   // Get location (optional)
@@ -723,11 +614,13 @@ const CheckoutPage = () => {
           position.coords.longitude,
           position.coords.latitude,
         ]
-        : [];
+        : Array.isArray(addressData?.coordinates) &&
+          addressData.coordinates.length === 2
+          ? addressData.coordinates
+          : [];
 
       const addressPayload = {
-        fullName: `${addressData?.firstName || ""} ${addressData?.lastName || ""
-          }`.trim(),
+        fullName: `${addressData?.firstName || ""} ${addressData?.lastName || ""}`.trim(),
         mobile: addressData.phone,
         altPhone: addressData.alternateMobile || "",
         street: addressData.address,
@@ -768,28 +661,14 @@ const CheckoutPage = () => {
         quantity: Number(item.qty),
       }));
 
-      const methodMap = {
-        card: "CARD",
-        upi: "UPI",
-        netbanking: "NETBANKING",
-        wallet: "WALLET",
-      };
-
       const payload = {
         items,
         shippingAddress: addressPayload,
-        paymentMethod:
-          methodMap[paymentData?.method] || "UPI",
-        deliveryMethod:
-          deliveryData?.method || "standard",
+        paymentMethod: "CARD",
+        deliveryMethod: deliveryData?.method || "standard",
         coinUsed: usedCoins,
         walletUsed: usedWallet,
-
-        // Backend must validate and calculate this coupon
-        // again before creating the order.
-        couponCode: couponApplied
-          ? appliedCoupon?.code || coupon
-          : null,
+        couponCode: couponData?.code || null,
       };
 
       const response = await api.post("/order", payload);
@@ -801,6 +680,19 @@ const CheckoutPage = () => {
       }
 
       if (response.data.paymentRequired) {
+        const redirectUrl =
+          response.data.redirectUrl ||
+          response.data.paymentUrl ||
+          response.data.paymentOptions?.redirectUrl;
+
+        if (
+          redirectUrl &&
+          !response.data.paymentOptions?.fields
+        ) {
+          window.location.href = redirectUrl;
+          return;
+        }
+
         submitZaakpayForm(response.data.paymentOptions);
         return;
       }
@@ -821,8 +713,8 @@ const CheckoutPage = () => {
       setToast({
         type: "error",
         message:
-          error?.response?.data?.message ||
           error?.response?.data?.error ||
+          error?.response?.data?.message ||
           error?.message ||
           "Something went wrong",
       });
@@ -858,7 +750,6 @@ const CheckoutPage = () => {
     );
   }
 
-  // Render
   return (
     <>
       {toast && (
@@ -881,20 +772,8 @@ const CheckoutPage = () => {
         </div>
       )}
 
-      {showLottie && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/20">
-          <iframe
-            src="https://lottie.host/embed/c0ba5fdc-793b-4076-9f17-01b91cd310d5/tFXMU37AOa.lottie"
-            className="w-64 h-64"
-            allowFullScreen
-            title="Coupon applied animation"
-          />
-        </div>
-      )}
-
       <div className="min-h-screen bg-gray-50 py-12">
         <div className="mx-auto px-4 sm:px-6 lg:px-20">
-
           {/* Progress steps */}
           <div className="flex items-center justify-center gap-8 mb-12 text-sm font-medium">
             <span className="text-gray-400">
@@ -923,7 +802,6 @@ const CheckoutPage = () => {
           )}
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
             {/* Main section */}
             <div className="lg:col-span-2 space-y-6">
               <div className="bg-white p-6 lg:p-8 border border-gray-200">
@@ -933,16 +811,11 @@ const CheckoutPage = () => {
               <div className="bg-white p-6 lg:p-8 border border-gray-200">
                 <Delivery onDeliveryChange={setDeliveryData} />
               </div>
-
-              <div className="bg-white p-6 lg:p-8 border border-gray-200">
-                <Payment onPaymentChange={setPaymentData} />
-              </div>
             </div>
 
             {/* Cart summary */}
             <div className="lg:col-span-1 lg:sticky lg:top-24">
               <div className="bg-white border border-gray-200 p-6 lg:p-8">
-
                 <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
                   <h3 className="text-lg font-semibold text-gray-900">
                     {isBuyNow
@@ -1050,59 +923,8 @@ const CheckoutPage = () => {
                   )}
                 </div>
 
-                {/* Coupon section */}
-                <div className="mb-6 pb-4 border-b border-gray-100">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Have a Promo Code?
-                  </label>
-
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={coupon}
-                      onChange={(event) =>
-                        setCoupon(event.target.value.toUpperCase())
-                      }
-                      placeholder="Enter coupon code"
-                      disabled={couponApplied || couponLoading}
-                      className="flex-1 min-w-0 px-3 py-2.5 border border-gray-200 text-sm focus:outline-none focus:ring-1 focus:ring-[#927f68] disabled:bg-gray-100"
-                    />
-
-                    {couponApplied ? (
-                      <button
-                        type="button"
-                        onClick={removeCoupon}
-                        className="px-4 py-2.5 border border-red-500 text-red-500 text-sm font-medium hover:bg-red-500 hover:text-white"
-                      >
-                        Remove
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={applyCoupon}
-                        disabled={
-                          couponLoading ||
-                          !coupon.trim() ||
-                          !cart.length
-                        }
-                        className="px-4 py-2.5 border border-[#927f68] text-[#927f68] text-sm font-medium hover:bg-[#927f68] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
-                      >
-                        {couponLoading ? "Applying..." : "Apply"}
-                      </button>
-                    )}
-                  </div>
-
-                  {couponApplied && (
-                    <p className="text-xs text-green-600 mt-2">
-                      <FiCheck className="inline mr-1" />
-                      {appliedCoupon?.code || coupon} applied successfully!
-                    </p>
-                  )}
-                </div>
-
                 {/* Order summary */}
                 <div className="space-y-2 mb-6 text-sm">
-
                   <div className="flex justify-between py-2 border-b border-gray-100">
                     <span>Subtotal</span>
                     <span>
@@ -1110,6 +932,38 @@ const CheckoutPage = () => {
                     </span>
                   </div>
 
+                  {/* GST */}
+                  <div className="flex justify-between py-2 border-b border-gray-100">
+                    <span>Tax (GST 18%)</span>
+                    <span>
+                      ₹{tax.toLocaleString("en-IN")}
+                    </span>
+                  </div>
+
+                  {/* Automatic Discount */}
+                  {automaticDiscount > 0 && (
+                    <div className="flex justify-between py-2 border-b border-gray-100 text-green-600">
+                      <span>Automatic Discount</span>
+                      <span>
+                        -₹{automaticDiscount.toLocaleString("en-IN")}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Promo Code Discount */}
+                  {couponDiscount > 0 && (
+                    <div className="flex justify-between py-2 border-b border-gray-100 text-green-600">
+                      <span>
+                        Promo Code ({couponData?.code || "Applied"})
+                      </span>
+
+                      <span>
+                        -₹{couponDiscount.toLocaleString("en-IN")}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Delivery */}
                   <div className="flex justify-between py-2 border-b border-gray-100">
                     <span>Delivery</span>
 
@@ -1126,21 +980,7 @@ const CheckoutPage = () => {
                     </span>
                   </div>
 
-                  {discount > 0 && (
-                    <div className="flex justify-between py-2 text-green-600 font-medium border-b border-gray-100">
-                      <span>
-                        Coupon Discount
-                        {appliedCoupon?.code
-                          ? ` (${appliedCoupon.code})`
-                          : ""}
-                      </span>
-
-                      <span>
-                        -₹{discount.toLocaleString("en-IN")}
-                      </span>
-                    </div>
-                  )}
-
+                  {/* Wallet */}
                   {wallet1?.availableBalance > 0 && (
                     <div className="flex justify-between items-center py-2 border-b">
                       <div className="flex items-center gap-2">
@@ -1162,6 +1002,7 @@ const CheckoutPage = () => {
                     </div>
                   )}
 
+                  {/* Coins */}
                   {wallet1?.superCoinBalance > 0 && (
                     <div className="flex justify-between items-center py-2 border-b">
                       <div className="flex items-center gap-2">

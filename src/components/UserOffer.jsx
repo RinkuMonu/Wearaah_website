@@ -179,18 +179,9 @@ const UserOffer = () => {
                                 loading="lazy"
                                 className="w-full h-48 md:h-52 object-cover rounded-xl group-hover:scale-105 transition-transform duration-300"
                             />
-                            <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full shadow-lg">
-                                <span className="text-xs font-bold text-gray-900">{offer.discount}</span>
+                            <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full shadow-lg">
+                                <span className="text-xs font-bold text-gray-900">10% OFF</span>
                             </div>
-                            {daysLeft <= 7 && (
-                                <div className="absolute top-3 left-3 bg-red-50 border border-red-200 px-3 py-1 rounded-full shadow-sm">
-                                    <span className="text-xs font-bold text-red-600">
-                                        {daysLeft === 0
-                                            ? 'Ends Today'
-                                            : `${daysLeft}d left`}
-                                    </span>
-                                </div>
-                            )}
                         </div>
 
                         {/* Details */}

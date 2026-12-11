@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import api from "./axios";
 import { useDispatch } from "react-redux";
 import { syncLocalCartToAPI } from "../../utils/cartSync";
@@ -144,7 +144,7 @@ useEffect(() => {
   }, []);
 
 
-const getWallet = async () => {
+const getWallet = useCallback(async () => {
     try {
       const res = await api.get("auth/get/wallet");
        setWallet({
@@ -155,7 +155,7 @@ const getWallet = async () => {
       console.error("Failed to fetch wallet balance", err);
       return 0;
     }
-  };
+  }, []);
 
 
   return (
