@@ -10,7 +10,8 @@ const SUBCATEGORY_MAP = {
     { id: "formal-wear", label: "Formal Wear" },
     { id: "blazers", label: "Blazers & Coats" },
     { id: "jackets", label: "Jackets" },
-    { id: "joggers", label: "Joggers" },
+    { id: "joggers", label: "Lowers" },
+    { id: "hoodies", label: "Hoodie" },
     { id: "sweaters", label: "Sweaters" },
     { id: "shorts", label: "Shorts" },
   ],
@@ -103,7 +104,10 @@ export function matchesSubcategory(product, selectedCategory, subId) {
       case "shirts":
         return (cat === "shirts" || cat === "shirt" || name.includes("shirt")) && !name.includes("t-shirt") && !name.includes("sweatshirt") && !name.includes("shacket");
       case "jeans":
-        return cat === "jeans" || cat === "denim" || name.includes("jeans") || name.includes("denim");
+        return (
+          (cat === "jeans" || cat === "denim" || name.includes("jeans") || name.includes("denim")) &&
+          !/\b(shirt|t-shirt|tshirt|tee|jacket|shacket|hoodie|blazer|coat)\b/.test(name)
+        );
       case "trousers":
         return cat === "trousers" || name.includes("trouser") || name.includes("chinos") || (name.includes("pant") && !name.includes("track pant"));
       case "formal-wear":
@@ -113,7 +117,9 @@ export function matchesSubcategory(product, selectedCategory, subId) {
       case "jackets":
         return (cat === "jackets" || name.includes("jacket") || name.includes("shacket") || name.includes("hoodie") || name.includes("sweatshirt"));
       case "joggers":
-        return cat === "joggers" || name.includes("jogger") || name.includes("track pant");
+        return cat === "joggers" || name.includes("jogger") || name.includes("track pant") || name.includes("lower");
+      case "hoodies":
+        return cat === "hoodies" || cat === "hoodies-sweatshirts" || name.includes("hoodie");
       case "sweaters":
         return cat === "sweaters" || name.includes("sweater") || name.includes("knit") || name.includes("pullover");
       case "shorts":

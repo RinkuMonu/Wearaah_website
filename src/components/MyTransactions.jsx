@@ -75,8 +75,26 @@ export default function MyTransactions() {
           </select>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-xl border border-blue-100 bg-blue-50/50">
+        <style>{`
+          @keyframes txnFadeUp {
+            from {
+              opacity: 0;
+              transform: translateY(14px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+          .txn-fade-up {
+            animation: txnFadeUp 0.5s ease-out both;
+          }
+          .txn-fade-up-delay {
+            animation: txnFadeUp 0.55s ease-out 0.1s both;
+          }
+        `}</style>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 txn-fade-up">
+          <div className="p-4 rounded-xl border border-blue-100 bg-blue-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
             <div className="flex items-center justify-between text-xs text-blue-700 font-medium">
               <span>Products Bought</span>
               <FiShoppingBag />
@@ -84,7 +102,7 @@ export default function MyTransactions() {
             <p className="mt-1 text-2xl font-bold text-gray-900">{summary.totalProductsBought}</p>
           </div>
 
-          <div className="p-4 rounded-xl border border-emerald-100 bg-emerald-50/50">
+          <div className="p-4 rounded-xl border border-emerald-100 bg-emerald-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
             <div className="flex items-center justify-between text-xs text-emerald-700 font-medium">
               <span>Successful Payments</span>
               <FiCheckCircle />
@@ -92,7 +110,7 @@ export default function MyTransactions() {
             <p className="mt-1 text-2xl font-bold text-gray-900">{summary.successfulPayments}</p>
           </div>
 
-          <div className="p-4 rounded-xl border border-rose-100 bg-rose-50/50">
+          <div className="p-4 rounded-xl border border-rose-100 bg-rose-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
             <div className="flex items-center justify-between text-xs text-rose-700 font-medium">
               <span>Failed Payments</span>
               <FiXCircle />
@@ -100,7 +118,7 @@ export default function MyTransactions() {
             <p className="mt-1 text-2xl font-bold text-gray-900">{summary.failedPayments}</p>
           </div>
 
-          <div className="p-4 rounded-xl border border-amber-100 bg-amber-50/50">
+          <div className="p-4 rounded-xl border border-amber-100 bg-amber-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
             <div className="flex items-center justify-between text-xs text-amber-800 font-medium">
               <span>Total Spent</span>
               <FiCreditCard />
@@ -135,7 +153,7 @@ export default function MyTransactions() {
           {transactions.map((txn) => (
             <div
               key={txn.id}
-              className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col gap-3"
+              className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col gap-3 txn-fade-up-delay transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-blue-200"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">

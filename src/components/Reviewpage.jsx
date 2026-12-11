@@ -493,15 +493,33 @@ const allItems = orders.flatMap((order) =>
         </div>
 
         <div className="w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+          <style>{`
+            @keyframes reviewFadeUp {
+              from {
+                opacity: 0;
+                transform: translateY(14px);
+              }
+              to {
+                opacity: 1;
+                transform: translateY(0);
+              }
+            }
+            .review-fade-up {
+              animation: reviewFadeUp 0.5s ease-out both;
+            }
+            .review-fade-up-delay {
+              animation: reviewFadeUp 0.55s ease-out 0.1s both;
+            }
+          `}</style>
 
           {/* ── Summary cards ── */}
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 gap-3 review-fade-up">
             {[
               { label: "Total Orders", value: orders.length + (currentPage > 1 ? "+" : "") },
               { label: "Reviewed",     value: totalReviews,           accent: true },
               { label: "Pending",      value: pendingItems.length },
             ].map(({ label, value, accent }) => (
-              <div key={label} className={`rounded-2xl p-4 text-center border ${accent ? "bg-[#927f68] border-[#927f68] text-white" : "bg-white border-gray-100"}`}>
+              <div key={label} className={`rounded-2xl p-4 text-center border transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${accent ? "bg-[#927f68] border-[#927f68] text-white" : "bg-white border-gray-100 hover:border-[#927f68]/40"}`}>
                 <p className={`text-2xl font-bold ${accent ? "text-white" : "text-gray-900"}`}>{value}</p>
                 <p className={`text-xs mt-0.5 ${accent ? "text-white/80" : "text-gray-500"}`}>{label}</p>
               </div>
@@ -509,7 +527,7 @@ const allItems = orders.flatMap((order) =>
           </div>
 
           {/* ── Tabs ── */}
-          <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-xs review-fade-up-delay">
             <div className="flex border-b border-gray-100">
               {[
                 { id: "pending",  label: "Pending Reviews", count: pendingItems.length },
