@@ -1,36 +1,50 @@
+
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
 import { FcGoogle } from "react-icons/fc";
-import api, { getBaseURL } from "../service/axios";
+import api from "../service/axios";
 import { useAuth } from "../service/AuthContext";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { fetchWishlist } from "../../features/Wishlist/wishlistSlice";
 import { syncLocalWishlistToAPI } from "../../utils/wishlistSync";
 
-const envGoogleClientId = (import.meta.env.VITE_GOOGLE_CLIENT_ID || "").trim();
+const envGoogleClientId = (
+  import.meta.env.VITE_GOOGLE_CLIENT_ID || ""
+).trim();
 
 export default function LoginModal(props) {
   const [googleClientId, setGoogleClientId] = useState(envGoogleClientId);
+  const [configLoading, setConfigLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
+
     api
       .get("/auth/google/config")
       .then((res) => {
         const backendClientId = String(res.data?.clientId || "").trim();
+
         if (active && backendClientId) {
           setGoogleClientId(backendClientId);
         }
       })
-      .catch(() => {
-        // Keep envGoogleClientId fallback if config endpoint is unavailable
+      .catch((error) => {
+        console.error("GOOGLE CONFIG ERROR:", error);
+      })
+      .finally(() => {
+        if (active) setConfigLoading(false);
       });
+
     return () => {
       active = false;
     };
   }, []);
+
+  if (configLoading && !googleClientId) {
+    return <LoginModalContent {...props} googleUnavailable />;
+  }
 
   return googleClientId ? (
     <GoogleOAuthProvider clientId={googleClientId}>
@@ -41,24 +55,35 @@ export default function LoginModal(props) {
   );
 }
 
-function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
+function LoginModalContent({
+  isOpen,
+  onClose,
+  googleUnavailable = false,
+}) {
   const { user, setUser, settoken, syncCartAfterLogin } = useAuth();
+
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const dispatch = useDispatch();
-  const [step, setStep] = useState("phone"); // "phone" | "otp"
+
+  const [step, setStep] = useState("phone");
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
-  const [googleCredential, setGoogleCredential] = useState("");
+
   const [googleButtonWidth, setGoogleButtonWidth] = useState(320);
   const googleLoginContainerRef = useRef(null);
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const rawRedirect = searchParams.get("redirect") || location.state?.from;
+  const rawRedirect =
+    searchParams.get("redirect") || location.state?.from;
+
   const safeRedirect =
-    rawRedirect && rawRedirect.startsWith("/") && !rawRedirect.startsWith("//")
+    rawRedirect &&
+      rawRedirect.startsWith("/") &&
+      !rawRedirect.startsWith("//")
       ? rawRedirect
       : null;
 
@@ -69,52 +94,57 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
   }, [isOpen, location.pathname, user, safeRedirect, navigate]);
 
   useEffect(() => {
-    if (searchParams.get("googleStep") === "phone") {
-      try {
-        const raw = sessionStorage.getItem("wearaah_pending_google");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed?.credential) {
-            setGoogleCredential(parsed.credential);
-            setStep("google-phone");
-          }
-        }
-      } catch {
-        // Ignore invalid pending google state
-      }
-    }
-  }, [searchParams]);
-
-  useEffect(() => {
     const container = googleLoginContainerRef.current;
-    if (!isOpen || googleUnavailable || step !== "phone" || !container) return;
+
+    if (
+      !isOpen ||
+      googleUnavailable ||
+      step !== "phone" ||
+      !container
+    ) {
+      return;
+    }
 
     const updateWidth = () => {
-      const width = Math.min(400, Math.floor(container.getBoundingClientRect().width));
+      const width = Math.min(
+        400,
+        Math.floor(container.getBoundingClientRect().width)
+      );
+
       if (width > 0) setGoogleButtonWidth(width);
     };
 
     updateWidth();
+
     if (typeof ResizeObserver === "undefined") {
       window.addEventListener("resize", updateWidth);
+
       return () => window.removeEventListener("resize", updateWidth);
     }
 
     const observer = new ResizeObserver(updateWidth);
     observer.observe(container);
+
     return () => observer.disconnect();
   }, [googleUnavailable, isOpen, step]);
 
   if (!isOpen) return null;
 
   const handlePhoneChange = (e) => {
-    let value = e.target.value.replace(/\D/g, "");
-    if (value.length === 1 && !/[6-9]/.test(value)) return;
-    if (value.length <= 10) setPhone(value);
+    const value = e.target.value.replace(/\D/g, "");
+
+    if (value.length === 1 && !/[6-9]/.test(value)) {
+      return;
+    }
+
+    if (value.length <= 10) {
+      setPhone(value);
+    }
   };
 
   const isValidPhone = phone.length === 10;
 
+  // Common login handler
   const finishLogin = async (data) => {
     if (!data?.token || !data?.user) {
       throw new Error("Authentication response was incomplete");
@@ -122,15 +152,19 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
 
     localStorage.setItem("token", data.token);
     localStorage.setItem("user", JSON.stringify(data.user));
+
     setUser({ user: data.user });
     settoken(data.token);
+
     await syncCartAfterLogin();
     await syncLocalWishlistToAPI();
+
     dispatch(fetchWishlist());
   };
 
+  // Google login - Mobile number and OTP are not required
   const handleGoogleSuccess = async (response) => {
-    if (!response.credential) {
+    if (!response?.credential) {
       setError("Google did not return an ID token. Please try again.");
       return;
     }
@@ -138,73 +172,116 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
     try {
       setLoading(true);
       setError("");
+
+      console.log("GOOGLE TOKEN RECEIVED");
+
       const res = await api.post("/auth/google", {
         credential: response.credential,
       });
 
-      if (res.data?.requiresMobile) {
-        setGoogleCredential(response.credential);
-        setStep("google-phone");
-        return;
+      console.log("GOOGLE BACKEND STATUS:", res.status);
+      console.log("GOOGLE BACKEND RESPONSE:", res.data);
+
+      if (!res.data?.success || !res.data?.token || !res.data?.user) {
+        throw new Error(
+          res.data?.message || "Backend returned an invalid login response."
+        );
       }
 
       await finishLogin(res.data);
+
+      setPhone("");
+      setOtp("");
+      setStep("phone");
+
       navigate(safeRedirect || "/", { replace: true });
-      if (location.pathname !== "/login") onClose?.();
-    } catch (err) {
+
+      if (location.pathname !== "/login") {
+        onClose?.();
+      }
+    } catch (error) {
+      console.error("GOOGLE LOGIN ERROR:", error);
+      console.error("BACKEND STATUS:", error.response?.status);
+      console.error("BACKEND RESPONSE:", error.response?.data);
+
       setError(
-        err.response?.data?.message ||
-          err.message ||
-          "Google sign-in failed. Please try again.",
+        error.response?.data?.message ||
+        error.message ||
+        "Google login failed."
       );
     } finally {
       setLoading(false);
     }
   };
 
+  // Google SDK error
+  const handleGoogleError = () => {
+    console.error("GOOGLE SDK ERROR: Google account authentication failed.");
+
+    setError(
+      "Google account authentication failed. Please try again."
+    );
+  };
+
+  // Normal mobile OTP login
   const sendOtp = async () => {
+    if (!isValidPhone) {
+      setError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
     try {
       setLoading(true);
       setError("");
-      const ress = await api.post("/otp/send", { mobile: phone });
-      if (ress.data?.success) {
-        setStep(googleCredential ? "google-otp" : "otp");
+
+      const res = await api.post("/otp/send", {
+        mobile: phone,
+      });
+
+      if (res.data?.success) {
+        setStep("otp");
       } else {
-        setError(ress.data?.message || "Failed to send verification code");
+        setError(
+          res.data?.message || "Failed to send verification code."
+        );
       }
     } catch (err) {
-      setError(err.response?.data?.message || "Failed to send verification code");
+      console.error("SEND OTP ERROR:", err.response?.data || err);
+
+      setError(
+        err.response?.data?.message ||
+        "Failed to send verification code."
+      );
     } finally {
       setLoading(false);
     }
   };
 
+  // Verify normal mobile OTP
   const verifyOtp = async () => {
     if (otp.length !== 6) {
-      setError("Please enter the 6-digit verification code");
+      setError("Please enter the 6-digit verification code.");
       return;
     }
+
     try {
       setLoading(true);
       setError("");
-      const res = googleCredential
-        ? await api.post("/auth/google/register", {
-            credential: googleCredential,
-            mobile: phone,
-            otp,
-          })
-        : await api.post("/auth/register/via/otp", {
-            mobile: phone,
-            otp: Number(otp),
-          });
+
+      const res = await api.post("/auth/register/via/otp", {
+        mobile: phone,
+        otp: Number(otp),
+      });
+
       await finishLogin(res.data);
-      sessionStorage.removeItem("wearaah_pending_google");
-      setGoogleCredential("");
-      setStep("phone");
+
       setOtp("");
+      setPhone("");
+      setStep("phone");
 
       if (safeRedirect) {
         navigate(safeRedirect, { replace: true });
+
         if (location.pathname !== "/login") {
           onClose?.();
         }
@@ -215,7 +292,13 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
         onClose?.();
       }
     } catch (err) {
-      setError(err.response?.data?.message || "Invalid verification code");
+      console.error("VERIFY OTP ERROR:", err.response?.data || err);
+
+      setError(
+        err.response?.data?.message ||
+        err.message ||
+        "Invalid verification code."
+      );
     } finally {
       setLoading(false);
     }
@@ -223,25 +306,34 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
 
   return (
     <>
+      {/* Background */}
       <div
         className="fixed inset-0 bg-black/60 backdrop-blur-xs z-99 animate-in fade-in-0 duration-300"
         onClick={onClose}
       />
 
+      {/* Modal */}
       <div className="fixed inset-0 z-999 flex items-center justify-center p-4">
         <div className="w-full max-w-3xl bg-white shadow-2xl border border-neutral-100 overflow-hidden animate-in zoom-in-95 duration-200">
+
           <div className="grid grid-cols-1 md:grid-cols-2 min-h-[460px]">
+
             {/* Visual Column */}
             <div className="relative hidden md:block overflow-hidden bg-neutral-900">
               <div
                 className="absolute inset-0 bg-cover bg-center opacity-85 transition-transform duration-700 hover:scale-105"
-                style={{ backgroundImage: "url('/images/9.webp')" }}
+                style={{
+                  backgroundImage: "url('/images/9.webp')",
+                }}
               />
+
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+
               <div className="absolute inset-x-6 bottom-8 text-white">
                 <span className="text-[10px] font-bold tracking-[0.25em] text-[#c5a059] uppercase block mb-1">
                   Wearaah Private Circle
                 </span>
+
                 <h4 className="text-xl font-serif font-light leading-snug">
                   Experience Personalized Luxury Fashion &amp; Bespoke Styling
                 </h4>
@@ -250,6 +342,7 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
 
             {/* Form Column */}
             <div className="p-8 sm:p-10 flex flex-col justify-center relative bg-white">
+
               <button
                 onClick={onClose}
                 className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-neutral-400 hover:text-black hover:bg-neutral-100 transition-colors"
@@ -267,33 +360,38 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
                     e.currentTarget.src = "/logo/wearaah-transparent.png";
                   }}
                 />
+
                 <div className="text-[10px] font-bold tracking-[0.25em] text-[#c5a059] uppercase mb-1">
                   Client Portal
                 </div>
+
                 <h3 className="text-2xl font-serif font-normal text-neutral-900">
-                  {step.startsWith("google-")
-                    ? "Complete Your Account"
+                  {step === "otp"
+                    ? "Verify Your Number"
                     : "Welcome to Wearaah"}
                 </h3>
+
                 <p className="text-xs text-neutral-500 mt-1 font-light">
                   {step === "phone"
-                    ? "Enter your mobile number to receive a one-time passcode"
-                    : step === "google-phone"
-                      ? "Verify your mobile number to finish creating your account"
-                      : `Enter the 6-digit code sent to +91 ${phone}`}
+                    ? "Enter your mobile number or continue with Google"
+                    : `Enter the 6-digit code sent to +91 ${phone}`}
                 </p>
               </div>
 
-              {(step === "phone" || step === "google-phone") && (
+              {/* Phone Step */}
+              {step === "phone" && (
                 <div className="space-y-4">
+
                   <div>
                     <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
-                      {step === "google-phone" ? "Mobile Number (Required)" : "Mobile Number"}
+                      Mobile Number
                     </label>
+
                     <div className="flex items-center border border-neutral-300 focus-within:border-[#c5a059] transition-colors rounded-xs overflow-hidden">
                       <span className="px-3 py-3 text-xs font-semibold text-neutral-500 bg-neutral-50 border-r border-neutral-200">
                         +91
                       </span>
+
                       <input
                         type="tel"
                         placeholder="Enter 10-digit number"
@@ -301,18 +399,18 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
                         onChange={handlePhoneChange}
                         maxLength={10}
                         className="w-full px-3 py-3 text-sm text-neutral-900 outline-none"
-                        autoFocus
                       />
                     </div>
+
                     {phone.length > 0 && !isValidPhone && (
                       <p className="text-[11px] text-red-500 mt-1">
-                        Please enter a valid 10-digit mobile number starting with 6–9
+                        Please enter a valid 10-digit mobile number starting with 6–9.
                       </p>
                     )}
                   </div>
 
                   {error && (
-                    <p className="text-xs text-red-600 p-2.5 bg-red-50 border border-red-200 rounded-xs">
+                    <p className="text-xs text-red-600 p-2.5 bg-red-50 border border-red-200 rounded-xs break-words">
                       {error}
                     </p>
                   )}
@@ -325,62 +423,71 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
                     {loading ? "Sending Passcode..." : "Send Verification Code"}
                   </button>
 
-                  {step === "phone" && (
-                    <>
-                      <div className="flex items-center gap-3 pt-1" aria-hidden="true">
-                        <span className="h-px flex-1 bg-neutral-200" />
-                        <span className="text-[10px] font-semibold tracking-[0.2em] text-neutral-400">
-                          OR
-                        </span>
-                        <span className="h-px flex-1 bg-neutral-200" />
-                      </div>
+                  <div className="flex items-center gap-3 pt-1" aria-hidden="true">
+                    <span className="h-px flex-1 bg-neutral-200" />
 
-                      {googleUnavailable ? (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setError(
-                              "Google sign-in is not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in the backend environment.",
-                            )
-                          }
-                          className="w-full min-h-12 flex items-center justify-center gap-3 border border-neutral-300 bg-white text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors"
-                        >
-                          <FcGoogle size={20} aria-hidden="true" />
-                          Continue with Google
-                        </button>
-                      ) : (
-                        <div className="space-y-2.5">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const target = `${getBaseURL()}/auth/google/redirect?frontendUrl=${encodeURIComponent(
-                                window.location.origin
-                              )}&redirect=${encodeURIComponent(safeRedirect || "/")}`;
-                              window.location.assign(target);
-                            }}
-                            className="w-full min-h-12 flex items-center justify-center gap-3 border border-neutral-300 bg-white text-sm font-medium text-neutral-800 hover:bg-neutral-50 hover:border-neutral-400 transition-colors cursor-pointer"
-                          >
-                            <FcGoogle size={20} aria-hidden="true" />
-                            Continue with Google
-                          </button>
-                        </div>
-                      )}
-                    </>
+                    <span className="text-[10px] font-semibold tracking-[0.2em] text-neutral-400">
+                      OR
+                    </span>
+
+                    <span className="h-px flex-1 bg-neutral-200" />
+                  </div>
+
+                  {googleUnavailable ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setError(
+                          "Google sign-in is not configured. Please check VITE_GOOGLE_CLIENT_ID and backend GOOGLE_CLIENT_ID."
+                        )
+                      }
+                      className="w-full min-h-12 flex items-center justify-center gap-3 border border-neutral-300 bg-white text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors"
+                    >
+                      <FcGoogle size={20} />
+                      Continue with Google
+                    </button>
+                  ) : (
+                    <div
+                      ref={googleLoginContainerRef}
+                      className="w-full flex justify-center"
+                    >
+                      <GoogleLogin
+                        onSuccess={handleGoogleSuccess}
+                        onError={handleGoogleError}
+                        useOneTap={false}
+                        theme="outline"
+                        size="large"
+                        shape="rectangular"
+                        text="continue_with"
+                        width={googleButtonWidth}
+                      />
+                    </div>
+                  )}
+
+                  {loading && (
+                    <p className="text-center text-xs text-neutral-500">
+                      Please wait...
+                    </p>
                   )}
                 </div>
               )}
 
-              {(step === "otp" || step === "google-otp") && (
+              {/* OTP Step */}
+              {step === "otp" && (
                 <div className="space-y-4">
+
                   <div>
                     <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
                       6-Digit Passcode
                     </label>
+
                     <input
                       type="text"
                       placeholder="• • • • • •"
                       value={otp}
-                      onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
+                      onChange={(e) =>
+                        setOtp(e.target.value.replace(/\D/g, ""))
+                      }
                       maxLength={6}
                       className="w-full px-4 py-3 text-center text-xl tracking-[0.4em] font-mono border border-neutral-300 focus:border-[#c5a059] transition-colors outline-none rounded-xs"
                       autoFocus
@@ -388,7 +495,7 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
                   </div>
 
                   {error && (
-                    <p className="text-xs text-red-600 p-2.5 bg-red-50 border border-red-200 rounded-xs">
+                    <p className="text-xs text-red-600 p-2.5 bg-red-50 border border-red-200 rounded-xs break-words">
                       {error}
                     </p>
                   )}
@@ -398,17 +505,13 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
                     disabled={otp.length !== 6 || loading}
                     className="w-full py-3.5 px-4 bg-neutral-950 hover:bg-[#c5a059] hover:text-black text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
                   >
-                    {loading
-                      ? "Verifying..."
-                      : step === "google-otp"
-                        ? "Verify & Create Account"
-                        : "Verify & Access Bag"}
+                    {loading ? "Verifying..." : "Verify & Access Bag"}
                   </button>
 
                   <div className="flex items-center justify-between pt-2">
                     <button
                       onClick={() => {
-                        setStep(step === "google-otp" ? "google-phone" : "phone");
+                        setStep("phone");
                         setOtp("");
                         setError("");
                       }}
@@ -416,6 +519,7 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
                     >
                       Change Number
                     </button>
+
                     <button
                       onClick={sendOtp}
                       disabled={loading}
@@ -426,6 +530,7 @@ function LoginModalContent({ isOpen, onClose, googleUnavailable = false }) {
                   </div>
                 </div>
               )}
+
             </div>
           </div>
         </div>
