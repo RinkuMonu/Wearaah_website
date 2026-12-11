@@ -3,6 +3,7 @@ import HeroBanner from "../components/Home/HeroBanner";
 import CategoryStories from "../components/Home/CategoryStories";
 import TopProducts from "../components/Home/TopProducts";
 import PopularProducts from "../components/Home/PopularProducts";
+import CombosSection from "../components/Home/CombosSection";
 import JoggersSection from "../components/Home/JoggersSection";
 import CategoriesSection from "../components/Home/CategoriesSection";
 import HoddiesSection from "../components/Home/HoddiesSection";
@@ -54,6 +55,7 @@ export default function Home() {
       {renderFestivalOffer("after-trending")}
       <PopularProducts />
       {renderFestivalOffer("after-popular")}
+      <CombosSection />
       <ComboOffers mode="home" />
       <JoggersSection />
       {renderFestivalOffer("after-joggers")}

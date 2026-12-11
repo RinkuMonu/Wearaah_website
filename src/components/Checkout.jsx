@@ -2,7 +2,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Address from "../components/cart/Address.jsx";
-import Payment from "../components/cart/Payment.jsx";
 import Delivery from "../components/cart/Delivery.jsx";
 import { useDispatch, useSelector } from "react-redux";
 import { FiCheck } from "react-icons/fi";
@@ -68,9 +67,6 @@ const CheckoutPage = () => {
   const [deliveryData, setDeliveryData] = useState({
     method: "standard",
     price: 0,
-  });
-  const [paymentData, setPaymentData] = useState({
-    method: "card",
   });
   const lottieTimeoutRef = useRef(null);
 
@@ -732,6 +728,9 @@ const CheckoutPage = () => {
           position.coords.longitude,
           position.coords.latitude,
         ]
+        : Array.isArray(addressData?.coordinates) &&
+            addressData.coordinates.length === 2
+        ? addressData.coordinates
         : [];
 
       const addressPayload = {
@@ -777,21 +776,10 @@ const CheckoutPage = () => {
         quantity: Number(item.qty),
       }));
 
-      const methodMap = {
-        online: "CARD",
-        cod: "COD",
-        card: "CARD",
-        netbanking: "NETBANKING",
-        wallet: "WALLET",
-      };
-
       const payload = {
         items,
-        shippingAddress: {
-          ...addressPayload,
-          coordinates: [longitude, latitude],
-        },
-        paymentMethod: methodMap[paymentData?.method] || "UPI",
+        shippingAddress: addressPayload,
+        paymentMethod: "CARD",
         deliveryMethod: deliveryData?.method || "standard",
         coinUsed: usedCoins,
         walletUsed: usedWallet,
@@ -812,6 +800,14 @@ const CheckoutPage = () => {
       }
 
       if (response.data.paymentRequired) {
+        const redirectUrl =
+          response.data.redirectUrl ||
+          response.data.paymentUrl ||
+          response.data.paymentOptions?.redirectUrl;
+        if (redirectUrl && !response.data.paymentOptions?.fields) {
+          window.location.href = redirectUrl;
+          return;
+        }
         submitZaakpayForm(response.data.paymentOptions);
         return;
       }
@@ -832,8 +828,8 @@ const CheckoutPage = () => {
       setToast({
         type: "error",
         message:
-          error?.response?.data?.message ||
           error?.response?.data?.error ||
+          error?.response?.data?.message ||
           error?.message ||
           "Something went wrong",
       });
@@ -943,10 +939,6 @@ const CheckoutPage = () => {
 
               <div className="bg-white p-6 lg:p-8 border border-gray-200">
                 <Delivery onDeliveryChange={setDeliveryData} />
-              </div>
-
-              <div className="bg-white p-6 lg:p-8 border border-gray-200">
-                <Payment onPaymentChange={setPaymentData} />
               </div>
             </div>
 

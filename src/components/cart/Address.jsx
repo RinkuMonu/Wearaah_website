@@ -45,6 +45,7 @@ const Address = ({ onAddressChange }) => {
       state: address?.state || "",
       zip: address?.zip || "",
       country: address?.country || "India",
+      coordinates: Array.isArray(address?.coordinates) ? address.coordinates : [],
     };
   };
 
@@ -84,6 +85,11 @@ const Address = ({ onAddressChange }) => {
         zip: item.pincode,
         country: item.country,
         isDefault: item.isDefault,
+        coordinates: Array.isArray(item.coordinates)
+          ? item.coordinates
+          : Array.isArray(item.location?.coordinates)
+          ? item.location.coordinates
+          : [],
 
         full: `${item.street}, ${item.city}, ${item.state} - ${item.pincode}`,
       }));
