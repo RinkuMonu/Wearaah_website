@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Address from "../components/cart/Address.jsx";
+import Payment from "../components/cart/Payment.jsx";
 import Delivery from "../components/cart/Delivery.jsx";
 import { useDispatch, useSelector } from "react-redux";
 import { FiCheck } from "react-icons/fi";
@@ -67,6 +68,9 @@ const CheckoutPage = () => {
   const [deliveryData, setDeliveryData] = useState({
     method: "standard",
     price: 0,
+  });
+  const [paymentData, setPaymentData] = useState({
+    method: "UPI",
   });
   const lottieTimeoutRef = useRef(null);
 
@@ -785,7 +789,7 @@ const CheckoutPage = () => {
       const payload = {
         items,
         shippingAddress: addressPayload,
-        paymentMethod: "CARD",
+        paymentMethod: paymentData?.method || "UPI",
         deliveryMethod: deliveryData?.method || "standard",
         coinUsed: usedCoins,
         walletUsed: usedWallet,
@@ -945,6 +949,10 @@ const CheckoutPage = () => {
 
               <div className="bg-white p-6 lg:p-8 border border-gray-200">
                 <Delivery onDeliveryChange={setDeliveryData} />
+              </div>
+
+              <div className="bg-white p-6 lg:p-8 border border-gray-200">
+                <Payment onPaymentChange={setPaymentData} />
               </div>
             </div>
 
