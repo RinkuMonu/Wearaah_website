@@ -81,20 +81,35 @@ export default function Discount() {
   if (displayProducts.length === 0) return null;
 
   return (
-    <section className="py-12 sm:py-16 bg-white border-b border-neutral-100 cv-auto">
+    <section className="py-12 sm:py-16 bg-white border-b border-[#08266B]/10 cv-auto">
+      <style>{`
+        @keyframes trendingFadeUp {
+          from {
+            opacity: 0;
+            transform: translateY(16px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .tr-fade-up {
+          animation: trendingFadeUp 0.55s ease-out both;
+        }
+      `}</style>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-neutral-200">
+        <div className="flex items-center justify-between mb-8 pb-3 border-b border-[#08266B]/20 tr-fade-up">
           <div>
-            <h2 className="text-xl sm:text-2xl font-normal text-neutral-900 uppercase tracking-[0.14em]">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#08266B] uppercase tracking-[0.14em]">
               Trending Products
             </h2>
-            <p className="text-xs text-neutral-400 tracking-wider mt-1 uppercase">
+            <p className="text-xs text-[#08266B]/70 tracking-wider mt-1 uppercase">
               Trending Pieces You'll Want
             </p>
           </div>
           <Link
             to="/productlist"
-            className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#ED1C24] pb-0.5 border-b border-neutral-900 hover:border-[#ED1C24] transition-all inline-flex items-center gap-1.5"
+            className="px-4 py-2 rounded-full bg-[#08266B] hover:bg-[#08266B]/90 text-white text-xs font-medium uppercase tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />
@@ -102,8 +117,14 @@ export default function Discount() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
-          {displayProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {displayProducts.map((product, idx) => (
+            <div
+              key={product.id}
+              className="tr-fade-up transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg rounded-sm"
+              style={{ animationDelay: `${Math.min(idx * 60, 420)}ms` }}
+            >
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
       </div>

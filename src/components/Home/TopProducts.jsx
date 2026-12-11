@@ -51,21 +51,36 @@ const TopProducts = React.memo(function TopProducts() {
     : "";
 
   return (
-    <section className="w-full py-10 sm:py-16 bg-white border-b border-neutral-100 overflow-x-hidden">
+    <section className="w-full py-10 sm:py-16 bg-white border-b border-[#08266B]/10 overflow-x-hidden">
+      <style>{`
+        @keyframes topProductsFadeUp {
+          from {
+            opacity: 0;
+            transform: translateY(16px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .tp-fade-up {
+          animation: topProductsFadeUp 0.55s ease-out both;
+        }
+      `}</style>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex items-center justify-between gap-3 mb-6 sm:mb-8 pb-3 border-b border-neutral-200">
+        <div className="flex items-center justify-between gap-3 mb-6 sm:mb-8 pb-3 border-b border-[#08266B]/20 tp-fade-up">
           <div>
-            <h2 className="text-lg sm:text-xl md:text-2xl font-normal text-neutral-900 uppercase tracking-[0.1em] sm:tracking-[0.14em]">
+            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-[#08266B] uppercase tracking-[0.1em] sm:tracking-[0.14em]">
               New Arrival Products
             </h2>
-            <p className="text-[11px] sm:text-xs text-neutral-400 tracking-wider mt-1 uppercase">
+            <p className="text-[11px] sm:text-xs text-[#08266B]/70 tracking-wider mt-1 uppercase">
               Shop now for ultimate comfort
             </p>
           </div>
           <Link
             to="/productlist?isNewArrival=true"
-            className="min-h-[44px] lg:min-h-0 shrink-0 text-xs font-normal uppercase tracking-[0.12em] sm:tracking-[0.15em] text-neutral-900 hover:text-[#ED1C24] pb-0.5 border-b border-neutral-900 hover:border-[#ED1C24] transition-all inline-flex items-center gap-1.5"
+            className="min-h-[44px] lg:min-h-0 shrink-0 px-4 py-2 rounded-full bg-[#08266B] hover:bg-[#08266B]/90 text-white text-xs font-medium uppercase tracking-[0.12em] sm:tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />
@@ -74,8 +89,14 @@ const TopProducts = React.memo(function TopProducts() {
 
         {/* 4-column balanced Product Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
-          {displayProducts.slice(0, 8).map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {displayProducts.slice(0, 8).map((product, idx) => (
+            <div
+              key={product.id}
+              className="tp-fade-up transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg rounded-sm"
+              style={{ animationDelay: `${Math.min(idx * 60, 420)}ms` }}
+            >
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
       </div>

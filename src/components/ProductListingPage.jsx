@@ -836,10 +836,17 @@ const ProductListingPage = () => {
                   const matchingProduct = (products || []).find((p) => {
                     const pSubId = String(p?.subCategoryId?._id || p?.subCategoryId || "");
                     const pSubName = String(p?.subCategoryId?.name || p?.subCategory || "").toLowerCase();
+                    const pName = String(p?.name || "").toLowerCase();
                     return (
                       (tileSubId && pSubId === tileSubId) ||
                       (tileSlug && pSubName === tileSlug) ||
-                      (tileName && pSubName === tileName)
+                      (tileName && pSubName === tileName) ||
+                      (tileName && pName.includes(tileName)) ||
+                      (tileName.includes("jeans") && pName.includes("jeans")) ||
+                      (tileName.includes("t-shirt") && (pName.includes("t-shirt") || pName.includes("tshirt"))) ||
+                      (tileName.includes("shirt") && !tileName.includes("t-shirt") && pName.includes("shirt") && !pName.includes("t-shirt")) ||
+                      (tileName.includes("trouser") && pName.includes("trouser")) ||
+                      (tileName.includes("jogger") && (pName.includes("jogger") || pName.includes("track")))
                     );
                   });
                   const fallbackProductImg =
