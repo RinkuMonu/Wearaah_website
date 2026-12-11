@@ -352,10 +352,19 @@ nav button * {
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
 }
 
-section h1,
-section h2,
-section h3 {
+section.bg-white h1,
+section.bg-white h2,
+section.bg-white h3,
+section.bg-\[\#08266B\] h1,
+section.bg-\[\#08266B\] h2,
+section.bg-\[\#08266B\] h3 {
   color: #FFFFFF !important;
+}
+
+section.bg-neutral-50 h1,
+section.bg-neutral-50 h2,
+section.bg-neutral-50 h3 {
+  color: #08266B !important;
 }
 
 footer {
@@ -389,5 +398,14 @@ header .bg-white h3,
 header .bg-white p,
 header .bg-white span,
 header .bg-white a {
+  color: #FFFFFF !important;
+}
+
+aside.bg-white {
+  background-color: #08266B !important;
+  color: #FFFFFF !important;
+}
+
+aside.bg-white * {
   color: #FFFFFF !important;
 }

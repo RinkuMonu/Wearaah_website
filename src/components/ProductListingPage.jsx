@@ -890,7 +890,7 @@ const ProductListingPage = () => {
                       </span>
                       <span
                         className={`text-xs uppercase tracking-wider ${
-                          isActiveTile ? "font-semibold text-black" : "font-normal text-gray-700"
+                          isActiveTile ? "font-semibold text-white" : "font-normal text-white/90"
                         }`}
                       >
                         {tile.name}
@@ -958,9 +958,7 @@ const ProductListingPage = () => {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-8 lg:px-5 px-6">
-          <aside
-            className={`w-full lg:w-64 ${showMobileFilters ? "block" : "hidden lg:block"}`}
-          >
+          <aside className="hidden">
             <div className="bg-white p-6 border-r border-gray-200 lg:sticky lg:top-4">
               <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
                 <CiFilter />

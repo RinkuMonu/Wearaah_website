@@ -837,7 +837,7 @@ export default function Header() {
               <img
                 src="/logo/wearaah-transparent.png"
                 alt="Wearaah"
-                className="h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                className="h-10 sm:h-12 md:h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                 onError={(e) => {
                   e.currentTarget.src = "/logo/WEARAAH_Logo_4K_Transparent.png";
                 }}
