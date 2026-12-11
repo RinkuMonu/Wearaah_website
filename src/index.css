@@ -20,10 +20,37 @@
     text-rendering: optimizeLegibility;
   }
 
+  section.bg-white,
+  footer.bg-white {
+    background-color: #08266B !important;
+    color: #FFFFFF !important;
+  }
+
+  header {
+    background-color: #08266B !important;
+    color: #FFFFFF !important;
+  }
+
+  header a,
+  header button,
+  header svg,
+  header span {
+    color: #FFFFFF !important;
+  }
+
+  aside button:not([class*="bg-"]),
+  aside a:not([class*="bg-"]) {
+    color: #FFFFFF !important;
+  }
+
+  .bg-\[\#08266B\] :is(h1, h2, h3, h4, p, span, a, button, svg, label):not(.bg-white):not(.bg-white *) {
+    color: #FFFFFF !important;
+  }
+
   body {
     font-family: var(--font-sans);
-    background-color: #FFFFFF;
-    color: #111111;
+    background-color: #08266B;
+    color: #FFFFFF;
     overflow-x: clip;
     margin: 0;
     padding: 0;
@@ -258,4 +285,109 @@
     box-shadow: none;
     padding: 0;
   }
+}
+
+/* Navy blue theme overrides */
+aside button:not(.bg-white):not(.bg-blue-50),
+aside a:not(.bg-white):not(.bg-blue-50),
+nav button:not(.bg-white):not(.bg-blue-50),
+nav a:not(.bg-white):not(.bg-blue-50) {
+  color: #FFFFFF !important;
+}
+aside button:not(.bg-white):not(.bg-blue-50) svg,
+aside a:not(.bg-white):not(.bg-blue-50) svg,
+nav button:not(.bg-white):not(.bg-blue-50) svg,
+nav a:not(.bg-white):not(.bg-blue-50) svg {
+  color: #FFFFFF !important;
+}
+
+.bg-\[\#08266B\] .grid * {
+  color: #FFFFFF !important;
+}
+
+aside button:hover,
+aside button:hover *,
+nav button:hover,
+nav button:hover * {
+  color: #FFFFFF !important;
+}
+
+aside button:hover,
+nav button:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+aside button,
+aside button *,
+nav button,
+nav button * {
+  color: #FFFFFF !important;
+}
+
+.bg-\[\#08266B\] .bg-white,
+.bg-\[\#08266B\] .bg-white * {
+  color: #111827 !important;
+}
+
+@keyframes navyFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bg-\[\#08266B\] .grid > div,
+.bg-\[\#08266B\] .grid > button {
+  animation: navyFadeUp 0.5s ease-out both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+.bg-\[\#08266B\] .grid > div:hover,
+.bg-\[\#08266B\] .grid > button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+section h1,
+section h2,
+section h3 {
+  color: #FFFFFF !important;
+}
+
+footer {
+  background-color: #08266B !important;
+  color: #FFFFFF !important;
+}
+
+footer h1,
+footer h2,
+footer h3,
+footer h4,
+footer p,
+footer span,
+footer a,
+footer li {
+  color: #FFFFFF !important;
+}
+
+footer .bg-white span {
+  color: #111827 !important;
+}
+
+header .bg-white {
+  background-color: #08266B !important;
+  color: #FFFFFF !important;
+}
+
+header .bg-white h1,
+header .bg-white h2,
+header .bg-white h3,
+header .bg-white p,
+header .bg-white span,
+header .bg-white a {
+  color: #FFFFFF !important;
 }

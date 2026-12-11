@@ -829,7 +829,7 @@ const ProductListingPage = () => {
           <div className="overflow-x-auto mb-6 -mx-4 sm:-mx-6 lg:mx-0 lg:pb-0 lg:overflow-visible">
             <div className="flex gap-4 px-4 sm:px-6 lg:px-0 min-w-max">
               {!isSubCategoryOnlyPage &&
-                SubCategory?.map((tile) => {
+                SubCategory?.map((tile, tileIdx) => {
                   const tileSubId = String(tile?._id || "");
                   const tileSlug = String(tile?.slug || "").toLowerCase();
                   const tileName = String(tile?.name || "").toLowerCase();
@@ -848,8 +848,9 @@ const ProductListingPage = () => {
                       (tileName.includes("trouser") && pName.includes("trouser")) ||
                       (tileName.includes("jogger") && (pName.includes("jogger") || pName.includes("track")))
                     );
-                  });
+                  }) || (products?.length ? products[tileIdx % products.length] : null);
                   const fallbackProductImg =
+                    matchingProduct?.front ||
                     matchingProduct?.image ||
                     matchingProduct?.productImage?.[0] ||
                     matchingProduct?.images?.[0] ||

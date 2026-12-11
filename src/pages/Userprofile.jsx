@@ -593,7 +593,7 @@ export default function UserProfilePage() {
   ];
 
   return (
-    <div className="min-h-screen px-3 py-6 sm:px-6 lg:px-8">
+    <div className="min-h-screen px-3 py-6 sm:px-6 lg:px-8 bg-[#08266B] text-white">
       <div>
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
           <div className="w-full lg:sticky lg:top-24 lg:w-72 lg:self-start">
