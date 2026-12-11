@@ -148,15 +148,15 @@ export default function ProductDetailPage() {
             ];
             const sellingPrice = Number(
               prodRes.data?.pricing?.sellingPrice ||
-                pVariants[0]?.pricing?.sellingPrice ||
-                p.startingPrice ||
-                999
+              pVariants[0]?.pricing?.sellingPrice ||
+              p.startingPrice ||
+              999
             );
             const mrpPrice = Number(
               prodRes.data?.pricing?.mrp ||
-                pVariants[0]?.pricing?.mrp ||
-                p.mrp ||
-                sellingPrice
+              pVariants[0]?.pricing?.mrp ||
+              p.mrp ||
+              sellingPrice
             );
             const discountPct =
               mrpPrice > sellingPrice
@@ -266,10 +266,10 @@ export default function ProductDetailPage() {
               discountPercent:
                 first.pricing?.mrp && first.pricing?.sellingPrice
                   ? Math.round(
-                      ((first.pricing.mrp - first.pricing.sellingPrice) /
-                        first.pricing.mrp) *
-                        100
-                    )
+                    ((first.pricing.mrp - first.pricing.sellingPrice) /
+                      first.pricing.mrp) *
+                    100
+                  )
                   : 30,
               front: initialGallery[0] || "",
               gallery: initialGallery,
@@ -674,18 +674,17 @@ export default function ProductDetailPage() {
   }
 
   const categoryName = product.categoryLabel || "Clothing";
-  const categoryUrl = `${collectionUrl}${
-    product.category
+  const categoryUrl = `${collectionUrl}${product.category
       ? collectionUrl.includes("?")
         ? `&category=${product.category}`
         : `?category=${product.category}`
       : ""
-  }`;
+    }`;
 
   return (
     <div className="w-full bg-white font-sans text-neutral-900 min-h-screen">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-4 sm:py-6">
-        
+
         {/* ─── 1. DYNAMIC BREADCRUMB NAVIGATION (Collection & Category Sensitive) ─── */}
         <nav aria-label="Breadcrumb" className="text-xs text-neutral-500 mb-6 flex items-center flex-wrap gap-1.5">
           <Link to="/" className="hover:text-black transition-colors">
@@ -707,10 +706,10 @@ export default function ProductDetailPage() {
 
         {/* ─── 2. MAIN PRODUCT DETAIL LAYOUT ─── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          
+
           {/* ════════ LEFT SIDE: PRODUCT IMAGE GALLERY (Col 1-7) ════════ */}
           <div className="lg:col-span-7 flex flex-col-reverse sm:flex-row items-start gap-4">
-            
+
             {/* Multiple Smaller Thumbnails (Vertically stacked on the left, Screenshot 1) */}
             <div className="flex sm:flex-col gap-2.5 overflow-x-auto sm:overflow-y-auto max-h-[620px] w-full sm:w-20 shrink-0 py-1 scrollbar-none">
               {(activeGallery.length > 0 ? activeGallery : product.gallery || []).map((imgUrl, idx) => {
@@ -720,11 +719,10 @@ export default function ProductDetailPage() {
                     key={`${imgUrl}-${idx}`}
                     type="button"
                     onClick={() => setSelectedImage(imgUrl)}
-                    className={`relative aspect-[3/4] w-16 sm:w-20 bg-neutral-100 overflow-hidden cursor-pointer transition-all border ${
-                      isSelected
+                    className={`relative aspect-[3/4] w-16 sm:w-20 bg-neutral-100 overflow-hidden cursor-pointer transition-all border ${isSelected
                         ? "border-2 border-neutral-900 shadow-xs"
                         : "border-neutral-200 hover:border-neutral-400 opacity-80 hover:opacity-100"
-                    }`}
+                      }`}
                   >
                     <img
                       src={imgUrl}
@@ -791,7 +789,7 @@ export default function ProductDetailPage() {
           {/* ════════ RIGHT SIDE: PRODUCT INFORMATION (Col 8-12) ════════ */}
           <div className="lg:col-span-5 flex flex-col">
             <div ref={setZoomPreviewSlot} />
-            
+
             {/* 1. Product Name (Exact Screenshot 1) */}
             <h1 className="text-xl sm:text-2xl lg:text-[28px] font-normal leading-tight text-neutral-900 tracking-tight mb-3">
               {product.name}
@@ -848,11 +846,10 @@ export default function ProductDetailPage() {
                         type="button"
                         onClick={() => handleColorSelect(colorName)}
                         title={colorName}
-                        className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full transition-all cursor-pointer border ${
-                          isSelected
+                        className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full transition-all cursor-pointer border ${isSelected
                             ? "ring-2 ring-offset-2 ring-neutral-900 scale-110"
                             : "border-neutral-300 hover:scale-105"
-                        }`}
+                          }`}
                         style={{ backgroundColor: hex }}
                       />
                     );
@@ -886,11 +883,10 @@ export default function ProductDetailPage() {
                         key={sz}
                         type="button"
                         onClick={() => handleSizeSelect(sz)}
-                        className={`min-w-[44px] sm:min-w-[48px] h-10 px-3 flex items-center justify-center text-xs sm:text-sm font-semibold uppercase border transition-all cursor-pointer ${
-                          isSelected
+                        className={`min-w-[44px] sm:min-w-[48px] h-10 px-3 flex items-center justify-center text-xs sm:text-sm font-semibold uppercase border transition-all cursor-pointer ${isSelected
                             ? "bg-neutral-900 text-white border-neutral-900 shadow-xs"
                             : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
-                        }`}
+                          }`}
                       >
                         {sz}
                       </button>
@@ -953,13 +949,12 @@ export default function ProductDetailPage() {
                 type="button"
                 onClick={handleAddToCart}
                 disabled={product.isSoldOut || availableStock === 0}
-                className={`w-full py-3.5 sm:py-4 px-6 text-sm font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-xs ${
-                  product.isSoldOut || availableStock === 0
+                className={`w-full py-3.5 sm:py-4 px-6 text-sm font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-xs ${product.isSoldOut || availableStock === 0
                     ? "bg-neutral-300 text-neutral-500 cursor-not-allowed"
                     : isAddedToCart
-                    ? "bg-green-700 text-white"
-                    : "bg-[#08266B] hover:bg-[#061d52] text-white"
-                }`}
+                      ? "bg-green-700 text-white"
+                      : "bg-[#08266B] hover:bg-[#061d52] text-white"
+                  }`}
               >
                 {product.isSoldOut || availableStock === 0 ? (
                   "OUT OF STOCK"
@@ -1005,9 +1000,8 @@ export default function ProductDetailPage() {
               {/* Delivery Estimation Result */}
               {deliveryResult && (
                 <p
-                  className={`text-xs mb-3 font-medium ${
-                    deliveryResult.valid ? "text-green-700" : "text-red-600"
-                  }`}
+                  className={`text-xs mb-3 font-medium ${deliveryResult.valid ? "text-green-700" : "text-red-600"
+                    }`}
                 >
                   {deliveryResult.message}
                 </p>
@@ -1043,9 +1037,8 @@ export default function ProductDetailPage() {
                     <span>Product Details</span>
                     <FiChevronDown
                       size={16}
-                      className={`transition-transform duration-200 ${
-                        openAccordions.details ? "rotate-180 text-[#08266B]" : "text-neutral-400"
-                      }`}
+                      className={`transition-transform duration-200 ${openAccordions.details ? "rotate-180 text-[#08266B]" : "text-neutral-400"
+                        }`}
                     />
                   </button>
                   {openAccordions.details && (
@@ -1075,9 +1068,8 @@ export default function ProductDetailPage() {
                     <span>More Info</span>
                     <FiChevronDown
                       size={16}
-                      className={`transition-transform duration-200 ${
-                        openAccordions.moreInfo ? "rotate-180 text-[#08266B]" : "text-neutral-400"
-                      }`}
+                      className={`transition-transform duration-200 ${openAccordions.moreInfo ? "rotate-180 text-[#08266B]" : "text-neutral-400"
+                        }`}
                     />
                   </button>
                   {openAccordions.moreInfo && (
@@ -1098,7 +1090,10 @@ export default function ProductDetailPage() {
 
         </div>
 
-        <ProductRatingsReviews key={product.id || product._id} />
+        <ProductRatingsReviews
+          key={selectedVariant?._id || product.id || product._id}
+          variantId={selectedVariant?._id || product.variantId || ""}
+        />
 
         {similarProducts.length > 0 && (
           <section className="mt-10 border-t border-neutral-200 pt-8">
