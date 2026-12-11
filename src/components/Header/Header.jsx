@@ -392,7 +392,15 @@ export default function Header() {
                   >
                     <Link
                       to={to}
-                      onClick={() => handleMenuClick(id)}
+                      onClick={(e) => {
+                        if (isMens) {
+                          e.preventDefault();
+                          setSuppressedMenu(null);
+                          setHoveredMenu((prev) => (prev === "mens" ? null : "mens"));
+                          return;
+                        }
+                        handleMenuClick(id);
+                      }}
                       className={`py-1 transition-colors duration-200 flex items-center gap-1 relative font-semibold cursor-pointer select-none ${
                         isSale
                           ? isMenuOpen
