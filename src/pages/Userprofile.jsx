@@ -592,7 +592,7 @@ export default function UserProfilePage() {
   ];
 
   return (
-    <div className="min-h-screen px-3 py-6 sm:px-6 lg:px-8 bg-white text-neutral-900">
+    <div className="min-h-screen px-3 py-6 sm:px-6 lg:px-8 bg-[#0B2868] text-white">
       <div>
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-8 pb-10 sm:pb-14">
           <div className="w-full lg:sticky lg:top-24 lg:w-72 lg:self-start">
@@ -601,10 +601,10 @@ export default function UserProfilePage() {
                 <button
                   key={item.id}
                   onClick={() => handleSidebarClick(item.id)}
-                  className={`group flex shrink-0 items-center gap-2 rounded-2xl p-2 px-3 transition-all lg:mb-3 lg:w-full ${
+                  className={`group flex shrink-0 items-center gap-2 rounded-2xl p-2 px-3 transition-all lg:mb-3 lg:w-full cursor-pointer ${
                     activeTab === item.id
-                      ? "bg-blue-50/70 text-[#0B2868] font-medium"
-                      : "text-neutral-800 hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-gray-50 hover:text-[#0B2868]"
+                      ? "bg-white text-[#0B2868] font-semibold shadow-sm"
+                      : "text-white/90 hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <item.icon className="text-xl" />
@@ -613,7 +613,7 @@ export default function UserProfilePage() {
                   </span>
                 </button>
               ))}
-              <button className="mb-2 lg:mb-6 flex shrink-0 items-center gap-3 rounded-2xl rounded-br-[40px] rounded-tl-[40px] bg-red-50 p-3 text-red-500 hover:bg-red-100 lg:w-full lg:p-4">
+              <button className="mb-2 lg:mb-6 flex shrink-0 items-center gap-3 rounded-2xl rounded-br-[40px] rounded-tl-[40px] bg-red-500/15 border border-red-400/30 p-3 text-red-200 hover:bg-red-500/25 hover:text-white transition-colors lg:w-full lg:p-4 cursor-pointer">
                 <MdOutlineDeleteSweep className="text-lg" />
                 <span className="whitespace-nowrap">Delete Account</span>
               </button>
@@ -624,11 +624,11 @@ export default function UserProfilePage() {
             {activeTab === "profile" && (
               <>
                 <div>
-                  <h1 className="flex items-center gap-2 text-2xl text-neutral-900 lg:text-3xl">
-                    <LuUserRoundCheck className="text-2xl text-[#0B2868]" />
+                  <h1 className="flex items-center gap-2 text-2xl text-white lg:text-3xl">
+                    <LuUserRoundCheck className="text-2xl text-white" />
                     Personal Data
                   </h1>
-                  <p className="mt-2 text-neutral-500">
+                  <p className="mt-2 text-blue-100/80">
                     Enter personal data so you do not fill it manually when
                     placing order
                   </p>
@@ -845,7 +845,7 @@ export default function UserProfilePage() {
                   {overviewActions.map((item) => {
                     const Content = (
                       <div
-                        className={`group flex items-center justify-between gap-3 rounded-2xl rounded-br-[40px] rounded-tl-[40px] border p-4 text-center transition-all hover:border-blue-100 sm:p-6 ${item.borderClass}`}
+                        className={`group flex items-center justify-between gap-3 rounded-2xl rounded-br-[40px] rounded-tl-[40px] border bg-white p-4 text-center shadow-sm transition-all hover:border-blue-200 hover:shadow-md sm:p-6 ${item.borderClass}`}
                       >
                         <div className="flex items-center gap-3">
                           {item.Icon ? (

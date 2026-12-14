@@ -17,35 +17,35 @@ const SupportAccordion = ({ isOpenGrid = false }) => {
   return (
     <div className={`relative ${isOpenGrid ? 'md:col-span-1' : ''}`}>
       <button
+        type="button"
         onClick={toggleAccordion}
-        className="group flex items-center py-4 rounded-2xl justify-between px-5 w-[stretch] border border-gray-300  transition-all duration-300 "
+        className="group flex items-center py-4 rounded-2xl justify-between px-5 w-full bg-white border border-gray-200 shadow-sm hover:border-blue-200 hover:shadow-md transition-all duration-300 cursor-pointer"
       >
-        <div className="flex items-center gap-2">
-          <FaHeadset className="text-2xl text-black transition-colors" />
-          
-        <span className="font-medium text-sm text-black">
-          Support
-        </span>
+        <div className="flex items-center gap-2.5">
+          <FaHeadset className="text-xl text-[#0B2868] transition-colors" />
+          <span className="font-semibold text-sm text-neutral-900">
+            Support
+          </span>
         </div>
         <FaChevronDown 
-            className={`text-xl  transition-all duration-300 ${
-              isOpen ? 'rotate-180' : ''
-            }`} 
-          />
+          className={`text-sm text-[#0B2868] transition-all duration-300 ${
+            isOpen ? 'rotate-180' : ''
+          }`} 
+        />
       </button>
 
       <div 
-        className={`overflow-hidden transition-all duration-500 ease-in-out mt-4 border border-gray-200 rounded-2xl backdrop-blur-sm ${
+        className={`overflow-hidden transition-all duration-500 ease-in-out bg-white rounded-2xl shadow-sm ${
           isOpen 
-            ? 'max-h-96 opacity-100 ' 
-            : 'max-h-0 opacity-0'
+            ? 'max-h-96 opacity-100 mt-4 border border-gray-200' 
+            : 'max-h-0 opacity-0 border-0'
         }`}
       >
         <div className="p-6 space-y-4">
-          <h4 className="font-bold text-lg text-black border-b border-gray-200 pb-2">
+          <h4 className="font-bold text-lg text-neutral-900 border-b border-gray-200 pb-2">
             Support Conditions
           </h4>
-          <ul className="space-y-2 text-sm text-orange-900">
+          <ul className="space-y-2 text-sm text-neutral-700">
             {supportConditions.map((condition, index) => (
               <li key={index} className="flex items-start gap-3 p-3 pl-0 bg-white/60 rounded-xl hover:bg-white transition-colors">
                 <div className="w-6 h-6 bg-[#0B2868] rounded-full flex items-center justify-center text-white text-xs font-bold mt-0.5 shrink-0">
