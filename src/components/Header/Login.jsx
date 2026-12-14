@@ -1,7 +1,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
+import { GoogleLogin } from "@react-oauth/google";
 import { FcGoogle } from "react-icons/fc";
 import api from "../service/axios";
 import { useAuth } from "../service/AuthContext";
@@ -16,43 +16,11 @@ const envGoogleClientId = (
 ).trim();
 
 export default function LoginModal(props) {
-  const [googleClientId, setGoogleClientId] = useState(envGoogleClientId);
-  const [configLoading, setConfigLoading] = useState(true);
-
-  useEffect(() => {
-    let active = true;
-
-    api
-      .get("/auth/google/config")
-      .then((res) => {
-        const backendClientId = String(res.data?.clientId || "").trim();
-
-        if (active && backendClientId) {
-          setGoogleClientId(backendClientId);
-        }
-      })
-      .catch((error) => {
-        console.error("GOOGLE CONFIG ERROR:", error);
-      })
-      .finally(() => {
-        if (active) setConfigLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  if (configLoading && !googleClientId) {
-    return <LoginModalContent {...props} googleUnavailable />;
-  }
-
-  return googleClientId ? (
-    <GoogleOAuthProvider clientId={googleClientId}>
-      <LoginModalContent {...props} />
-    </GoogleOAuthProvider>
-  ) : (
-    <LoginModalContent {...props} googleUnavailable />
+  return (
+    <LoginModalContent
+      {...props}
+      googleUnavailable={!envGoogleClientId}
+    />
   );
 }
 
@@ -150,7 +118,7 @@ function LoginModalContent({
     }
   };
 
-  const isValidPhone = phone.length === 10;
+  const isValidPhone = /^[6-9]\d{9}$/.test(phone);
 
   // Common login handler
   const finishLogin = async (data) => {
@@ -226,7 +194,7 @@ function LoginModalContent({
     );
   };
 
-  // Send Mobile OTP
+  // Send / Resend Mobile OTP
   const sendOtp = async () => {
     if (!isValidPhone) {
       setError("Please enter a valid 10-digit mobile number.");
@@ -237,19 +205,32 @@ function LoginModalContent({
       setLoading(true);
       setError("");
 
-      const res = await api.post("/otp/send", {
+      console.log("SEND OTP FUNCTION CALLED");
+      console.log("OTP MOBILE:", phone);
+      console.log("API BASE URL:", api.defaults.baseURL);
+      console.log("OTP ENDPOINT:", "/auth/sendotp");
+
+      const res = await api.post("/auth/sendotp", {
         mobile: phone,
       });
 
+      console.log("OTP API STATUS:", res.status);
+      console.log("OTP API RESPONSE:", res.data);
+
       if (res.data?.success) {
+        setOtp("");
         setStep("otp");
+        setError("");
+        toast.success("Verification code sent successfully.");
       } else {
         setError(
           res.data?.message || "Failed to send verification code."
         );
       }
     } catch (err) {
-      console.error("SEND OTP ERROR:", err.response?.data || err);
+      console.error("SEND OTP ERROR:", err);
+      console.error("SEND OTP STATUS:", err.response?.status);
+      console.error("SEND OTP RESPONSE:", err.response?.data);
 
       setError(
         err.response?.data?.message ||
@@ -521,6 +502,7 @@ function LoginModalContent({
                   )}
 
                   <button
+                    type="button"
                     disabled={!isValidPhone || loading}
                     onClick={sendOtp}
                     className="w-full py-3.5 px-4 bg-[#c5a059] hover:bg-[#b38e47] text-neutral-950 font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
@@ -661,7 +643,7 @@ function LoginModalContent({
                       placeholder="• • • • • •"
                       value={otp}
                       onChange={(e) =>
-                        setOtp(e.target.value.replace(/\D/g, ""))
+                        setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
                       }
                       maxLength={6}
                       className="w-full px-4 py-3 text-center text-xl tracking-[0.4em] font-mono border border-neutral-300 focus:border-[#c5a059] transition-colors outline-none rounded-xs"
@@ -676,6 +658,7 @@ function LoginModalContent({
                   )}
 
                   <button
+                    type="button"
                     onClick={verifyOtp}
                     disabled={otp.length !== 6 || loading}
                     className="w-full py-3.5 px-4 bg-neutral-950 hover:bg-[#c5a059] hover:text-black text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
@@ -685,6 +668,7 @@ function LoginModalContent({
 
                   <div className="flex items-center justify-between pt-2">
                     <button
+                      type="button"
                       onClick={() => {
                         setStep("phone");
                         setOtp("");
@@ -696,9 +680,10 @@ function LoginModalContent({
                     </button>
 
                     <button
+                      type="button"
                       onClick={sendOtp}
                       disabled={loading}
-                      className="text-xs text-[#c5a059] hover:underline"
+                      className="text-xs text-[#c5a059] hover:underline disabled:opacity-50"
                     >
                       Resend Code
                     </button>

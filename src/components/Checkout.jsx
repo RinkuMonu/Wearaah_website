@@ -113,16 +113,9 @@ const CheckoutPage = () => {
     method: "standard",
     price: 0,
   });
-<<<<<<<< < Temporary merge branch 1
-  const [paymentData, setPaymentData] = useState({ method: "online" });
-=========
-
-  const [paymentData, setPaymentData] = useState({
+  const [paymentData] = useState({
     method: "card",
   });
-
->>>>>>>>> Temporary merge branch 2
-  const lottieTimeoutRef = useRef(null);
 
   // Initial cart
   const [cart, setCart] = useState(() => {
@@ -461,7 +454,6 @@ const CheckoutPage = () => {
     finalTotal,
     usedWallet,
     usedCoins,
-    amountBeforeWallet,
   } = useMemo(() => {
     let baseTotal =
       subtotal +
@@ -678,7 +670,6 @@ const CheckoutPage = () => {
           methodMap[paymentData?.method] || "UPI",
         deliveryMethod:
           deliveryData?.method || "standard",
->>>>>>>>> Temporary merge branch 2
         coinUsed: usedCoins,
         walletUsed: usedWallet,
         couponCode: couponData?.code || null,
