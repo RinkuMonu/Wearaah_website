@@ -16,16 +16,55 @@ import {
 } from "../../utils/resolveImage";
 
 const formatINR = (amount) =>
-  new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(
-    Number(amount || 0)
-  );
+  new Intl.NumberFormat("en-IN", {
+    maximumFractionDigits: 0,
+  }).format(Number(amount || 0));
+
+const getFirstVariant = (product) => {
+  if (!product) return null;
+
+  if (Array.isArray(product.variants) && product.variants.length > 0) {
+    return (
+      product.variants.find((v) => v?.variantId || v?._id) || null
+    );
+  }
+
+  if (product.variantId) {
+    return {
+      variantId: product.variantId,
+      price: Number(product.price ?? product.sellingPrice ?? 0),
+      mrp: Number(product.mrp ?? product.price ?? 0),
+      size: product.size || "M",
+      color: product.color || "Default",
+      stock: Number(product.stock ?? 999),
+      variantImages: product.colorVariants?.[0]?.images || product.productImage || [],
+    };
+  }
+
+  return null;
+};
+
+const getVariantImage = (variant) => {
+  const image = variant?.variantImages?.[0];
+
+  if (typeof image === "string") return image;
+
+  return image?.url || image?.image || image?.path || "";
+};
 
 function getPrimaryProductImage(product) {
-  const fromVariant = product?.colorVariants?.[0]?.images?.[0]?.url;
-  const fromArray = Array.isArray(product?.productImage)
-    ? product.productImage[0]
-    : product?.productImage;
-  return resolveImageUrl(fromVariant || fromArray, "/images/1.jpg");
+  const variant = getFirstVariant(product);
+  const cvImage = product?.colorVariants?.[0]?.images?.[0];
+  const cvUrl = typeof cvImage === "string" ? cvImage : cvImage?.url || "";
+
+  const image =
+    getVariantImage(variant) ||
+    cvUrl ||
+    (Array.isArray(product?.productImage)
+      ? product.productImage[0]
+      : product?.productImage);
+
+  return resolveImageUrl(image, DEFAULT_PLACEHOLDER_LOGO);
 }
 
 export default function CombosSection() {
@@ -121,14 +160,20 @@ export default function CombosSection() {
                 : product.productImage);
 
             next.push({
-              id: p._id,
-              productId: p._id,
-              variantId: p.variantId,
-              name: p.name,
-              price: Number(p.price || 0),
-              image: getPrimaryProductImage(p),
-              size: p.size || "M",
-              color: p.color || "Default",
+              id: product._id,
+              productId: product._id,
+              variantId,
+              name: product.name,
+              price: Number(
+                variant.price || variant.sellingPrice || 0
+              ),
+              mrp: Number(variant.mrp || 0),
+              image: resolveImageUrl(
+                productImage,
+                DEFAULT_PLACEHOLDER_LOGO
+              ),
+              size: variant.size || "M",
+              color: variant.color || "Default",
               quantity: 1,
               stock: Number(variant.stock || 0),
             });
@@ -154,24 +199,24 @@ export default function CombosSection() {
   if (combos.length === 0) return null;
 
   return (
-    <section className="py-12 sm:py-16 bg-[#0B2868] border-b border-white/15">
+    <section
+      id="shop-combos"
+      className="py-12 sm:py-16 bg-[#0B2868] border-b border-white/15"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Section Header */}
-        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-neutral-200">
+        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-white/20">
           <div>
-            <h2 className="text-xl sm:text-2xl font-normal text-neutral-900 uppercase tracking-[0.14em]">
+            <h2 className="text-xl sm:text-2xl font-normal text-white uppercase tracking-[0.14em]">
               Shop Combos
             </h2>
-
-            <p className="text-xs text-neutral-500 tracking-wider mt-1 uppercase">
+            <p className="text-xs text-white/75 tracking-wider mt-1 uppercase">
               Curated 2-Piece Outfit Pairs — Complete Your Look
             </p>
           </div>
 
           <Link
             to="/productlist"
-            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-neutral-800 hover:text-[#08266B] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white hover:text-blue-200 transition-colors"
           >
             <span>Explore Catalog</span>
             <FiArrowRight />
@@ -236,39 +281,67 @@ export default function CombosSection() {
 
                   {/* Paired Products */}
                   <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5">
-                    {[first, second].map((prod, idx) => (
-                      <div key={prod._id} className="contents">
-                        {idx === 1 && (
-                          <div className="flex h-7 w-7 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-neutral-600">
-                            <FiPlus size={14} />
-                          </div>
-                        )}
-                        <Link
-                          to={`/product/${prod._id}`}
-                          className="group block text-center"
+
+                    {[first, second].map((product, index) => {
+                      const variant =
+                        index === 0
+                          ? firstVariant
+                          : secondVariant;
+
+                      const price = Number(
+                        variant.price ||
+                        variant.sellingPrice ||
+                        0
+                      );
+
+                      return (
+                        <div
+                          key={product._id}
+                          className="contents"
                         >
-                          <div className="aspect-[3/4] w-full overflow-hidden bg-neutral-100 border border-neutral-100">
-                            <img
-                              src={getPrimaryProductImage(prod)}
-                              alt={prod.name}
-                              loading="lazy"
-                              onError={(e) =>
-                                handleImageFallback(e, "/images/1.jpg")
-                              }
-                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                          </div>
-                          <p className="mt-2 text-xs font-medium text-neutral-900 line-clamp-1 group-hover:text-[#0B2868] transition-colors">
-                            {prod.name}
-                          </p>
-                          {prod.price > 0 && (
-                            <p className="text-xs text-neutral-500 mt-0.5">
-                              ₹{formatINR(prod.price)}
-                            </p>
+                          {index === 1 && (
+                            <div className="flex h-7 w-7 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-neutral-600">
+                              <FiPlus size={14} />
+                            </div>
                           )}
-                        </Link>
-                      </div>
-                    ))}
+
+                          <Link
+                            to={`/combo/${combo._id}`}
+                            className="group block text-center"
+                          >
+                            <div className="aspect-[3/4] w-full overflow-hidden bg-neutral-100 border border-neutral-100">
+                              <img
+                                src={getPrimaryProductImage(product)}
+                                alt={product.name}
+                                loading="lazy"
+                                onError={(e) =>
+                                  handleImageFallback(
+                                    e,
+                                    DEFAULT_PLACEHOLDER_LOGO
+                                  )
+                                }
+                                className={
+                                  isPlaceholderLogo(getPrimaryProductImage(product))
+                                    ? "h-full w-full object-contain p-[22%] opacity-30 bg-neutral-100"
+                                    : "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                }
+                              />
+                            </div>
+
+                            <p className="mt-2 text-xs font-medium text-neutral-900 line-clamp-1 group-hover:text-[#ED1C24] transition-colors">
+                              {product.name}
+                            </p>
+
+                            {price > 0 && (
+                              <p className="text-xs text-neutral-500 mt-0.5">
+                                ₹{formatINR(price)}
+                              </p>
+                            )}
+                          </Link>
+                        </div>
+                      );
+                    })}
+
                   </div>
                 </div>
 
@@ -295,17 +368,28 @@ export default function CombosSection() {
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    disabled={addingId === combo._id}
-                    onClick={() => handleAddCombo(combo)}
-                    className="inline-flex items-center gap-2 bg-[#0B2868] hover:bg-[#081F54] text-white px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer disabled:opacity-60"
-                  >
-                    <FiShoppingBag size={14} />
-                    <span>
-                      {addingId === combo._id ? "Adding..." : "Add Combo"}
-                    </span>
-                  </button>
+                  <div className="flex flex-wrap gap-2">
+                    {/* View Combo */}
+                    <Link
+                      to={`/combo/${combo._id}`}
+                      className="inline-flex items-center justify-center border border-[#0B2868] px-3 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-[#0B2868] hover:bg-[#0B2868]/5 transition-colors"
+                    >
+                      View Combo
+                    </Link>
+
+                    {/* Add Combo */}
+                    <button
+                      type="button"
+                      disabled={addingId === combo._id}
+                      onClick={() => handleAddCombo(combo)}
+                      className="inline-flex items-center gap-2 bg-[#0B2868] hover:bg-[#081F54] text-white px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer disabled:opacity-60"
+                    >
+                      <FiShoppingBag size={14} />
+                      <span>
+                        {addingId === combo._id ? "Adding..." : "Add Combo"}
+                      </span>
+                    </button>
+                  </div>
                 </div>
               </div>
             );
