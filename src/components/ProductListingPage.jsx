@@ -1378,45 +1378,28 @@ const ProductListingPage = () => {
           <div className="overflow-x-auto mb-6 -mx-4 sm:-mx-6 lg:mx-0 lg:pb-0 lg:overflow-visible">
             <div className="flex gap-4 px-4 sm:px-6 lg:px-0 min-w-max">
               {!isSubCategoryOnlyPage &&
-                SubCategory?.map((tile) => {
-                  const tileSubId = String(
-                    tile?._id || ""
-                  );
-
-                  const tileSlug = String(
-                    tile?.slug || ""
-                  ).toLowerCase();
-
-                  const tileName = String(
-                    tile?.name || ""
-                  ).toLowerCase();
-
-                  const matchingProduct = (
-                    products || []
-                  ).find((product) => {
-                    const pSubId = String(
-                      product?.subCategoryId?._id ||
-                      product?.subCategoryId ||
-                      ""
-                    );
-
-                    const pSubName = String(
-                      product?.subCategoryId?.name ||
-                      product?.subCategory ||
-                      ""
-                    ).toLowerCase();
-
+                SubCategory?.map((tile, tileIdx) => {
+                  const tileSubId = String(tile?._id || "");
+                  const tileSlug = String(tile?.slug || "").toLowerCase();
+                  const tileName = String(tile?.name || "").toLowerCase();
+                  const matchingProduct = (products || []).find((p) => {
+                    const pSubId = String(p?.subCategoryId?._id || p?.subCategoryId || "");
+                    const pSubName = String(p?.subCategoryId?.name || p?.subCategory || "").toLowerCase();
+                    const pName = String(p?.name || "").toLowerCase();
                     return (
-                      (tileSubId &&
-                        pSubId === tileSubId) ||
-                      (tileSlug &&
-                        pSubName === tileSlug) ||
-                      (tileName &&
-                        pSubName === tileName)
+                      (tileSubId && pSubId === tileSubId) ||
+                      (tileSlug && pSubName === tileSlug) ||
+                      (tileName && pSubName === tileName) ||
+                      (tileName && pName.includes(tileName)) ||
+                      (tileName.includes("jeans") && pName.includes("jeans")) ||
+                      (tileName.includes("t-shirt") && (pName.includes("t-shirt") || pName.includes("tshirt"))) ||
+                      (tileName.includes("shirt") && !tileName.includes("t-shirt") && pName.includes("shirt") && !pName.includes("t-shirt")) ||
+                      (tileName.includes("trouser") && pName.includes("trouser")) ||
+                      (tileName.includes("jogger") && (pName.includes("jogger") || pName.includes("track")))
                     );
-                  });
-
+                  }) || (products?.length ? products[tileIdx % products.length] : null);
                   const fallbackProductImg =
+                    matchingProduct?.front ||
                     matchingProduct?.image ||
                     matchingProduct?.productImage?.[0] ||
                     matchingProduct?.images?.[0] ||
@@ -1467,10 +1450,9 @@ const ProductListingPage = () => {
                       </span>
 
                       <span
-                        className={`text-xs uppercase tracking-wider ${isActiveTile
-                            ? "font-semibold text-black"
-                            : "font-normal text-gray-700"
-                          }`}
+                        className={`text-xs uppercase tracking-wider ${
+                          isActiveTile ? "font-semibold text-white" : "font-normal text-white/90"
+                        }`}
                       >
                         {tile.name}
                       </span>
@@ -1545,12 +1527,7 @@ const ProductListingPage = () => {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-8 lg:px-5 px-6">
-          <aside
-            className={`w-full lg:w-64 ${showMobileFilters
-                ? "block"
-                : "hidden lg:block"
-              }`}
-          >
+          <aside className="hidden">
             <div className="bg-white p-6 border-r border-gray-200 lg:sticky lg:top-4">
               <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
                 <CiFilter />

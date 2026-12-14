@@ -185,7 +185,7 @@ export default function TrackOrder() {
               <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900">
                 Track Your Order
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-neutral-500">
+              <p className="mt-1 text-xs sm:text-sm text-white/85">
                 View live order progress, delivery updates, and shipment details
               </p>
             </div>
@@ -195,14 +195,14 @@ export default function TrackOrder() {
             <div className="relative w-full sm:w-72">
               <FiSearch
                 size={15}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500"
               />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by Order ID or product..."
-                className="w-full rounded-xl pl-10 pr-3.5 py-2.5 border border-neutral-200 text-xs focus:border-[#08266B] outline-none transition-colors"
+                className="w-full rounded-xl pl-10 pr-3.5 py-2.5 bg-white text-neutral-900 placeholder:text-neutral-500 border border-white/20 text-xs focus:border-white outline-none transition-colors shadow-xs"
               />
             </div>
           )}

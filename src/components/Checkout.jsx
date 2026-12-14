@@ -113,6 +113,16 @@ const CheckoutPage = () => {
     method: "standard",
     price: 0,
   });
+<<<<<<<< < Temporary merge branch 1
+  const [paymentData, setPaymentData] = useState({ method: "online" });
+=========
+
+  const [paymentData, setPaymentData] = useState({
+    method: "card",
+  });
+
+>>>>>>>>> Temporary merge branch 2
+  const lottieTimeoutRef = useRef(null);
 
   // Initial cart
   const [cart, setCart] = useState(() => {
@@ -215,26 +225,18 @@ const CheckoutPage = () => {
     window.dispatchEvent(new Event(CART_UPDATED_EVENT));
   };
 
-  // Payment error message
+  // Wallet details
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const paymentError = params.get("paymentError");
-
     if (paymentError) {
-      setToast({
-        type: "error",
-        message: paymentError,
-      });
-
+      setToast({ type: "error", message: paymentError });
       const timer = setTimeout(() => setToast(null), 5000);
-
       navigate(location.pathname, { replace: true });
-
       return () => clearTimeout(timer);
     }
   }, [location.search, location.pathname, navigate]);
 
-  // Wallet details
   useEffect(() => {
     if (user) getWallet();
   }, [user, getWallet]);
@@ -661,11 +663,22 @@ const CheckoutPage = () => {
         quantity: Number(item.qty),
       }));
 
+      const methodMap = {
+        online: "CARD",
+        cod: "COD",
+        card: "CARD",
+        netbanking: "NETBANKING",
+        wallet: "WALLET",
+      };
+
       const payload = {
         items,
         shippingAddress: addressPayload,
-        paymentMethod: "CARD",
-        deliveryMethod: deliveryData?.method || "standard",
+        paymentMethod:
+          methodMap[paymentData?.method] || "UPI",
+        deliveryMethod:
+          deliveryData?.method || "standard",
+>>>>>>>>> Temporary merge branch 2
         coinUsed: usedCoins,
         walletUsed: usedWallet,
         couponCode: couponData?.code || null,
