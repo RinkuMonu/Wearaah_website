@@ -16,13 +16,27 @@ const formatINR = (amount) =>
   }).format(Number(amount || 0));
 
 const getFirstVariant = (product) => {
-  return (
-    product?.variants?.find(
-      (variant) =>
-        variant?.variantId &&
-        Number(variant.stock) > 0
-    ) || null
-  );
+  if (!product) return null;
+
+  if (Array.isArray(product.variants) && product.variants.length > 0) {
+    return (
+      product.variants.find((v) => v?.variantId || v?._id) || null
+    );
+  }
+
+  if (product.variantId) {
+    return {
+      variantId: product.variantId,
+      price: Number(product.price ?? product.sellingPrice ?? 0),
+      mrp: Number(product.mrp ?? product.price ?? 0),
+      size: product.size || "M",
+      color: product.color || "Default",
+      stock: Number(product.stock ?? 999),
+      variantImages: product.colorVariants?.[0]?.images || product.productImage || [],
+    };
+  }
+
+  return null;
 };
 
 const getVariantImage = (variant) => {
@@ -35,9 +49,12 @@ const getVariantImage = (variant) => {
 
 function getPrimaryProductImage(product) {
   const variant = getFirstVariant(product);
+  const cvImage = product?.colorVariants?.[0]?.images?.[0];
+  const cvUrl = typeof cvImage === "string" ? cvImage : cvImage?.url || "";
 
   const image =
     getVariantImage(variant) ||
+    cvUrl ||
     (Array.isArray(product?.productImage)
       ? product.productImage[0]
       : product?.productImage);
