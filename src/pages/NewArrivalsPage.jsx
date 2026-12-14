@@ -13,7 +13,12 @@ import {
   FiList,
 } from "react-icons/fi";
 import ProductCard from "../components/common/ProductCard";
-import { resolveImageUrl } from "../utils/resolveImage";
+import {
+  resolveImageUrl,
+  handleImageFallback,
+  DEFAULT_PLACEHOLDER_LOGO,
+  isPlaceholderLogo,
+} from "../utils/resolveImage";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import {
@@ -546,19 +551,21 @@ export default function NewArrivalsPage() {
                   <div className="relative w-full aspect-[3/4] bg-neutral-100 overflow-hidden">
                     <Link to={`/product/${pid}?from=new-arrivals`} className="block w-full h-full">
                       <img
-                        src={resolveImageUrl(product.front, "/images/1.jpg")}
+                        src={resolveImageUrl(product.front, DEFAULT_PLACEHOLDER_LOGO)}
                         alt={product.name}
-                        className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${
-                          product.back ? "group-hover:opacity-0" : ""
-                        }`}
+                        className={
+                          isPlaceholderLogo(resolveImageUrl(product.front, DEFAULT_PLACEHOLDER_LOGO))
+                            ? "w-full h-full object-contain p-[22%] opacity-30 bg-neutral-100"
+                            : `w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${
+                                product.back ? "group-hover:opacity-0" : ""
+                              }`
+                        }
                         loading="lazy"
-                        onError={(e) => {
-                          e.currentTarget.src = "/images/1.jpg";
-                        }}
+                        onError={(e) => handleImageFallback(e, DEFAULT_PLACEHOLDER_LOGO)}
                       />
-                      {product.back && (
+                      {product.back && !isPlaceholderLogo(resolveImageUrl(product.back, DEFAULT_PLACEHOLDER_LOGO)) && (
                         <img
-                          src={resolveImageUrl(product.back, "/images/1.jpg")}
+                          src={resolveImageUrl(product.back, DEFAULT_PLACEHOLDER_LOGO)}
                           alt={`${product.name} alternate view`}
                           className="w-full h-full object-cover absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 group-hover:scale-105"
                           loading="lazy"

@@ -7,7 +7,6 @@ import {
   MdSecurity,
   MdCheckCircle,
 } from "react-icons/md";
-
 /**
  * Fresh modern Cash on Delivery SVG icon (layered rupee banknotes + verified badge)
  * in Wearaah navy-blue & warm neutral tones.
@@ -103,7 +102,6 @@ const Payment = ({ onPaymentChange }) => {
     setSelectedMethod(method);
     onPaymentChange?.({ method });
   };
-
   const isCOD = selectedMethod === "COD";
 
   return (
@@ -138,7 +136,7 @@ const Payment = ({ onPaymentChange }) => {
                 value={method.id}
                 checked={isSelected}
                 onChange={() => handleMethodChange(method.id)}
-                className="sr-only peer"
+                className="sr-only"
               />
               {method.badge && (
                 <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-[#0B2868]/10 text-[#0B2868] border border-[#0B2868]/20">

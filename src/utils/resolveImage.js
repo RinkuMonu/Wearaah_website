@@ -1,20 +1,17 @@
 import { getApiOrigin } from "../components/service/axios";
 
 // Centralized Image Resolver & Fallback Utility for Wearaah
+export const DEFAULT_PLACEHOLDER_LOGO = "/logo/wearaah-transparent-tight.png";
+
 export const DEFAULT_PRODUCT_IMAGES = [
-  "/images/1.jpg",
-  "/images/jeans.jpg",
-  "/images/shirt1.jpg",
-  "/images/10.webp",
-  "/images/11.webp",
-  "/images/21.webp",
-  "/images/tee1.jpg",
-  "/images/polo.webp",
-  "/images/plain.webp",
-  "/images/cargopants.webp",
+  DEFAULT_PLACEHOLDER_LOGO,
 ];
 
-export function resolveImageUrl(rawPath, fallback = "/images/1.jpg") {
+export function isPlaceholderLogo(src = "") {
+  return typeof src === "string" && src.includes("/logo/wearaah-transparent");
+}
+
+export function resolveImageUrl(rawPath, fallback = DEFAULT_PLACEHOLDER_LOGO) {
   if (!rawPath || typeof rawPath !== "string") {
     return fallback;
   }
@@ -65,7 +62,7 @@ export function resolveImageUrl(rawPath, fallback = "/images/1.jpg") {
   return `/${cleaned}`;
 }
 
-export function handleImageFallback(e, fallback = "/images/placeholder.png") {
+export function handleImageFallback(e, fallback = DEFAULT_PLACEHOLDER_LOGO) {
   const current = e.currentTarget;
   const src = current.getAttribute("src") || current.src || "";
   if (!current.dataset.liveUploadTried && /\/uploads\//i.test(src)) {
@@ -80,6 +77,12 @@ export function handleImageFallback(e, fallback = "/images/placeholder.png") {
   if (!current.dataset.hasFailed) {
     current.dataset.hasFailed = "true";
     current.src = fallback;
+    if (isPlaceholderLogo(fallback)) {
+      current.style.objectFit = "contain";
+      current.style.padding = "22%";
+      current.style.opacity = "0.3";
+      current.style.backgroundColor = "#f5f5f5";
+    }
   }
 }
 

@@ -1,12 +1,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
+import { GoogleLogin } from "@react-oauth/google";
 import { FcGoogle } from "react-icons/fc";
 import api from "../service/axios";
 import { useAuth } from "../service/AuthContext";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
+import { toast } from "react-toastify";
 import { fetchWishlist } from "../../features/Wishlist/wishlistSlice";
 import { syncLocalWishlistToAPI } from "../../utils/wishlistSync";
 
@@ -15,43 +16,11 @@ const envGoogleClientId = (
 ).trim();
 
 export default function LoginModal(props) {
-  const [googleClientId, setGoogleClientId] = useState(envGoogleClientId);
-  const [configLoading, setConfigLoading] = useState(true);
-
-  useEffect(() => {
-    let active = true;
-
-    api
-      .get("/auth/google/config")
-      .then((res) => {
-        const backendClientId = String(res.data?.clientId || "").trim();
-
-        if (active && backendClientId) {
-          setGoogleClientId(backendClientId);
-        }
-      })
-      .catch((error) => {
-        console.error("GOOGLE CONFIG ERROR:", error);
-      })
-      .finally(() => {
-        if (active) setConfigLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  if (configLoading && !googleClientId) {
-    return <LoginModalContent {...props} googleUnavailable />;
-  }
-
-  return googleClientId ? (
-    <GoogleOAuthProvider clientId={googleClientId}>
-      <LoginModalContent {...props} />
-    </GoogleOAuthProvider>
-  ) : (
-    <LoginModalContent {...props} googleUnavailable />
+  return (
+    <LoginModalContent
+      {...props}
+      googleUnavailable={!envGoogleClientId}
+    />
   );
 }
 
@@ -70,6 +39,9 @@ function LoginModalContent({
   const [step, setStep] = useState("phone");
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [pendingAuth, setPendingAuth] = useState(null);
 
   const [googleButtonWidth, setGoogleButtonWidth] = useState(320);
   const googleLoginContainerRef = useRef(null);
@@ -88,10 +60,15 @@ function LoginModalContent({
       : null;
 
   useEffect(() => {
-    if (isOpen && location.pathname === "/login" && (user?.user || user)) {
+    if (
+      isOpen &&
+      location.pathname === "/login" &&
+      (user?.user || user) &&
+      step !== "profile"
+    ) {
       navigate(safeRedirect || "/", { replace: true });
     }
-  }, [isOpen, location.pathname, user, safeRedirect, navigate]);
+  }, [isOpen, location.pathname, user, step, safeRedirect, navigate]);
 
   useEffect(() => {
     const container = googleLoginContainerRef.current;
@@ -118,7 +95,6 @@ function LoginModalContent({
 
     if (typeof ResizeObserver === "undefined") {
       window.addEventListener("resize", updateWidth);
-
       return () => window.removeEventListener("resize", updateWidth);
     }
 
@@ -142,7 +118,7 @@ function LoginModalContent({
     }
   };
 
-  const isValidPhone = phone.length === 10;
+  const isValidPhone = /^[6-9]\d{9}$/.test(phone);
 
   // Common login handler
   const finishLogin = async (data) => {
@@ -162,7 +138,7 @@ function LoginModalContent({
     dispatch(fetchWishlist());
   };
 
-  // Google login - Mobile number and OTP are not required
+  // Google Login
   const handleGoogleSuccess = async (response) => {
     if (!response?.credential) {
       setError("Google did not return an ID token. Please try again.");
@@ -173,14 +149,9 @@ function LoginModalContent({
       setLoading(true);
       setError("");
 
-      console.log("GOOGLE TOKEN RECEIVED");
-
       const res = await api.post("/auth/google", {
         credential: response.credential,
       });
-
-      console.log("GOOGLE BACKEND STATUS:", res.status);
-      console.log("GOOGLE BACKEND RESPONSE:", res.data);
 
       if (!res.data?.success || !res.data?.token || !res.data?.user) {
         throw new Error(
@@ -214,16 +185,16 @@ function LoginModalContent({
     }
   };
 
-  // Google SDK error
+  // Google SDK Error
   const handleGoogleError = () => {
-    console.error("GOOGLE SDK ERROR: Google account authentication failed.");
+    console.error("GOOGLE SDK ERROR");
 
     setError(
       "Google account authentication failed. Please try again."
     );
   };
 
-  // Normal mobile OTP login
+  // Send / Resend Mobile OTP
   const sendOtp = async () => {
     if (!isValidPhone) {
       setError("Please enter a valid 10-digit mobile number.");
@@ -234,19 +205,32 @@ function LoginModalContent({
       setLoading(true);
       setError("");
 
-      const res = await api.post("/otp/send", {
+      console.log("SEND OTP FUNCTION CALLED");
+      console.log("OTP MOBILE:", phone);
+      console.log("API BASE URL:", api.defaults.baseURL);
+      console.log("OTP ENDPOINT:", "/auth/sendotp");
+
+      const res = await api.post("/auth/sendotp", {
         mobile: phone,
       });
 
+      console.log("OTP API STATUS:", res.status);
+      console.log("OTP API RESPONSE:", res.data);
+
       if (res.data?.success) {
+        setOtp("");
         setStep("otp");
+        setError("");
+        toast.success("Verification code sent successfully.");
       } else {
         setError(
           res.data?.message || "Failed to send verification code."
         );
       }
     } catch (err) {
-      console.error("SEND OTP ERROR:", err.response?.data || err);
+      console.error("SEND OTP ERROR:", err);
+      console.error("SEND OTP STATUS:", err.response?.status);
+      console.error("SEND OTP RESPONSE:", err.response?.data);
 
       setError(
         err.response?.data?.message ||
@@ -257,7 +241,7 @@ function LoginModalContent({
     }
   };
 
-  // Verify normal mobile OTP
+  // Verify Mobile OTP
   const verifyOtp = async () => {
     if (otp.length !== 6) {
       setError("Please enter the 6-digit verification code.");
@@ -273,9 +257,29 @@ function LoginModalContent({
         otp: Number(otp),
       });
 
-      await finishLogin(res.data);
+      const loggedUser = res.data?.user;
+
+      const needsProfile =
+        res.data?.isNewUser ||
+        !loggedUser?.name ||
+        !loggedUser?.email;
 
       setOtp("");
+
+      if (needsProfile) {
+        if (res.data?.token) {
+          localStorage.setItem("token", res.data.token);
+        }
+
+        setPendingAuth(res.data);
+        setFullName(loggedUser?.name || "");
+        setEmail(loggedUser?.email || "");
+        setStep("profile");
+        return;
+      }
+
+      await finishLogin(res.data);
+
       setPhone("");
       setStep("phone");
 
@@ -304,6 +308,87 @@ function LoginModalContent({
     }
   };
 
+  // Complete New User Profile
+  const completeSignupProfile = async (e) => {
+    e?.preventDefault();
+
+    const trimmedName = fullName.trim();
+    const trimmedEmail = email.trim().toLowerCase();
+
+    if (!/^[a-zA-Z\s]{2,50}$/.test(trimmedName)) {
+      setError("Please enter a valid full name (2-50 letters).");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setError("");
+
+      const activeToken =
+        pendingAuth?.token || localStorage.getItem("token") || "";
+
+      const res = await api.put(
+        "/auth/update",
+        {
+          name: trimmedName,
+          email: trimmedEmail,
+        },
+        activeToken
+          ? {
+            headers: {
+              Authorization: `Bearer ${activeToken}`,
+            },
+          }
+          : undefined
+      );
+
+      const updatedUser = res.data?.user || {
+        ...(pendingAuth?.user || {}),
+        name: trimmedName,
+        email: trimmedEmail,
+      };
+
+      await finishLogin({
+        ...(pendingAuth || {}),
+        token: activeToken,
+        user: updatedUser,
+      });
+
+      setPendingAuth(null);
+      setPhone("");
+      setStep("phone");
+
+      toast.success("Account completed! Welcome to Wearaah.");
+
+      if (safeRedirect) {
+        navigate(safeRedirect, { replace: true });
+
+        if (location.pathname !== "/login") {
+          onClose?.();
+        }
+      } else if (location.pathname === "/login") {
+        navigate("/", { replace: true });
+      } else {
+        navigate("/");
+        onClose?.();
+      }
+    } catch (err) {
+      console.error("PROFILE UPDATE ERROR:", err.response?.data || err);
+
+      setError(
+        err.response?.data?.message ||
+        "Failed to save profile details. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <>
       {/* Background */}
@@ -315,7 +400,6 @@ function LoginModalContent({
       {/* Modal */}
       <div className="fixed inset-0 z-999 flex items-center justify-center p-4">
         <div className="w-full max-w-3xl bg-white shadow-2xl border border-neutral-100 overflow-hidden animate-in zoom-in-95 duration-200">
-
           <div className="grid grid-cols-1 md:grid-cols-2 min-h-[460px]">
 
             {/* Visual Column */}
@@ -342,7 +426,6 @@ function LoginModalContent({
 
             {/* Form Column */}
             <div className="p-8 sm:p-10 flex flex-col justify-center relative bg-white">
-
               <button
                 onClick={onClose}
                 className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-neutral-400 hover:text-black hover:bg-neutral-100 transition-colors"
@@ -366,22 +449,25 @@ function LoginModalContent({
                 </div>
 
                 <h3 className="text-2xl font-serif font-normal text-neutral-900">
-                  {step === "otp"
-                    ? "Verify Your Number"
-                    : "Welcome to Wearaah"}
+                  {step === "profile"
+                    ? "Complete Your Account"
+                    : step === "otp"
+                      ? "Verify Your Number"
+                      : "Welcome to Wearaah"}
                 </h3>
 
                 <p className="text-xs text-neutral-500 mt-1 font-light">
                   {step === "phone"
                     ? "Enter your mobile number or continue with Google"
-                    : `Enter the 6-digit code sent to +91 ${phone}`}
+                    : step === "profile"
+                      ? "Tell us your name and email to finish creating your account"
+                      : `Enter the 6-digit code sent to +91 ${phone}`}
                 </p>
               </div>
 
               {/* Phone Step */}
               {step === "phone" && (
                 <div className="space-y-4">
-
                   <div>
                     <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
                       Mobile Number
@@ -416,6 +502,7 @@ function LoginModalContent({
                   )}
 
                   <button
+                    type="button"
                     disabled={!isValidPhone || loading}
                     onClick={sendOtp}
                     className="w-full py-3.5 px-4 bg-[#0B2868] hover:bg-[#081F54] text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
@@ -425,11 +512,9 @@ function LoginModalContent({
 
                   <div className="flex items-center gap-3 pt-1" aria-hidden="true">
                     <span className="h-px flex-1 bg-neutral-200" />
-
                     <span className="text-[10px] font-semibold tracking-[0.2em] text-neutral-400">
                       OR
                     </span>
-
                     <span className="h-px flex-1 bg-neutral-200" />
                   </div>
 
@@ -472,10 +557,82 @@ function LoginModalContent({
                 </div>
               )}
 
+              {/* Profile Completion Step */}
+              {step === "profile" && (
+                <form
+                  onSubmit={completeSignupProfile}
+                  className="space-y-4"
+                >
+                  <div>
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
+                      Full Name
+                    </label>
+
+                    <input
+                      type="text"
+                      placeholder="Enter your full name"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      maxLength={50}
+                      className="w-full px-3.5 py-3 text-sm border border-neutral-300 focus:border-[#c5a059] transition-colors outline-none rounded-xs"
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
+                      Email Address
+                    </label>
+
+                    <input
+                      type="email"
+                      placeholder="you@example.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full px-3.5 py-3 text-sm border border-neutral-300 focus:border-[#c5a059] transition-colors outline-none rounded-xs"
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
+                      Verified Mobile Number
+                    </label>
+
+                    <div className="flex border border-neutral-200 bg-neutral-50 rounded-xs">
+                      <span className="inline-flex items-center px-3.5 text-sm font-medium text-neutral-600 border-r border-neutral-200">
+                        +91
+                      </span>
+
+                      <input
+                        type="tel"
+                        value={phone}
+                        readOnly
+                        disabled
+                        className="w-full px-3.5 py-3 text-sm text-neutral-600 bg-transparent outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  {error && (
+                    <p className="text-xs text-red-600 p-2.5 bg-red-50 border border-red-200 rounded-xs">
+                      {error}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={loading || !fullName.trim() || !email.trim()}
+                    className="w-full py-3.5 px-4 bg-neutral-950 hover:bg-[#c5a059] hover:text-black text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
+                  >
+                    {loading ? "Saving..." : "Complete Signup"}
+                  </button>
+                </form>
+              )}
+
               {/* OTP Step */}
               {step === "otp" && (
                 <div className="space-y-4">
-
                   <div>
                     <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
                       6-Digit Passcode
@@ -486,7 +643,7 @@ function LoginModalContent({
                       placeholder="• • • • • •"
                       value={otp}
                       onChange={(e) =>
-                        setOtp(e.target.value.replace(/\D/g, ""))
+                        setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
                       }
                       maxLength={6}
                       className="w-full px-4 py-3 text-center text-xl tracking-[0.4em] font-mono border border-neutral-300 focus:border-[#0B2868] transition-colors outline-none rounded-xs"
@@ -501,6 +658,7 @@ function LoginModalContent({
                   )}
 
                   <button
+                    type="button"
                     onClick={verifyOtp}
                     disabled={otp.length !== 6 || loading}
                     className="w-full py-3.5 px-4 bg-neutral-950 hover:bg-[#0B2868] hover:text-white text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
@@ -510,6 +668,7 @@ function LoginModalContent({
 
                   <div className="flex items-center justify-between pt-2">
                     <button
+                      type="button"
                       onClick={() => {
                         setStep("phone");
                         setOtp("");
@@ -521,16 +680,16 @@ function LoginModalContent({
                     </button>
 
                     <button
+                      type="button"
                       onClick={sendOtp}
                       disabled={loading}
-                      className="text-xs text-[#0B2868] hover:underline"
+                      className="text-xs text-[#0B2868] hover:underline disabled:opacity-50"
                     >
                       Resend Code
                     </button>
                   </div>
                 </div>
               )}
-
             </div>
           </div>
         </div>
