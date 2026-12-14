@@ -11,7 +11,12 @@ import {
 } from "../../features/Wishlist/wishlistSlice";
 import { useAuth } from "../service/AuthContext";
 import { addProductToCart } from "../../utils/cartActions";
-import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES, handleImageFallback } from "../../utils/resolveImage";
+import {
+  resolveImageUrl,
+  DEFAULT_PLACEHOLDER_LOGO,
+  isPlaceholderLogo,
+  handleImageFallback,
+} from "../../utils/resolveImage";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
@@ -36,7 +41,7 @@ function getProductImages(product) {
   const firstImage =
     product?.front || product?.image || cvImages[0] || productImages[0] || images[0];
 
-  const fallbackImage = resolveImageUrl(firstImage, DEFAULT_PRODUCT_IMAGES[0]);
+  const fallbackImage = resolveImageUrl(firstImage, DEFAULT_PLACEHOLDER_LOGO);
 
   const rawImages = [
     firstImage,
@@ -255,7 +260,7 @@ const ProductCard = React.memo(function ProductCard({
   };
 
   const handleImageError = (e) => {
-    handleImageFallback(e, "/images/placeholder.png");
+    handleImageFallback(e, DEFAULT_PLACEHOLDER_LOGO);
   };
 
   const imageTrack = (
@@ -266,6 +271,7 @@ const ProductCard = React.memo(function ProductCard({
       {productImages.map((image, imageIndex) => {
         const shouldRenderImage =
           imageIndex === 0 || isCardHovered || activeImageIndex > 0;
+        const isLogo = isPlaceholderLogo(image);
 
         return shouldRenderImage ? (
           <img
@@ -278,7 +284,11 @@ const ProductCard = React.memo(function ProductCard({
             loading={imageIndex === 0 ? "lazy" : "eager"}
             fetchPriority={imageIndex === 0 ? "auto" : "low"}
             decoding="async"
-            className="h-full w-full shrink-0 object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            className={
+              isLogo
+                ? "h-full w-full shrink-0 object-contain p-[22%] opacity-30 bg-neutral-100"
+                : "h-full w-full shrink-0 object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            }
             onError={handleImageError}
           />
         ) : (

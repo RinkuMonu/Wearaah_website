@@ -8,7 +8,12 @@ import api from "../service/axios";
 import { useAuth } from "../service/AuthContext";
 import { addToCart } from "../../features/Cart/cartSlice";
 import { getCartItems, setCartItems } from "../../utils/cartStorage";
-import { resolveImageUrl, handleImageFallback } from "../../utils/resolveImage";
+import {
+  resolveImageUrl,
+  handleImageFallback,
+  DEFAULT_PLACEHOLDER_LOGO,
+  isPlaceholderLogo,
+} from "../../utils/resolveImage";
 
 const formatINR = (amount) =>
   new Intl.NumberFormat("en-IN", {
@@ -59,7 +64,7 @@ function getPrimaryProductImage(product) {
       ? product.productImage[0]
       : product?.productImage);
 
-  return resolveImageUrl(image, "/images/1.jpg");
+  return resolveImageUrl(image, DEFAULT_PLACEHOLDER_LOGO);
 }
 
 export default function CombosSection() {
@@ -165,7 +170,7 @@ export default function CombosSection() {
               mrp: Number(variant.mrp || 0),
               image: resolveImageUrl(
                 productImage,
-                "/images/1.jpg"
+                DEFAULT_PLACEHOLDER_LOGO
               ),
               size: variant.size || "M",
               color: variant.color || "Default",
@@ -312,10 +317,14 @@ export default function CombosSection() {
                                 onError={(e) =>
                                   handleImageFallback(
                                     e,
-                                    "/images/1.jpg"
+                                    DEFAULT_PLACEHOLDER_LOGO
                                   )
                                 }
-                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                className={
+                                  isPlaceholderLogo(getPrimaryProductImage(product))
+                                    ? "h-full w-full object-contain p-[22%] opacity-30 bg-neutral-100"
+                                    : "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                }
                               />
                             </div>
 

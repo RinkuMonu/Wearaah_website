@@ -598,7 +598,11 @@ export default function SalePage() {
                           product.back ? "group-hover:opacity-0" : ""
                         }`}
                         onError={(e) => {
-                          e.currentTarget.src = "/images/1.jpg";
+                          e.currentTarget.src = "/logo/wearaah-transparent-tight.png";
+                          e.currentTarget.style.objectFit = "contain";
+                          e.currentTarget.style.padding = "22%";
+                          e.currentTarget.style.opacity = "0.3";
+                          e.currentTarget.style.backgroundColor = "#f5f5f5";
                         }}
                       />
                       {product.back && (
