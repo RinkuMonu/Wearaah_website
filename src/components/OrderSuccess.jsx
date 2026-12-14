@@ -1,15 +1,48 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { FiPackage, FiHome, FiList, FiArrowRight, FiCopy, FiCheck, FiShoppingBag, FiCreditCard } from "react-icons/fi";
+import {
+  FiArrowRight,
+  FiCalendar,
+  FiCheck,
+  FiCopy,
+  FiCreditCard,
+  FiMapPin,
+  FiPackage,
+  FiShoppingBag,
+  FiTruck,
+} from "react-icons/fi";
 import api from "./service/axios";
+import { resolveImageUrl } from "../utils/resolveImage";
 
-/* ── Canvas confetti ─────────────────────────────────────────── */
-const COLORS = ["#e4a156", "#927f68", "#d4854a", "#f5c18a", "#fef3e2", "#a0856c"];
+const CONFETTI_COLORS = ["#08266B", "#1E40AF", "#64748B", "#94A3B8", "#CBD5E1"];
+
+const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
+  maximumFractionDigits: 0,
+});
+
+function formatDisplayDate(dateInput) {
+  const date = dateInput ? new Date(dateInput) : new Date();
+  if (Number.isNaN(date.getTime())) return "—";
+  const day = date.getDate();
+  const month = date.toLocaleString("en-US", { month: "short" });
+  const year = date.getFullYear();
+  return `${day} ${month}, ${year}`;
+}
+
+function getEstimatedDeliveryDate(baseDateInput) {
+  const base = baseDateInput ? new Date(baseDateInput) : new Date();
+  const d = Number.isNaN(base.getTime()) ? new Date() : base;
+  d.setDate(d.getDate() + 7);
+  const day = d.getDate();
+  const month = d.toLocaleString("en-US", { month: "short" });
+  const year = d.getFullYear();
+  return `${day} ${month}, ${year}`;
+}
 
 function useConfetti(canvasRef) {
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) return undefined;
     const ctx = canvas.getContext("2d");
 
     const resize = () => {
@@ -19,16 +52,16 @@ function useConfetti(canvasRef) {
     resize();
     window.addEventListener("resize", resize);
 
-    const pieces = Array.from({ length: 100 }, () => ({
+    const pieces = Array.from({ length: 75 }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * -canvas.height,
-      r: Math.random() * 7 + 3,
-      d: Math.random() * 2 + 1,
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      r: Math.random() * 6 + 2.5,
+      d: Math.random() * 1.8 + 0.9,
+      color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
       tilt: Math.random() * 10 - 5,
-      tiltSpeed: Math.random() * 0.1 + 0.05,
+      tiltSpeed: Math.random() * 0.08 + 0.04,
       angle: 0,
-      opacity: Math.random() * 0.7 + 0.3,
+      opacity: Math.random() * 0.55 + 0.25,
     }));
 
     let frame;
@@ -43,12 +76,12 @@ function useConfetti(canvasRef) {
       pieces.forEach((p) => {
         p.y += p.d;
         p.angle += p.tiltSpeed;
-        p.x += Math.sin(p.angle) * 1.2;
+        p.x += Math.sin(p.angle) * 1.1;
         ctx.save();
         ctx.globalAlpha = p.opacity;
         ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.ellipse(p.x, p.y, p.r, p.r * 0.4, p.tilt, 0, Math.PI * 2);
+        ctx.ellipse(p.x, p.y, p.r, p.r * 0.42, p.tilt, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
         if (p.y > canvas.height + 20) {
@@ -57,9 +90,14 @@ function useConfetti(canvasRef) {
         }
       });
 
-      if (t > 260) {
-        pieces.forEach((p) => { p.opacity = Math.max(0, p.opacity - 0.009); });
-        if (pieces.every((p) => p.opacity <= 0)) { done = true; return; }
+      if (t > 220) {
+        pieces.forEach((p) => {
+          p.opacity = Math.max(0, p.opacity - 0.01);
+        });
+        if (pieces.every((p) => p.opacity <= 0)) {
+          done = true;
+          return;
+        }
       }
 
       frame = requestAnimationFrame(draw);
@@ -70,95 +108,104 @@ function useConfetti(canvasRef) {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
     };
-  }, []);
+  }, [canvasRef]);
 }
 
-/* ── Animated SVG checkmark ──────────────────────────────────── */
 const AnimatedCheck = () => (
-  <svg viewBox="0 0 80 80" className="w-16 h-16" fill="none">
+  <svg viewBox="0 0 80 80" className="w-12 h-12 sm:w-14 sm:h-14" fill="none">
     <style>{`
       @keyframes circleIn { to { stroke-dashoffset: 0; } }
       @keyframes checkIn  { to { stroke-dashoffset: 0; } }
     `}</style>
     <circle
-      cx="40" cy="40" r="36"
-      stroke="#e4a156"
-      strokeWidth="3"
+      cx="40"
+      cy="40"
+      r="36"
+      stroke="#08266B"
+      strokeWidth="3.2"
       strokeLinecap="round"
       strokeDasharray="226"
       strokeDashoffset="226"
-      style={{ animation: "circleIn 0.65s cubic-bezier(.65,0,.45,1) 0.2s forwards" }}
+      style={{ animation: "circleIn 0.6s cubic-bezier(.65,0,.45,1) 0.15s forwards" }}
     />
     <polyline
       points="24,41 35,52 56,30"
-      stroke="#e4a156"
+      stroke="#08266B"
       strokeWidth="4.5"
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeDasharray="50"
       strokeDashoffset="50"
-      style={{ animation: "checkIn 0.4s cubic-bezier(.65,0,.45,1) 0.9s forwards" }}
+      style={{ animation: "checkIn 0.4s cubic-bezier(.65,0,.45,1) 0.75s forwards" }}
     />
   </svg>
 );
 
-/* ── Timeline step ───────────────────────────────────────────── */
-const TimelineStep = ({ icon, label, sub, active, animDelay }) => (
-  <div
-    className="flex flex-col items-center gap-1.5 text-center"
-    style={{ animation: `fadeUpStep 0.5s ease ${animDelay}s both`, opacity: 0 }}
-  >
-    <div
-      className={`w-10 h-10 rounded-full flex items-center justify-center text-base border transition-all
-        ${active
-          ? "bg-amber-50 border-amber-300 shadow-sm"
-          : "bg-gray-50 border-gray-200"
-        }`}
-    >
-      {icon}
-    </div>
-    <p className={`text-[11px] font-semibold ${active ? "text-amber-900" : "text-gray-400"}`}>{label}</p>
-    <p className={`text-[10px] ${active ? "text-amber-600" : "text-gray-300"}`}>{sub}</p>
-  </div>
-);
+const OrderItemRow = ({ item }) => {
+  const imgSrc = item?.image ? resolveImageUrl(item.image) : "";
+  const qty = Number(item?.quantity || 1);
+  const sellingTotal = Number(item?.sellingPrice || 0) * qty;
+  const mrpTotal = Number(item?.mrp || 0) * qty;
 
-/* ── Order Item Component ── */
-const OrderItem = ({ item }) => (
-  <div className="flex items-center gap-3 py-2 border-b border-amber-100 last:border-0">
-    <div className="w-12 h-12 bg-amber-50 rounded-lg flex items-center justify-center">
-      <FiShoppingBag className="text-amber-600" size={20} />
-    </div>
-    <div className="flex-1">
-      <p className="text-sm font-medium text-amber-900">{item.productName}</p>
-      <div className="flex items-center gap-2 text-xs text-amber-600">
-        <span>Size: {item.size}</span>
-        {item.color && <span>• Color: {item.color}</span>}
-        <span>• Qty: {item.quantity}</span>
+  return (
+    <div className="flex items-center gap-3.5 py-3 border-b border-neutral-100 last:border-0">
+      <div className="w-14 h-16 rounded-xl bg-slate-50 border border-neutral-200 overflow-hidden flex items-center justify-center shrink-0">
+        {imgSrc ? (
+          <img
+            src={imgSrc}
+            alt={item.productName || "Ordered product"}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <FiShoppingBag className="text-[#08266B]" size={20} />
+        )}
+      </div>
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-medium text-neutral-900 truncate">
+          {item.productName || "Wearaah Product"}
+        </p>
+        <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-neutral-500">
+          {item.size && <span>Size: {item.size}</span>}
+          {item.color && <span>• Color: {item.color}</span>}
+          <span>• Qty: {qty}</span>
+        </div>
+      </div>
+      <div className="text-right shrink-0">
+        <p className="text-sm font-semibold text-neutral-900">
+          ₹{CURRENCY_FORMATTER.format(sellingTotal)}
+        </p>
+        {mrpTotal > sellingTotal && (
+          <p className="text-[11px] text-neutral-400 line-through">
+            ₹{CURRENCY_FORMATTER.format(mrpTotal)}
+          </p>
+        )}
       </div>
     </div>
-    <div className="text-right">
-      <p className="text-sm font-bold text-amber-900">₹{item.sellingPrice * item.quantity}</p>
-      <p className="text-[10px] text-amber-500 line-through">₹{item.mrp * item.quantity}</p>
-    </div>
-  </div>
-);
+  );
+};
 
-/* ══════════════════════════════════════════════════════════════
-   MAIN PAGE
-══════════════════════════════════════════════════════════════ */
 const OrderSuccess = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const canvasRef = useRef(null);
   const searchParams = new URLSearchParams(location.search);
   const orderId = location.state?.orderId || searchParams.get("orderId") || null;
+
   const [fetchedOrderData, setFetchedOrderData] = useState(null);
-  const orderData = location.state?.orderData || fetchedOrderData;
+  const [loadingOrder, setLoadingOrder] = useState(() =>
+    Boolean(orderId && !location.state?.orderData)
+  );
   const [copied, setCopied] = useState(false);
 
+  const orderData = location.state?.orderData || fetchedOrderData;
+
   useEffect(() => {
-    if (!orderId || location.state?.orderData) return;
+    if (!orderId || location.state?.orderData) {
+      setLoadingOrder(false);
+      return undefined;
+    }
     let active = true;
+    setLoadingOrder(true);
     api
       .get(`/order/${orderId}`)
       .then((res) => {
@@ -166,7 +213,10 @@ const OrderSuccess = () => {
           setFetchedOrderData(res.data.order);
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (active) setLoadingOrder(false);
+      });
     return () => {
       active = false;
     };
@@ -174,263 +224,319 @@ const OrderSuccess = () => {
 
   useConfetti(canvasRef);
 
-  const displayId = orderId?.slice(-8)?.toUpperCase() || "—";
-  
-  // Calculate order summary
-  const orderSummary = orderData ? {
-    totalAmount: orderData.totalAmount,
-    finalAmount: orderData.finalAmoutAfterCoinDeliverycharges,
-    walletUsed: orderData.walletUsed || 0,
-    coinUsed: orderData.coinUsed || 0,
-    deliveryCharge: orderData.deliveryCharge || 0,
-    paymentMethod: orderData.paymentMethod,
-    items: orderData.items || []
-  } : null;
+  const displayOrderNumber =
+    orderData?.orderNumber ||
+    (orderId ? `#${orderId.slice(-8).toUpperCase()}` : "—");
 
-  const estimatedDelivery = (() => {
-    const d = new Date();
-    d.setDate(d.getDate() + 5);
-    return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
-  })();
+  const orderDateText = orderData?.createdAt
+    ? formatDisplayDate(orderData.createdAt)
+    : formatDisplayDate(new Date());
+
+  const estimatedDelivery = getEstimatedDeliveryDate(orderData?.createdAt);
+
+  const rawPaymentMethod = String(orderData?.paymentMethod || "").toUpperCase();
+  const isCOD = rawPaymentMethod === "COD";
+  const paymentMethodLabel = isCOD
+    ? "Cash on Delivery (COD)"
+    : rawPaymentMethod
+      ? `Online Payment (${rawPaymentMethod})`
+      : "Online Payment";
+
+  const rawPaymentStatus = String(orderData?.paymentStatus || "").toLowerCase();
+  const paymentStatusLabel = isCOD
+    ? "Pending (Pay on Delivery)"
+    : rawPaymentStatus === "paid"
+      ? "Paid"
+      : rawPaymentStatus
+        ? rawPaymentStatus.charAt(0).toUpperCase() + rawPaymentStatus.slice(1)
+        : "Confirmed";
+
+  const finalAmount =
+    orderData?.finalAmoutAfterCoinDeliverycharges ??
+    orderData?.finalAmount ??
+    orderData?.totalAmount ??
+    0;
 
   const copyOrderId = () => {
-    if (!orderId) return;
-    navigator.clipboard.writeText(orderId).then(() => {
+    const textToCopy = orderData?.orderNumber || orderId;
+    if (!textToCopy) return;
+    navigator.clipboard.writeText(textToCopy).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     });
   };
 
+  const handleTrackOrder = () => {
+    const target = orderId
+      ? `/track-order?orderId=${encodeURIComponent(orderId)}`
+      : "/track-order";
+    navigate(target);
+  };
+
+  const handleContinueShopping = () => {
+    navigate("/mens");
+  };
+
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap');
-
         @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(22px); }
+          from { opacity: 0; transform: translateY(18px); }
           to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeUpStep {
-          from { opacity: 0; transform: translateY(14px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes floatY {
-          0%, 100% { transform: translateY(0px); }
-          50%       { transform: translateY(-9px); }
         }
         @keyframes pulseRing {
-          0%   { transform: scale(1);   opacity: 0.55; }
-          100% { transform: scale(1.85); opacity: 0; }
+          0%   { transform: scale(1); opacity: 0.45; }
+          100% { transform: scale(1.65); opacity: 0; }
         }
-        @keyframes shimmer {
-          0%   { background-position: -200% center; }
-          100% { background-position:  200% center; }
-        }
-
-        .animate-float   { animation: floatY 3.6s ease-in-out infinite; }
-        .animate-pulse-ring {
-          position: absolute; inset: -10px;
+        .os-card-in { animation: fadeUp 0.45s ease 0.08s both; }
+        .os-pulse-ring {
+          position: absolute;
+          inset: -8px;
           border-radius: 9999px;
-          border: 2px solid #e4a156;
-          animation: pulseRing 1.9s ease-out 0.8s infinite;
+          border: 2px solid #08266B;
+          animation: pulseRing 2s ease-out 0.7s infinite;
         }
-        .animate-shimmer-text {
-          background: linear-gradient(90deg, #92601e 0%, #e4a156 35%, #f5c18a 55%, #92601e 100%);
-          background-size: 200% auto;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-          animation: shimmer 3s linear infinite;
-        }
-
-        .card-in   { animation: fadeUp 0.55s ease 0.1s  both; opacity: 0; }
-        .in-d1     { animation: fadeUp 0.5s  ease 0.38s both; opacity: 0; }
-        .in-d2     { animation: fadeUp 0.5s  ease 0.52s both; opacity: 0; }
-        .in-d3     { animation: fadeUp 0.5s  ease 0.65s both; opacity: 0; }
-        .in-d4     { animation: fadeUp 0.5s  ease 0.76s both; opacity: 0; }
-        .in-d5     { animation: fadeUp 0.5s  ease 0.87s both; opacity: 0; }
-        .in-d6     { animation: fadeUp 0.5s  ease 0.97s both; opacity: 0; }
-        .in-d7     { animation: fadeUp 0.5s  ease 1.08s both; opacity: 0; }
       `}</style>
 
-      {/* Page */}
-      <div className="relative min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 flex flex-col items-center justify-center px-4 py-14 overflow-hidden">
+      <div className="relative min-h-[85vh] bg-slate-50/70 px-4 py-10 sm:py-14 overflow-hidden">
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 w-full h-full pointer-events-none z-0"
+        />
 
-        {/* Confetti */}
-        <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-0" />
-
-        {/* Decorative blobs */}
-        <div className="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-amber-300/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-orange-300/10 blur-3xl pointer-events-none" />
-
-        {/* Card */}
-        <div className="relative z-10 w-full max-w-[440px] card-in">
-          <div className="bg-white/80 backdrop-blur-2xl border border-amber-200/60 rounded-3xl shadow-2xl shadow-amber-900/10 px-8 py-10 text-center">
-
-            {/* ── Check icon ── */}
-            <div className="relative inline-flex items-center justify-center mb-7 animate-float">
-              <div className="animate-pulse-ring" />
-              <div className="w-20 h-20 rounded-full bg-amber-50 border-2 border-amber-200/80 flex items-center justify-center shadow-lg shadow-amber-200/50">
+        <div className="relative z-10 max-w-3xl mx-auto os-card-in space-y-5">
+          {/* Main Confirmation Header Card */}
+          <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm p-6 sm:p-10 text-center">
+            <div className="relative inline-flex items-center justify-center mb-5">
+              <div className="os-pulse-ring" />
+              <div className="w-20 h-20 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center">
                 <AnimatedCheck />
               </div>
             </div>
 
-            {/* ── Headline ── */}
-            <h1
-              className="in-d1 animate-shimmer-text text-[2.6rem] font-bold leading-tight mb-2"
-              style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            >
-              Order Confirmed!
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#08266B]">
+              Order Confirmation
+            </span>
+
+            <h1 className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900">
+              Your Order Has Been Placed!
             </h1>
 
-            <p className="in-d2 text-sm text-amber-900/60 leading-relaxed mb-6">
-              Thank you for your purchase. Your order is being<br className="hidden sm:block" />
-              carefully packed and will be on its way soon.
+            <p className="mt-2.5 text-sm text-neutral-600 max-w-lg mx-auto leading-relaxed">
+              Thank you for shopping with Wearaah. Your order is confirmed and being carefully prepared for dispatch.
             </p>
 
-            {/* ── Order ID ── */}
+            {/* Order ID Pill */}
             {orderId && (
-              <div className="in-d3 inline-flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 mb-7">
-                <span className="text-[9px] font-black text-amber-500 uppercase tracking-[0.14em]">
+              <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-xl bg-slate-50 border border-neutral-200 px-4 py-2.5">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
                   Order ID
                 </span>
-                <div className="w-px h-3 bg-amber-200" />
-                <span className="text-xs font-mono font-bold text-amber-900 tracking-wide">
-                  #{displayId}
+                <span className="text-sm font-mono font-semibold text-[#08266B]">
+                  {displayOrderNumber}
                 </span>
                 <button
+                  type="button"
                   onClick={copyOrderId}
-                  className="ml-0.5 flex items-center gap-1 text-[11px] font-medium text-amber-700 hover:text-amber-900 bg-amber-100 hover:bg-amber-200 px-2 py-0.5 rounded-md transition-colors"
+                  className="inline-flex items-center gap-1 rounded-lg bg-white border border-neutral-200 px-2.5 py-1 text-[11px] font-medium text-neutral-700 hover:border-[#08266B] hover:text-[#08266B] transition-colors cursor-pointer"
                 >
-                  {copied
-                    ? <><FiCheck size={10} /> Copied</>
-                    : <><FiCopy size={10} /> Copy</>
-                  }
+                  {copied ? (
+                    <>
+                      <FiCheck size={12} /> Copied
+                    </>
+                  ) : (
+                    <>
+                      <FiCopy size={12} /> Copy
+                    </>
+                  )}
                 </button>
               </div>
             )}
 
-            {/* ── Order Items Preview ── */}
-            {orderSummary && orderSummary.items.length > 0 && (
-              <div className="in-d4 mb-6 text-left">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-xs font-semibold text-amber-900 uppercase tracking-wider">
-                    Order Summary
-                  </h3>
-                  <span className="text-[10px] text-amber-600">{orderSummary.items.length} item(s)</span>
-                </div>
-                <div className="bg-amber-50/50 rounded-xl p-3 max-h-48 overflow-y-auto">
-                  {orderSummary.items.map((item, idx) => (
-                    <OrderItem key={idx} item={item} />
-                  ))}
-                </div>
-              </div>
-            )}
+            {/* Action Buttons */}
+            <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md mx-auto">
+              <button
+                type="button"
+                onClick={handleTrackOrder}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#08266B] hover:bg-[#061d52] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider px-5 py-3.5 transition-all shadow-sm cursor-pointer"
+              >
+                <FiTruck size={15} />
+                <span>Track Your Order</span>
+                <FiArrowRight size={14} />
+              </button>
 
-            {/* ── Payment & Amount Details ── */}
-            {orderSummary && (
-              <div className="in-d5 bg-amber-50/80 border border-amber-100 rounded-2xl p-4 mb-6">
-                <div className="flex items-center gap-2 mb-3">
-                  <FiCreditCard size={13} className="text-[#927f68] shrink-0" />
-                  <span className="text-xs font-semibold text-amber-900">Payment Details</span>
-                </div>
-                <div className="space-y-1.5 text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-amber-700">Total Amount</span>
-                    <span className="font-medium text-amber-900">₹{orderSummary.totalAmount}</span>
-                  </div>
-                  {orderSummary.deliveryCharge > 0 && (
-                    <div className="flex justify-between">
-                      <span className="text-amber-700">Delivery Charge</span>
-                      <span className="font-medium text-amber-900">₹{orderSummary.deliveryCharge}</span>
-                    </div>
-                  )}
-                  {orderSummary.walletUsed > 0 && (
-                    <div className="flex justify-between">
-                      <span className="text-amber-700">Wallet Used</span>
-                      <span className="font-medium text-green-600">-₹{orderSummary.walletUsed}</span>
-                    </div>
-                  )}
-                  {orderSummary.coinUsed > 0 && (
-                    <div className="flex justify-between">
-                      <span className="text-amber-700">Coins Used</span>
-                      <span className="font-medium text-green-600">-₹{orderSummary.coinUsed}</span>
-                    </div>
-                  )}
-                  <div className="border-t border-amber-200 pt-1.5 mt-1.5">
-                    <div className="flex justify-between font-bold">
-                      <span className="text-amber-900">Amount Paid</span>
-                      <span className="text-amber-900">₹{orderSummary.finalAmount}</span>
-                    </div>
-                    <div className="flex justify-between text-[10px] text-amber-600 mt-1">
-                      <span>Payment Method</span>
-                      <span className="capitalize">{orderSummary.paymentMethod}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* ── Timeline ── */}
-            <div className="in-d6 flex items-start justify-center mb-8">
-              <TimelineStep icon="✅" label="Confirmed" sub="Just now"    active={true}  animDelay={0.9}  />
-              <div className="flex-1 h-px bg-amber-300 mt-5 max-w-[36px]" />
-              <TimelineStep icon="📦" label="Packing"   sub="In progress" active={true}  animDelay={1.0}  />
-              <div className="flex-1 h-px bg-gray-200 mt-5 max-w-[36px]" />
-              <TimelineStep icon="🚚" label="Shipped"   sub="3–5 days"   active={false} animDelay={1.1}  />
-              <div className="flex-1 h-px bg-gray-200 mt-5 max-w-[36px]" />
-              <TimelineStep icon="🏠" label="Delivered" sub="At your door" active={false} animDelay={1.2} />
+              <button
+                type="button"
+                onClick={handleContinueShopping}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-slate-50 text-[#08266B] border border-[#08266B]/30 hover:border-[#08266B] text-xs sm:text-sm font-semibold uppercase tracking-wider px-5 py-3.5 transition-all cursor-pointer"
+              >
+                <FiShoppingBag size={15} />
+                <span>Continue Shopping</span>
+              </button>
             </div>
+          </div>
 
-            {/* ── Delivery info strip ── */}
-            <div className="in-d7 bg-amber-50/80 border border-amber-100 rounded-2xl p-4 mb-6 text-left">
-              <div className="flex items-center gap-2 mb-1.5">
-                <FiPackage size={13} className="text-[#927f68] shrink-0" />
-                <span className="text-xs font-semibold text-amber-900">Estimated delivery</span>
-                <span className="ml-auto text-xs font-bold text-[#927f68]">{estimatedDelivery}</span>
-              </div>
-              <p className="text-[11px] text-amber-800/60 leading-relaxed">
-                A confirmation has been sent to your registered email. You can track your order anytime from the orders page.
+          {/* Real Order Details Grid */}
+          {loadingOrder ? (
+            <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm p-8 text-center">
+              <div className="h-8 w-8 border-4 border-[#08266B] border-t-transparent rounded-full animate-spin mx-auto" />
+              <p className="mt-3 text-xs uppercase tracking-wider text-neutral-500">
+                Loading your order details...
               </p>
             </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {/* Order & Payment Summary Card */}
+              <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm p-6">
+                <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-neutral-100">
+                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#08266B] flex items-center justify-center">
+                    <FiCreditCard size={16} />
+                  </div>
+                  <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-900">
+                    Order & Payment Details
+                  </h2>
+                </div>
 
-            {/* ── Divider ── */}
-            <div className="in-d7 flex items-center gap-3 mb-5">
-              <div className="flex-1 h-px bg-amber-100" />
-              <span className="text-[9px] text-amber-400/80 uppercase tracking-[0.18em] font-semibold">
-                What's next?
-              </span>
-              <div className="flex-1 h-px bg-amber-100" />
+                <dl className="space-y-3 text-sm">
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-neutral-500 flex items-center gap-1.5">
+                      <FiCalendar size={14} className="text-neutral-400" />
+                      Order Date
+                    </dt>
+                    <dd className="font-medium text-neutral-900">{orderDateText}</dd>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-neutral-500 flex items-center gap-1.5">
+                      <FiPackage size={14} className="text-neutral-400" />
+                      Estimated Delivery
+                    </dt>
+                    <dd className="font-semibold text-[#08266B]">{estimatedDelivery}</dd>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-neutral-500">Payment Method</dt>
+                    <dd className="font-medium text-neutral-900 text-right">
+                      {paymentMethodLabel}
+                    </dd>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-neutral-500">Payment Status</dt>
+                    <dd>
+                      <span
+                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                          isCOD
+                            ? "bg-amber-50 text-amber-800 border border-amber-200"
+                            : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        }`}
+                      >
+                        {paymentStatusLabel}
+                      </span>
+                    </dd>
+                  </div>
+
+                  {orderData && (
+                    <>
+                      {Number(orderData.deliveryCharge) > 0 && (
+                        <div className="flex items-center justify-between gap-3">
+                          <dt className="text-neutral-500">Delivery Charge</dt>
+                          <dd className="font-medium text-neutral-900">
+                            ₹{CURRENCY_FORMATTER.format(Number(orderData.deliveryCharge))}
+                          </dd>
+                        </div>
+                      )}
+
+                      {Number(orderData.walletUsed) > 0 && (
+                        <div className="flex items-center justify-between gap-3">
+                          <dt className="text-neutral-500">Wallet Used</dt>
+                          <dd className="font-medium text-emerald-600">
+                            -₹{CURRENCY_FORMATTER.format(Number(orderData.walletUsed))}
+                          </dd>
+                        </div>
+                      )}
+
+                      {Number(orderData.coinUsed) > 0 && (
+                        <div className="flex items-center justify-between gap-3">
+                          <dt className="text-neutral-500">Coins Used</dt>
+                          <dd className="font-medium text-emerald-600">
+                            -₹{CURRENCY_FORMATTER.format(Number(orderData.coinUsed))}
+                          </dd>
+                        </div>
+                      )}
+
+                      <div className="pt-3 border-t border-neutral-100 flex items-center justify-between gap-3">
+                        <dt className="font-semibold text-neutral-900">
+                          {isCOD ? "Total Payable on Delivery" : "Total Order Amount"}
+                        </dt>
+                        <dd className="text-lg font-bold text-[#08266B]">
+                          ₹{CURRENCY_FORMATTER.format(Number(finalAmount))}
+                        </dd>
+                      </div>
+                    </>
+                  )}
+                </dl>
+              </div>
+
+              {/* Ordered Items & Shipping Address Card */}
+              <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm p-6 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-neutral-100">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#08266B] flex items-center justify-center">
+                        <FiShoppingBag size={16} />
+                      </div>
+                      <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-900">
+                        Order Summary
+                      </h2>
+                    </div>
+                    {Array.isArray(orderData?.items) && (
+                      <span className="text-xs text-neutral-500">
+                        {orderData.items.length} item{orderData.items.length === 1 ? "" : "s"}
+                      </span>
+                    )}
+                  </div>
+
+                  {Array.isArray(orderData?.items) && orderData.items.length > 0 ? (
+                    <div className="max-h-60 overflow-y-auto pr-1">
+                      {orderData.items.map((item, idx) => (
+                        <OrderItemRow key={item._id || idx} item={item} />
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-neutral-500 py-4">
+                      Your order details are saved in your account. Click Track Your Order to view full item and shipment details.
+                    </p>
+                  )}
+                </div>
+
+                {orderData?.shippingAddress && (
+                  <div className="mt-4 pt-4 border-t border-neutral-100">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-1.5">
+                      <FiMapPin size={13} className="text-[#08266B]" />
+                      <span>Delivery Address</span>
+                    </div>
+                    <p className="text-xs text-neutral-700 leading-relaxed">
+                      {orderData.shippingAddress.fullName}
+                      {orderData.shippingAddress.mobile
+                        ? ` • ${orderData.shippingAddress.mobile}`
+                        : ""}
+                      <br />
+                      {[
+                        orderData.shippingAddress.addressLine1,
+                        orderData.shippingAddress.city,
+                        orderData.shippingAddress.state,
+                        orderData.shippingAddress.pincode,
+                      ]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
-
-            {/* ── CTAs ── */}
-            <div className="in-d7 flex flex-col gap-3">
-              <button
-                onClick={() => navigate("/userprofile")}
-                className="w-full flex items-center justify-center gap-2 bg-[#927f68] hover:bg-[#7a6650] text-white text-sm font-semibold py-3.5 rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-[#927f68]/25 hover:-translate-y-0.5 active:translate-y-0"
-              >
-                <FiList size={14} />
-                Track My Order
-                <FiArrowRight size={13} />
-              </button>
-
-              <button
-                onClick={() => navigate("/")}
-                className="w-full flex items-center justify-center gap-2 bg-transparent hover:bg-amber-50 text-amber-900 border border-amber-200 hover:border-amber-300 text-sm font-semibold py-3.5 rounded-xl transition-all duration-200 active:scale-[0.99]"
-              >
-                <FiHome size={14} />
-                Continue Shopping
-              </button>
-            </div>
-
-          </div>
+          )}
         </div>
-
-        {/* Tagline */}
-        <p className="in-d7 relative z-10 mt-6 text-[10px] text-amber-600/50 uppercase tracking-[0.22em] font-semibold">
-          Crafted with care · Delivered with love
-        </p>
-
       </div>
     </>
   );

@@ -1008,6 +1008,7 @@ export default function ProductDetailPage() {
               key={selectedImage || product.front}
               src={selectedImage || product.front}
               alt={product.name}
+              images={activeGallery.length > 0 ? activeGallery : product.gallery || []}
               previewSlot={zoomPreviewSlot}
             >
               <div className="absolute top-4 right-4 flex flex-col gap-2.5 z-10">

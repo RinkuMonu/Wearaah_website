@@ -67,7 +67,7 @@ export default function Home_FAQ() {
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-12 lg:gap-16 items-start">
           {/* Left Sticky Info Column */}
           <div className="lg:sticky lg:top-28">
-            <div className="inline-flex items-center gap-2 text-[11px] font-normal tracking-[0.2em] text-[#ED1C24] uppercase mb-2">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-[#08266B] uppercase mb-2">
               <FiHelpCircle size={14} />
               <span>SUPPORT & ASSISTANCE</span>
             </div>
@@ -87,7 +87,7 @@ export default function Home_FAQ() {
               </p>
               <a
                 href="mailto:wearaahsupport@gmail.com"
-                className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#ED1C24] hover:underline"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#08266B] hover:underline"
               >
                 <FiMail size={14} />
                 <span>wearaahsupport@gmail.com</span>

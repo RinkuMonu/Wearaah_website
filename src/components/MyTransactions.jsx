@@ -118,8 +118,8 @@ export default function MyTransactions() {
             <p className="mt-1 text-2xl font-bold text-gray-900">{summary.failedPayments}</p>
           </div>
 
-          <div className="p-4 rounded-xl border border-amber-100 bg-amber-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-            <div className="flex items-center justify-between text-xs text-amber-800 font-medium">
+          <div className="p-4 rounded-xl border border-blue-100 bg-blue-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+            <div className="flex items-center justify-between text-xs text-[#08266B] font-medium">
               <span>Total Spent</span>
               <FiCreditCard />
             </div>

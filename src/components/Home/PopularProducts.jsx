@@ -47,7 +47,7 @@ export default function PopularProducts() {
               <h2 className="text-xl sm:text-2xl font-normal text-neutral-900 uppercase tracking-[0.14em]">
                 50% Discount
               </h2>
-              <span className="bg-[#ED1C24] text-white text-[10px] font-normal uppercase px-2 py-0.5 tracking-wider">
+              <span className="bg-[#08266B] text-white text-[10px] font-medium uppercase px-2 py-0.5 tracking-wider">
                 FLAT 50% OFF
               </span>
             </div>
@@ -57,7 +57,7 @@ export default function PopularProducts() {
           </div>
           <Link
             to="/sale"
-            className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#ED1C24] pb-0.5 border-b border-neutral-900 hover:border-[#ED1C24] transition-all inline-flex items-center gap-1.5"
+            className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#08266B] pb-0.5 border-b border-neutral-900 hover:border-[#08266B] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />

@@ -197,7 +197,7 @@ export default function CombosSection() {
 
           <Link
             to="/productlist"
-            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-neutral-800 hover:text-[#ED1C24] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-neutral-800 hover:text-[#08266B] transition-colors"
           >
             <span>Explore Catalog</span>
             <FiArrowRight />
@@ -346,11 +346,10 @@ export default function CombosSection() {
                   </div>
 
                   <div className="flex flex-wrap gap-2">
-
                     {/* View Combo */}
                     <Link
                       to={`/combo/${combo._id}`}
-                      className="inline-flex items-center justify-center border border-black px-3 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-black hover:bg-neutral-100 transition-colors"
+                      className="inline-flex items-center justify-center border border-[#08266B] px-3 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-[#08266B] hover:bg-[#08266B]/5 transition-colors"
                     >
                       View Combo
                     </Link>
@@ -360,17 +359,13 @@ export default function CombosSection() {
                       type="button"
                       disabled={addingId === combo._id}
                       onClick={() => handleAddCombo(combo)}
-                      className="inline-flex items-center gap-2 bg-black hover:bg-[#ED1C24] text-white px-3 py-2.5 text-[10px] font-medium uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-60"
+                      className="inline-flex items-center gap-2 bg-[#08266B] hover:bg-[#061d52] text-white px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer disabled:opacity-60"
                     >
                       <FiShoppingBag size={14} />
-
                       <span>
-                        {addingId === combo._id
-                          ? "Adding..."
-                          : "Add Combo"}
+                        {addingId === combo._id ? "Adding..." : "Add Combo"}
                       </span>
                     </button>
-
                   </div>
                 </div>
               </div>

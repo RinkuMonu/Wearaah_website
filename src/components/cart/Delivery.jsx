@@ -1,4 +1,14 @@
 import { useState } from "react";
+import { FiTruck, FiZap, FiMapPin } from "react-icons/fi";
+
+const getEstimatedDeliveryDate = () => {
+  const date = new Date();
+  date.setDate(date.getDate() + 7);
+  const day = date.getDate();
+  const month = date.toLocaleString("en-US", { month: "short" });
+  const year = date.getFullYear();
+  return `${day} ${month}, ${year}`;
+};
 
 const Delivery = ({ onDeliveryChange }) => {
   const [selectedMethod, setSelectedMethod] = useState("standard");
@@ -9,28 +19,34 @@ const Delivery = ({ onDeliveryChange }) => {
       price: value === "express" ? 99 : 0,
     });
   };
-  
+
   const deliveryOptions = [
     {
       id: "standard",
       title: "Standard Delivery",
-      desc: "5-7 business days",
+      desc: "5–7 business days",
       price: "FREE",
-      icon: "🚚",
+      renderIcon: (isSelected) => (
+        <FiTruck className={`w-6 h-6 ${isSelected ? "text-[#08266B]" : "text-gray-700"}`} />
+      ),
     },
     {
       id: "express",
       title: "Express Delivery",
-      desc: "2-3 business days",
+      desc: "2–3 business days",
       price: "₹99",
-      icon: "⚡",
+      renderIcon: (isSelected) => (
+        <FiZap className={`w-6 h-6 ${isSelected ? "text-[#08266B]" : "text-gray-700"}`} />
+      ),
     },
     {
       id: "pickup",
       title: "Store Pickup",
       desc: "Ready in 24 hours",
       price: "FREE",
-      icon: "🏪",
+      renderIcon: (isSelected) => (
+        <FiMapPin className={`w-6 h-6 ${isSelected ? "text-[#08266B]" : "text-gray-700"}`} />
+      ),
     },
   ];
 
@@ -44,54 +60,63 @@ const Delivery = ({ onDeliveryChange }) => {
 
       {/* Delivery Options */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        {deliveryOptions.map((option) => (
-          <label
-            key={option.id}
-            className={`group cursor-pointer p-4 border border-gray-200 rounded-lg hover:shadow-md transition-all duration-200 flex flex-col items-center text-center space-y-2 ${
-              selectedMethod === option.id
-                ? "border-[#927f68] bg-[#927f68]/5 ring-2 ring-[#927f68]/20 shadow-md"
-                : "hover:border-gray-300"
-            }`}
-          >
-            <input
-              type="radio"
-              name="delivery"
-              value={option.id}
-              checked={selectedMethod === option.id}
-              onChange={() => handleChange(option.id)}
-              className="sr-only peer"
-            />
-            <div className="text-2xl">{option.icon}</div>
-            <div className="space-y-1">
-              <div className="font-semibold text-gray-900 group-hover:text-[#927f68] transition-colors">
-                {option.title}
-              </div>
-              <div className="text-xs text-gray-500">{option.desc}</div>
+        {deliveryOptions.map((option) => {
+          const isSelected = selectedMethod === option.id;
+          return (
+            <label
+              key={option.id}
+              className={`group cursor-pointer p-4 border-2 rounded-xl hover:shadow-md transition-all duration-200 flex flex-col items-center text-center space-y-2.5 bg-white ${
+                isSelected
+                  ? "border-[#08266B] bg-[#08266B]/[0.04] ring-2 ring-[#08266B]/15 shadow-md"
+                  : "border-gray-200 hover:border-[#08266B]/40"
+              }`}
+            >
+              <input
+                type="radio"
+                name="delivery"
+                value={option.id}
+                checked={isSelected}
+                onChange={() => handleChange(option.id)}
+                className="sr-only peer"
+              />
               <div
-                className={`font-bold text-sm ${
-                  selectedMethod === option.id
-                    ? "text-[#927f68]"
-                    : "text-gray-900"
+                className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors ${
+                  isSelected
+                    ? "bg-[#08266B]/10"
+                    : "bg-slate-100 group-hover:bg-[#08266B]/5"
                 }`}
               >
-                {option.price}
+                {option.renderIcon(isSelected)}
               </div>
-            </div>
-          </label>
-        ))}
+              <div className="space-y-1">
+                <div
+                  className={`font-semibold text-sm transition-colors ${
+                    isSelected
+                      ? "text-[#08266B]"
+                      : "text-gray-900 group-hover:text-[#08266B]"
+                  }`}
+                >
+                  {option.title}
+                </div>
+                <div className="text-xs text-gray-500">{option.desc}</div>
+                <div
+                  className={`font-bold text-sm pt-0.5 ${
+                    isSelected ? "text-[#08266B]" : "text-gray-900"
+                  }`}
+                >
+                  {option.price}
+                </div>
+              </div>
+            </label>
+          );
+        })}
       </div>
 
       {/* Estimated Delivery */}
       <div className="bg-blue-50 border border-blue-100 rounded-lg p-4">
         <p className="text-sm text-blue-800">
-          <span className="font-semibold">Estimated delivery:</span> {(() => {
-            switch (selectedMethod) {
-              case "standard": return "Mar 12 - Mar 14, 2026";
-              case "express": return "Mar 9 - Mar 10, 2026";
-              case "pickup": return "Ready for pickup Mar 7, 2026";
-              default: return "Mar 12 - Mar 14, 2026";
-            }
-          })()}
+          <span className="font-semibold">Estimated Delivery:</span>{" "}
+          {getEstimatedDeliveryDate()}
         </p>
       </div>
     </div>
