@@ -14,6 +14,7 @@ export const FRANCHISE_WHATSAPP_NUMBER =
   import.meta.env.VITE_FRANCHISE_WHATSAPP_NUMBER || "91XXXXXXXXXX";
 
 const BUDGET_RANGES = [
+  "₹5 lakh – ₹10 lakh",
   "₹10 lakh – ₹15 lakh",
   "₹15 lakh – ₹20 lakh",
   "₹20 lakh – ₹30 lakh",

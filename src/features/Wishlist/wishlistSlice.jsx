@@ -14,18 +14,34 @@ export const fetchWishlist = createAsyncThunk(
   }
 );
 
+
 export const addToWishlist = createAsyncThunk(
   'wishlist/addToWishlist',
   async ({ variantId, productId }, { rejectWithValue, dispatch }) => {
     try {
-      const response = await api.post('/wishlist', { variantId, productId });
+      console.log("WISHLIST VARIANT ID:", variantId);
+      console.log("WISHLIST PRODUCT ID:", productId);
+
+      const response = await api.post('/wishlist', {
+        variantId,
+        productId,
+      });
+
+      console.log("WISHLIST RESPONSE:", response.data);
+
       dispatch(fetchWishlist());
       return response.data;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || 'Failed to add to wishlist');
+      console.log("WISHLIST ERROR STATUS:", error.response?.status);
+      console.log("WISHLIST ERROR RESPONSE:", error.response?.data);
+
+      return rejectWithValue(
+        error.response?.data?.message || 'Failed to add to wishlist'
+      );
     }
   }
 );
+
 
 export const removeFromWishlist = createAsyncThunk(
   'wishlist/removeFromWishlist',
@@ -107,7 +123,7 @@ const wishlistSlice = createSlice({
         state.isLoading = false;
         state.error = action.payload;
       })
-      
+
       // Add to Wishlist
       .addCase(addToWishlist.pending, (state) => {
         state.error = null;
@@ -122,7 +138,7 @@ const wishlistSlice = createSlice({
       .addCase(addToWishlist.rejected, (state, action) => {
         state.error = action.payload;
       })
-      
+
       // Remove from Wishlist
       .addCase(removeFromWishlist.pending, (state) => {
         state.error = null;
@@ -139,7 +155,7 @@ const wishlistSlice = createSlice({
       .addCase(removeFromWishlist.rejected, (state, action) => {
         state.error = action.payload;
       })
-      
+
       // Move to Cart
       .addCase(moveToCart.pending, (state) => {
         state.error = null;
@@ -157,11 +173,11 @@ const wishlistSlice = createSlice({
   },
 });
 
-export const { 
-  clearWishlistError, 
-  resetWishlist, 
+export const {
+  clearWishlistError,
+  resetWishlist,
   optimisticRemoveFromWishlist,
-  optimisticAddToWishlist 
+  optimisticAddToWishlist
 } = wishlistSlice.actions;
 
 // Selectors
@@ -169,7 +185,7 @@ export const selectWishlistItems = (state) => state.wishlist.items;
 export const selectWishlistLoading = (state) => state.wishlist.isLoading;
 export const selectWishlistError = (state) => state.wishlist.error;
 export const selectWishlistTotalItems = (state) => state.wishlist.totalItems;
-export const selectIsInWishlist = (variantId) => (state) => 
+export const selectIsInWishlist = (variantId) => (state) =>
   state.wishlist.items.some(item => item.variantId === variantId);
 
 export default wishlistSlice.reducer;

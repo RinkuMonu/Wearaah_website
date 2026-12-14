@@ -1,75 +1,17 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   FiCamera,
   FiChevronDown,
   FiImage,
   FiStar,
+  FiThumbsUp,
+  FiThumbsDown,
   FiX,
 } from "react-icons/fi";
-
-const SAMPLE_RATING_COUNTS = {
-  5: 18,
-  4: 5,
-  3: 3,
-  2: 0,
-  1: 1,
-};
-
-const SAMPLE_REVIEWS = [
-  {
-    id: "sample-1",
-    name: "Sample Customer 01",
-    rating: 5,
-    title: "A considered fit for everyday wear",
-    description:
-      "Sample review text for layout preview. Customer feedback will appear here when reviews are available.",
-    date: "2026-11-18",
-    photos: [{ id: "sample-photo-1", tone: "bg-[#F3F4F6]" }],
-  },
-  {
-    id: "sample-2",
-    name: "Sample Customer 02",
-    rating: 4,
-    title: "Comfortable through the day",
-    description:
-      "This placeholder shows how a short review and its rating will be presented on the product page.",
-    date: "2026-10-27",
-    photos: [],
-  },
-  {
-    id: "sample-3",
-    name: "Sample Customer 03",
-    rating: 5,
-    title: "Thoughtful details and finish",
-    description:
-      "Illustrative content only. This is not a genuine customer review or a verified purchase.",
-    date: "2026-10-08",
-    photos: [
-      { id: "sample-photo-2", tone: "bg-[#E5E7EB]" },
-      { id: "sample-photo-3", tone: "bg-[#F8FAFC]" },
-    ],
-  },
-  {
-    id: "sample-4",
-    name: "Sample Customer 04",
-    rating: 3,
-    title: "A simple wardrobe staple",
-    description:
-      "A sample review description used to demonstrate the review card layout and responsive spacing.",
-    date: "2026-09-21",
-    photos: [],
-  },
-  {
-    id: "sample-5",
-    name: "Sample Customer 05",
-    rating: 4,
-    title: "Looks just like the product photos",
-    description:
-      "Demo content only. Shoppers will be able to add their own feedback using the review form.",
-    date: "2026-08-16",
-    photos: [{ id: "sample-photo-4", tone: "bg-[#D1D5DB]" }],
-  },
-];
+import { toast } from "react-toastify";
+import api from "./service/axios";
+import { resolveImageUrl } from "../utils/resolveImage";
 
 const dateFormatter = new Intl.DateTimeFormat("en-IN", {
   day: "numeric",
@@ -77,19 +19,41 @@ const dateFormatter = new Intl.DateTimeFormat("en-IN", {
   year: "numeric",
 });
 
+function getPhotoUrl(photo) {
+  if (typeof photo === "string") return resolveImageUrl(photo);
+  if (photo?.url) return resolveImageUrl(photo.url);
+  if (photo?.path) return resolveImageUrl(photo.path);
+  return "";
+}
+
+function normalizeReview(review) {
+  return {
+    id: review._id,
+    rating: Number(review.rating || 0),
+    title: review.title || "",
+    description: review.comment || review.description || "",
+    name: review.user?.name || "Customer",
+    date: review.createdAt || new Date().toISOString(),
+    photos: (review.rvImages || []).map((photo, index) => ({
+      id: `${review._id}-photo-${index}`,
+      src: getPhotoUrl(photo),
+    })).filter((photo) => photo.src),
+    likes: Number(review.likes || 0),
+    dislikes: Number(review.dislikes || 0),
+    isLiked: Boolean(review.isLiked),
+    isDisliked: Boolean(review.isDisliked),
+  };
+}
+
 function RatingStars({ rating, size = 16 }) {
   return (
-    <span
-      className="inline-flex items-center gap-0.5"
-      aria-label={`${rating} out of 5 stars`}
-    >
+    <span className="inline-flex items-center gap-0.5">
       {[1, 2, 3, 4, 5].map((star) => (
         <FiStar
           key={star}
           size={size}
-          aria-hidden="true"
           className={
-            star <= rating
+            star <= Math.round(rating)
               ? "fill-[#08266B] text-[#08266B]"
               : "text-neutral-300"
           }
@@ -105,24 +69,13 @@ function PhotoThumbnail({ photo, onClick, label }) {
       type="button"
       onClick={onClick}
       aria-label={`View ${label}`}
-      className="group relative h-16 w-16 shrink-0 overflow-hidden border border-neutral-200 bg-white transition-colors hover:border-[#08266B] focus-visible:outline-[#08266B] sm:h-20 sm:w-20"
+      className="h-16 w-16 shrink-0 overflow-hidden border border-neutral-200 bg-neutral-100 hover:border-[#08266B] sm:h-20 sm:w-20"
     >
-      {photo.src ? (
-        <img
-          src={photo.src}
-          alt={label}
-          className="h-full w-full object-cover"
-        />
-      ) : (
-        <span
-          className={`flex h-full w-full flex-col items-center justify-center gap-1 text-neutral-500 ${photo.tone}`}
-        >
-          <FiImage size={17} aria-hidden="true" />
-          <span className="text-[8px] font-semibold uppercase tracking-wide">
-            Sample
-          </span>
-        </span>
-      )}
+      <img
+        src={photo.src}
+        alt={label}
+        className="h-full w-full object-cover"
+      />
     </button>
   );
 }
@@ -144,43 +97,31 @@ function PhotoViewer({ photo, onClose }) {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={photo.label}
-        className="relative w-full max-w-lg border border-neutral-200 bg-white p-3 shadow-2xl sm:p-5"
-      >
+      <div className="relative w-full max-w-lg bg-white p-4">
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close photo viewer"
-          className="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center bg-white/90 text-neutral-800 hover:bg-white focus-visible:outline-[#08266B]"
+          className="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center bg-white text-neutral-800"
+          aria-label="Close photo"
         >
           <FiX size={19} />
         </button>
-        {photo.src ? (
-          <img
-            src={photo.src}
-            alt={photo.label}
-            className="mx-auto max-h-[72vh] w-full object-contain"
-          />
-        ) : (
-          <div
-            className={`mx-auto flex aspect-square max-h-[72vh] w-full max-w-md flex-col items-center justify-center gap-3 text-neutral-600 ${photo.tone}`}
-          >
-            <FiImage size={42} aria-hidden="true" />
-            <span className="text-xs font-semibold uppercase tracking-wider">
-              Sample photo placeholder
-            </span>
-          </div>
-        )}
-        <p className="pt-3 text-center text-xs text-neutral-600">{photo.label}</p>
+
+        <img
+          src={photo.src}
+          alt={photo.label}
+          className="mx-auto max-h-[72vh] w-full object-contain"
+        />
+
+        <p className="pt-3 text-center text-xs text-neutral-600">
+          {photo.label}
+        </p>
       </div>
     </div>
   );
 }
 
-function ReviewForm({ onClose, onSubmit }) {
+function ReviewForm({ onClose, onSubmit, loading }) {
   const [rating, setRating] = useState(0);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -190,56 +131,59 @@ function ReviewForm({ onClose, onSubmit }) {
 
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape" && !loading) onClose();
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onClose]);
+  }, [onClose, loading]);
 
   useEffect(() => {
-    const urls = previewUrls.current;
-    return () => urls.forEach((url) => URL.revokeObjectURL(url));
+    return () => {
+      previewUrls.current.forEach((url) => URL.revokeObjectURL(url));
+    };
   }, []);
 
   const handlePhotoChange = (event) => {
-    const selectedFiles = Array.from(event.target.files || []);
+    const files = Array.from(event.target.files || []);
     event.target.value = "";
 
-    if (photos.length + selectedFiles.length > 5) {
+    if (photos.length + files.length > 5) {
       setError("You can add up to 5 photos.");
       return;
     }
 
-    if (selectedFiles.some((file) => !file.type.startsWith("image/"))) {
+    if (files.some((file) => !file.type.startsWith("image/"))) {
       setError("Please choose image files only.");
       return;
     }
 
-    const addedPhotos = selectedFiles.map((file) => {
+    const added = files.map((file) => {
       const preview = URL.createObjectURL(file);
       previewUrls.current.add(preview);
       return { file, preview };
     });
 
-    setPhotos((current) => [...current, ...addedPhotos]);
+    setPhotos((current) => [...current, ...added]);
     setError("");
   };
 
-  const removePhoto = (previewToRemove) => {
-    URL.revokeObjectURL(previewToRemove);
-    previewUrls.current.delete(previewToRemove);
+  const removePhoto = (preview) => {
+    URL.revokeObjectURL(preview);
+    previewUrls.current.delete(preview);
     setPhotos((current) =>
-      current.filter((photo) => photo.preview !== previewToRemove),
+      current.filter((photo) => photo.preview !== preview)
     );
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
+
     if (!rating) {
       setError("Please select a star rating.");
       return;
     }
+
     if (!title.trim() || !description.trim()) {
       setError("Please add both a review title and description.");
       return;
@@ -257,51 +201,45 @@ function ReviewForm({ onClose, onSubmit }) {
     <div
       className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget && !loading) onClose();
       }}
     >
-      <section
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="write-review-title"
-        className="max-h-[90vh] w-full max-w-xl overflow-y-auto border border-neutral-200 bg-white shadow-2xl"
-      >
-        <header className="sticky top-0 z-10 flex items-center justify-between border-b border-neutral-200 bg-white px-5 py-4 sm:px-7">
+      <section className="max-h-[90vh] w-full max-w-xl overflow-y-auto border border-neutral-200 bg-white shadow-2xl">
+        <header className="sticky top-0 z-10 flex items-center justify-between border-b border-neutral-200 bg-white px-5 py-4">
           <div>
             <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#08266B]">
               Wearaah feedback
             </p>
-            <h2
-              id="write-review-title"
-              className="font-serif text-xl text-neutral-900"
-            >
+            <h2 className="font-serif text-xl text-neutral-900">
               Write a Review
             </h2>
           </div>
+
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:outline-[#08266B]"
-            aria-label="Close review form"
+            disabled={loading}
+            className="flex h-9 w-9 items-center justify-center text-neutral-500 hover:bg-neutral-100"
           >
             <FiX size={19} />
           </button>
         </header>
 
-        <form onSubmit={handleSubmit} className="space-y-5 px-5 py-5 sm:px-7">
+        <form onSubmit={handleSubmit} className="space-y-5 px-5 py-5">
           <div>
-            <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-neutral-700">
-              Your rating <span className="text-red-600">*</span>
+            <label className="mb-2 block text-xs font-semibold uppercase tracking-wider">
+              Your rating *
             </label>
+
             <div className="flex items-center gap-1">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
                   key={star}
                   type="button"
                   onClick={() => setRating(star)}
-                  aria-label={`Rate ${star} out of 5 stars`}
-                  aria-pressed={rating === star}
-                  className="p-1 transition-transform hover:scale-110 focus-visible:outline-[#08266B]"
+                  disabled={loading}
+                  aria-label={`Rate ${star} out of 5`}
+                  className="p-1"
                 >
                   <FiStar
                     size={27}
@@ -313,6 +251,7 @@ function ReviewForm({ onClose, onSubmit }) {
                   />
                 </button>
               ))}
+
               <span className="ml-2 text-xs text-neutral-500">
                 {rating ? `${rating} out of 5` : "Select a rating"}
               </span>
@@ -320,11 +259,8 @@ function ReviewForm({ onClose, onSubmit }) {
           </div>
 
           <div>
-            <label
-              htmlFor="review-title"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neutral-700"
-            >
-              Review title <span className="text-red-600">*</span>
+            <label htmlFor="review-title" className="mb-1.5 block text-xs font-semibold uppercase">
+              Review title *
             </label>
             <input
               id="review-title"
@@ -333,16 +269,13 @@ function ReviewForm({ onClose, onSubmit }) {
               maxLength={90}
               required
               placeholder="Sum up your experience"
-              className="min-h-11 w-full border border-neutral-300 px-3 py-2.5 text-sm outline-none transition-colors placeholder:text-neutral-400 focus:border-[#08266B]"
+              className="min-h-11 w-full border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-[#08266B]"
             />
           </div>
 
           <div>
-            <label
-              htmlFor="review-description"
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neutral-700"
-            >
-              Your review <span className="text-red-600">*</span>
+            <label htmlFor="review-description" className="mb-1.5 block text-xs font-semibold uppercase">
+              Your review *
             </label>
             <textarea
               id="review-description"
@@ -352,49 +285,47 @@ function ReviewForm({ onClose, onSubmit }) {
               required
               rows={4}
               placeholder="Share details about the fit, fabric, and feel..."
-              className="w-full resize-y border border-neutral-300 px-3 py-2.5 text-sm outline-none transition-colors placeholder:text-neutral-400 focus:border-[#08266B]"
+              className="w-full resize-y border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-[#08266B]"
             />
           </div>
 
           <div>
-            <div className="mb-2 flex items-center justify-between gap-3">
-              <label className="text-xs font-semibold uppercase tracking-wider text-neutral-700">
-                Add photos <span className="font-normal normal-case text-neutral-500">(optional, up to 5)</span>
+            <div className="mb-2 flex items-center justify-between">
+              <label className="text-xs font-semibold uppercase">
+                Add photos (optional, up to 5)
               </label>
               <span className="text-[11px] text-neutral-500">
                 {photos.length}/5
               </span>
             </div>
-            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 border border-neutral-300 px-3 text-xs font-semibold text-neutral-700 transition-colors hover:border-[#08266B] hover:text-[#08266B] focus-within:outline focus-within:outline-2 focus-within:outline-[#08266B]">
-              <FiCamera size={15} aria-hidden="true" />
+
+            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 border border-neutral-300 px-3 text-xs font-semibold hover:border-[#08266B]">
+              <FiCamera size={15} />
               Choose photos
               <input
                 type="file"
                 accept="image/*"
                 multiple
                 onChange={handlePhotoChange}
+                disabled={loading}
                 className="sr-only"
-                aria-label="Choose up to 5 review photos"
               />
             </label>
 
             {photos.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {photos.map((photo) => (
-                  <div
-                    key={photo.preview}
-                    className="relative h-20 w-20 border border-neutral-200"
-                  >
+                  <div key={photo.preview} className="relative h-20 w-20">
                     <img
                       src={photo.preview}
-                      alt={`Selected photo: ${photo.file.name}`}
+                      alt={photo.file.name}
                       className="h-full w-full object-cover"
                     />
                     <button
                       type="button"
                       onClick={() => removePhoto(photo.preview)}
-                      aria-label={`Remove ${photo.file.name}`}
-                      className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#08266B] text-white focus-visible:outline-[#08266B]"
+                      disabled={loading}
+                      className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#08266B] text-white"
                     >
                       <FiX size={13} />
                     </button>
@@ -411,23 +342,25 @@ function ReviewForm({ onClose, onSubmit }) {
           )}
 
           <p className="text-[11px] leading-relaxed text-neutral-500">
-            This is a local preview only. Your review is not sent to Wearaah or
-            saved to an account.
+            Your review will be submitted to Wearaah for review.
           </p>
 
           <div className="flex flex-col-reverse gap-3 border-t border-neutral-200 pt-4 sm:flex-row sm:justify-end">
             <button
               type="button"
               onClick={onClose}
-              className="min-h-11 border border-neutral-300 px-5 text-xs font-semibold uppercase tracking-wider text-neutral-700 transition-colors hover:border-[#08266B] hover:text-[#08266B] focus-visible:outline-[#08266B]"
+              disabled={loading}
+              className="min-h-11 border border-neutral-300 px-5 text-xs font-semibold uppercase"
             >
               Cancel
             </button>
+
             <button
               type="submit"
-              className="min-h-11 bg-[#08266B] px-6 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#061C4F]"
+              disabled={loading}
+              className="min-h-11 bg-[#08266B] px-6 text-xs font-semibold uppercase tracking-wider text-white disabled:opacity-60"
             >
-              Submit Review
+              {loading ? "Submitting..." : "Submit Review"}
             </button>
           </div>
         </form>
@@ -436,102 +369,189 @@ function ReviewForm({ onClose, onSubmit }) {
   );
 }
 
-export default function ProductRatingsReviews() {
+export default function ProductRatingsReviews({ variantId }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [activePhoto, setActivePhoto] = useState(null);
-  const [submittedReviews, setSubmittedReviews] = useState([]);
+  const [reviews, setReviews] = useState([]);
   const [activeRating, setActiveRating] = useState(null);
   const [withPhotos, setWithPhotos] = useState(false);
   const [sortOrder, setSortOrder] = useState("recent");
-  const uploadedPhotoUrls = useRef(new Set());
+  const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [reactionLoading, setReactionLoading] = useState({});
+  const [loadError, setLoadError] = useState("");
 
-  useEffect(
-    () => () => {
-      uploadedPhotoUrls.current.forEach((url) => URL.revokeObjectURL(url));
-    },
-    [],
-  );
+  const loadReviews = useCallback(async () => {
+    if (!variantId) {
+      setReviews([]);
+      return;
+    }
+
+    setLoading(true);
+    setLoadError("");
+
+    try {
+      const response = await api.get("/review/", {
+        params: { variantId },
+      });
+
+      const reviewData = response.data?.reviews || [];
+      setReviews(reviewData.map(normalizeReview));
+    } catch (error) {
+      console.error("Fetch reviews error:", error);
+      setLoadError(
+        error.response?.data?.message || "Unable to load reviews."
+      );
+      setReviews([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [variantId]);
+
+  useEffect(() => {
+    loadReviews();
+  }, [loadReviews]);
 
   const ratingCounts = useMemo(() => {
     const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
-    submittedReviews.forEach((review) => {
-      counts[review.rating] += 1;
-    });
-    return counts;
-  }, [submittedReviews]);
 
-  const totalRatings = Object.values(ratingCounts).reduce(
-    (total, count) => total + count,
-    0,
-  );
+    reviews.forEach((review) => {
+      if (counts[review.rating] !== undefined) {
+        counts[review.rating] += 1;
+      }
+    });
+
+    return counts;
+  }, [reviews]);
+
+  const totalRatings = reviews.length;
+
   const averageRating =
     totalRatings > 0
-      ? Object.entries(ratingCounts).reduce(
-          (total, [rating, count]) => total + Number(rating) * count,
-          0,
-        ) / totalRatings
+      ? reviews.reduce((total, review) => total + review.rating, 0) /
+      totalRatings
       : 0;
-  const allReviews = submittedReviews;
+
   const customerPhotos = useMemo(
     () =>
-      allReviews.flatMap((review) =>
+      reviews.flatMap((review) =>
         review.photos.map((photo) => ({
           ...photo,
           id: `${review.id}-${photo.id}`,
-          label: review.isLocalPreview
-            ? "Your photo · Local preview"
-            : "Sample photo · Demo",
-        })),
+          label: `Customer photo · ${review.title}`,
+        }))
       ),
-    [allReviews],
+    [reviews]
   );
 
   const visibleReviews = useMemo(() => {
-    const filtered = allReviews.filter((review) => {
+    const filtered = reviews.filter((review) => {
       if (activeRating && review.rating !== activeRating) return false;
       return !withPhotos || review.photos.length > 0;
     });
 
-    return filtered.sort((first, second) => {
+    return [...filtered].sort((first, second) => {
       if (sortOrder === "highest") return second.rating - first.rating;
       if (sortOrder === "lowest") return first.rating - second.rating;
-      return new Date(second.date).getTime() - new Date(first.date).getTime();
-    });
-  }, [activeRating, allReviews, sortOrder, withPhotos]);
 
-  const submitReview = ({ rating, title, description, photos }) => {
-    const reviewPhotos = photos.map((file) => {
-      const src = URL.createObjectURL(file);
-      uploadedPhotoUrls.current.add(src);
-      return { id: src, src, name: file.name };
+      return new Date(second.date).getTime() -
+        new Date(first.date).getTime();
+    });
+  }, [activeRating, reviews, sortOrder, withPhotos]);
+
+  const submitReview = async ({ rating, title, description, photos }) => {
+    if (!variantId) {
+      toast.error("Selected product variant is not available.");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("variantId", variantId);
+    formData.append("rating", String(rating));
+    formData.append("title", title);
+    formData.append("comment", description);
+
+    photos.forEach((photo) => {
+      formData.append("rvImages", photo);
     });
 
-    setSubmittedReviews((current) => [
-      {
-        id: `local-${Date.now()}`,
-        name: "You",
-        rating,
-        title,
-        description,
-        date: new Date().toISOString().slice(0, 10),
-        photos: reviewPhotos,
-        isLocalPreview: true,
-      },
-      ...current,
-    ]);
-    setActiveRating(null);
-    setWithPhotos(false);
-    setSortOrder("recent");
-    setIsExpanded(true);
-    setIsFormOpen(false);
+    setSubmitting(true);
+
+    try {
+      await api.post("/review/", formData);
+
+      toast.success("Review submitted successfully!");
+      setIsFormOpen(false);
+      setActiveRating(null);
+      setWithPhotos(false);
+      setSortOrder("recent");
+
+      await loadReviews();
+      setIsExpanded(true);
+    } catch (error) {
+      console.error("Submit review error:", error);
+
+      toast.error(
+        error.response?.data?.message ||
+        "Unable to submit review. Please sign in and try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const reviewCount = allReviews.length;
-  const maxRatingCount = Math.max(...Object.values(ratingCounts), 1);
-  const sampleRatingCount = Object.values(SAMPLE_RATING_COUNTS).reduce(
-    (total, count) => total + count,
-    0,
+  const handleReaction = async (reviewId, action) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      toast.info("Please sign in to like or dislike a review.");
+      return;
+    }
+
+    setReactionLoading((current) => ({
+      ...current,
+      [reviewId]: true,
+    }));
+
+    try {
+      const response = await api.post(`/review/like/${reviewId}`, {
+        action,
+      });
+
+      const result = response.data;
+
+      setReviews((current) =>
+        current.map((review) =>
+          review.id === reviewId
+            ? {
+              ...review,
+              likes: Number(result.likes ?? review.likes),
+              dislikes: Number(result.dislikes ?? review.dislikes),
+              isLiked: Boolean(result.isLiked),
+              isDisliked: Boolean(result.isDisliked),
+            }
+            : review
+        )
+      );
+    } catch (error) {
+      console.error("Review reaction error:", error);
+
+      toast.error(
+        error.response?.data?.message ||
+        "Unable to update your reaction."
+      );
+    } finally {
+      setReactionLoading((current) => ({
+        ...current,
+        [reviewId]: false,
+      }));
+    }
+  };
+
+  const maxRatingCount = Math.max(
+    ...Object.values(ratingCounts),
+    1
   );
 
   return (
@@ -543,130 +563,116 @@ export default function ProductRatingsReviews() {
         <button
           type="button"
           aria-expanded={isExpanded}
-          aria-controls="product-ratings-panel"
-          aria-label={`${isExpanded ? "Collapse" : "Expand"} ratings and reviews`}
           onClick={() => {
             setIsExpanded((current) => !current);
             setActivePhoto(null);
           }}
-          className="group flex min-w-0 flex-1 items-center gap-3 text-left focus-visible:outline-[#08266B]"
+          className="group flex min-w-0 flex-1 items-center gap-3 text-left"
         >
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-serif text-lg font-normal text-neutral-900 sm:text-xl">
-                Ratings &amp; Reviews
-              </h2>
-              <span className="bg-[#EEF2FA] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#08266B]">
-                Demo
-              </span>
-            </div>
-            <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-neutral-600 sm:text-sm">
-              <span className="font-semibold tabular-nums text-neutral-900">
+            <h2 className="font-serif text-lg font-normal text-neutral-900 sm:text-xl">
+              Ratings &amp; Reviews
+            </h2>
+
+            <div className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs text-neutral-600 sm:text-sm">
+              <span className="font-semibold text-neutral-900">
                 {averageRating.toFixed(1)}
               </span>
-              <FiStar
-                size={13}
-                className="fill-[#08266B] text-[#08266B]"
-                aria-hidden="true"
-              />
+              <FiStar size={13} className="fill-[#08266B] text-[#08266B]" />
               <span>/ 5</span>
-              <span aria-hidden="true" className="px-0.5 text-neutral-400">
-                ·
-              </span>
-              <span>{totalRatings} ratings</span>
-              <span aria-hidden="true" className="text-neutral-400">
-                ·
-              </span>
-              <span>{reviewCount} reviews</span>
+              <span>·</span>
+              <span>{totalRatings} reviews</span>
             </div>
           </div>
+
           <FiChevronDown
             size={19}
-            aria-hidden="true"
-            className={`shrink-0 text-[#08266B] transition-transform duration-200 ${
-              isExpanded ? "rotate-180" : ""
-            }`}
+            className={`shrink-0 text-[#08266B] transition-transform ${isExpanded ? "rotate-180" : ""
+              }`}
           />
         </button>
 
         <button
           type="button"
-          onClick={() => setIsFormOpen(true)}
-          className="min-h-10 shrink-0 border border-[#08266B] bg-[#08266B] px-4 text-[10px] font-semibold uppercase tracking-[0.13em] text-white transition-colors hover:bg-[#061C4F] focus-visible:outline-[#08266B] sm:text-xs"
+          onClick={() => {
+            if (!variantId) {
+              toast.error("Product variant is not available.");
+              return;
+            }
+            setIsFormOpen(true);
+          }}
+          className="min-h-10 shrink-0 border border-[#08266B] bg-[#08266B] px-4 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#061C4F]"
         >
           Write a Review
         </button>
       </div>
 
       <div
-        id="product-ratings-panel"
         hidden={!isExpanded}
         className="border-t border-neutral-200 pb-5 pt-4 sm:pb-6 sm:pt-5"
       >
-        <p className="mb-4 border-l-2 border-[#08266B] bg-[#EEF2FA] px-3 py-2 text-[11px] leading-relaxed text-neutral-700 sm:px-4">
-          Demo data only. Sample ratings and reviews are illustrative, not
-          genuine customer feedback. Reviews submitted here remain a temporary
-          local preview and are not published.
-        </p>
+        {!variantId && (
+          <p className="mb-4 text-xs text-red-600">
+            Product variant ID is missing. Reviews cannot be loaded.
+          </p>
+        )}
+
+        {loading && (
+          <p className="py-5 text-center text-xs text-neutral-500">
+            Loading reviews...
+          </p>
+        )}
+
+        {!loading && loadError && (
+          <p className="mb-4 text-xs text-red-600">{loadError}</p>
+        )}
 
         <div className="grid gap-4 border border-neutral-200 bg-white p-3 sm:grid-cols-[minmax(150px,0.75fr)_minmax(0,1.8fr)] sm:gap-6 sm:p-4">
-          <div className="flex items-center gap-3 border-b border-neutral-200 pb-3 sm:items-start sm:border-b-0 sm:border-r sm:pb-0 sm:pr-5">
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-serif text-4xl leading-none text-neutral-900">
-                  {averageRating.toFixed(1)}
-                </span>
-                <FiStar
-                  size={20}
-                  className="fill-[#08266B] text-[#08266B]"
-                  aria-hidden="true"
-                />
-              </div>
-              <div className="mt-1.5">
-                <RatingStars rating={averageRating} size={13} />
-              </div>
-              <p className="mt-1.5 text-[11px] text-neutral-600">
-                {totalRatings} ratings · {reviewCount} reviews
-              </p>
+          <div className="border-b border-neutral-200 pb-3 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-5">
+            <div className="flex items-center gap-1.5">
+              <span className="font-serif text-4xl leading-none text-neutral-900">
+                {averageRating.toFixed(1)}
+              </span>
+              <FiStar size={20} className="fill-[#08266B] text-[#08266B]" />
             </div>
+
+            <div className="mt-1.5">
+              <RatingStars rating={averageRating} size={13} />
+            </div>
+
+            <p className="mt-1.5 text-[11px] text-neutral-600">
+              {totalRatings} reviews
+            </p>
           </div>
 
           <div className="space-y-1.5 self-center">
             {[5, 4, 3, 2, 1].map((rating) => (
               <div
                 key={rating}
-                className="grid grid-cols-[36px_minmax(0,1fr)_24px] items-center gap-2 text-[11px] text-neutral-600 sm:gap-3"
+                className="grid grid-cols-[36px_minmax(0,1fr)_24px] items-center gap-2 text-[11px] text-neutral-600"
               >
                 <span className="flex items-center gap-1">
                   {rating}
-                  <FiStar
-                    size={10}
-                    className="fill-neutral-400 text-neutral-400"
-                    aria-hidden="true"
-                  />
+                  <FiStar size={10} className="fill-neutral-400 text-neutral-400" />
                 </span>
-                <div
-                  className="h-1.5 overflow-hidden bg-neutral-100"
-                  role="img"
-                  aria-label={`${rating} star: ${ratingCounts[rating]} ratings`}
-                >
+
+                <div className="h-1.5 overflow-hidden bg-neutral-100">
                   <div
-                    className="h-full bg-[#08266B] transition-[width]"
+                    className="h-full bg-[#08266B]"
                     style={{
                       width: `${(ratingCounts[rating] / maxRatingCount) * 100}%`,
                     }}
                   />
                 </div>
-                <span className="text-right tabular-nums">
-                  {ratingCounts[rating]}
-                </span>
+
+                <span className="text-right">{ratingCounts[rating]}</span>
               </div>
             ))}
           </div>
         </div>
 
         <section className="mt-5 border-b border-neutral-200 pb-4">
-          <div className="mb-3 flex items-center justify-between gap-3">
+          <div className="mb-3 flex items-center justify-between">
             <h3 className="font-serif text-lg text-neutral-900 sm:text-xl">
               Customer Photos
             </h3>
@@ -674,6 +680,7 @@ export default function ProductRatingsReviews() {
               {customerPhotos.length} photos
             </span>
           </div>
+
           {customerPhotos.length > 0 ? (
             <div className="flex gap-2 overflow-x-auto pb-1">
               {customerPhotos.map((photo) => (
@@ -693,34 +700,29 @@ export default function ProductRatingsReviews() {
         </section>
 
         <section className="mt-4">
-          <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <h3 className="font-serif text-lg text-neutral-900 sm:text-xl">
-                Customer Reviews ({reviewCount})
-              </h3>
-              <p className="mt-0.5 text-[11px] text-neutral-500">
-                {totalRatings} ratings · {allReviews.length} reviews
-              </p>
-            </div>
+          <div className="mb-3">
+            <h3 className="font-serif text-lg text-neutral-900 sm:text-xl">
+              Customer Reviews ({reviews.length})
+            </h3>
+            <p className="mt-0.5 text-[11px] text-neutral-500">
+              {totalRatings} reviews
+            </p>
           </div>
 
           <div className="space-y-3">
-            <div
-              className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1"
-              aria-label="Filter reviews by rating"
-            >
+            <div className="flex gap-1.5 overflow-x-auto pb-1">
               <button
                 type="button"
                 aria-pressed={activeRating === null}
                 onClick={() => setActiveRating(null)}
-                className={`shrink-0 border px-2.5 py-1.5 text-[11px] font-medium transition-colors focus-visible:outline-[#08266B] ${
-                  activeRating === null
+                className={`shrink-0 border px-2.5 py-1.5 text-[11px] ${activeRating === null
                     ? "border-[#08266B] bg-[#08266B] text-white"
-                    : "border-neutral-300 text-neutral-700 hover:border-[#08266B]"
-                }`}
+                    : "border-neutral-300 text-neutral-700"
+                  }`}
               >
                 All Reviews
               </button>
+
               {[5, 4, 3, 2, 1].map((rating) => (
                 <button
                   key={rating}
@@ -728,16 +730,15 @@ export default function ProductRatingsReviews() {
                   aria-pressed={activeRating === rating}
                   onClick={() =>
                     setActiveRating((current) =>
-                      current === rating ? null : rating,
+                      current === rating ? null : rating
                     )
                   }
-                  className={`flex shrink-0 items-center gap-1 border px-2.5 py-1.5 text-[11px] font-medium transition-colors focus-visible:outline-[#08266B] ${
-                    activeRating === rating
+                  className={`flex shrink-0 items-center gap-1 border px-2.5 py-1.5 text-[11px] ${activeRating === rating
                       ? "border-[#08266B] bg-[#08266B] text-white"
-                      : "border-neutral-300 text-neutral-700 hover:border-[#08266B]"
-                  }`}
+                      : "border-neutral-300 text-neutral-700"
+                    }`}
                 >
-                  {rating} <FiStar size={10} aria-hidden="true" /> Stars
+                  {rating} <FiStar size={10} /> Stars
                 </button>
               ))}
             </div>
@@ -747,13 +748,12 @@ export default function ProductRatingsReviews() {
                 type="button"
                 aria-pressed={withPhotos}
                 onClick={() => setWithPhotos((current) => !current)}
-                className={`inline-flex min-h-9 w-fit items-center gap-1.5 border px-2.5 text-[11px] font-medium transition-colors focus-visible:outline-[#08266B] ${
-                  withPhotos
+                className={`inline-flex min-h-9 w-fit items-center gap-1.5 border px-2.5 text-[11px] ${withPhotos
                     ? "border-[#08266B] bg-[#08266B] text-white"
-                    : "border-neutral-300 text-neutral-700 hover:border-[#08266B]"
-                }`}
+                    : "border-neutral-300 text-neutral-700"
+                  }`}
               >
-                <FiCamera size={13} aria-hidden="true" />
+                <FiCamera size={13} />
                 With Photos
               </button>
 
@@ -762,8 +762,7 @@ export default function ProductRatingsReviews() {
                 <select
                   value={sortOrder}
                   onChange={(event) => setSortOrder(event.target.value)}
-                  aria-label="Sort reviews"
-                  className="min-h-9 border border-neutral-300 bg-white px-2.5 text-[11px] text-neutral-800 outline-none focus:border-[#08266B] focus-visible:outline-[#08266B]"
+                  className="min-h-9 border border-neutral-300 bg-white px-2.5 text-[11px]"
                 >
                   <option value="recent">Most Recent</option>
                   <option value="highest">Highest Rated</option>
@@ -779,38 +778,35 @@ export default function ProductRatingsReviews() {
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center gap-1 bg-[#08266B] px-2 py-1 text-[10px] font-semibold text-white">
                         {review.rating}
-                        <FiStar
-                          size={10}
-                          className="fill-white text-white"
-                          aria-hidden="true"
-                        />
+                        <FiStar size={10} className="fill-white text-white" />
                       </span>
-                      <span className="bg-[#EEF2FA] px-2 py-1 text-[9px] font-semibold uppercase tracking-wider text-[#08266B]">
-                        {review.isLocalPreview ? "Local preview" : "Sample"}
-                      </span>
+
                       <h4 className="min-w-0 flex-1 text-sm font-semibold text-neutral-900">
                         {review.title}
                       </h4>
                     </div>
+
                     <p className="mt-1.5 max-w-3xl text-[13px] leading-relaxed text-neutral-700">
                       {review.description}
                     </p>
-                    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-neutral-500">
+
+                    <div className="mt-2 flex flex-wrap items-center gap-x-2 text-[11px] text-neutral-500">
                       <span className="font-medium text-neutral-700">
                         {review.name}
                       </span>
-                      <span aria-hidden="true">·</span>
+                      <span>·</span>
                       <time dateTime={review.date}>
-                        {dateFormatter.format(new Date(review.date))}
+                        {Number.isNaN(new Date(review.date).getTime())
+                          ? ""
+                          : dateFormatter.format(new Date(review.date))}
                       </time>
                     </div>
 
                     {review.photos.length > 0 && (
                       <div className="mt-2.5 flex flex-wrap gap-2">
                         {review.photos.map((photo) => {
-                          const label = review.isLocalPreview
-                            ? `Your photo · ${review.title}`
-                            : `Sample photo · ${review.title}`;
+                          const label = `Customer photo · ${review.title}`;
+
                           return (
                             <PhotoThumbnail
                               key={photo.id}
@@ -824,13 +820,45 @@ export default function ProductRatingsReviews() {
                         })}
                       </div>
                     )}
+
+                    <div className="mt-3 flex items-center gap-4">
+                      <button
+                        type="button"
+                        disabled={Boolean(reactionLoading[review.id])}
+                        onClick={() => handleReaction(review.id, "like")}
+                        className={`inline-flex items-center gap-1.5 text-xs transition-colors disabled:opacity-50 ${review.isLiked
+                            ? "font-semibold text-[#08266B]"
+                            : "text-neutral-600 hover:text-[#08266B]"
+                          }`}
+                      >
+                        <FiThumbsUp size={15} />
+                        Helpful ({review.likes})
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={Boolean(reactionLoading[review.id])}
+                        onClick={() => handleReaction(review.id, "dislike")}
+                        className={`inline-flex items-center gap-1.5 text-xs transition-colors disabled:opacity-50 ${review.isDisliked
+                            ? "font-semibold text-[#08266B]"
+                            : "text-neutral-600 hover:text-[#08266B]"
+                          }`}
+                      >
+                        <FiThumbsDown size={15} />
+                        ({review.dislikes})
+                      </button>
+                    </div>
                   </article>
                 ))}
               </div>
             ) : (
-              <p className="border border-dashed border-neutral-300 px-4 py-6 text-center text-xs text-neutral-500">
-                No reviews match these filters.
-              </p>
+              !loading && (
+                <p className="border border-dashed border-neutral-300 px-4 py-6 text-center text-xs text-neutral-500">
+                  {reviews.length === 0
+                    ? "No reviews yet. Be the first to write a review!"
+                    : "No reviews match these filters."}
+                </p>
+              )
             )}
           </div>
         </section>
@@ -840,8 +868,10 @@ export default function ProductRatingsReviews() {
         <ReviewForm
           onClose={() => setIsFormOpen(false)}
           onSubmit={submitReview}
+          loading={submitting}
         />
       )}
+
       {activePhoto && (
         <PhotoViewer
           photo={activePhoto}

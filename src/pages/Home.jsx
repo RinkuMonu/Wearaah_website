@@ -56,7 +56,7 @@ export default function Home() {
       <PopularProducts />
       {renderFestivalOffer("after-popular")}
       <CombosSection />
-      <ComboOffers mode="home" />
+      {/* <ComboOffers mode="home" /> */}
       <JoggersSection />
       {renderFestivalOffer("after-joggers")}
       <TrendingCategorie />
