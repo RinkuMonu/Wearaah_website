@@ -81,7 +81,7 @@ export default function Discount() {
   if (displayProducts.length === 0) return null;
 
   return (
-    <section className="py-12 sm:py-16 bg-[#08266B] border-b border-white/15 cv-auto">
+    <section className="py-12 sm:py-16 bg-[#0B2868] border-b border-white/15 cv-auto">
       <style>{`
         @keyframes trendingFadeUp {
           from {
@@ -109,7 +109,7 @@ export default function Discount() {
           </div>
           <Link
             to="/productlist"
-            className="px-4 py-2 rounded-full bg-white hover:bg-white/90 text-[#08266B] text-xs font-semibold uppercase tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md inline-flex items-center gap-1.5"
+            className="px-4 py-2 rounded-full bg-white hover:bg-white/90 text-[#0B2868] text-xs font-semibold uppercase tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />

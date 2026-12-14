@@ -48,8 +48,8 @@ export default function AccountSidebar({ activeId }) {
               onClick={() => navigate(item.path)}
               className={`group flex shrink-0 items-center gap-2.5 rounded-2xl p-2 px-3 transition-all lg:mb-2 lg:w-full cursor-pointer ${
                 isActive
-                  ? "bg-blue-50/70 text-[#08266B] font-medium"
-                  : "text-neutral-800 hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-gray-50 hover:text-[#08266B]"
+                  ? "bg-blue-50/70 text-[#0B2868] font-medium"
+                  : "text-neutral-800 hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-gray-50 hover:text-[#0B2868]"
               }`}
             >
               <item.icon className="text-xl shrink-0" />

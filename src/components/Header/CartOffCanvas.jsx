@@ -544,7 +544,7 @@ export default function CartOffCanvas({
             <div className="flex items-center gap-2">
               <ShoppingBag
                 size={20}
-                className="text-[#08266B]"
+                className="text-[#0B2868]"
               />
 
               <h2 className="text-base font-normal text-gray-900 uppercase tracking-widest">
@@ -573,7 +573,7 @@ export default function CartOffCanvas({
             <div className="col-span-1 min-w-0 pr-0 lg:col-span-8 lg:pr-4">
               {isLoading && currentCartItems?.length === 0 ? (
                 <div className="text-center py-20 lg:py-32">
-                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#08266B] mx-auto" />
+                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#0B2868] mx-auto" />
 
                   <p className="text-gray-500 mt-4 font-normal">
                     Loading your shopping bag...
@@ -601,7 +601,7 @@ export default function CartOffCanvas({
                     onClick={() => {
                       if (!isFullPage) onClose();
                     }}
-                    className="inline-block bg-[#08266B] text-white px-7 py-3 font-normal text-xs uppercase tracking-[0.15em] hover:bg-[#061d52] transition-all duration-200"
+                    className="inline-block bg-[#0B2868] text-white px-7 py-3 font-normal text-xs uppercase tracking-[0.15em] hover:bg-[#081F54] transition-all duration-200"
                   >
                     Start Shopping &rarr;
                   </Link>
@@ -982,7 +982,7 @@ export default function CartOffCanvas({
 
                       return stock === 0;
                     })
-                      ? "bg-[#08266B] hover:bg-[#061d52] text-white shadow-sm cursor-pointer"
+                      ? "bg-[#0B2868] hover:bg-[#081F54] text-white shadow-sm cursor-pointer"
                       : "bg-gray-200 text-gray-400 cursor-not-allowed shadow-none"
                     }`}
                 >

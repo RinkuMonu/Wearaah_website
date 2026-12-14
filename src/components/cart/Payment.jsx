@@ -38,19 +38,19 @@ const ModernCashIcon = ({ className = "w-6 h-6" }) => (
       height="14"
       rx="2.5"
       fill="#FFFFFF"
-      stroke="#08266B"
+      stroke="#0B2868"
       strokeWidth="1.8"
     />
     {/* Rupee symbol */}
     <path
       d="M11.5 14H16.5M11.5 16.5H16.5M14 14C15.2 14 16 14.8 16 15.8C16 16.9 15.1 17.6 13.7 17.6H12L15.6 21"
-      stroke="#08266B"
+      stroke="#0B2868"
       strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
     {/* Verified shield/check badge */}
-    <circle cx="24" cy="22" r="5" fill="#08266B" />
+    <circle cx="24" cy="22" r="5" fill="#0B2868" />
     <path
       d="M21.8 22L23.3 23.5L26.3 20.5"
       stroke="#FFFFFF"
@@ -107,7 +107,7 @@ const Payment = ({ onPaymentChange }) => {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <MdCreditCard className="w-6 h-6 text-[#08266B]" />
+        <MdCreditCard className="w-6 h-6 text-[#0B2868]" />
         <div>
           <h3 className="text-lg font-semibold text-gray-900">Payment Method</h3>
           <p className="text-sm text-gray-500">
@@ -126,8 +126,8 @@ const Payment = ({ onPaymentChange }) => {
               key={method.id}
               className={`group relative cursor-pointer p-4 border-2 rounded-xl transition-all duration-200 flex flex-col items-center text-center bg-white ${
                 isSelected
-                  ? "border-[#08266B] bg-[#08266B]/[0.04] ring-2 ring-[#08266B]/15 shadow-md"
-                  : "border-gray-200 hover:border-[#08266B]/45 hover:shadow-sm"
+                  ? "border-[#0B2868] bg-[#0B2868]/[0.04] ring-2 ring-[#0B2868]/15 shadow-md"
+                  : "border-gray-200 hover:border-[#0B2868]/45 hover:shadow-sm"
               }`}
             >
               <input
@@ -139,13 +139,13 @@ const Payment = ({ onPaymentChange }) => {
                 className="sr-only"
               />
               {method.badge && (
-                <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-[#08266B]/10 text-[#08266B] border border-[#08266B]/20">
+                <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-[#0B2868]/10 text-[#0B2868] border border-[#0B2868]/20">
                   {method.badge}
                 </span>
               )}
               <div
                 className={`p-3 rounded-full mb-2.5 transition-all ${
-                  isSelected ? "bg-[#08266B]/10" : "bg-gray-100"
+                  isSelected ? "bg-[#0B2868]/10" : "bg-gray-100"
                 }`}
               >
                 {CustomIcon ? (
@@ -153,14 +153,14 @@ const Payment = ({ onPaymentChange }) => {
                 ) : (
                   <Icon
                     className={`w-6 h-6 transition-colors ${
-                      isSelected ? "text-[#08266B]" : "text-gray-700"
+                      isSelected ? "text-[#0B2868]" : "text-gray-700"
                     }`}
                   />
                 )}
               </div>
               <div
                 className={`font-semibold text-sm ${
-                  isSelected ? "text-[#08266B]" : "text-gray-900"
+                  isSelected ? "text-[#0B2868]" : "text-gray-900"
                 }`}
               >
                 {method.title}
@@ -173,10 +173,10 @@ const Payment = ({ onPaymentChange }) => {
 
       {isCOD ? (
         <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center gap-3">
-          <div className="w-9 h-9 bg-[#08266B] rounded-xl flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 bg-[#0B2868] rounded-xl flex items-center justify-center shrink-0">
             <MdCheckCircle className="w-5 h-5 text-white" />
           </div>
-          <p className="text-sm font-medium text-[#08266B]">
+          <p className="text-sm font-medium text-[#0B2868]">
             Cash on Delivery Selected – Pay when your order arrives. No online payment required.
           </p>
         </div>

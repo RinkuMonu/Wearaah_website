@@ -188,7 +188,7 @@ export default function ContactUs() {
               <div className="divide-y divide-neutral-200">
                 {/* Customer Support */}
                 <div className="pb-5 flex items-start gap-3.5">
-                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#08266B]">
+                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#0B2868]">
                     <FiClock size={18} />
                   </div>
                   <div className="min-w-0">
@@ -206,7 +206,7 @@ export default function ContactUs() {
 
                 {/* Email Address */}
                 <div className="py-5 flex items-start gap-3.5">
-                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#08266B]">
+                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#0B2868]">
                     <FiMail size={18} />
                   </div>
                   <div className="min-w-0">
@@ -215,7 +215,7 @@ export default function ContactUs() {
                     </h3>
                     <a
                       href={`mailto:${CONTACT_DETAILS.email}`}
-                      className="text-xs sm:text-sm text-neutral-800 hover:text-[#08266B] font-medium transition-colors break-all"
+                      className="text-xs sm:text-sm text-neutral-800 hover:text-[#0B2868] font-medium transition-colors break-all"
                     >
                       {CONTACT_DETAILS.email}
                     </a>
@@ -224,7 +224,7 @@ export default function ContactUs() {
 
                 {/* Contact Number */}
                 <div className="py-5 flex items-start gap-3.5">
-                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#08266B]">
+                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#0B2868]">
                     <FiPhone size={18} />
                   </div>
                   <div className="min-w-0">
@@ -233,7 +233,7 @@ export default function ContactUs() {
                     </h3>
                     <a
                       href={`tel:${CONTACT_DETAILS.phone.replace(/\s+/g, "")}`}
-                      className="text-xs sm:text-sm text-neutral-800 hover:text-[#08266B] font-medium transition-colors"
+                      className="text-xs sm:text-sm text-neutral-800 hover:text-[#0B2868] font-medium transition-colors"
                     >
                       {CONTACT_DETAILS.phone}
                     </a>
@@ -242,7 +242,7 @@ export default function ContactUs() {
 
                 {/* Business Address */}
                 <div className="pt-5 flex items-start gap-3.5">
-                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#08266B]">
+                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#0B2868]">
                     <FiMapPin size={18} />
                   </div>
                   <div className="min-w-0">
@@ -308,7 +308,7 @@ export default function ContactUs() {
                       className={`w-full px-3.5 py-2.5 min-h-[44px] bg-white border text-sm text-neutral-900 focus:outline-none transition-colors ${
                         errors.name
                           ? "border-red-500 focus:border-red-600"
-                          : "border-neutral-300 focus:border-[#08266B]"
+                          : "border-neutral-300 focus:border-[#0B2868]"
                       }`}
                     />
                     {errors.name && (
@@ -334,7 +334,7 @@ export default function ContactUs() {
                       className={`w-full px-3.5 py-2.5 min-h-[44px] bg-white border text-sm text-neutral-900 focus:outline-none transition-colors ${
                         errors.email
                           ? "border-red-500 focus:border-red-600"
-                          : "border-neutral-300 focus:border-[#08266B]"
+                          : "border-neutral-300 focus:border-[#0B2868]"
                       }`}
                     />
                     {errors.email && (
@@ -366,7 +366,7 @@ export default function ContactUs() {
                       className={`w-full px-3.5 py-2.5 min-h-[44px] bg-white border text-sm text-neutral-900 focus:outline-none transition-colors ${
                         errors.mobile
                           ? "border-red-500 focus:border-red-600"
-                          : "border-neutral-300 focus:border-[#08266B]"
+                          : "border-neutral-300 focus:border-[#0B2868]"
                       }`}
                     />
                     {errors.mobile && (
@@ -392,7 +392,7 @@ export default function ContactUs() {
                       className={`w-full px-3.5 py-2.5 min-h-[44px] bg-white border text-sm text-neutral-900 focus:outline-none transition-colors ${
                         errors.subject
                           ? "border-red-500 focus:border-red-600"
-                          : "border-neutral-300 focus:border-[#08266B]"
+                          : "border-neutral-300 focus:border-[#0B2868]"
                       }`}
                     />
                     {errors.subject && (
@@ -419,7 +419,7 @@ export default function ContactUs() {
                     className={`w-full px-3.5 py-2.5 bg-white border text-sm text-neutral-900 focus:outline-none transition-colors resize-y ${
                       errors.message
                         ? "border-red-500 focus:border-red-600"
-                        : "border-neutral-300 focus:border-[#08266B]"
+                        : "border-neutral-300 focus:border-[#0B2868]"
                     }`}
                   />
                   {errors.message && (
@@ -432,7 +432,7 @@ export default function ContactUs() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full sm:w-auto min-h-[44px] px-8 py-3.5 bg-black hover:bg-[#08266B] text-white text-xs sm:text-sm font-bold uppercase tracking-[0.16em] transition-colors inline-flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-full sm:w-auto min-h-[44px] px-8 py-3.5 bg-black hover:bg-[#0B2868] text-white text-xs sm:text-sm font-bold uppercase tracking-[0.16em] transition-colors inline-flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <FiSend size={15} />
                     <span>{submitting ? "Sending..." : "Submit"}</span>

@@ -118,7 +118,7 @@ export default function OutfitDetailsPage() {
           </p>
           <Link
             to="/#shop-the-look"
-            className="mt-6 inline-flex items-center gap-2 bg-[#08266B] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#061d52]"
+            className="mt-6 inline-flex items-center gap-2 bg-[#0B2868] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#081F54]"
           >
             <FiArrowLeft size={14} />
             Back to Shop the Look
@@ -271,7 +271,7 @@ export default function OutfitDetailsPage() {
               <button
                 type="button"
                 onClick={handleAddCompleteOutfit}
-                className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[#08266B] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#061d52]"
+                className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[#0B2868] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#081F54]"
               >
                 {isAddingOutfit ? <FiCheck size={16} /> : <FiShoppingBag size={16} />}
                 {isAddingOutfit ? "Outfit Added" : "Add Complete Outfit to Cart"}

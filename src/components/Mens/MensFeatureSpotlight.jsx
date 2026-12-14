@@ -61,7 +61,7 @@ export default function MensFeatureSpotlight() {
           <div className="mt-6">
             <Link
               to="/productlist?category=jeans"
-              className="px-6 py-2.5 bg-black/80 hover:bg-[#08266B] text-white text-xs uppercase tracking-widest font-semibold transition-all inline-block shadow-md backdrop-blur-xs"
+              className="px-6 py-2.5 bg-black/80 hover:bg-[#0B2868] text-white text-xs uppercase tracking-widest font-semibold transition-all inline-block shadow-md backdrop-blur-xs"
             >
               DISCOVER DENIM
             </Link>
@@ -80,7 +80,7 @@ export default function MensFeatureSpotlight() {
             {/* Glowing Ring Pin */}
             <div className="relative flex items-center justify-center">
               <span className="animate-ping absolute inline-flex h-4 w-4 rounded-full bg-white opacity-75" />
-              <div className="w-3.5 h-3.5 rounded-full border-2 border-white bg-[#08266B] shadow-lg flex items-center justify-center" />
+              <div className="w-3.5 h-3.5 rounded-full border-2 border-white bg-[#0B2868] shadow-lg flex items-center justify-center" />
             </div>
 
             {/* Dashed Connecting Line & Text (Exact Screenshot 2 styling) */}
@@ -94,7 +94,7 @@ export default function MensFeatureSpotlight() {
             {/* Tooltip on Hover */}
             {activeCallout === c.id && (
               <div className="absolute top-8 left-0 w-48 bg-white text-neutral-900 text-[11px] p-2.5 shadow-xl border border-neutral-200 z-30 animate-fadeIn">
-                <p className="font-semibold uppercase tracking-wider text-[10px] text-[#08266B] mb-1">
+                <p className="font-semibold uppercase tracking-wider text-[10px] text-[#0B2868] mb-1">
                   {c.title}
                 </p>
                 <p className="text-neutral-600 leading-relaxed font-normal">

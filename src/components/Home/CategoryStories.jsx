@@ -58,7 +58,7 @@ export default function CategoryStories() {
   if (storyCategories.length === 0) return null;
 
   return (
-    <section className="bg-white border-b border-neutral-200 py-4 sm:py-6 overflow-x-hidden">
+    <section className="bg-[#0B2868] border-b border-white/15 py-4 sm:py-6 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-start lg:justify-center gap-4 sm:gap-6 lg:gap-8 overflow-x-auto no-scrollbar scroll-smooth py-1">
           {storyCategories.map((item) => (
@@ -89,7 +89,7 @@ export default function CategoryStories() {
                   </span>
                 )}
               </div>
-              <span className="mt-2 text-[10px] sm:text-xs font-normal uppercase tracking-wider text-neutral-900 group-hover:text-[#08266B] transition-colors text-center">
+              <span className="mt-2 text-[10px] sm:text-xs font-normal uppercase tracking-wider text-white group-hover:text-blue-200 transition-colors text-center">
                 {item.name}
               </span>
             </Link>

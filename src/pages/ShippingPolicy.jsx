@@ -12,7 +12,7 @@ export default function ShippingPolicy() {
       {/* ─── 1. HEADER ─── */}
       <section className="bg-neutral-50 border-b border-neutral-200 py-12 sm:py-16 px-6 sm:px-8 text-center">
         <div className="max-w-4xl mx-auto">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#08266B]">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2868]">
             Orders &amp; Logistics
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 mt-2 mb-3">
@@ -28,17 +28,17 @@ export default function ShippingPolicy() {
       <section className="border-b border-neutral-200 bg-white py-8 px-6 sm:px-8">
         <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
           <div className="p-4 rounded-xs bg-neutral-50 border border-neutral-100">
-            <FiTruck className="mx-auto text-[#08266B] mb-2" size={24} />
+            <FiTruck className="mx-auto text-[#0B2868] mb-2" size={24} />
             <p className="text-xs font-bold uppercase tracking-wider text-neutral-900">Pan-India Coverage</p>
             <p className="text-xs text-neutral-500 mt-1">Delivering to 19,000+ pin codes nationwide</p>
           </div>
           <div className="p-4 rounded-xs bg-neutral-50 border border-neutral-100">
-            <FiClock className="mx-auto text-[#08266B] mb-2" size={24} />
+            <FiClock className="mx-auto text-[#0B2868] mb-2" size={24} />
             <p className="text-xs font-bold uppercase tracking-wider text-neutral-900">Fast Dispatch</p>
             <p className="text-xs text-neutral-500 mt-1">Orders dispatched within 24–48 business hours</p>
           </div>
           <div className="p-4 rounded-xs bg-neutral-50 border border-neutral-100">
-            <FiPackage className="mx-auto text-[#08266B] mb-2" size={24} />
+            <FiPackage className="mx-auto text-[#0B2868] mb-2" size={24} />
             <p className="text-xs font-bold uppercase tracking-wider text-neutral-900">Free Shipping</p>
             <p className="text-xs text-neutral-500 mt-1">On all orders above ₹999 &amp; prepaid orders</p>
           </div>
@@ -52,7 +52,7 @@ export default function ShippingPolicy() {
           {/* Section 1 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">1.</span> Order Processing &amp; Dispatch
+              <span className="text-[#0B2868]">1.</span> Order Processing &amp; Dispatch
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>
@@ -67,7 +67,7 @@ export default function ShippingPolicy() {
           {/* Section 2 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">2.</span> Estimated Delivery Timelines
+              <span className="text-[#0B2868]">2.</span> Estimated Delivery Timelines
             </h2>
             <div className="space-y-3 text-sm sm:text-[15px] leading-relaxed">
               <p>
@@ -96,7 +96,7 @@ export default function ShippingPolicy() {
           {/* Section 3 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">3.</span> Shipping Charges
+              <span className="text-[#0B2868]">3.</span> Shipping Charges
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <ul className="list-disc pl-5 space-y-2">
@@ -119,14 +119,14 @@ export default function ShippingPolicy() {
           {/* Section 4 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">4.</span> Order Tracking
+              <span className="text-[#0B2868]">4.</span> Order Tracking
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>
                 As soon as your parcel is handed over to the courier partner, an automated confirmation message containing your tracking AWB number and live tracking link will be sent via SMS and Email.
               </p>
               <p>
-                You can also track your shipment at any time by logging into your <Link to="/userprofile" className="text-[#08266B] font-semibold underline">Account Profile</Link> under the "Orders" section.
+                You can also track your shipment at any time by logging into your <Link to="/userprofile" className="text-[#0B2868] font-semibold underline">Account Profile</Link> under the "Orders" section.
               </p>
             </div>
           </div>
@@ -134,7 +134,7 @@ export default function ShippingPolicy() {
           {/* Section 5 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">5.</span> Damaged or Tampered Parcels
+              <span className="text-[#0B2868]">5.</span> Damaged or Tampered Parcels
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>
@@ -143,7 +143,7 @@ export default function ShippingPolicy() {
               <ul className="list-disc pl-5 space-y-1">
                 <li>Please do NOT accept the delivery from the courier agent.</li>
                 <li>Take photos or video of the parcel condition.</li>
-                <li>Notify our support team immediately within 24 hours at <a href="mailto:wearaahsupport@gmail.com" className="text-[#08266B] font-semibold">wearaahsupport@gmail.com</a>.</li>
+                <li>Notify our support team immediately within 24 hours at <a href="mailto:wearaahsupport@gmail.com" className="text-[#0B2868] font-semibold">wearaahsupport@gmail.com</a>.</li>
               </ul>
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function ShippingPolicy() {
           {/* Section 6 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">6.</span> Contact &amp; Inquiries
+              <span className="text-[#0B2868]">6.</span> Contact &amp; Inquiries
             </h2>
             <p className="text-sm sm:text-[15px] leading-relaxed">
               Have questions about your delivery status or need expedited shipping support? Reach out to our dedicated support team:

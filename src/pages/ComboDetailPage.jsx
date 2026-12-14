@@ -370,6 +370,13 @@ export default function ComboDetailPage() {
           <p className="text-xs uppercase tracking-[0.2em] text-neutral-500">
             Preparing your Wearaah edit...
           </p>
+          <Link
+            to="/#shop-combos"
+            className="mt-6 inline-flex items-center gap-2 bg-[#0B2868] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#081F54] transition-colors"
+          >
+            <FiArrowLeft size={14} />
+            <span>Back to Combos</span>
+          </Link>
         </div>
       </section>
     );
@@ -718,10 +725,10 @@ export default function ComboDetailPage() {
             <button
               type="button"
               onClick={handleAddComboToCart}
-              disabled={!allProductsAvailable || addingToCart}
+              disabled={addingToCart}
               className={`mt-7 flex w-full items-center justify-center gap-2 px-5 py-4 text-xs font-semibold uppercase tracking-[0.18em] transition ${isAddedToCart
                 ? "bg-green-700 text-white"
-                : "bg-black text-white hover:bg-[#a78345] disabled:cursor-not-allowed disabled:bg-neutral-300"
+                : "bg-[#0B2868] text-white hover:bg-[#081F54] disabled:cursor-not-allowed disabled:bg-neutral-300"
                 }`}
             >
               {addingToCart ? (

@@ -25,7 +25,7 @@ export default function KidsBigDealsBanner() {
 
         {/* Top-Left Pill Tag: JUNIOR WEARAAH COLLECTION (Exact Screenshot 3) */}
         <div className="absolute top-8 sm:top-12 left-6 sm:left-12 lg:left-16 z-10">
-          <span className="px-3 py-1.5 bg-[#08266B] text-white text-[11px] font-bold uppercase tracking-wider shadow-md inline-block">
+          <span className="px-3 py-1.5 bg-[#0B2868] text-white text-[11px] font-bold uppercase tracking-wider shadow-md inline-block">
             JUNIOR WEARAAH COLLECTION
           </span>
         </div>
@@ -40,7 +40,7 @@ export default function KidsBigDealsBanner() {
           <div className="mt-6">
             <Link
               to="/productlist?gender=Kids&category=sale"
-              className="text-xs sm:text-sm uppercase tracking-[0.25em] font-bold text-white pb-1.5 border-b-2 border-[#08266B] hover:border-white transition-all inline-block drop-shadow-md"
+              className="text-xs sm:text-sm uppercase tracking-[0.25em] font-bold text-white pb-1.5 border-b-2 border-[#0B2868] hover:border-white transition-all inline-block drop-shadow-md"
             >
               SHOP THE COLLECTION
             </Link>

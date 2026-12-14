@@ -47,11 +47,11 @@ const categories = [
 
 export default function KidsCategories() {
   return (
-    <section className="py-16 sm:py-24 bg-[#faf4f0] border-t border-[#f0e4d8]">
+    <section className="py-16 sm:py-24 bg-[#F0F5FC] border-t border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-12">
-          <div className="text-[11px] font-bold tracking-[0.25em] text-[#08266B] uppercase mb-1">
+          <div className="text-[11px] font-bold tracking-[0.25em] text-[#0B2868] uppercase mb-1">
             Wearaah Junior Atelier
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif font-normal text-neutral-900 mb-2">
@@ -76,7 +76,7 @@ export default function KidsCategories() {
                   {cat.badge}
                 </span>
 
-                <h3 className="text-lg sm:text-xl font-serif font-normal text-neutral-900 mb-1 group-hover:text-[#08266B] transition-colors">
+                <h3 className="text-lg sm:text-xl font-serif font-normal text-neutral-900 mb-1 group-hover:text-[#0B2868] transition-colors">
                   {cat.title}
                 </h3>
 
@@ -84,7 +84,7 @@ export default function KidsCategories() {
                   {cat.subtitle}
                 </p>
 
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-900 group-hover:text-[#08266B] transition-colors">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-900 group-hover:text-[#0B2868] transition-colors">
                   <span>Explore</span>
                   <FiArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
                 </span>

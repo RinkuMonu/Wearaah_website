@@ -36,7 +36,7 @@ export default function OurStory() {
       {/* ─── 1. HERO HEADER ─── */}
       <section className="bg-neutral-50 border-b border-neutral-200 py-14 sm:py-20 px-6 sm:px-8 text-center">
         <div className="max-w-4xl mx-auto animate-fade-up">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#08266B] bg-[#08266B]/5 px-3 py-1 rounded-full inline-block mb-3">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2868] bg-[#0B2868]/5 px-3 py-1 rounded-full inline-block mb-3">
             Our Brand Story
           </span>
           <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-neutral-900 mt-2 mb-4">
@@ -50,7 +50,7 @@ export default function OurStory() {
 
       {/* ─── 2. MAIN INTRO STATEMENT ─── */}
       <section className="max-w-5xl mx-auto px-6 sm:px-8 py-14 sm:py-20">
-        <div className="bg-[#F8F9FA] border border-neutral-200/80 p-8 sm:p-12 rounded-sm shadow-2xs animate-fade-up-delay-1 transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#08266B]/30">
+        <div className="bg-[#F8F9FA] border border-neutral-200/80 p-8 sm:p-12 rounded-sm shadow-2xs animate-fade-up-delay-1 transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#0B2868]/30">
           <div className="max-w-3xl mx-auto space-y-6 text-center sm:text-left">
             <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-neutral-900 border-b border-neutral-200 pb-4">
               Modern Style Meets Daily Comfort
@@ -75,12 +75,12 @@ export default function OurStory() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
           
           {/* Section 1: Who We Are */}
-          <div className="group bg-white border border-neutral-200 p-8 rounded-sm shadow-2xs flex flex-col justify-between hover:border-[#08266B]/40 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 animate-fade-up-delay-1">
+          <div className="group bg-white border border-neutral-200 p-8 rounded-sm shadow-2xs flex flex-col justify-between hover:border-[#0B2868]/40 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 animate-fade-up-delay-1">
             <div>
-              <div className="w-12 h-12 rounded-full bg-[#08266B]/10 text-[#08266B] flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110">
+              <div className="w-12 h-12 rounded-full bg-[#0B2868]/10 text-[#0B2868] flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110">
                 <FiTarget size={22} />
               </div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#08266B]">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#0B2868]">
                 01 • Identity
               </span>
               <h3 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-neutral-900 mt-1 mb-4">
@@ -96,12 +96,12 @@ export default function OurStory() {
           </div>
 
           {/* Section 2: Our Fashion Philosophy */}
-          <div className="group bg-white border border-neutral-200 p-8 rounded-sm shadow-2xs flex flex-col justify-between hover:border-[#08266B]/40 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 animate-fade-up-delay-2">
+          <div className="group bg-white border border-neutral-200 p-8 rounded-sm shadow-2xs flex flex-col justify-between hover:border-[#0B2868]/40 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 animate-fade-up-delay-2">
             <div>
-              <div className="w-12 h-12 rounded-full bg-[#08266B]/10 text-[#08266B] flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110">
+              <div className="w-12 h-12 rounded-full bg-[#0B2868]/10 text-[#0B2868] flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110">
                 <FiFeather size={22} />
               </div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#08266B]">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#0B2868]">
                 02 • Belief
               </span>
               <h3 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-neutral-900 mt-1 mb-4">
@@ -117,12 +117,12 @@ export default function OurStory() {
           </div>
 
           {/* Section 3: Our Commitment to Quality */}
-          <div className="group bg-white border border-neutral-200 p-8 rounded-sm shadow-2xs flex flex-col justify-between hover:border-[#08266B]/40 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 animate-fade-up-delay-3">
+          <div className="group bg-white border border-neutral-200 p-8 rounded-sm shadow-2xs flex flex-col justify-between hover:border-[#0B2868]/40 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 animate-fade-up-delay-3">
             <div>
-              <div className="w-12 h-12 rounded-full bg-[#08266B]/10 text-[#08266B] flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110">
+              <div className="w-12 h-12 rounded-full bg-[#0B2868]/10 text-[#0B2868] flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110">
                 <FiShield size={22} />
               </div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#08266B]">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#0B2868]">
                 03 • Promise
               </span>
               <h3 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-neutral-900 mt-1 mb-4">

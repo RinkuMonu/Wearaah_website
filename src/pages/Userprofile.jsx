@@ -27,7 +27,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { LiaUserEditSolid } from "react-icons/lia";
 import SupportAccordion from "../components/SupportConditions";
 import OrdersList from "../components/OrdersList";
-import SimilerProduct from "../components/Home/SimilerProduct";
 import TopProducts from "../components/Home/TopProducts";
 import UserOffer from "../components/UserOffer";
 import MyCoins from "../components/MyCoins";
@@ -595,7 +594,7 @@ export default function UserProfilePage() {
   return (
     <div className="min-h-screen px-3 py-6 sm:px-6 lg:px-8 bg-white text-neutral-900">
       <div>
-        <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
+        <div className="flex flex-col gap-6 lg:flex-row lg:gap-8 pb-10 sm:pb-14">
           <div className="w-full lg:sticky lg:top-24 lg:w-72 lg:self-start">
             <div className="flex gap-2 overflow-x-auto pb-2 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
               {SIDEBAR_ITEMS.map((item) => (
@@ -604,8 +603,8 @@ export default function UserProfilePage() {
                   onClick={() => handleSidebarClick(item.id)}
                   className={`group flex shrink-0 items-center gap-2 rounded-2xl p-2 px-3 transition-all lg:mb-3 lg:w-full ${
                     activeTab === item.id
-                      ? "bg-blue-50/70 text-[#08266B] font-medium"
-                      : "text-neutral-800 hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-gray-50 hover:text-[#08266B]"
+                      ? "bg-blue-50/70 text-[#0B2868] font-medium"
+                      : "text-neutral-800 hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-gray-50 hover:text-[#0B2868]"
                   }`}
                 >
                   <item.icon className="text-xl" />
@@ -614,7 +613,7 @@ export default function UserProfilePage() {
                   </span>
                 </button>
               ))}
-              <button className="flex shrink-0 items-center gap-3 rounded-2xl rounded-br-[40px] rounded-tl-[40px] bg-red-50 p-3 text-red-500 hover:bg-red-100 lg:w-full lg:p-4">
+              <button className="mb-2 lg:mb-6 flex shrink-0 items-center gap-3 rounded-2xl rounded-br-[40px] rounded-tl-[40px] bg-red-50 p-3 text-red-500 hover:bg-red-100 lg:w-full lg:p-4">
                 <MdOutlineDeleteSweep className="text-lg" />
                 <span className="whitespace-nowrap">Delete Account</span>
               </button>
@@ -626,7 +625,7 @@ export default function UserProfilePage() {
               <>
                 <div>
                   <h1 className="flex items-center gap-2 text-2xl text-neutral-900 lg:text-3xl">
-                    <LuUserRoundCheck className="text-2xl text-[#08266B]" />
+                    <LuUserRoundCheck className="text-2xl text-[#0B2868]" />
                     Personal Data
                   </h1>
                   <p className="mt-2 text-neutral-500">
@@ -781,7 +780,7 @@ export default function UserProfilePage() {
                       <label
                         htmlFor="profile-avatar-upload"
                         title="Change profile photo"
-                        className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#08266B] hover:bg-black text-white flex items-center justify-center shadow-md cursor-pointer transition-colors"
+                        className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#0B2868] hover:bg-black text-white flex items-center justify-center shadow-md cursor-pointer transition-colors"
                       >
                         <FiEdit2 size={12} style={{ color: "#FFFFFF" }} />
                       </label>
@@ -924,7 +923,6 @@ export default function UserProfilePage() {
           </div>
         </div>
       </div>
-      <SimilerProduct />
       <TopProducts />
     </div>
   );

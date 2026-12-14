@@ -146,7 +146,7 @@ export default function TopFeaturedProducts() {
 
                 {item.rating > 0 && (
                   <div className="absolute bottom-2 left-2 bg-white/95 px-2 py-0.5 flex items-center gap-1 text-[11px] shadow-xs">
-                    <Star size={11} className="text-[#08266B] fill-[#08266B]" />
+                    <Star size={11} className="text-[#0B2868] fill-[#0B2868]" />
                     <span>{item.rating}</span>
                   </div>
                 )}

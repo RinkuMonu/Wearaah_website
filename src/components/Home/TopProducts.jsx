@@ -51,7 +51,7 @@ const TopProducts = React.memo(function TopProducts() {
     : "";
 
   return (
-    <section className="w-full py-10 sm:py-16 bg-[#08266B] border-b border-white/15 overflow-x-hidden">
+    <section className="w-full py-10 sm:py-16 bg-[#0B2868] border-b border-white/15 overflow-x-hidden">
       <style>{`
         @keyframes topProductsFadeUp {
           from {
@@ -80,7 +80,7 @@ const TopProducts = React.memo(function TopProducts() {
           </div>
           <Link
             to="/new-arrivals"
-            className="min-h-[44px] lg:min-h-0 shrink-0 px-4 py-2 rounded-full bg-white hover:bg-white/90 text-[#08266B] text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md inline-flex items-center gap-1.5"
+            className="min-h-[44px] lg:min-h-0 shrink-0 px-4 py-2 rounded-full bg-white hover:bg-white/90 text-[#0B2868] text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />
@@ -123,7 +123,7 @@ const TopProducts = React.memo(function TopProducts() {
                 <h3 className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-normal uppercase mb-3 sm:mb-4 text-white leading-tight tracking-wider">
                   {banners?.[0]?.bannerName || "UP TO 50% OFF SELECTED MENSWEAR"}
                 </h3>
-                <span className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-[#08266B] text-white text-xs font-medium uppercase tracking-wider group-hover:bg-white group-hover:text-[#08266B] transition-all">
+                <span className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-[#0B2868] text-white text-xs font-medium uppercase tracking-wider group-hover:bg-white group-hover:text-[#0B2868] transition-all">
                   Shop The Sale &rarr;
                 </span>
               </div>

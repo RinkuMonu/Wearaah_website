@@ -219,7 +219,7 @@ export default function FranchisePage() {
       {/* ─── 2. HERO / HEADER ─── */}
       <section className="bg-neutral-50 border-b border-neutral-200 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 text-center">
         <div className="max-w-3xl mx-auto">
-          <span className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#08266B] bg-[#08266B]/5 border border-[#08266B]/15 px-3 py-1 rounded-full mb-3.5">
+          <span className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#0B2868] bg-[#0B2868]/5 border border-[#0B2868]/15 px-3 py-1 rounded-full mb-3.5">
             Partner With Us
           </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 mb-3.5">
@@ -265,7 +265,7 @@ export default function FranchisePage() {
                     placeholder="Enter your full name"
                     className={`w-full px-3.5 py-2.5 text-sm bg-white border ${
                       errors.fullName ? "border-red-500 ring-1 ring-red-500" : "border-neutral-300"
-                    } rounded-xs focus:outline-none focus:border-[#08266B] text-neutral-900 placeholder-neutral-400`}
+                    } rounded-xs focus:outline-none focus:border-[#0B2868] text-neutral-900 placeholder-neutral-400`}
                   />
                 </div>
                 {errors.fullName && (
@@ -291,7 +291,7 @@ export default function FranchisePage() {
                     maxLength={15}
                     className={`w-full px-3.5 py-2.5 text-sm bg-white border ${
                       errors.mobile ? "border-red-500 ring-1 ring-red-500" : "border-neutral-300"
-                    } rounded-xs focus:outline-none focus:border-[#08266B] text-neutral-900 placeholder-neutral-400`}
+                    } rounded-xs focus:outline-none focus:border-[#0B2868] text-neutral-900 placeholder-neutral-400`}
                   />
                 </div>
                 {errors.mobile && (
@@ -319,7 +319,7 @@ export default function FranchisePage() {
                     placeholder="e.g. you@example.com"
                     className={`w-full px-3.5 py-2.5 text-sm bg-white border ${
                       errors.email ? "border-red-500 ring-1 ring-red-500" : "border-neutral-300"
-                    } rounded-xs focus:outline-none focus:border-[#08266B] text-neutral-900 placeholder-neutral-400`}
+                    } rounded-xs focus:outline-none focus:border-[#0B2868] text-neutral-900 placeholder-neutral-400`}
                   />
                 </div>
                 {errors.email && (
@@ -344,7 +344,7 @@ export default function FranchisePage() {
                     placeholder="e.g. High Street Market / Mall / Commercial Area"
                     className={`w-full px-3.5 py-2.5 text-sm bg-white border ${
                       errors.preferredLocation ? "border-red-500 ring-1 ring-red-500" : "border-neutral-300"
-                    } rounded-xs focus:outline-none focus:border-[#08266B] text-neutral-900 placeholder-neutral-400`}
+                    } rounded-xs focus:outline-none focus:border-[#0B2868] text-neutral-900 placeholder-neutral-400`}
                   />
                 </div>
                 {errors.preferredLocation && (
@@ -372,7 +372,7 @@ export default function FranchisePage() {
                     placeholder="Enter city name"
                     className={`w-full px-3.5 py-2.5 text-sm bg-white border ${
                       errors.city ? "border-red-500 ring-1 ring-red-500" : "border-neutral-300"
-                    } rounded-xs focus:outline-none focus:border-[#08266B] text-neutral-900 placeholder-neutral-400`}
+                    } rounded-xs focus:outline-none focus:border-[#0B2868] text-neutral-900 placeholder-neutral-400`}
                   />
                 </div>
                 {errors.city && (
@@ -395,7 +395,7 @@ export default function FranchisePage() {
                     onChange={handleChange}
                     className={`w-full px-3.5 py-2.5 text-sm bg-white border ${
                       errors.state ? "border-red-500 ring-1 ring-red-500" : "border-neutral-300"
-                    } rounded-xs focus:outline-none focus:border-[#08266B] text-neutral-900 cursor-pointer`}
+                    } rounded-xs focus:outline-none focus:border-[#0B2868] text-neutral-900 cursor-pointer`}
                   >
                     <option value="">Select State / UT</option>
                     {INDIAN_STATES.map((st) => (
@@ -427,7 +427,7 @@ export default function FranchisePage() {
                   onChange={handleChange}
                   className={`w-full px-3.5 py-2.5 text-sm bg-white border ${
                     errors.budget ? "border-red-500 ring-1 ring-red-500" : "border-neutral-300"
-                  } rounded-xs focus:outline-none focus:border-[#08266B] text-neutral-900 cursor-pointer`}
+                  } rounded-xs focus:outline-none focus:border-[#0B2868] text-neutral-900 cursor-pointer`}
                 >
                   <option value="">Select Budget Range</option>
                   {BUDGET_RANGES.map((b) => (
@@ -457,7 +457,7 @@ export default function FranchisePage() {
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="Share any retail experience, existing commercial property details, or specific queries..."
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-300 rounded-xs focus:outline-none focus:border-[#08266B] text-neutral-900 placeholder-neutral-400 resize-y"
+                className="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-300 rounded-xs focus:outline-none focus:border-[#0B2868] text-neutral-900 placeholder-neutral-400 resize-y"
               />
             </div>
 
@@ -474,7 +474,7 @@ export default function FranchisePage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full sm:w-auto sm:min-w-[220px] px-8 py-3.5 bg-[#08266B] hover:bg-[#061d52] text-white text-xs font-bold uppercase tracking-[0.14em] rounded-xs transition-colors shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                className="w-full sm:w-auto sm:min-w-[220px] px-8 py-3.5 bg-[#0B2868] hover:bg-[#081F54] text-white text-xs font-bold uppercase tracking-[0.14em] rounded-xs transition-colors shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
               >
                 <FaWhatsapp size={16} className="text-green-400" />
                 <span>Submit Enquiry</span>
