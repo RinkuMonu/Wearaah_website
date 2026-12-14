@@ -99,11 +99,12 @@ export default function TrackOrder() {
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
-      navigate(`/login?redirect=${encodeURIComponent(location.pathname)}`, {
-        replace: true,
-      });
+      navigate(
+        `/login?redirect=${encodeURIComponent(location.pathname + location.search)}`,
+        { replace: true }
+      );
     }
-  }, [authLoading, isAuthenticated, navigate, location.pathname]);
+  }, [authLoading, isAuthenticated, navigate, location.pathname, location.search]);
 
   const loadOrders = useCallback(async () => {
     if (!isAuthenticated) return;
@@ -111,7 +112,19 @@ export default function TrackOrder() {
     setError("");
     try {
       const res = await api.get("/order/my?page=1&limit=25");
-      setOrders(Array.isArray(res.data?.orders) ? res.data.orders : []);
+      const fetched = Array.isArray(res.data?.orders) ? res.data.orders : [];
+      setOrders(fetched);
+      const targetOrderId = new URLSearchParams(location.search).get("orderId");
+      if (targetOrderId) {
+        const matched = fetched.find(
+          (o) =>
+            String(o._id) === targetOrderId ||
+            String(o.orderNumber || "") === targetOrderId
+        );
+        if (matched?._id) {
+          setExpandedOrderIds((prev) => ({ ...prev, [matched._id]: true }));
+        }
+      }
     } catch (err) {
       setError(
         err?.response?.data?.message ||
@@ -120,7 +133,7 @@ export default function TrackOrder() {
     } finally {
       setLoading(false);
     }
-  }, [isAuthenticated]);
+  }, [isAuthenticated, location.search]);
 
   useEffect(() => {
     if (!authLoading && isAuthenticated) {
@@ -185,7 +198,7 @@ export default function TrackOrder() {
               <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900">
                 Track Your Order
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-white/85">
+              <p className="mt-1 text-xs sm:text-sm text-neutral-500">
                 View live order progress, delivery updates, and shipment details
               </p>
             </div>

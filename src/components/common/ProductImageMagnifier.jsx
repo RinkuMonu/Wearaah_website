@@ -1,9 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { FiX } from "react-icons/fi";
+import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 
 const DESKTOP_ZOOM = 1.55;
-const TOUCH_ZOOM = 2.5;
 const PREVIEW_SIZE = 360;
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
@@ -36,12 +35,12 @@ function pointOnImage(point, frame, metrics) {
 export default function ProductImageMagnifier({
   src,
   alt,
+  images = [],
   previewSlot,
   children,
 }) {
   const frameRef = useRef(null);
   const mainImgRef = useRef(null);
-  const mobileFrameRef = useRef(null);
   const lensRef = useRef(null);
   const previewWrapperRef = useRef(null);
   const previewBoxRef = useRef(null);
@@ -49,13 +48,18 @@ export default function ProductImageMagnifier({
   const pendingFrameRef = useRef(null);
   const latestPointRef = useRef(null);
   const imageSizeRef = useRef({ width: 0, height: 0 });
-  const activePointerRef = useRef(null);
-  const touchStartRef = useRef(null);
+  const swipeStartXRef = useRef(null);
   const [imageSize, setImageSize] = useState({ width: 0, height: 0 });
-  const [mobileFrame, setMobileFrame] = useState(null);
   const [desktopHovering, setDesktopHovering] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobilePoint, setMobilePoint] = useState({ x: 0.5, y: 0.5 });
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
+
+  const galleryList = useMemo(() => {
+    const clean = (Array.isArray(images) ? images : []).filter(Boolean);
+    if (src && !clean.includes(src)) return [src, ...clean];
+    if (clean.length > 0) return clean;
+    return src ? [src] : [];
+  }, [images, src]);
 
   // Preload image and read cached dimensions immediately so hover zoom has zero delay
   useEffect(() => {
@@ -93,11 +97,17 @@ export default function ProductImageMagnifier({
   );
 
   useEffect(() => {
-    if (!mobileOpen) return undefined;
+    if (!lightboxOpen) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") setMobileOpen(false);
+      if (event.key === "Escape") {
+        setLightboxOpen(false);
+      } else if (event.key === "ArrowLeft" && galleryList.length > 1) {
+        setLightboxIndex((prev) => (prev - 1 + galleryList.length) % galleryList.length);
+      } else if (event.key === "ArrowRight" && galleryList.length > 1) {
+        setLightboxIndex((prev) => (prev + 1) % galleryList.length);
+      }
     };
 
     document.body.style.overflow = "hidden";
@@ -107,20 +117,7 @@ export default function ProductImageMagnifier({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [mobileOpen]);
-
-  useEffect(() => {
-    if (!mobileOpen) return undefined;
-
-    const updateFrame = () => {
-      const rect = mobileFrameRef.current?.getBoundingClientRect();
-      if (rect) setMobileFrame({ width: rect.width, height: rect.height });
-    };
-
-    updateFrame();
-    window.addEventListener("resize", updateFrame);
-    return () => window.removeEventListener("resize", updateFrame);
-  }, [mobileOpen]);
+  }, [lightboxOpen, galleryList.length]);
 
   const applyDesktopPosition = () => {
     const point = latestPointRef.current;
@@ -238,61 +235,39 @@ export default function ProductImageMagnifier({
     setDesktopHovering(false);
   };
 
-  const handlePanPointerDown = (event) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    activePointerRef.current = event.pointerId;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    const point = {
-      x: clamp((event.clientX - rect.left) / rect.width, 0, 1),
-      y: clamp((event.clientY - rect.top) / rect.height, 0, 1),
-    };
-    touchStartRef.current = {
-      pointerId: event.pointerId,
-      clientX: event.clientX,
-      clientY: event.clientY,
-      point,
-    };
-    setMobilePoint(point);
-    setMobileFrame({
-      width: rect.width,
-      height: rect.height,
-    });
+  const openLightbox = () => {
+    const idx = galleryList.indexOf(src);
+    setLightboxIndex(idx >= 0 ? idx : 0);
+    setLightboxOpen(true);
   };
 
-  const handlePanPointerMove = (event) => {
-    if (activePointerRef.current !== event.pointerId) return;
-    const frame = mobileFrameRef.current?.getBoundingClientRect();
-    const start = touchStartRef.current;
-    if (!frame || !start) return;
-
-    setMobilePoint({
-      x: clamp(start.point.x - (event.clientX - start.clientX) / (frame.width * TOUCH_ZOOM), 0, 1),
-      y: clamp(start.point.y - (event.clientY - start.clientY) / (frame.height * TOUCH_ZOOM), 0, 1),
-    });
+  const goPrev = () => {
+    if (galleryList.length <= 1) return;
+    setLightboxIndex((prev) => (prev - 1 + galleryList.length) % galleryList.length);
   };
 
-  const mobileMetrics = mobileFrame && getImageMetrics(imageSize, mobileFrame, "contain");
-  const mobilePointer = mobilePoint && mobileMetrics
-    ? pointOnImage(mobilePoint, mobileFrame, mobileMetrics)
-    : null;
-  const mobileTransform = mobilePointer
-    ? (() => {
-        const left = clamp(
-          mobileFrame.width / 2 -
-            (mobileMetrics.offsetX + mobilePointer.x) * TOUCH_ZOOM,
-          mobileFrame.width - (mobileMetrics.offsetX + mobileMetrics.width) * TOUCH_ZOOM,
-          -mobileMetrics.offsetX * TOUCH_ZOOM
-        );
-        const top = clamp(
-          mobileFrame.height / 2 -
-            (mobileMetrics.offsetY + mobilePointer.y) * TOUCH_ZOOM,
-          mobileFrame.height - (mobileMetrics.offsetY + mobileMetrics.height) * TOUCH_ZOOM,
-          -mobileMetrics.offsetY * TOUCH_ZOOM
-        );
+  const goNext = () => {
+    if (galleryList.length <= 1) return;
+    setLightboxIndex((prev) => (prev + 1) % galleryList.length);
+  };
 
-        return `translate3d(${left}px, ${top}px, 0) scale(${TOUCH_ZOOM})`;
-      })()
-    : `scale(${TOUCH_ZOOM})`;
+  const handleTouchStart = (e) => {
+    if (e.touches && e.touches.length > 0) {
+      swipeStartXRef.current = e.touches[0].clientX;
+    }
+  };
+
+  const handleTouchEnd = (e) => {
+    if (swipeStartXRef.current === null || !e.changedTouches?.length) return;
+    const deltaX = e.changedTouches[0].clientX - swipeStartXRef.current;
+    swipeStartXRef.current = null;
+    if (Math.abs(deltaX) > 45) {
+      if (deltaX < 0) goNext();
+      else goPrev();
+    }
+  };
+
+  const activeLightboxSrc = galleryList[lightboxIndex] || src;
 
   return (
     <>
@@ -305,11 +280,8 @@ export default function ProductImageMagnifier({
       >
         <button
           type="button"
-          onClick={() => {
-            setMobileFrame({ width: window.innerWidth, height: window.innerHeight });
-            setMobileOpen(true);
-          }}
-          aria-label={`Zoom ${alt}`}
+          onClick={openLightbox}
+          aria-label={`Open gallery for ${alt}`}
           className="absolute inset-0 z-0 h-full w-full cursor-zoom-in p-0 focus-visible:z-20"
         >
           <img
@@ -365,51 +337,108 @@ export default function ProductImageMagnifier({
           previewSlot
         )}
 
-      {mobileOpen && createPortal(
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Zoomed image of ${alt}`}
-          data-product-zoom-dialog
-          className="fixed inset-0 z-[70] bg-black"
-        >
+      {lightboxOpen &&
+        createPortal(
           <div
-            className="absolute inset-0 bg-black/95"
-            onClick={() => setMobileOpen(false)}
-          />
-          <div
-            ref={mobileFrameRef}
-            onPointerDown={handlePanPointerDown}
-            onPointerMove={handlePanPointerMove}
-            onPointerUp={() => {
-              activePointerRef.current = null;
-              touchStartRef.current = null;
-            }}
-            onPointerCancel={() => {
-              activePointerRef.current = null;
-              touchStartRef.current = null;
-            }}
-            className="relative z-10 h-full w-full overflow-hidden touch-none"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Image gallery for ${alt}`}
+            data-product-zoom-dialog
+            className="fixed inset-0 z-[70] flex flex-col justify-between bg-black/92 backdrop-blur-xs touch-none"
           >
-            <img
-              src={src}
-              alt={alt}
-              draggable="false"
-              className="h-full w-full select-none object-contain object-center origin-top-left will-change-transform"
-              style={{ transform: mobileTransform }}
-            />
-          </div>
-          <button
-            type="button"
-            onClick={() => setMobileOpen(false)}
-            aria-label="Close zoom"
-            className="fixed right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-neutral-900 shadow-lg transition-colors hover:bg-white cursor-pointer"
-          >
-            <FiX size={20} />
-          </button>
-        </div>,
-        document.body
-      )}
+            {/* Top Bar: Counter & Close Button */}
+            <div className="flex items-center justify-between px-4 sm:px-6 pt-4 pb-2 z-20">
+              <div className="rounded-full bg-white/15 px-3.5 py-1 text-xs font-medium tracking-wider text-white">
+                {lightboxIndex + 1} / {galleryList.length}
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(false)}
+                aria-label="Close gallery"
+                className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white/95 text-neutral-900 shadow-lg transition-all hover:bg-white hover:scale-105 cursor-pointer"
+              >
+                <FiX size={20} />
+              </button>
+            </div>
+
+            {/* Center Image Stage (click outside image closes gallery) */}
+            <div
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setLightboxOpen(false);
+              }}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="relative flex-1 flex items-center justify-center px-4 sm:px-16 py-2 overflow-hidden"
+            >
+              {galleryList.length > 1 && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goPrev();
+                  }}
+                  aria-label="Previous image"
+                  className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white/90 text-neutral-900 shadow-lg transition-all hover:bg-white hover:scale-105 cursor-pointer"
+                >
+                  <FiChevronLeft size={22} />
+                </button>
+              )}
+
+              <img
+                src={activeLightboxSrc}
+                alt={`${alt} - view ${lightboxIndex + 1}`}
+                draggable="false"
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-[72vh] sm:max-h-[78vh] max-w-[92vw] sm:max-w-[82vw] w-auto h-auto object-contain select-none rounded-lg shadow-2xl"
+              />
+
+              {galleryList.length > 1 && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goNext();
+                  }}
+                  aria-label="Next image"
+                  className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white/90 text-neutral-900 shadow-lg transition-all hover:bg-white hover:scale-105 cursor-pointer"
+                >
+                  <FiChevronRight size={22} />
+                </button>
+              )}
+            </div>
+
+            {/* Bottom Thumbnail Strip */}
+            {galleryList.length > 1 ? (
+              <div className="px-4 pb-5 pt-2 flex items-center justify-center gap-2.5 overflow-x-auto no-scrollbar z-20">
+                {galleryList.map((imgUrl, idx) => {
+                  const isActive = idx === lightboxIndex;
+                  return (
+                    <button
+                      key={`${imgUrl}-${idx}`}
+                      type="button"
+                      onClick={() => setLightboxIndex(idx)}
+                      aria-label={`View image ${idx + 1}`}
+                      className={`shrink-0 w-14 h-16 sm:w-16 sm:h-20 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                        isActive
+                          ? "border-white scale-105 shadow-md opacity-100"
+                          : "border-white/30 opacity-60 hover:opacity-100"
+                      }`}
+                    >
+                      <img
+                        src={imgUrl}
+                        alt={`Thumbnail ${idx + 1}`}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="h-5" />
+            )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }

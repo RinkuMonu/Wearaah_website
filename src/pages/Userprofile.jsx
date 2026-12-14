@@ -593,7 +593,7 @@ export default function UserProfilePage() {
   ];
 
   return (
-    <div className="min-h-screen px-3 py-6 sm:px-6 lg:px-8 bg-[#08266B] text-white">
+    <div className="min-h-screen px-3 py-6 sm:px-6 lg:px-8 bg-white text-neutral-900">
       <div>
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
           <div className="w-full lg:sticky lg:top-24 lg:w-72 lg:self-start">
@@ -604,8 +604,8 @@ export default function UserProfilePage() {
                   onClick={() => handleSidebarClick(item.id)}
                   className={`group flex shrink-0 items-center gap-2 rounded-2xl p-2 px-3 transition-all lg:mb-3 lg:w-full ${
                     activeTab === item.id
-                      ? "text-blue-400"
-                      : "text-black hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-gray-50 hover:text-blue-600"
+                      ? "bg-blue-50/70 text-[#08266B] font-medium"
+                      : "text-neutral-800 hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-gray-50 hover:text-[#08266B]"
                   }`}
                 >
                   <item.icon className="text-xl" />
@@ -625,11 +625,11 @@ export default function UserProfilePage() {
             {activeTab === "profile" && (
               <>
                 <div>
-                  <h1 className="flex items-center gap-2 text-2xl text-white lg:text-3xl">
-                    <LuUserRoundCheck className="text-2xl" />
+                  <h1 className="flex items-center gap-2 text-2xl text-neutral-900 lg:text-3xl">
+                    <LuUserRoundCheck className="text-2xl text-[#08266B]" />
                     Personal Data
                   </h1>
-                  <p className="mt-2 text-white/80">
+                  <p className="mt-2 text-neutral-500">
                     Enter personal data so you do not fill it manually when
                     placing order
                   </p>

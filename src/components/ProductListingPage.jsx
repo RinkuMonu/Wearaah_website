@@ -890,7 +890,7 @@ const ProductListingPage = () => {
                       </span>
                       <span
                         className={`text-xs uppercase tracking-wider ${
-                          isActiveTile ? "font-semibold text-white" : "font-normal text-white/90"
+                          isActiveTile ? "font-semibold text-[#08266B]" : "font-normal text-neutral-700"
                         }`}
                       >
                         {tile.name}

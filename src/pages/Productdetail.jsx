@@ -727,6 +727,7 @@ export default function ProductDetailPage() {
               key={selectedImage || product.front}
               src={selectedImage || product.front}
               alt={product.name}
+              images={activeGallery.length > 0 ? activeGallery : product.gallery || []}
               previewSlot={zoomPreviewSlot}
             >
 

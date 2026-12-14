@@ -77,7 +77,7 @@ export function TrendingVideoCard({ item }) {
 
       {/* Category Overlay & Shop Now */}
       <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-5 flex flex-col items-start text-white">
-        <span className="text-[10px] uppercase tracking-[0.2em] text-[#ED1C24] font-medium mb-1">
+        <span className="text-[10px] uppercase tracking-[0.2em] text-blue-200 font-medium mb-1">
           Outfit Inspiration
         </span>
         <h3 className="text-base sm:text-lg font-normal uppercase tracking-wider text-white">
@@ -119,7 +119,7 @@ export default function TrendingCategorie() {
           </div>
           <Link
             to="/shop-the-look"
-            className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#ED1C24] pb-0.5 border-b border-neutral-900 hover:border-[#ED1C24] transition-all inline-flex items-center gap-1.5"
+            className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#08266B] pb-0.5 border-b border-neutral-900 hover:border-[#08266B] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />

@@ -45,7 +45,7 @@ export default function Blazercoat() {
           </div>
           <Link
             to="/mens?category=blazers"
-            className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#ED1C24] pb-0.5 border-b border-neutral-900 hover:border-[#ED1C24] transition-all inline-flex items-center gap-1.5"
+            className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#08266B] pb-0.5 border-b border-neutral-900 hover:border-[#08266B] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />

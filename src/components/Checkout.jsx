@@ -792,15 +792,18 @@ const CheckoutPage = () => {
         upi: "UPI",
         netbanking: "NETBANKING",
         wallet: "WALLET",
+        cod: "COD",
+        COD: "COD",
       };
+
+      const selectedPaymentMethod =
+        methodMap[paymentData?.method] || paymentData?.method || "UPI";
 
       const payload = {
         items,
         shippingAddress: addressPayload,
-        paymentMethod:
-          methodMap[paymentData?.method] || paymentData?.method || "UPI",
-        deliveryMethod:
-          deliveryData?.method || "standard",
+        paymentMethod: selectedPaymentMethod,
+        deliveryMethod: deliveryData?.method || "standard",
         coinUsed: usedCoins,
         walletUsed: usedWallet,
 
@@ -819,7 +822,7 @@ const CheckoutPage = () => {
         );
       }
 
-      if (response.data.paymentRequired) {
+      if (response.data.paymentRequired && selectedPaymentMethod !== "COD") {
         const redirectUrl =
           response.data.redirectUrl ||
           response.data.paymentUrl ||
@@ -834,9 +837,11 @@ const CheckoutPage = () => {
 
       if (isBuyNow) {
         sessionStorage.removeItem("buyNowItem");
+      } else {
+        window.dispatchEvent(new Event("cartUpdated"));
       }
 
-      navigate("/order-success", {
+      navigate(`/order-success?orderId=${encodeURIComponent(response.data.order._id)}`, {
         state: {
           orderId: response.data.order._id,
           orderData: response.data.order,
@@ -876,7 +881,7 @@ const CheckoutPage = () => {
 
           <button
             onClick={() => navigate("/productlist")}
-            className="bg-[#927f68] text-white px-6 py-2 rounded-md"
+            className="bg-[#08266B] hover:bg-[#061d52] text-white px-6 py-2 rounded-md transition-colors"
           >
             Continue Shopping
           </button>
@@ -930,7 +935,7 @@ const CheckoutPage = () => {
 
             <div className="w-16 h-px bg-gray-200" />
 
-            <span className="text-[#927f68] font-semibold">
+            <span className="text-[#08266B] font-semibold">
               2. Address
             </span>
 
@@ -943,7 +948,7 @@ const CheckoutPage = () => {
 
           {/* Buy Now banner */}
           {isBuyNow && (
-            <div className="mb-6 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 text-sm text-amber-800 flex items-center gap-2">
+            <div className="mb-6 bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 text-sm text-[#08266B] flex items-center gap-2">
               <span className="font-semibold">Buy Now</span>
               {" "}— you're checking out with a single item directly.
             </div>
@@ -982,7 +987,7 @@ const CheckoutPage = () => {
                 <div className="space-y-4 mb-6 max-h-72 overflow-y-auto">
                   {isLoading ? (
                     <div className="text-center py-8">
-                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#927f68] mx-auto" />
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#08266B] mx-auto" />
                     </div>
                   ) : (
                     cart.map((item) => (
@@ -1092,7 +1097,7 @@ const CheckoutPage = () => {
                       }
                       placeholder="Enter coupon code"
                       disabled={couponApplied || couponLoading}
-                      className="flex-1 min-w-0 px-3 py-2.5 border border-gray-200 text-sm focus:outline-none focus:ring-1 focus:ring-[#927f68] disabled:bg-gray-100"
+                      className="flex-1 min-w-0 px-3 py-2.5 border border-gray-200 text-sm focus:outline-none focus:ring-1 focus:ring-[#08266B] disabled:bg-gray-100"
                     />
 
                     {couponApplied ? (
@@ -1112,7 +1117,7 @@ const CheckoutPage = () => {
                           !coupon.trim() ||
                           !cart.length
                         }
-                        className="px-4 py-2.5 border border-[#927f68] text-[#927f68] text-sm font-medium hover:bg-[#927f68] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="px-4 py-2.5 border border-[#08266B] text-[#08266B] text-sm font-medium hover:bg-[#08266B] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                       >
                         {couponLoading ? "Applying..." : "Apply"}
                       </button>
@@ -1238,7 +1243,7 @@ const CheckoutPage = () => {
                       Total
                     </span>
 
-                    <span className="text-2xl font-semibold text-[#927f68]">
+                    <span className="text-2xl font-semibold text-[#08266B]">
                       ₹{finalTotal.toLocaleString("en-IN")}
                     </span>
                   </div>
@@ -1252,7 +1257,7 @@ const CheckoutPage = () => {
                 <button
                   onClick={handlePlaceOrder}
                   disabled={loading || isLoading || !cart.length}
-                  className="w-full bg-[#927f68] text-white py-3 px-4 text-sm font-semibold hover:bg-[#7a6650] transition-colors border border-[#927f68] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-[#08266B] text-white py-3 px-4 text-sm font-semibold hover:bg-[#061d52] transition-colors border border-[#08266B] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {loading ? "Loading..." : "Place Order"}
                 </button>

@@ -117,13 +117,13 @@ const TopProducts = React.memo(function TopProducts() {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20 sm:via-black/40 sm:to-transparent flex items-center px-4 sm:px-8 md:px-12">
               <div className="text-white w-full sm:max-w-lg">
-                <span className="text-[10px] sm:text-xs font-normal tracking-[0.25em] text-[#ED1C24] uppercase block mb-1">
+                <span className="text-[10px] sm:text-xs font-normal tracking-[0.25em] text-blue-200 uppercase block mb-1">
                   LIMITED TIME EDIT
                 </span>
                 <h3 className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-normal uppercase mb-3 sm:mb-4 text-white leading-tight tracking-wider">
                   {banners?.[0]?.bannerName || "UP TO 50% OFF SELECTED MENSWEAR"}
                 </h3>
-                <span className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-[#ED1C24] text-white text-xs font-medium uppercase tracking-wider group-hover:bg-white group-hover:text-black transition-all">
+                <span className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-[#08266B] text-white text-xs font-medium uppercase tracking-wider group-hover:bg-white group-hover:text-[#08266B] transition-all">
                   Shop The Sale &rarr;
                 </span>
               </div>

@@ -89,7 +89,7 @@ export default function CategoryStories() {
                   </span>
                 )}
               </div>
-              <span className="mt-2 text-[10px] sm:text-xs font-normal uppercase tracking-wider text-white group-hover:text-white/80 transition-colors text-center">
+              <span className="mt-2 text-[10px] sm:text-xs font-normal uppercase tracking-wider text-neutral-900 group-hover:text-[#08266B] transition-colors text-center">
                 {item.name}
               </span>
             </Link>

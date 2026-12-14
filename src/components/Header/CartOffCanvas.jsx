@@ -544,7 +544,7 @@ export default function CartOffCanvas({
             <div className="flex items-center gap-2">
               <ShoppingBag
                 size={20}
-                className="text-[#ED1C24]"
+                className="text-[#08266B]"
               />
 
               <h2 className="text-base font-normal text-gray-900 uppercase tracking-widest">
@@ -573,7 +573,7 @@ export default function CartOffCanvas({
             <div className="col-span-1 min-w-0 pr-0 lg:col-span-8 lg:pr-4">
               {isLoading && currentCartItems?.length === 0 ? (
                 <div className="text-center py-20 lg:py-32">
-                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#ED1C24] mx-auto" />
+                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#08266B] mx-auto" />
 
                   <p className="text-gray-500 mt-4 font-normal">
                     Loading your shopping bag...
@@ -601,7 +601,7 @@ export default function CartOffCanvas({
                     onClick={() => {
                       if (!isFullPage) onClose();
                     }}
-                    className="inline-block bg-[#ED1C24] text-white px-7 py-3 font-normal text-xs uppercase tracking-[0.15em] hover:bg-black transition-all duration-200"
+                    className="inline-block bg-[#08266B] text-white px-7 py-3 font-normal text-xs uppercase tracking-[0.15em] hover:bg-[#061d52] transition-all duration-200"
                   >
                     Start Shopping &rarr;
                   </Link>
@@ -969,7 +969,7 @@ export default function CartOffCanvas({
 
                         return stock === 0;
                       })
-                      ? "bg-[#ED1C24] hover:bg-black text-white shadow-sm cursor-pointer"
+                      ? "bg-[#08266B] hover:bg-[#061d52] text-white shadow-sm cursor-pointer"
                       : "bg-gray-200 text-gray-400 cursor-not-allowed shadow-none"
                     }`}
                 >
@@ -979,56 +979,6 @@ export default function CartOffCanvas({
                     ? "Proceed to Checkout →"
                     : "Proceed to Checkout"}
                 </button>
-
-                {/* Coupon Section */}
-                <div className="mt-6 pt-6 border-t border-gray-100">
-                  <label className="block text-xs font-normal uppercase tracking-wider text-black mb-3">
-                    Have a Promo Code?
-                  </label>
-
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={coupon}
-                      onChange={(e) =>
-                        setCoupon(e.target.value.toUpperCase())
-                      }
-                      placeholder="Enter promo code"
-                      disabled={couponApplied || couponLoading}
-                      className="flex-1 min-w-0 px-3 py-2.5 border border-neutral-300 text-xs placeholder-gray-400 focus:outline-none focus:border-black transition-all disabled:bg-gray-100"
-                    />
-
-                    {couponApplied ? (
-                      <button
-                        type="button"
-                        onClick={removeCoupon}
-                        className="py-2.5 px-5 bg-red-600 hover:bg-red-700 text-white text-xs uppercase"
-                      >
-                        Remove
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={applyCoupon}
-                        disabled={
-                          couponLoading || !coupon.trim()
-                        }
-                        className="py-2.5 px-5 bg-black hover:bg-[#ED1C24] text-white text-xs uppercase disabled:opacity-50"
-                      >
-                        {couponLoading ? "Applying..." : "Apply"}
-                      </button>
-                    )}
-                  </div>
-
-                  {couponApplied && (
-                    <p className="text-xs text-green-600 mt-2">
-                      <FiCheck className="inline mr-1" />
-
-                      {appliedCoupon?.code || coupon} applied
-                      successfully!
-                    </p>
-                  )}
-                </div>
               </div>
             )}
           </div>

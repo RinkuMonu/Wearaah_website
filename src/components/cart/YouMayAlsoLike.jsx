@@ -193,8 +193,8 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
               onClick={() => setSelectedCategory(chip.id)}
               className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide border transition-colors cursor-pointer ${
                 isActive
-                  ? "bg-black text-white border-black"
-                  : "bg-white text-neutral-700 border-neutral-300 hover:border-black hover:text-black"
+                  ? "bg-[#08266B] text-white border-[#08266B]"
+                  : "bg-white text-neutral-700 border-neutral-300 hover:border-[#08266B] hover:text-[#08266B]"
               }`}
             >
               {chip.label}
@@ -247,7 +247,7 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
                   <Link
                     to={`/product/${pid}`}
                     onClick={onNavigateToProduct}
-                    className="block text-xs font-medium text-neutral-900 hover:text-[#ED1C24] transition-colors line-clamp-1"
+                    className="block text-xs font-medium text-neutral-900 hover:text-[#08266B] transition-colors line-clamp-1"
                   >
                     {product.name}
                   </Link>
@@ -280,8 +280,8 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
                   onClick={() => handleAddToBag(product)}
                   className={`w-full py-2 px-2 border text-[11px] font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     isAdded
-                      ? "bg-black text-white border-black"
-                      : "bg-white text-[#ED1C24] border-neutral-200 hover:bg-[#ED1C24] hover:text-white hover:border-[#ED1C24]"
+                      ? "bg-[#08266B] text-white border-[#08266B]"
+                      : "bg-white text-[#08266B] border-[#08266B]/30 hover:bg-[#08266B] hover:text-white hover:border-[#08266B]"
                   }`}
                 >
                   {isAdded ? (

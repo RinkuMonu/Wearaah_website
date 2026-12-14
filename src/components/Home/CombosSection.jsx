@@ -122,7 +122,7 @@ export default function CombosSection() {
           </div>
           <Link
             to="/productlist"
-            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-neutral-800 hover:text-[#ED1C24] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-neutral-800 hover:text-[#08266B] transition-colors"
           >
             <span>Explore Catalog</span>
             <FiArrowRight />
@@ -179,7 +179,7 @@ export default function CombosSection() {
                               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                             />
                           </div>
-                          <p className="mt-2 text-xs font-medium text-neutral-900 line-clamp-1 group-hover:text-[#ED1C24] transition-colors">
+                          <p className="mt-2 text-xs font-medium text-neutral-900 line-clamp-1 group-hover:text-[#08266B] transition-colors">
                             {prod.name}
                           </p>
                           {prod.price > 0 && (
@@ -217,7 +217,7 @@ export default function CombosSection() {
                     type="button"
                     disabled={addingId === combo._id}
                     onClick={() => handleAddCombo(combo)}
-                    className="inline-flex items-center gap-2 bg-black hover:bg-[#ED1C24] text-white px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer disabled:opacity-60"
+                    className="inline-flex items-center gap-2 bg-[#08266B] hover:bg-[#061d52] text-white px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer disabled:opacity-60"
                   >
                     <FiShoppingBag size={14} />
                     <span>

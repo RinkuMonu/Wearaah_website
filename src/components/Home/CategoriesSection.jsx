@@ -92,7 +92,7 @@ export default function CategoriesSection() {
           </div>
           <Link
             to="/productlist"
-            className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#ED1C24] pb-0.5 border-b border-neutral-900 hover:border-[#ED1C24] transition-all inline-flex items-center gap-1.5"
+            className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#08266B] pb-0.5 border-b border-neutral-900 hover:border-[#08266B] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />
@@ -121,10 +121,10 @@ export default function CategoriesSection() {
 
               {/* Text Information */}
               <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex flex-col items-center text-center text-white">
-                <span className="text-[10px] tracking-[0.2em] uppercase text-[#ED1C24] font-normal mb-1">
+                <span className="text-[10px] tracking-[0.2em] uppercase text-blue-200 font-normal mb-1">
                   MENSWEAR
                 </span>
-                <h3 className="text-sm sm:text-base font-normal uppercase tracking-wider text-white group-hover:text-[#ED1C24] transition-colors duration-300">
+                <h3 className="text-sm sm:text-base font-normal uppercase tracking-wider text-white group-hover:text-blue-200 transition-colors duration-300">
                   {category.name}
                 </h3>
               </div>

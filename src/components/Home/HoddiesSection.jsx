@@ -61,20 +61,20 @@ export default function HoddiesSection() {
   if (displayCategories.length === 0) return null;
 
   return (
-    <section className="py-12 sm:py-16 bg-white border-b border-neutral-100 cv-auto">
+    <section className="py-12 sm:py-16 bg-[#08266B] border-b border-white/15 cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-neutral-200">
+        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-white/20">
           <div>
-            <h2 className="text-xl sm:text-2xl font-normal text-neutral-900 uppercase tracking-[0.14em]">
+            <h2 className="text-xl sm:text-2xl font-normal text-white uppercase tracking-[0.14em]">
               Most Selling Categories
             </h2>
-            <p className="text-xs text-neutral-400 tracking-wider mt-1 uppercase">
+            <p className="text-xs text-blue-100/80 tracking-wider mt-1 uppercase">
               Browse Popular Categories
             </p>
           </div>
           <Link
             to="/productlist"
-            className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#ED1C24] pb-0.5 border-b border-neutral-900 hover:border-[#ED1C24] transition-all inline-flex items-center gap-1.5"
+            className="text-xs font-medium uppercase tracking-[0.15em] text-white hover:text-blue-200 pb-0.5 border-b border-white/70 hover:border-white transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />
@@ -85,28 +85,28 @@ export default function HoddiesSection() {
           {displayCategories.map((category) => (
             <div
               key={category._id}
-              className="bg-neutral-50 border border-neutral-200 p-6 hover:shadow-md hover:border-black transition-all duration-300 group"
+              className="bg-white border border-neutral-200 rounded-xl p-6 hover:shadow-lg transition-all duration-300 group"
             >
               <div className="flex items-center justify-between gap-4 h-full">
                 <div className="flex-1 min-w-0">
-                  <span className="text-[10px] text-[#ED1C24] font-normal uppercase tracking-[0.2em] block mb-1">
+                  <span className="text-[10px] text-[#08266B] font-semibold uppercase tracking-[0.2em] block mb-1">
                     {category.subtitle}
                   </span>
-                  <h3 className="text-base sm:text-lg font-normal uppercase text-black mb-4 leading-tight group-hover:text-[#ED1C24] transition-colors">
+                  <h3 className="text-base sm:text-lg font-medium uppercase text-neutral-900 mb-4 leading-tight group-hover:text-[#08266B] transition-colors">
                     {category.name}
                   </h3>
                   <Link
                     to={`/productlist?category=${encodeURIComponent(category.slug)}&ctd=${category._id}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-normal uppercase tracking-wider text-black border-b border-black pb-0.5 group-hover:border-[#ED1C24] group-hover:text-[#ED1C24] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#08266B] hover:bg-[#061d52] text-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
                   >
                     <span>Shop Now</span>
                     <FiArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
-                <div className="shrink-0 w-24 h-24 sm:w-28 sm:h-28 overflow-hidden bg-white shadow-md border border-neutral-200">
+                <div className="shrink-0 w-24 h-24 sm:w-28 sm:h-28 overflow-hidden rounded-lg bg-white shadow-sm border border-neutral-200">
                   <img
                     src={category.image}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     alt={category.name}
                     loading="lazy"
                     onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
