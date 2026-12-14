@@ -10,10 +10,12 @@ import {
   hasProductsForCategory,
 } from "../../utils/normalizeProduct";
 
+const EMPTY_OBJECT = {};
+
 export default function HoddiesSection() {
   const dispatch = useDispatch();
-  const { categories } = useSelector((state) => state.category || {});
-  const reduxProductsState = useSelector((state) => state.products?.products || {});
+  const { categories } = useSelector((state) => state.category ?? EMPTY_OBJECT);
+  const reduxProductsState = useSelector((state) => state.products?.products ?? EMPTY_OBJECT);
 
   useEffect(() => {
     dispatch(fetchCategories());

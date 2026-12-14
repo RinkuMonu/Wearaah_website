@@ -63,8 +63,9 @@ const ProductCard = React.memo(function ProductCard({
 }) {
   const dispatch = useDispatch();
   const { user } = useAuth();
-  const wishlistItems = useSelector(selectWishlistItems) || [];
-  const reduxCartItems = useSelector((state) => state.cart?.cartItems || []);
+  const EMPTY_ARRAY_REF = React.useMemo(() => [], []);
+  const wishlistItems = useSelector(selectWishlistItems) ?? EMPTY_ARRAY_REF;
+  const reduxCartItems = useSelector((state) => state.cart?.cartItems) ?? EMPTY_ARRAY_REF;
   const [addedAnim, setAddedAnim] = useState(false);
   const [isCardHovered, setIsCardHovered] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);

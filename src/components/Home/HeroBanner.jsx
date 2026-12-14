@@ -8,6 +8,8 @@ import { FiArrowRight } from "react-icons/fi";
 import { fetchBanner } from "../../features/Banner/bannerSlice";
 import { resolveImageUrl, handleImageFallback } from "../../utils/resolveImage";
 
+const EMPTY_ARRAY = [];
+
 const HeroBanner = React.memo(function HeroBanner() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -15,7 +17,7 @@ const HeroBanner = React.memo(function HeroBanner() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const rawBanners = useSelector(
-    (state) => state.banner?.banners?.["homepage-top"] || []
+    (state) => state.banner?.banners?.["homepage-top"] ?? EMPTY_ARRAY
   );
 
   useEffect(() => {
