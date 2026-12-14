@@ -4,29 +4,35 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import ProductCard from "../common/ProductCard";
 import { FiArrowRight } from "react-icons/fi";
-import { normalizeBackendProduct } from "../../utils/normalizeProduct";
+import { normalizeBackendProduct, resolveCanonicalCategory } from "../../utils/normalizeProduct";
 
 export default function Blazercoat() {
-  const categoryId = "69c50b8293df3e7bd375833a";
+  const categorySlug = "blazer";
   const dispatch = useDispatch();
-  const key = JSON.stringify({ category: categoryId });
+  const key = JSON.stringify({ category: categorySlug, limit: 20 });
 
   const rawProducts = useSelector((state) => state.products?.products?.[key]);
 
   useEffect(() => {
     dispatch(
       fetchProducts({
-        category: categoryId,
+        category: categorySlug,
+        limit: 20,
       })
     );
-  }, [dispatch, categoryId]);
+  }, [dispatch, categorySlug]);
 
   const displayProducts = React.useMemo(() => {
-    if (!Array.isArray(rawProducts) || rawProducts.length <= 4) return [];
+    if (!Array.isArray(rawProducts) || rawProducts.length === 0) return [];
     return rawProducts
-      .slice(4, 8)
       .map(normalizeBackendProduct)
-      .filter(Boolean);
+      .filter(
+        (p) =>
+          p &&
+          (p.canonicalCategory || resolveCanonicalCategory(p.category, p.subCategory, p.name)) ===
+            "blazers"
+      )
+      .slice(0, 4);
   }, [rawProducts]);
 
   if (displayProducts.length === 0) return null;

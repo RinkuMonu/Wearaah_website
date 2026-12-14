@@ -4,9 +4,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchCategories } from "../../features/Category/categorySlice";
 import { resolveImageUrl, handleImageFallback } from "../../utils/resolveImage";
 
+const EMPTY_OBJECT = {};
+
 export default function CategoryStories() {
   const dispatch = useDispatch();
-  const { categories } = useSelector((state) => state.category || {});
+  const { categories } = useSelector((state) => state.category ?? EMPTY_OBJECT);
 
   useEffect(() => {
     dispatch(fetchCategories());

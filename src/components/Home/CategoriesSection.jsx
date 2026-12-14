@@ -11,12 +11,15 @@ import {
   hasProductsForCategory,
 } from "../../utils/normalizeProduct";
 
+const EMPTY_ARRAY = [];
+const EMPTY_OBJECT = {};
+
 export default function CategoriesSection() {
   const dispatch = useDispatch();
-  const { categories } = useSelector((state) => state.category || {});
-  const reduxProductsState = useSelector((state) => state.products?.products || {});
+  const { categories } = useSelector((state) => state.category ?? EMPTY_OBJECT);
+  const reduxProductsState = useSelector((state) => state.products?.products ?? EMPTY_OBJECT);
   const banners = useSelector(
-    (state) => state.banner?.banners?.["delivery"] || []
+    (state) => state.banner?.banners?.["delivery"] ?? EMPTY_ARRAY
   );
 
   useEffect(() => {

@@ -9,6 +9,8 @@ import { FiArrowRight } from "react-icons/fi";
 import { resolveImageUrl, handleImageFallback } from "../../utils/resolveImage";
 import { normalizeBackendProduct } from "../../utils/normalizeProduct";
 
+const EMPTY_ARRAY = [];
+
 const TopProducts = React.memo(function TopProducts() {
   const dispatch = useDispatch();
   const newArrivalKey = JSON.stringify({ isNewArrival: true });
@@ -17,7 +19,7 @@ const TopProducts = React.memo(function TopProducts() {
   );
 
   const banners = useSelector(
-    (state) => state.banner?.banners?.["summer-sale"] || []
+    (state) => state.banner?.banners?.["summer-sale"] ?? EMPTY_ARRAY
   );
 
   useEffect(() => {

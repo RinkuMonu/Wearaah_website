@@ -38,6 +38,8 @@ const ANNOUNCEMENT_MESSAGES = [
   { text: "BUY JEANS ONLY ₹2599", to: "/mens?category=jeans" },
 ];
 
+const EMPTY_OBJECT = {};
+
 export default function Header() {
   const BASE_URL = import.meta.env.VITE_BASE_URL || "";
   const dispatch = useDispatch();
@@ -133,7 +135,7 @@ export default function Header() {
     setSuppressedMenu(null);
   }, [location.pathname, location.search]);
 
-  const reduxProductsState = useSelector((state) => state.products?.products || {});
+  const reduxProductsState = useSelector((state) => state.products?.products ?? EMPTY_OBJECT);
 
   const allLiveProducts = useMemo(
     () => getAllReduxProducts(reduxProductsState),
