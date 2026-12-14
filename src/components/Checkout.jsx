@@ -118,7 +118,6 @@ const CheckoutPage = () => {
   const [paymentData, setPaymentData] = useState({
     method: "UPI",
   });
-  const lottieTimeoutRef = useRef(null);
 
   // Initial cart
   const [cart, setCart] = useState(() => {
