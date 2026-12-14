@@ -5,8 +5,9 @@ import {
   MdWallet,
   MdSmartphone,
   MdSecurity,
-  MdCheckCircle,
+  MdCheckCircle
 } from "react-icons/md";
+import { SiRazorpay, SiPaypal } from "react-icons/si";
 
 const PAYMENT_METHODS = [
   {
@@ -72,9 +73,9 @@ const Payment = ({ onPaymentChange }) => {
                 type="radio"
                 name="payment"
                 value={method.id}
-                checked={isSelected}
+                checked={selectedMethod === method.id}
                 onChange={() => handleMethodChange(method.id)}
-                className="sr-only"
+                className="sr-only peer"
               />
               <div
                 className={`p-3 rounded-full mb-2.5 transition-all ${

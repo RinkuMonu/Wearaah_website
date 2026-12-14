@@ -69,6 +69,7 @@ const CheckoutPage = () => {
     method: "standard",
     price: 0,
   });
+
   const [paymentData, setPaymentData] = useState({
     method: "UPI",
   });
@@ -786,11 +787,20 @@ const CheckoutPage = () => {
         quantity: Number(item.qty),
       }));
 
+      const methodMap = {
+        card: "CARD",
+        upi: "UPI",
+        netbanking: "NETBANKING",
+        wallet: "WALLET",
+      };
+
       const payload = {
         items,
         shippingAddress: addressPayload,
-        paymentMethod: paymentData?.method || "UPI",
-        deliveryMethod: deliveryData?.method || "standard",
+        paymentMethod:
+          methodMap[paymentData?.method] || paymentData?.method || "UPI",
+        deliveryMethod:
+          deliveryData?.method || "standard",
         coinUsed: usedCoins,
         walletUsed: usedWallet,
 

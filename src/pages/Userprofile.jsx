@@ -11,7 +11,7 @@ import { LuUserRoundCheck, LuUserRound } from "react-icons/lu";
 import { IoIosNotificationsOutline } from "react-icons/io";
 import { CiDiscount1, CiWallet } from "react-icons/ci";
 import { TbMessageReport } from "react-icons/tb";
-import { FiRefreshCw, FiTruck } from "react-icons/fi";
+import { FiEdit2, FiRefreshCw, FiTruck } from "react-icons/fi";
 import { RiLogoutCircleLine } from "react-icons/ri";
 import {
   MdArrowForward,
@@ -593,7 +593,7 @@ export default function UserProfilePage() {
   ];
 
   return (
-    <div className="min-h-screen px-3 py-6 sm:px-6 lg:px-8">
+    <div className="min-h-screen px-3 py-6 sm:px-6 lg:px-8 bg-[#08266B] text-white">
       <div>
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
           <div className="w-full lg:sticky lg:top-24 lg:w-72 lg:self-start">
@@ -625,11 +625,11 @@ export default function UserProfilePage() {
             {activeTab === "profile" && (
               <>
                 <div>
-                  <h1 className="flex items-center gap-2 text-2xl text-gray-900 lg:text-3xl">
+                  <h1 className="flex items-center gap-2 text-2xl text-white lg:text-3xl">
                     <LuUserRoundCheck className="text-2xl" />
                     Personal Data
                   </h1>
-                  <p className="mt-2 text-gray-600">
+                  <p className="mt-2 text-white/80">
                     Enter personal data so you do not fill it manually when
                     placing order
                   </p>
@@ -774,9 +774,38 @@ export default function UserProfilePage() {
                   <div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-6">
                     <div className="relative shrink-0">
                       <img
-                        src={avatarSrc}
+                        src={localStorage.getItem("wearaah_profile_avatar") || avatarSrc}
                         alt={user?.user?.name || "Wearaah User"}
                         className="h-24 w-24 rounded-3xl border-4 border-white object-cover shadow-md ring-2 ring-gray-200/50"
+                      />
+                      <label
+                        htmlFor="profile-avatar-upload"
+                        title="Change profile photo"
+                        className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#08266B] hover:bg-black text-white flex items-center justify-center shadow-md cursor-pointer transition-colors"
+                      >
+                        <FiEdit2 size={12} style={{ color: "#FFFFFF" }} />
+                      </label>
+                      <input
+                        id="profile-avatar-upload"
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          const reader = new FileReader();
+                          reader.onload = () => {
+                            const dataUrl = String(reader.result || "");
+                            if (dataUrl) {
+                              localStorage.setItem("wearaah_profile_avatar", dataUrl);
+                              window.dispatchEvent(
+                                new CustomEvent("profile-avatar-updated", { detail: dataUrl })
+                              );
+                              setActiveTab((t) => t);
+                            }
+                          };
+                          reader.readAsDataURL(file);
+                        }}
                       />
                     </div>
 
