@@ -163,7 +163,7 @@ export default function ComboDetailPage() {
           <button
             type="button"
             onClick={handleBackToCombos}
-            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-neutral-800 hover:text-[#ED1C24] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-neutral-800 hover:text-[#0B2868] transition-colors cursor-pointer"
           >
             <FiArrowLeft size={14} />
             <span>Back to Combos</span>
@@ -172,7 +172,7 @@ export default function ComboDetailPage() {
 
         {/* Combo Header */}
         <div className="mb-8">
-          <span className="text-[11px] uppercase tracking-[0.2em] text-[#ED1C24] font-medium">
+          <span className="text-[11px] uppercase tracking-[0.2em] text-[#0B2868] font-medium">
             Wearaah Curated Combo
           </span>
           <h1 className="mt-1 text-2xl sm:text-3xl font-normal uppercase tracking-[0.12em] text-neutral-900">
@@ -230,13 +230,13 @@ export default function ComboDetailPage() {
                           <Link
                             to={productUrl}
                             onClick={(e) => e.stopPropagation()}
-                            className="hover:text-[#ED1C24] group-hover:text-[#ED1C24] transition-colors"
+                            className="hover:text-[#0B2868] group-hover:text-[#0B2868] transition-colors"
                           >
                             {product.name}
                           </Link>
                         </h3>
                         {Number(product.price) > 0 && (
-                          <p className="mt-1.5 text-sm font-semibold text-[#ED1C24]">
+                          <p className="mt-1.5 text-sm font-semibold text-[#0B2868]">
                             ₹{CURRENCY_FORMATTER.format(Number(product.price))}
                           </p>
                         )}

@@ -133,7 +133,7 @@ export default function OutfitDetailsPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Link
           to="/#shop-the-look"
-          className="mb-6 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-neutral-700 transition-colors hover:text-[#ED1C24]"
+          className="mb-6 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-neutral-700 transition-colors hover:text-[#0B2868]"
         >
           <FiArrowLeft size={14} />
           Back to Shop the Look
@@ -156,7 +156,7 @@ export default function OutfitDetailsPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#ED1C24]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#0B2868]">
               Wearaah Outfit Inspiration
             </p>
             <h1 className="mt-2 text-2xl font-normal uppercase tracking-[0.12em] text-neutral-900 sm:text-3xl">
@@ -207,11 +207,11 @@ export default function OutfitDetailsPage() {
                       <div className="flex min-w-0 flex-1 flex-col items-start">
                         <Link
                           to={`/product/${productId}`}
-                          className="text-xs font-medium uppercase tracking-wide text-neutral-900 hover:text-[#ED1C24] sm:text-sm"
+                          className="text-xs font-medium uppercase tracking-wide text-neutral-900 hover:text-[#0B2868] sm:text-sm"
                         >
                           {product.name}
                         </Link>
-                        <span className="mt-1 text-sm font-medium text-[#ED1C24]">
+                        <span className="mt-1 text-sm font-medium text-[#0B2868]">
                           ₹{CURRENCY_FORMATTER.format(Number(product.price || 0))}
                         </span>
 
@@ -257,7 +257,7 @@ export default function OutfitDetailsPage() {
                         <button
                           type="button"
                           onClick={() => handleAddProduct(product)}
-                          className="mt-3 inline-flex min-h-10 items-center gap-2 bg-black px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#ED1C24]"
+                          className="mt-3 inline-flex min-h-10 items-center gap-2 bg-black px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#0B2868]"
                         >
                           {added ? <FiCheck size={14} /> : <FiShoppingBag size={14} />}
                           {added ? "Added" : "Add to Cart"}

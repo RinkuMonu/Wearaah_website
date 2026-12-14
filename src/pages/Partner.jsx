@@ -5,7 +5,7 @@ const PartnerPage = () => {
 
     return (
         <div className="min-h-screen bg-gray-50">
-            <section className="relative bg-linear-to-r from-blue-600 to-indigo-700 text-white py-24 overflow-hidden">
+            <section className="relative bg-[#0B2868] text-white py-24 overflow-hidden">
                 <div className="absolute inset-0 bg-black/20" />
                 <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <h1 className="text-4xl md:text-6xl font-bold mb-6">Join Our Partner Network</h1>
@@ -13,10 +13,10 @@ const PartnerPage = () => {
                         Become a business supplier or delivery partner. Grow with India's leading men's wear platform.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Link to="#apply" className="bg-white text-blue-600 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-100 transition-all">
+                        <Link to="#apply" className="bg-white text-[#0B2868] px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-100 transition-all">
                             Apply Now
                         </Link>
-                        <Link to="#benefits" className="border-2 border-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white hover:text-blue-600 transition-all">
+                        <Link to="#benefits" className="border-2 border-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white hover:text-[#0B2868] transition-all">
                             Learn More
                         </Link>
                     </div>

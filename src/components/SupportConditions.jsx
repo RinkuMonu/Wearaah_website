@@ -48,14 +48,14 @@ const SupportAccordion = ({ isOpenGrid = false }) => {
           <ul className="space-y-2 text-sm text-orange-900">
             {supportConditions.map((condition, index) => (
               <li key={index} className="flex items-start gap-3 p-3 pl-0 bg-white/60 rounded-xl hover:bg-white transition-colors">
-                <div className="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center text-white text-xs font-bold mt-0.5 shrink-0">
+                <div className="w-6 h-6 bg-[#0B2868] rounded-full flex items-center justify-center text-white text-xs font-bold mt-0.5 shrink-0">
                   ✓
                 </div>
                 <span className='text-black'>{condition}</span>
               </li>
             ))}
           </ul>
-          <button className="w-full mt-4 bg-orange-500 hover:bg-orange-600 text-white py-2.5 px-4 rounded-xl font-semibold text-sm transition-all duration-300 shadow-md hover:shadow-lg">
+          <button className="w-full mt-4 bg-[#0B2868] hover:bg-[#081F54] text-white py-2.5 px-4 rounded-xl font-semibold text-sm transition-all duration-300 shadow-md hover:shadow-lg">
             Contact Support
           </button>
         </div>

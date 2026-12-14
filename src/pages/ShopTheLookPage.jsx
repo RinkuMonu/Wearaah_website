@@ -55,7 +55,7 @@ export default function ShopTheLookPage() {
                   <div>
                     <Link
                       to={`/outfit/${look.id}`}
-                      className="block text-sm font-medium uppercase tracking-wider text-neutral-900 hover:text-[#ED1C24] transition-colors"
+                      className="block text-sm font-medium uppercase tracking-wider text-neutral-900 hover:text-[#0B2868] transition-colors"
                     >
                       {look.title}
                     </Link>
@@ -71,7 +71,7 @@ export default function ShopTheLookPage() {
                     </span>
                     <Link
                       to={`/outfit/${look.id}`}
-                      className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:text-[#ED1C24] transition-colors"
+                      className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:text-[#0B2868] transition-colors"
                     >
                       <span>SHOP THE LOOK</span>
                       <FiArrowRight size={12} />

@@ -345,7 +345,7 @@ const ProductCard = React.memo(function ProductCard({
                   ? "bg-neutral-200 text-neutral-500 cursor-not-allowed"
                   : isAdded
                   ? "bg-green-600 text-white"
-                  : "bg-black hover:bg-[#ED1C24] text-white"
+                  : "bg-[#0B2868] hover:bg-[#081F54] text-white"
               }`}
             >
               {isAdded ? (
@@ -420,7 +420,7 @@ const ProductCard = React.memo(function ProductCard({
           aria-label="Quick add to bag"
         >
           {addedAnim ? (
-            <FiCheck size={14} className="text-[#ED1C24]" />
+            <FiCheck size={14} className="text-[#0B2868]" />
           ) : (
             <FiShoppingBag size={14} strokeWidth={1.5} />
           )}
@@ -438,7 +438,7 @@ const ProductCard = React.memo(function ProductCard({
         </Link>
 
         <div className="flex items-baseline gap-2">
-          <span className="text-[13px] sm:text-[14px] font-normal sm:font-medium text-[#ED1C24]">
+          <span className="text-[13px] sm:text-[14px] font-semibold text-[#171717]">
             ₹{CURRENCY_FORMATTER.format(price)}
           </span>
           {mrp > price && (
