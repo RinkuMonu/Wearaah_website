@@ -333,13 +333,21 @@ export default function ComboOffers({ mode, cartItems = [] }) {
       id={mode === "home" ? "shop-combos" : undefined}
       className={
         mode === "home"
-          ? "border-b border-neutral-100 bg-white py-12 sm:py-16"
+          ? "border-b border-white/15 bg-[#0B2868] py-12 sm:py-16"
           : "mt-8 min-w-0 border-t border-neutral-200 pt-6"
       }
     >
       <div className={mode === "home" ? "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" : ""}>
-        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-neutral-200 pb-3">
-          <h2 className="text-xl font-normal uppercase tracking-[0.14em] text-neutral-900 sm:text-2xl">
+        <div
+          className={`mb-6 flex flex-wrap items-baseline justify-between gap-3 pb-3 ${
+            mode === "home" ? "border-b border-white/20" : "border-b border-neutral-200"
+          }`}
+        >
+          <h2
+            className={`text-xl font-normal uppercase tracking-[0.14em] sm:text-2xl ${
+              mode === "home" ? "text-white" : "text-neutral-900"
+            }`}
+          >
             {heading}
           </h2>
         </div>
@@ -496,7 +504,7 @@ export default function ComboOffers({ mode, cartItems = [] }) {
                   {mode === "home" ? (
                     <Link
                       to={`/combo/${combo.comboId}`}
-                      className="mt-3 inline-flex w-full items-center justify-center bg-[#08266B] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#061d52]"
+                      className="mt-3 inline-flex w-full items-center justify-center bg-[#0B2868] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#081F54]"
                     >
                       Shop Combo
                     </Link>
@@ -506,7 +514,7 @@ export default function ComboOffers({ mode, cartItems = [] }) {
                         type="button"
                         disabled={addingComboId === combo.comboId}
                         onClick={() => addComboToCart(combo, products)}
-                        className="mt-3 w-full bg-[#08266B] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#061d52] disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:text-neutral-600"
+                        className="mt-3 w-full bg-[#0B2868] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#081F54] disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:text-neutral-600"
                       >
                         {addingComboId === combo.comboId
                           ? "Adding..."

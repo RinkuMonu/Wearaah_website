@@ -48,7 +48,7 @@ export default function ComboDetailPage() {
           </p>
           <Link
             to="/#shop-combos"
-            className="mt-6 inline-flex items-center gap-2 bg-[#08266B] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#061d52] transition-colors"
+            className="mt-6 inline-flex items-center gap-2 bg-[#0B2868] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#081F54] transition-colors"
           >
             <FiArrowLeft size={14} />
             <span>Back to Combos</span>
@@ -364,7 +364,7 @@ export default function ComboDetailPage() {
                 className={`w-full py-3.5 sm:py-4 px-6 text-sm font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-xs ${
                   isAddedToCart
                     ? "bg-green-700 text-white"
-                    : "bg-[#08266B] hover:bg-[#061d52] text-white"
+                    : "bg-[#0B2868] hover:bg-[#081F54] text-white"
                 }`}
               >
                 {isAddedToCart ? (

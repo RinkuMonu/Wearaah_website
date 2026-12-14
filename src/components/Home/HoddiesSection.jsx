@@ -61,7 +61,7 @@ export default function HoddiesSection() {
   if (displayCategories.length === 0) return null;
 
   return (
-    <section className="py-12 sm:py-16 bg-[#08266B] border-b border-white/15 cv-auto">
+    <section className="py-12 sm:py-16 bg-[#0B2868] border-b border-white/15 cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-white/20">
           <div>
@@ -89,15 +89,15 @@ export default function HoddiesSection() {
             >
               <div className="flex items-center justify-between gap-4 h-full">
                 <div className="flex-1 min-w-0">
-                  <span className="text-[10px] text-[#08266B] font-semibold uppercase tracking-[0.2em] block mb-1">
+                  <span className="text-[10px] text-[#0B2868] font-semibold uppercase tracking-[0.2em] block mb-1">
                     {category.subtitle}
                   </span>
-                  <h3 className="text-base sm:text-lg font-medium uppercase text-neutral-900 mb-4 leading-tight group-hover:text-[#08266B] transition-colors">
+                  <h3 className="text-base sm:text-lg font-medium uppercase text-neutral-900 mb-4 leading-tight group-hover:text-[#0B2868] transition-colors">
                     {category.name}
                   </h3>
                   <Link
                     to={`/productlist?category=${encodeURIComponent(category.slug)}&ctd=${category._id}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#08266B] hover:bg-[#061d52] text-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0B2868] hover:bg-[#081F54] text-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
                   >
                     <span>Shop Now</span>
                     <FiArrowRight size={12} className="transition-transform group-hover:translate-x-1" />

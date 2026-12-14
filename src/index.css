@@ -5,13 +5,15 @@
     --font-sans: 'Jost', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-display: 'Jost', 'Montserrat', -apple-system, sans-serif;
 
-    --color-primary: #08266B;
-    --color-primary-dark: #061d52;
+    --color-primary: #0B2868;
+    --color-primary-dark: #081F54;
     --color-secondary: #FFFFFF;
-    --color-text: #111827;
+    --color-light-blue: #F0F5FC;
+    --color-text: #171717;
+    --color-text-secondary: #6B7280;
     --color-killer-red: #ED1C24;
     --color-killer-red-dark: #C4122F;
-    --color-gray-bg: #F8FAFC;
+    --color-gray-bg: #F0F5FC;
     --color-border: #E5E7EB;
   }
 
@@ -23,7 +25,7 @@
   }
 
   header {
-    background-color: #08266B !important;
+    background-color: #0B2868 !important;
     color: #FFFFFF !important;
   }
 
@@ -37,7 +39,7 @@
   body {
     font-family: var(--font-sans);
     background-color: #FFFFFF;
-    color: #111827;
+    color: #171717;
     overflow-x: clip;
     margin: 0;
     padding: 0;
@@ -60,7 +62,7 @@
 
   /* Consistent focus ring */
   *:focus-visible {
-    outline: 2px solid #08266B;
+    outline: 2px solid #0B2868;
     outline-offset: 2px;
   }
 }
@@ -104,7 +106,7 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #08266B;
+  background: #0B2868;
 }
 
 /* Hide scrollbar utility */
@@ -276,7 +278,7 @@
 
 /* Official Wearaah Header & Footer Theme */
 footer {
-  background-color: #08266B !important;
+  background-color: #0B2868 !important;
   color: #FFFFFF !important;
 }
 
@@ -296,7 +298,7 @@ footer .bg-white span {
 }
 
 header .bg-white {
-  background-color: #08266B !important;
+  background-color: #0B2868 !important;
   color: #FFFFFF !important;
 }
 

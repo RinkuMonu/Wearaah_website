@@ -74,7 +74,7 @@ const HeroBanner = React.memo(function HeroBanner() {
   if (activeSlides.length === 0) return null;
 
   return (
-    <section className="relative w-full overflow-hidden bg-neutral-950">
+    <section className="relative w-full overflow-hidden bg-[#0B2868]">
       <Swiper
         modules={[Autoplay]}
         onSwiper={setSwiper}
@@ -138,7 +138,7 @@ const HeroBanner = React.memo(function HeroBanner() {
                           e.stopPropagation();
                           handleBannerClick(slide);
                         }}
-                        className="min-h-[44px] max-w-full px-6 sm:px-7 py-3 bg-[#08266B] text-white hover:bg-[#061d52] transition-all duration-300 text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] shadow-md flex items-center justify-center gap-2 group cursor-pointer"
+                        className="min-h-[44px] max-w-full px-6 sm:px-7 py-3 bg-[#0B2868] text-white hover:bg-[#081F54] transition-all duration-300 text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] shadow-md flex items-center justify-center gap-2 group cursor-pointer"
                       >
                         <span>{ctaLabel}</span>
                         <FiArrowRight className="transition-transform group-hover:translate-x-1" />
@@ -174,7 +174,7 @@ const HeroBanner = React.memo(function HeroBanner() {
           >
             <span
               className={`h-2 rounded-full transition-all duration-300 ${
-                activeIndex === idx ? "w-7 bg-[#08266B]" : "w-2 bg-neutral-300"
+                activeIndex === idx ? "w-7 bg-[#0B2868]" : "w-2 bg-neutral-300"
               }`}
             />
           </button>

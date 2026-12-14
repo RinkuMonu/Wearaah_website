@@ -607,7 +607,7 @@ export default function ProductDetailPage() {
     return (
       <div className="min-h-[70vh] flex items-center justify-center bg-white px-4">
         <div className="text-center">
-          <div className="w-10 h-10 border-2 border-[#08266B] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <div className="w-10 h-10 border-2 border-[#0B2868] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-xs uppercase tracking-wider text-neutral-500">
             {productNotFound ? "Product not found." : "Loading Product Details..."}
           </p>
@@ -856,7 +856,7 @@ export default function ProductDetailPage() {
                   <button
                     type="button"
                     onClick={() => setIsSizeGuideOpen(true)}
-                    className="text-xs sm:text-sm text-[#08266B] hover:underline font-semibold cursor-pointer"
+                    className="text-xs sm:text-sm text-[#0B2868] hover:underline font-semibold cursor-pointer"
                   >
                     Size Guide
                   </button>
@@ -935,7 +935,7 @@ export default function ProductDetailPage() {
                     ? "bg-neutral-300 text-neutral-500 cursor-not-allowed"
                     : isAddedToCart
                       ? "bg-green-700 text-white"
-                      : "bg-[#08266B] hover:bg-[#061d52] text-white"
+                      : "bg-[#0B2868] hover:bg-[#081F54] text-white"
                 }`}
               >
                 {isAddedToCart ? (
@@ -971,7 +971,7 @@ export default function ProductDetailPage() {
                 />
                 <button
                   type="submit"
-                  className="shrink-0 px-5 py-2.5 min-h-[44px] bg-transparent border border-[#08266B] text-[#08266B] hover:bg-[#08266B] hover:text-white text-xs uppercase tracking-wider font-bold transition-colors cursor-pointer"
+                  className="shrink-0 px-5 py-2.5 min-h-[44px] bg-transparent border border-[#0B2868] text-[#0B2868] hover:bg-[#0B2868] hover:text-white text-xs uppercase tracking-wider font-bold transition-colors cursor-pointer"
                 >
                   APPLY
                 </button>
@@ -1012,12 +1012,12 @@ export default function ProductDetailPage() {
                   <button
                     type="button"
                     onClick={() => toggleAccordion("details")}
-                    className="w-full flex items-center justify-between text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#08266B] transition-colors cursor-pointer text-left"
+                    className="w-full flex items-center justify-between text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#0B2868] transition-colors cursor-pointer text-left"
                   >
                     <span>Product Details</span>
                     <FiChevronDown
                       size={16}
-                      className={`transition-transform duration-200 ${openAccordions.details ? "rotate-180 text-[#08266B]" : "text-neutral-400"
+                      className={`transition-transform duration-200 ${openAccordions.details ? "rotate-180 text-[#0B2868]" : "text-neutral-400"
                         }`}
                     />
                   </button>
@@ -1043,12 +1043,12 @@ export default function ProductDetailPage() {
                   <button
                     type="button"
                     onClick={() => toggleAccordion("moreInfo")}
-                    className="w-full flex items-center justify-between text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#08266B] transition-colors cursor-pointer text-left"
+                    className="w-full flex items-center justify-between text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#0B2868] transition-colors cursor-pointer text-left"
                   >
                     <span>More Info</span>
                     <FiChevronDown
                       size={16}
-                      className={`transition-transform duration-200 ${openAccordions.moreInfo ? "rotate-180 text-[#08266B]" : "text-neutral-400"
+                      className={`transition-transform duration-200 ${openAccordions.moreInfo ? "rotate-180 text-[#0B2868]" : "text-neutral-400"
                         }`}
                     />
                   </button>

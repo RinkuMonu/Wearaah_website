@@ -627,7 +627,7 @@ export default function MensPage() {
               <FiSliders size={16} className="text-neutral-700 group-hover:text-black transition-transform group-hover:rotate-90 duration-200" />
               <span>Filters</span>
               {activeFilterCount > 0 && (
-                <span className="w-5 h-5 bg-[#08266B] text-white rounded-full text-[11px] font-bold flex items-center justify-center">
+                <span className="w-5 h-5 bg-[#0B2868] text-white rounded-full text-[11px] font-bold flex items-center justify-center">
                   {activeFilterCount}
                 </span>
               )}
@@ -812,7 +812,7 @@ export default function MensPage() {
             )}
             <button
               onClick={resetAllFilters}
-              className="inline-flex items-center gap-1 text-xs text-[#08266B] hover:underline font-semibold ml-2"
+              className="inline-flex items-center gap-1 text-xs text-[#0B2868] hover:underline font-semibold ml-2"
             >
               <FiRotateCcw size={12} /> Clear All
             </button>
@@ -907,7 +907,7 @@ export default function MensPage() {
                       aria-label="Add to bag"
                     >
                       {isAdded ? (
-                        <FiCheck size={14} className="text-[#08266B] stroke-[2.5]" />
+                        <FiCheck size={14} className="text-[#0B2868] stroke-[2.5]" />
                       ) : (
                         <FiShoppingBag size={14} strokeWidth={1.7} className="text-neutral-800" />
                       )}
@@ -967,7 +967,7 @@ export default function MensPage() {
             <button
               type="button"
               onClick={resetAllFilters}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#08266B] text-white text-xs uppercase tracking-wider font-semibold rounded-xs hover:bg-[#061d52] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0B2868] text-white text-xs uppercase tracking-wider font-semibold rounded-xs hover:bg-[#081F54] transition-colors"
             >
               <FiRotateCcw size={14} /> Reset All Filters
             </button>
@@ -992,7 +992,7 @@ export default function MensPage() {
               {/* Drawer Header */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200">
                 <div className="flex items-center gap-2">
-                  <FiSliders size={18} className="text-[#08266B]" />
+                  <FiSliders size={18} className="text-[#0B2868]" />
                   <h2 className="text-base font-bold uppercase tracking-wider text-neutral-900">
                     Filters {activeFilterCount > 0 && `(${activeFilterCount})`}
                   </h2>
@@ -1045,7 +1045,7 @@ export default function MensPage() {
                             }
                             setSearchParams(searchParams);
                           }}
-                          className="w-4 h-4 text-[#08266B] accent-[#08266B] cursor-pointer"
+                          className="w-4 h-4 text-[#0B2868] accent-[#0B2868] cursor-pointer"
                         />
                         <span className={selectedCategory === cat.id ? "font-semibold text-black" : ""}>
                           {cat.label}
@@ -1070,7 +1070,7 @@ export default function MensPage() {
                           onClick={() => toggleSize(sz)}
                           className={`py-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer ${
                             isSelected
-                              ? "bg-[#08266B] text-white border-[#08266B]"
+                              ? "bg-[#0B2868] text-white border-[#0B2868]"
                               : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
                           }`}
                         >
@@ -1096,7 +1096,7 @@ export default function MensPage() {
                           onClick={() => toggleColor(col.name)}
                           className={`flex items-center gap-2.5 px-3 py-2 rounded-xs border text-xs font-medium transition-all text-left cursor-pointer ${
                             isSelected
-                              ? "border-[#08266B] bg-neutral-50 font-bold"
+                              ? "border-[#0B2868] bg-neutral-50 font-bold"
                               : "border-neutral-200 hover:border-neutral-400"
                           }`}
                         >
@@ -1105,7 +1105,7 @@ export default function MensPage() {
                             style={{ backgroundColor: col.hex }}
                           />
                           <span className="truncate">{col.name}</span>
-                          {isSelected && <FiCheck size={12} className="ml-auto text-[#08266B]" />}
+                          {isSelected && <FiCheck size={12} className="ml-auto text-[#0B2868]" />}
                         </button>
                       );
                     })}
@@ -1128,7 +1128,7 @@ export default function MensPage() {
                           name="price-range"
                           checked={selectedPriceRange === pr.id}
                           onChange={() => setSelectedPriceRange(pr.id)}
-                          className="w-4 h-4 text-[#08266B] accent-[#08266B] cursor-pointer"
+                          className="w-4 h-4 text-[#0B2868] accent-[#0B2868] cursor-pointer"
                         />
                         <span className={selectedPriceRange === pr.id ? "font-semibold text-black" : ""}>
                           {pr.label}
@@ -1148,7 +1148,7 @@ export default function MensPage() {
                       type="checkbox"
                       checked={availabilityOnlyInStock}
                       onChange={(e) => setAvailabilityOnlyInStock(e.target.checked)}
-                      className="w-4 h-4 text-[#08266B] accent-[#08266B] cursor-pointer rounded-xs"
+                      className="w-4 h-4 text-[#0B2868] accent-[#0B2868] cursor-pointer rounded-xs"
                     />
                     <span className={availabilityOnlyInStock ? "font-semibold text-black" : ""}>
                       In Stock Only
@@ -1173,7 +1173,7 @@ export default function MensPage() {
                               onClick={() => toggleTshirtFit(fit)}
                               className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
                                 isSelected
-                                  ? "bg-[#08266B] text-white border-[#08266B]"
+                                  ? "bg-[#0B2868] text-white border-[#0B2868]"
                                   : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
                               }`}
                             >
@@ -1198,7 +1198,7 @@ export default function MensPage() {
                               onClick={() => toggleTshirtStyle(st)}
                               className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
                                 isSelected
-                                  ? "bg-[#08266B] text-white border-[#08266B]"
+                                  ? "bg-[#0B2868] text-white border-[#0B2868]"
                                   : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
                               }`}
                             >
@@ -1227,7 +1227,7 @@ export default function MensPage() {
                               onClick={() => toggleShirtType(st)}
                               className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
                                 isSelected
-                                  ? "bg-[#08266B] text-white border-[#08266B]"
+                                  ? "bg-[#0B2868] text-white border-[#0B2868]"
                                   : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
                               }`}
                             >
@@ -1252,7 +1252,7 @@ export default function MensPage() {
                               onClick={() => toggleShirtPattern(pt)}
                               className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
                                 isSelected
-                                  ? "bg-[#08266B] text-white border-[#08266B]"
+                                  ? "bg-[#0B2868] text-white border-[#0B2868]"
                                   : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
                               }`}
                             >
@@ -1280,7 +1280,7 @@ export default function MensPage() {
                             onClick={() => toggleJeansFit(fit)}
                             className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
                               isSelected
-                                ? "bg-[#08266B] text-white border-[#08266B]"
+                                ? "bg-[#0B2868] text-white border-[#0B2868]"
                                 : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
                             }`}
                           >
@@ -1306,7 +1306,7 @@ export default function MensPage() {
                 <button
                   type="button"
                   onClick={() => setIsFilterDrawerOpen(false)}
-                  className="flex-1 py-3 text-xs uppercase tracking-wider font-semibold bg-[#08266B] text-white hover:bg-[#061d52] transition-colors cursor-pointer text-center"
+                  className="flex-1 py-3 text-xs uppercase tracking-wider font-semibold bg-[#0B2868] text-white hover:bg-[#081F54] transition-colors cursor-pointer text-center"
                 >
                   Apply ({filteredProducts.length})
                 </button>

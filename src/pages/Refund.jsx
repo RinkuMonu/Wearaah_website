@@ -12,7 +12,7 @@ export default function RefundPolicy() {
       {/* ─── HEADER ─── */}
       <section className="bg-neutral-50 border-b border-neutral-200 py-12 sm:py-16 px-6 sm:px-8 text-center">
         <div className="max-w-4xl mx-auto">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#08266B]">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2868]">
             Customer Assurance
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 mt-2 mb-3">
@@ -28,17 +28,17 @@ export default function RefundPolicy() {
       <section className="border-b border-neutral-200 bg-white py-8 px-6 sm:px-8">
         <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
           <div className="p-4 rounded-xs bg-neutral-50 border border-neutral-100">
-            <FiRefreshCw className="mx-auto text-[#08266B] mb-2" size={24} />
+            <FiRefreshCw className="mx-auto text-[#0B2868] mb-2" size={24} />
             <p className="text-xs font-bold uppercase tracking-wider text-neutral-900">7-Day Window</p>
             <p className="text-xs text-neutral-500 mt-1">Initiate return within 7 days of delivery</p>
           </div>
           <div className="p-4 rounded-xs bg-neutral-50 border border-neutral-100">
-            <FiCheckCircle className="mx-auto text-[#08266B] mb-2" size={24} />
+            <FiCheckCircle className="mx-auto text-[#0B2868] mb-2" size={24} />
             <p className="text-xs font-bold uppercase tracking-wider text-neutral-900">Doorstep Pickup</p>
             <p className="text-xs text-neutral-500 mt-1">Free reverse pickup from your address</p>
           </div>
           <div className="p-4 rounded-xs bg-neutral-50 border border-neutral-100">
-            <FiClock className="mx-auto text-[#08266B] mb-2" size={24} />
+            <FiClock className="mx-auto text-[#0B2868] mb-2" size={24} />
             <p className="text-xs font-bold uppercase tracking-wider text-neutral-900">Fast Refunds</p>
             <p className="text-xs text-neutral-500 mt-1">Credited within 5–7 business days post inspection</p>
           </div>
@@ -49,7 +49,7 @@ export default function RefundPolicy() {
       <section className="max-w-4xl mx-auto px-6 sm:px-8 py-12 sm:py-16">
         <div className="space-y-10 text-neutral-700">
           
-          <div className="text-sm sm:text-[15px] leading-relaxed border-l-2 border-[#08266B] pl-4 py-1 bg-neutral-50/60">
+          <div className="text-sm sm:text-[15px] leading-relaxed border-l-2 border-[#0B2868] pl-4 py-1 bg-neutral-50/60">
             <p>
               At <strong>Wearaah</strong>, we stand behind the quality, craftsmanship, and fit of every menswear piece we create. If you are not completely satisfied with your purchase, we provide a smooth, transparent return and exchange experience.
             </p>
@@ -58,7 +58,7 @@ export default function RefundPolicy() {
           {/* Section 1 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">1.</span> Return &amp; Exchange Eligibility
+              <span className="text-[#0B2868]">1.</span> Return &amp; Exchange Eligibility
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>To qualify for a full refund or size exchange:</p>
@@ -74,7 +74,7 @@ export default function RefundPolicy() {
           {/* Section 2 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">2.</span> Non-Returnable Items
+              <span className="text-[#0B2868]">2.</span> Non-Returnable Items
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>For personal hygiene and safety protocols, the following items cannot be returned or exchanged:</p>
@@ -89,12 +89,12 @@ export default function RefundPolicy() {
           {/* Section 3 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">3.</span> How to Initiate a Return or Exchange
+              <span className="text-[#0B2868]">3.</span> How to Initiate a Return or Exchange
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <ol className="list-decimal pl-5 space-y-2">
                 <li>
-                  <strong>Step 1:</strong> Log in to your Wearaah account and navigate to <Link to="/userprofile" className="text-[#08266B] font-semibold underline">Profile &gt; Orders</Link>.
+                  <strong>Step 1:</strong> Log in to your Wearaah account and navigate to <Link to="/userprofile" className="text-[#0B2868] font-semibold underline">Profile &gt; Orders</Link>.
                 </li>
                 <li>
                   <strong>Step 2:</strong> Select the item you wish to return/exchange and choose your reason along with the preferred resolution (Refund or Exchange).
@@ -112,7 +112,7 @@ export default function RefundPolicy() {
           {/* Section 4 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">4.</span> Refund Processing &amp; Timelines
+              <span className="text-[#0B2868]">4.</span> Refund Processing &amp; Timelines
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <ul className="list-disc pl-5 space-y-2">
@@ -129,7 +129,7 @@ export default function RefundPolicy() {
           {/* Section 5 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">5.</span> In-Store Returns
+              <span className="text-[#0B2868]">5.</span> In-Store Returns
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>
@@ -146,7 +146,7 @@ export default function RefundPolicy() {
           {/* Section 6 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">6.</span> Need Assistance?
+              <span className="text-[#0B2868]">6.</span> Need Assistance?
             </h2>
             <p className="text-sm sm:text-[15px] leading-relaxed">
               Our customer care desk is always here to assist you with order status, pickups, or sizing concerns:

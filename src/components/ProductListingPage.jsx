@@ -174,12 +174,12 @@ const NewArrivalItemCard = ({ product }) => {
         {/* Wishlist Heart Icon Top-Right */}
         <button
           onClick={handleWishlist}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-neutral-800 hover:text-[#08266B] flex items-center justify-center transition-all shadow-xs cursor-pointer z-10"
+          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-neutral-800 hover:text-[#0B2868] flex items-center justify-center transition-all shadow-xs cursor-pointer z-10"
           aria-label="Wishlist"
         >
           <FiHeart
             size={16}
-            className={isWishlisted ? "fill-[#08266B] text-[#08266B]" : ""}
+            className={isWishlisted ? "fill-[#0B2868] text-[#0B2868]" : ""}
           />
         </button>
 
@@ -193,7 +193,7 @@ const NewArrivalItemCard = ({ product }) => {
         {/* Bottom Right Cart Trigger */}
         <button
           onClick={handleQuickAdd}
-          className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-neutral-900 hover:text-[#08266B] flex items-center justify-center transition-all shadow-xs cursor-pointer opacity-90 group-hover:opacity-100 z-10"
+          className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-neutral-900 hover:text-[#0B2868] flex items-center justify-center transition-all shadow-xs cursor-pointer opacity-90 group-hover:opacity-100 z-10"
           aria-label="Add to bag"
         >
           <FiShoppingBag size={15} />
@@ -204,7 +204,7 @@ const NewArrivalItemCard = ({ product }) => {
       <div className="pt-3">
         <Link
           to={`/productdetail?id=${product.id}&name=${encodeURIComponent(product.name)}`}
-          className="block text-xs sm:text-[13px] font-medium uppercase tracking-wider text-neutral-900 hover:text-[#08266B] transition-colors truncate"
+          className="block text-xs sm:text-[13px] font-medium uppercase tracking-wider text-neutral-900 hover:text-[#0B2868] transition-colors truncate"
         >
           {product.name}
         </Link>
@@ -686,7 +686,7 @@ const ProductListingPage = () => {
               <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[1.08] font-display">
                 LIGHT,<br />
                 BREEZY AND PERFECT<br />
-                <span className="text-[#08266B]">FOR THE SEASON!</span>
+                <span className="text-[#0B2868]">FOR THE SEASON!</span>
               </h2>
               <p className="mt-4 text-xs sm:text-sm uppercase tracking-[0.2em] text-neutral-500 font-medium">
                 Summer • Denim &amp; Contemporary Collection 2026
@@ -743,7 +743,7 @@ const ProductListingPage = () => {
                   onClick={() => setActiveNewArrivalTab(tab.id)}
                   className={`px-4 py-1.5 text-xs font-semibold tracking-wider uppercase transition-all rounded-full cursor-pointer whitespace-nowrap ${
                     activeNewArrivalTab === tab.id
-                      ? "bg-[#08266B] text-white shadow-xs"
+                      ? "bg-[#0B2868] text-white shadow-xs"
                       : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
                   }`}
                 >
@@ -890,7 +890,7 @@ const ProductListingPage = () => {
                       </span>
                       <span
                         className={`text-xs uppercase tracking-wider ${
-                          isActiveTile ? "font-semibold text-[#08266B]" : "font-normal text-neutral-700"
+                          isActiveTile ? "font-semibold text-[#0B2868]" : "font-normal text-neutral-700"
                         }`}
                       >
                         {tile.name}

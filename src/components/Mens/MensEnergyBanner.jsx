@@ -24,7 +24,7 @@ export default function MensEnergyBanner() {
         <div className="mb-8 md:mb-12">
           <Link
             to="/productlist?category=mens&isTrending=true"
-            className="text-xs sm:text-sm uppercase tracking-[0.25em] font-bold text-white pb-2 border-b-2 border-[#08266B] hover:border-white transition-all inline-block drop-shadow-md"
+            className="text-xs sm:text-sm uppercase tracking-[0.25em] font-bold text-white pb-2 border-b-2 border-[#0B2868] hover:border-white transition-all inline-block drop-shadow-md"
           >
             EXPLORE NOW
           </Link>

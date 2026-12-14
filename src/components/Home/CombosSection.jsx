@@ -109,20 +109,20 @@ export default function CombosSection() {
   };
 
   return (
-    <section className="py-12 sm:py-16 bg-neutral-50 border-b border-neutral-100">
+    <section className="py-12 sm:py-16 bg-[#0B2868] border-b border-white/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-neutral-200">
+        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-white/20">
           <div>
-            <h2 className="text-xl sm:text-2xl font-normal text-neutral-900 uppercase tracking-[0.14em]">
+            <h2 className="text-xl sm:text-2xl font-normal text-white uppercase tracking-[0.14em]">
               Shop Combos
             </h2>
-            <p className="text-xs text-neutral-500 tracking-wider mt-1 uppercase">
+            <p className="text-xs text-white/75 tracking-wider mt-1 uppercase">
               Curated 2-Piece Outfit Pairs — Complete Your Look
             </p>
           </div>
           <Link
             to="/productlist"
-            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-neutral-800 hover:text-[#08266B] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white hover:text-blue-200 transition-colors"
           >
             <span>Explore Catalog</span>
             <FiArrowRight />
@@ -179,7 +179,7 @@ export default function CombosSection() {
                               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                             />
                           </div>
-                          <p className="mt-2 text-xs font-medium text-neutral-900 line-clamp-1 group-hover:text-[#08266B] transition-colors">
+                          <p className="mt-2 text-xs font-medium text-neutral-900 line-clamp-1 group-hover:text-[#0B2868] transition-colors">
                             {prod.name}
                           </p>
                           {prod.price > 0 && (
@@ -217,7 +217,7 @@ export default function CombosSection() {
                     type="button"
                     disabled={addingId === combo._id}
                     onClick={() => handleAddCombo(combo)}
-                    className="inline-flex items-center gap-2 bg-[#08266B] hover:bg-[#061d52] text-white px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer disabled:opacity-60"
+                    className="inline-flex items-center gap-2 bg-[#0B2868] hover:bg-[#081F54] text-white px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer disabled:opacity-60"
                   >
                     <FiShoppingBag size={14} />
                     <span>

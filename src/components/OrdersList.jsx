@@ -417,7 +417,7 @@ const OrderDetailsPage = ({ order, onBack }) => {
   <title>Invoice - ${order.id}</title>
   <style>
     body { font-family: Arial, sans-serif; color: #111827; padding: 32px; max-width: 760px; margin: auto; }
-    h1 { color: #08266B; margin: 0; font-size: 22px; }
+    h1 { color: #0B2868; margin: 0; font-size: 22px; }
     .meta { margin: 16px 0 24px; font-size: 13px; color: #4b5563; }
     table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
     th { background: #f3f4f6; text-align: left; padding: 10px 8px; border-bottom: 2px solid #d1d5db; }

@@ -95,7 +95,7 @@ export default function GoogleCallback() {
   return (
     <div className="min-h-[60vh] flex items-center justify-center bg-white px-4">
       <div className="text-center">
-        <div className="w-10 h-10 border-2 border-[#08266B] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+        <div className="w-10 h-10 border-2 border-[#0B2868] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
         <p className="text-xs uppercase tracking-wider text-neutral-600">
           Completing Google Sign-In...
         </p>

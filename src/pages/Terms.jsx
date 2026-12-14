@@ -11,7 +11,7 @@ export default function TermsConditions() {
       {/* ─── HEADER ─── */}
       <section className="bg-neutral-50 border-b border-neutral-200 py-12 sm:py-16 px-6 sm:px-8 text-center">
         <div className="max-w-4xl mx-auto">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#08266B]">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2868]">
             Legal Agreements
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 mt-2 mb-3">
@@ -27,7 +27,7 @@ export default function TermsConditions() {
       <section className="max-w-4xl mx-auto px-6 sm:px-8 py-12 sm:py-16">
         <div className="space-y-10 text-neutral-700">
           
-          <div className="text-sm sm:text-[15px] leading-relaxed border-l-2 border-[#08266B] pl-4 py-1 bg-neutral-50/60">
+          <div className="text-sm sm:text-[15px] leading-relaxed border-l-2 border-[#0B2868] pl-4 py-1 bg-neutral-50/60">
             <p>
               Welcome to <strong>Wearaah</strong> ("we," "our," or "us"). By accessing or making purchases on <strong>www.wearaah.com</strong>, you agree to be bound by the following Terms and Conditions. Please review them carefully prior to purchasing.
             </p>
@@ -36,7 +36,7 @@ export default function TermsConditions() {
           {/* Section 1 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">1.</span> User Account &amp; Eligibility
+              <span className="text-[#0B2868]">1.</span> User Account &amp; Eligibility
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>
@@ -51,7 +51,7 @@ export default function TermsConditions() {
           {/* Section 2 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">2.</span> Product Descriptions &amp; Pricing
+              <span className="text-[#0B2868]">2.</span> Product Descriptions &amp; Pricing
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>
@@ -66,7 +66,7 @@ export default function TermsConditions() {
           {/* Section 3 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">3.</span> Order Acceptance &amp; Cancellation
+              <span className="text-[#0B2868]">3.</span> Order Acceptance &amp; Cancellation
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>
@@ -86,7 +86,7 @@ export default function TermsConditions() {
           {/* Section 4 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">4.</span> Intellectual Property
+              <span className="text-[#0B2868]">4.</span> Intellectual Property
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>
@@ -98,7 +98,7 @@ export default function TermsConditions() {
           {/* Section 5 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">5.</span> Governing Law &amp; Jurisdiction
+              <span className="text-[#0B2868]">5.</span> Governing Law &amp; Jurisdiction
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>
@@ -110,7 +110,7 @@ export default function TermsConditions() {
           {/* Section 6 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#08266B]">6.</span> Contact Details
+              <span className="text-[#0B2868]">6.</span> Contact Details
             </h2>
             <p className="text-sm sm:text-[15px] leading-relaxed">
               For legal inquiries, clarifications, or feedback concerning these terms, please contact:

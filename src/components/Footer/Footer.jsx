@@ -47,7 +47,7 @@ export default function Footer() {
                 <Link
                   to="/our-story"
                   onClick={scrollToTop}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   Our Story
                 </Link>
@@ -56,7 +56,7 @@ export default function Footer() {
                 <Link
                   to="/store-locator"
                   onClick={scrollToTop}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   Store Locator
                 </Link>
@@ -65,7 +65,7 @@ export default function Footer() {
                 <Link
                   to="/franchise"
                   onClick={scrollToTop}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   Become a Franchise Partner
                 </Link>
@@ -83,7 +83,7 @@ export default function Footer() {
                 <Link
                   to="/contact-us"
                   onClick={scrollToTop}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   Contact Us
                 </Link>
@@ -92,7 +92,7 @@ export default function Footer() {
                 <Link
                   to="/track-order"
                   onClick={handleTrackOrderClick}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   Track Your Order
                 </Link>
@@ -101,7 +101,7 @@ export default function Footer() {
                 <Link
                   to="/return-order"
                   onClick={handleReturnOrderClick}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   Return Your Order
                 </Link>
@@ -110,7 +110,7 @@ export default function Footer() {
                 <Link
                   to="/faq"
                   onClick={scrollToTop}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   FAQs
                 </Link>
@@ -128,7 +128,7 @@ export default function Footer() {
                 <Link
                   to="/privacy"
                   onClick={scrollToTop}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   Privacy Policy
                 </Link>
@@ -137,7 +137,7 @@ export default function Footer() {
                 <Link
                   to="/terms"
                   onClick={scrollToTop}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   Terms and Conditions
                 </Link>
@@ -146,7 +146,7 @@ export default function Footer() {
                 <Link
                   to="/shipping-policy"
                   onClick={scrollToTop}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   Shipping Policy
                 </Link>
@@ -155,7 +155,7 @@ export default function Footer() {
                 <Link
                   to="/refund"
                   onClick={scrollToTop}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   Return &amp; Refund Policy
                 </Link>
@@ -165,7 +165,7 @@ export default function Footer() {
 
           {/* Column 4: MEN */}
           <div>
-            <h4 className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#08266B] mb-4 sm:mb-5">
+            <h4 className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#0B2868] mb-4 sm:mb-5">
               MEN
             </h4>
             <ul className="space-y-2.5 sm:space-y-3 text-[13px] sm:text-[14px] text-neutral-800 font-normal">
@@ -173,7 +173,7 @@ export default function Footer() {
                 <Link
                   to="/productlist?search=Shirt"
                   onClick={scrollToTop}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   Topwear
                 </Link>
@@ -182,7 +182,7 @@ export default function Footer() {
                 <Link
                   to="/productlist?search=Jeans"
                   onClick={scrollToTop}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   Bottomwear
                 </Link>
@@ -191,7 +191,7 @@ export default function Footer() {
                 <Link
                   to="/mens?category=jackets"
                   onClick={scrollToTop}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   Jackets &amp; Outerwear
                 </Link>
@@ -200,7 +200,7 @@ export default function Footer() {
                 <Link
                   to="/mens?category=trousers"
                   onClick={scrollToTop}
-                  className="hover:text-[#08266B] transition-colors block"
+                  className="hover:text-[#0B2868] transition-colors block"
                 >
                   Trousers &amp; Chinos
                 </Link>
@@ -317,9 +317,9 @@ export default function Footer() {
         </div>
 
         {/* ─── 3. COPYRIGHT BAR ─── */}
-        <div className="pt-8 sm:pt-10 border-t border-neutral-200/90 mt-8 sm:mt-10 text-center">
-          <p className="text-[12px] sm:text-[13px] text-neutral-800 font-normal">
-            &copy; 2026 <strong className="font-bold text-neutral-900">Wearaah</strong>. Powered by Finunique Small Pvt. Ltd.
+        <div className="pt-8 sm:pt-10 border-t border-white/20 mt-8 sm:mt-10 text-center">
+          <p className="text-[12px] sm:text-[13px] text-white/90 font-normal">
+            &copy; 2026 <strong className="font-bold text-white">Wearaah</strong>. Powered by Finunique Small Pvt. Ltd.
           </p>
         </div>
 

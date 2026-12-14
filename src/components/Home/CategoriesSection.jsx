@@ -78,21 +78,21 @@ export default function CategoriesSection() {
     : null;
 
   return (
-    <section className="py-12 sm:py-16 bg-white border-b border-neutral-100">
+    <section className="py-12 sm:py-16 bg-[#0B2868] border-b border-white/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-neutral-200">
+        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-white/20">
           <div>
-            <h2 className="text-xl sm:text-2xl font-normal text-neutral-900 uppercase tracking-[0.14em]">
+            <h2 className="text-xl sm:text-2xl font-normal text-white uppercase tracking-[0.14em]">
               Top Categories
             </h2>
-            <p className="text-xs text-neutral-400 tracking-wider mt-1 uppercase">
+            <p className="text-xs text-white/75 tracking-wider mt-1 uppercase">
               Browse Popular Categories
             </p>
           </div>
           <Link
             to="/productlist"
-            className="text-xs font-normal uppercase tracking-[0.15em] text-neutral-900 hover:text-[#08266B] pb-0.5 border-b border-neutral-900 hover:border-[#08266B] transition-all inline-flex items-center gap-1.5"
+            className="text-xs font-normal uppercase tracking-[0.15em] text-white hover:text-blue-200 pb-0.5 border-b border-white/70 hover:border-white transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />

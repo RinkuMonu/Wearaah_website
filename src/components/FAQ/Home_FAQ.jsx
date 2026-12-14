@@ -62,23 +62,23 @@ export default function Home_FAQ() {
   const toggle = (id) => setOpenId((prev) => (prev === id ? null : id));
 
   return (
-    <section className="py-12 sm:py-16 bg-white border-t border-neutral-100">
+    <section className="py-12 sm:py-16 bg-[#0B2868] border-t border-white/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-12 lg:gap-16 items-start">
           {/* Left Sticky Info Column */}
           <div className="lg:sticky lg:top-28">
-            <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-[#08266B] uppercase mb-2">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-blue-200 uppercase mb-2">
               <FiHelpCircle size={14} />
               <span>SUPPORT & ASSISTANCE</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-normal text-neutral-900 leading-snug mb-3 uppercase tracking-[0.1em]">
+            <h2 className="text-2xl sm:text-3xl font-normal text-white leading-snug mb-3 uppercase tracking-[0.1em]">
               Got questions?<br />We've got answers.
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-500 font-light leading-relaxed mb-8">
+            <p className="text-xs sm:text-sm text-white/80 font-light leading-relaxed mb-8">
               Everything you need to know about shopping with us. Can't find what you're looking for? Reach out to our team.
             </p>
 
-            <div className="p-6 bg-neutral-50 border border-neutral-200">
+            <div className="p-6 bg-white border border-neutral-200 rounded-xl">
               <h4 className="text-xs font-medium uppercase tracking-wider text-black mb-1">
                 Need Help with Sizing or Orders?
               </h4>
@@ -87,7 +87,7 @@ export default function Home_FAQ() {
               </p>
               <a
                 href="mailto:wearaahsupport@gmail.com"
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#08266B] hover:underline"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0B2868] hover:underline"
               >
                 <FiMail size={14} />
                 <span>wearaahsupport@gmail.com</span>

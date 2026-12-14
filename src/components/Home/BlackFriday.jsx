@@ -12,7 +12,7 @@ const DEFAULT_OFFER = {
   ctaText: "Shop Black Friday Deals",
   ctaLink: "/productlist?category=sale",
   accentColor: "#ED1C24",
-  backgroundColor: "#000000",
+  backgroundColor: "#0B2868",
   backgroundImage: "/images/31.webp",
   endDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
   isActive: true,
@@ -119,7 +119,7 @@ export default function CountdownBanner({ offer: propOffer }) {
 
   return (
     <section
-      className="relative w-full overflow-hidden text-white my-8 sm:my-12 border-y-2"
+      className="relative w-full overflow-hidden text-white border-y border-white/15"
       style={{ backgroundColor: bg, borderColor: accent }}
     >
       {/* Background with mood overlay */}

@@ -147,14 +147,14 @@ function App() {
             path="*"
             element={
               <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4 py-20">
-                <span className="text-xs uppercase tracking-widest text-[#08266B] font-semibold mb-2">Error 404</span>
+                <span className="text-xs uppercase tracking-widest text-[#0B2868] font-semibold mb-2">Error 404</span>
                 <h1 className="text-6xl md:text-8xl font-serif text-neutral-900 font-bold mb-4">404</h1>
                 <p className="text-lg text-neutral-500 max-w-md mb-8">
                   The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
                 </p>
                 <a
                   href="/"
-                  className="inline-flex items-center px-8 py-3 bg-[#121212] text-white text-xs uppercase tracking-wider font-semibold rounded-none hover:bg-[#08266B] transition-colors duration-300"
+                  className="inline-flex items-center px-8 py-3 bg-[#121212] text-white text-xs uppercase tracking-wider font-semibold rounded-none hover:bg-[#0B2868] transition-colors duration-300"
                 >
                   Return to Home
                 </a>

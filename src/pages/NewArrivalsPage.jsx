@@ -342,7 +342,7 @@ export default function NewArrivalsPage() {
               ? "New Arrivals"
               : currentCategoryObj?.label || "New Arrivals"}
           </h1>
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#08266B] text-white">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#0B2868] text-white">
             <FiTrendingUp size={11} /> New In
           </span>
         </div>
@@ -369,7 +369,7 @@ export default function NewArrivalsPage() {
               />
               <span>Filters</span>
               {activeFilterCount > 0 && (
-                <span className="w-5 h-5 bg-[#08266B] text-white rounded-full text-[11px] font-bold flex items-center justify-center">
+                <span className="w-5 h-5 bg-[#0B2868] text-white rounded-full text-[11px] font-bold flex items-center justify-center">
                   {activeFilterCount}
                 </span>
               )}
@@ -492,7 +492,7 @@ export default function NewArrivalsPage() {
             )}
             <button
               onClick={resetAllFilters}
-              className="inline-flex items-center gap-1 text-xs text-[#08266B] hover:underline font-semibold ml-2"
+              className="inline-flex items-center gap-1 text-xs text-[#0B2868] hover:underline font-semibold ml-2"
             >
               <FiRotateCcw size={12} /> Clear All
             </button>
@@ -531,7 +531,7 @@ export default function NewArrivalsPage() {
                     viewMode="list"
                     detailUrl={`/product/${pid}?from=new-arrivals`}
                     badgeText="NEW"
-                    badgeClassName="bg-[#08266B] text-white"
+                    badgeClassName="bg-[#0B2868] text-white"
                     isWishlistedOverride={isWishlisted}
                     isAddedOverride={isAdded}
                     onToggleWishlistOverride={handleToggleWishlist}
@@ -571,7 +571,7 @@ export default function NewArrivalsPage() {
 
                     {/* New In Badge */}
                     <div className="absolute top-2.5 left-2.5 z-10">
-                      <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#08266B] text-white shadow-xs">
+                      <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#0B2868] text-white shadow-xs">
                         NEW
                       </span>
                     </div>
@@ -651,7 +651,7 @@ export default function NewArrivalsPage() {
             </p>
             <button
               onClick={resetAllFilters}
-              className="px-6 py-2.5 bg-[#08266B] text-white text-xs uppercase tracking-wider font-semibold rounded-none hover:bg-neutral-800 transition-colors"
+              className="px-6 py-2.5 bg-[#0B2868] text-white text-xs uppercase tracking-wider font-semibold rounded-none hover:bg-neutral-800 transition-colors"
             >
               Reset All Filters
             </button>
@@ -725,7 +725,7 @@ export default function NewArrivalsPage() {
                             }
                             setSearchParams(searchParams);
                           }}
-                          className="w-4 h-4 text-[#08266B] accent-[#08266B] cursor-pointer"
+                          className="w-4 h-4 text-[#0B2868] accent-[#0B2868] cursor-pointer"
                         />
                         <span className={selectedCategory === cat.id ? "font-semibold text-black" : ""}>
                           {cat.label}
@@ -750,7 +750,7 @@ export default function NewArrivalsPage() {
                           onClick={() => toggleSize(sz)}
                           className={`py-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer ${
                             isSelected
-                              ? "bg-[#08266B] text-white border-[#08266B]"
+                              ? "bg-[#0B2868] text-white border-[#0B2868]"
                               : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
                           }`}
                         >
@@ -776,7 +776,7 @@ export default function NewArrivalsPage() {
                           onClick={() => toggleColor(col.name)}
                           className={`flex items-center gap-2.5 px-3 py-2 rounded-xs border text-xs font-medium transition-all text-left cursor-pointer ${
                             isSelected
-                              ? "border-[#08266B] bg-neutral-50 font-bold"
+                              ? "border-[#0B2868] bg-neutral-50 font-bold"
                               : "border-neutral-200 hover:border-neutral-400"
                           }`}
                         >
@@ -807,7 +807,7 @@ export default function NewArrivalsPage() {
                           name="priceRange"
                           checked={selectedPriceRange === range.id}
                           onChange={() => setSelectedPriceRange(range.id)}
-                          className="w-4 h-4 text-[#08266B] accent-[#08266B] cursor-pointer"
+                          className="w-4 h-4 text-[#0B2868] accent-[#0B2868] cursor-pointer"
                         />
                         <span>{range.label}</span>
                       </label>
@@ -825,7 +825,7 @@ export default function NewArrivalsPage() {
                       type="checkbox"
                       checked={availabilityOnlyInStock}
                       onChange={(e) => setAvailabilityOnlyInStock(e.target.checked)}
-                      className="w-4 h-4 rounded-xs text-[#08266B] accent-[#08266B] cursor-pointer"
+                      className="w-4 h-4 rounded-xs text-[#0B2868] accent-[#0B2868] cursor-pointer"
                     />
                     <span>In Stock Only</span>
                   </label>
@@ -844,7 +844,7 @@ export default function NewArrivalsPage() {
                 <button
                   type="button"
                   onClick={() => setIsFilterDrawerOpen(false)}
-                  className="flex-1 py-2.5 text-xs font-semibold uppercase tracking-wider bg-[#08266B] text-white hover:bg-neutral-900 transition-colors"
+                  className="flex-1 py-2.5 text-xs font-semibold uppercase tracking-wider bg-[#0B2868] text-white hover:bg-neutral-900 transition-colors"
                 >
                   View ({filteredProducts.length})
                 </button>
