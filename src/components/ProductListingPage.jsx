@@ -1082,10 +1082,8 @@ const ProductListingPage = () => {
         </p>
 
         <button
-          onClick={() =>
-            dispatch(fetchProducts(buildParams()))
-          }
-          className="mt-6 px-6 py-2.5 bg-black hover:bg-[#ED1C24] text-white text-xs uppercase tracking-wider font-medium transition-colors"
+          onClick={() => dispatch(fetchProducts(buildParams()))}
+          className="mt-6 px-6 py-2.5 bg-[#0B2868] hover:bg-[#081F54] text-white text-xs uppercase tracking-wider font-medium transition-colors"
         >
           Retry
         </button>
@@ -1455,10 +1453,8 @@ const ProductListingPage = () => {
 
           <div className="flex items-center justify-between w-full lg:w-auto gap-3">
             <button
-              className="lg:hidden px-4 py-2 bg-black hover:bg-[#ED1C24] text-white text-xs uppercase tracking-wider font-medium"
-              onClick={() =>
-                setShowMobileFilters((value) => !value)
-              }
+              className="lg:hidden px-4 py-2 bg-[#0B2868] hover:bg-[#081F54] text-white text-xs uppercase tracking-wider font-medium"
+              onClick={() => setShowMobileFilters((v) => !v)}
             >
               Filter &amp; Sort
             </button>
@@ -1638,7 +1634,7 @@ const ProductListingPage = () => {
           <main className="w-full lg:flex-1 relative">
             {loadState === "loading" && (
               <div className="absolute inset-0 bg-white/60 flex items-center justify-center z-10">
-                <div className="h-10 w-10 border-4 border-[#ED1C24] border-t-transparent rounded-full animate-spin" />
+                <div className="h-10 w-10 border-4 border-[#0B2868] border-t-transparent rounded-full animate-spin"></div>
               </div>
             )}
 
@@ -1657,7 +1653,7 @@ const ProductListingPage = () => {
                 <div className="mt-6 flex justify-center gap-3">
                   <button
                     onClick={clearAll}
-                    className="px-5 py-2 bg-black hover:bg-[#ED1C24] text-white text-xs uppercase tracking-wider transition-colors"
+                    className="px-5 py-2 bg-[#0B2868] hover:bg-[#081F54] text-white text-xs uppercase tracking-wider transition-colors"
                   >
                     Remove filters
                   </button>
@@ -1673,7 +1669,7 @@ const ProductListingPage = () => {
                         isTrending: "true",
                       });
                     }}
-                    className="px-5 py-2 border border-black hover:border-[#ED1C24] hover:text-[#ED1C24] text-black text-xs uppercase tracking-wider transition-colors"
+                    className="px-5 py-2 border border-black hover:border-[#0B2868] hover:text-[#0B2868] text-black text-xs uppercase tracking-wider transition-colors"
                   >
                     Show trending
                   </button>
@@ -1822,7 +1818,7 @@ const ProductListingPage = () => {
                       )
                     )
                   }
-                  className="px-6 py-2.5 border border-black hover:border-[#ED1C24] hover:text-[#ED1C24] text-black text-xs uppercase tracking-wider font-medium transition-colors"
+                  className="px-6 py-2.5 border border-black hover:border-[#0B2868] hover:text-[#0B2868] text-black text-xs uppercase tracking-wider font-medium transition-colors"
                 >
                   Load more
                 </button>
@@ -1843,7 +1839,7 @@ const ProductListingPage = () => {
               </p>
 
               <div className="mt-5 flex gap-3">
-                <button className="w-full py-2.5 bg-black hover:bg-[#ED1C24] text-white text-xs uppercase tracking-wider font-medium transition-colors">
+                <button className="w-full py-2.5 bg-[#0B2868] hover:bg-[#081F54] text-white text-xs uppercase tracking-wider font-medium transition-colors">
                   Login
                 </button>
 

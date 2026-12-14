@@ -277,7 +277,7 @@ const Faq = () => {
                                         </p>
                                         <button
                                             onClick={() => setSearchQuery("")}
-                                            className="px-6 py-2.5 bg-black text-white text-xs uppercase tracking-widest hover:bg-[#ED1C24] transition-colors"
+                                            className="px-6 py-2.5 bg-[#0B2868] text-white text-xs uppercase tracking-widest hover:bg-[#081F54] transition-colors"
                                         >
                                             Reset Search
                                         </button>

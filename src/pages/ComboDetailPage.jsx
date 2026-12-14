@@ -420,7 +420,7 @@ export default function ComboDetailPage() {
 
           <button
             onClick={handleBackToCombos}
-            className="inline-flex items-center gap-2 text-[11px] uppercase tracking-wider text-neutral-700 hover:text-[#b18a48]"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-neutral-800 hover:text-[#0B2868] transition-colors cursor-pointer"
           >
             <FiArrowLeft /> Back
           </button>
@@ -429,7 +429,7 @@ export default function ComboDetailPage() {
 
       <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12 lg:px-8">
         <div className="mb-9 text-center">
-          <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-[#a78345]">
+          <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-[#0B2868]">
             Wearaah · Curated Together
           </p>
           <h1 className="mt-3 text-2xl font-normal uppercase tracking-[0.15em] text-neutral-900 sm:text-4xl">
@@ -571,8 +571,8 @@ export default function ComboDetailPage() {
                                   updateProductSelection(product, "size", size)
                                 }
                                 className={`min-w-10 border px-3 py-2 text-xs transition ${selectedSize === size
-                                  ? "border-black bg-black text-white"
-                                  : "border-neutral-200 text-neutral-700 hover:border-black"
+                                  ? "border-[#0B2868] bg-[#0B2868] text-white"
+                                  : "border-neutral-200 text-neutral-700 hover:border-[#0B2868]"
                                   }`}
                               >
                                 {size}
@@ -593,8 +593,8 @@ export default function ComboDetailPage() {
                                   updateProductSelection(product, "color", color)
                                 }
                                 className={`border px-3 py-2 text-xs transition ${selectedColor === color
-                                  ? "border-black bg-black text-white"
-                                  : "border-neutral-200 text-neutral-700 hover:border-black"
+                                  ? "border-[#0B2868] bg-[#0B2868] text-white"
+                                  : "border-neutral-200 text-neutral-700 hover:border-[#0B2868]"
                                   }`}
                               >
                                 {color}
@@ -602,12 +602,6 @@ export default function ComboDetailPage() {
                             ))}
                           </div>
                         </div>
-
-                        {selectedVariant && (
-                          <p className="text-[11px] text-neutral-500">
-                            {selectedVariant.stock} item(s) available
-                          </p>
-                        )}
 
                         {!variants.length && (
                           <p className="text-xs text-red-600">

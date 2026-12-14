@@ -194,7 +194,7 @@ const UserOffer = () => {
                         {/* Copy Button */}
                         <button
                             onClick={() => copyCode(offer.code)}
-                            className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white py-3 px-4 rounded-xl font-semibold text-sm shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5"
+                            className="w-full bg-[#0B2868] hover:bg-[#081F54] text-white py-3 px-4 rounded-xl font-semibold text-sm shadow-sm hover:shadow-md transition-all duration-300 disabled:opacity-60"
                             disabled={copiedCode === offer.code}
                         >
                             {copiedCode === offer.code ? 'Copied!' : `Copy ${offer.code}`}
