@@ -277,7 +277,7 @@ export default function ReturnOrder() {
   }
 
   return (
-    <section className="min-h-screen bg-white px-3 py-6 sm:px-6 lg:px-8 font-sans text-neutral-900">
+    <section className="min-h-screen bg-[#0B2868] px-3 py-6 sm:px-6 lg:px-8 font-sans text-white">
       <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
         <AccountSidebar activeId="return-order" />
 
@@ -285,34 +285,34 @@ export default function ReturnOrder() {
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs text-neutral-500 mb-3"
+            className="flex items-center gap-1.5 text-xs text-blue-100/80 mb-3"
           >
-            <Link to="/" className="hover:text-black transition-colors">
+            <Link to="/" className="hover:text-white transition-colors">
               Home
             </Link>
-            <span className="text-neutral-300">/</span>
-            <Link to="/userprofile" className="hover:text-black transition-colors">
+            <span className="text-white/40">/</span>
+            <Link to="/userprofile" className="hover:text-white transition-colors">
               My Account
             </Link>
-            <span className="text-neutral-300">/</span>
-            <span className="text-neutral-900 font-medium">Return Your Order</span>
+            <span className="text-white/40">/</span>
+            <span className="text-white font-medium">Return Your Order</span>
           </nav>
 
           {/* Page Header */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0B2868] shrink-0 mt-0.5">
+            <div className="w-10 h-10 rounded-xl bg-white border border-white/20 flex items-center justify-center text-[#0B2868] shrink-0 mt-0.5 shadow-sm">
               <FiRefreshCw size={18} />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
                 Return Your Order
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-neutral-500">
+              <p className="mt-1 text-xs sm:text-sm text-blue-100/80">
                 Select an eligible delivered item from your orders to initiate a return.{" "}
                 <Link
                   to="/refund"
-                  className="text-[#0B2868] font-medium hover:underline"
+                  className="text-white font-medium underline hover:text-blue-200"
                 >
                   View Return &amp; Refund Policy
                 </Link>

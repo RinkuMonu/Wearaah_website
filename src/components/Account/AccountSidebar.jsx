@@ -48,8 +48,8 @@ export default function AccountSidebar({ activeId }) {
               onClick={() => navigate(item.path)}
               className={`group flex shrink-0 items-center gap-2.5 rounded-2xl p-2 px-3 transition-all lg:mb-2 lg:w-full cursor-pointer ${
                 isActive
-                  ? "bg-blue-50/70 text-[#0B2868] font-medium"
-                  : "text-neutral-800 hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-gray-50 hover:text-[#0B2868]"
+                  ? "bg-white text-[#0B2868] font-semibold shadow-sm"
+                  : "text-white/90 hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-white/10 hover:text-white"
               }`}
             >
               <item.icon className="text-xl shrink-0" />
@@ -63,7 +63,7 @@ export default function AccountSidebar({ activeId }) {
         <button
           type="button"
           onClick={handleLogout}
-          className="group flex shrink-0 items-center gap-2.5 rounded-2xl p-2 px-3 text-neutral-800 transition-all hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-gray-50 hover:text-red-600 lg:mb-2 lg:w-full cursor-pointer"
+          className="group flex shrink-0 items-center gap-2.5 rounded-2xl p-2 px-3 text-red-200 transition-all hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-red-500/20 hover:text-white lg:mb-2 lg:w-full cursor-pointer"
         >
           <RiLogoutCircleLine className="text-xl shrink-0" />
           <span className="whitespace-nowrap text-sm lg:text-base">Log out</span>

@@ -576,32 +576,32 @@ export default function MensPage() {
     (selectedCategory === "jeans" ? selectedJeansFits.length : 0);
 
   return (
-    <div className="w-full min-h-screen bg-white font-sans text-neutral-900">
+    <div className="w-full min-h-screen bg-[#0B2868] font-sans text-white">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-4 sm:py-6">
         
         {/* ─── 1. BREADCRUMBS (Matching: Home / Men / [Category]) ─── */}
-        <nav aria-label="Breadcrumb" className="flex items-center text-xs text-neutral-500 mb-2">
-          <Link to="/" className="hover:text-black transition-colors">
+        <nav aria-label="Breadcrumb" className="flex items-center text-xs text-blue-100/80 mb-2">
+          <Link to="/" className="hover:text-white transition-colors">
             Home
           </Link>
-          <span className="mx-2 text-neutral-300">/</span>
+          <span className="mx-2 text-white/40">/</span>
           {selectedCategory !== "all" ? (
             <>
-              <Link to="/mens" className="hover:text-black transition-colors">
+              <Link to="/mens" className="hover:text-white transition-colors">
                 Men
               </Link>
-              <span className="mx-2 text-neutral-300">/</span>
-              <span className="text-neutral-900 font-semibold">
+              <span className="mx-2 text-white/40">/</span>
+              <span className="text-white font-semibold">
                 {CATEGORIES.find((c) => c.id === selectedCategory)?.label || selectedCategory}
               </span>
             </>
           ) : (
-            <span className="text-neutral-900 font-medium">Men</span>
+            <span className="text-white font-medium">Men</span>
           )}
         </nav>
 
         {/* ─── 2. PAGE HEADING ─── */}
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-neutral-900 mb-5">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-5">
           {selectedCategory === "all"
             ? "Men"
             : CATEGORIES.find((c) => c.id === selectedCategory)?.label || "Men's Collection"}
@@ -615,43 +615,43 @@ export default function MensPage() {
         />
 
         {/* ─── 3. CONTROLS BAR: Filters, Sort By, & Item Count ─── */}
-        <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-y border-neutral-200 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-y border-white/20 mb-6">
           {/* Left: Filters Button & Sort By */}
           <div className="flex items-center gap-4 sm:gap-6">
             {/* Filters Button with Sliders Icon */}
             <button
               type="button"
               onClick={() => setIsFilterDrawerOpen(true)}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-neutral-800 hover:text-black py-1 px-1 cursor-pointer transition-colors group"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white hover:text-blue-200 py-1 px-1 cursor-pointer transition-colors group"
             >
-              <FiSliders size={16} className="text-neutral-700 group-hover:text-black transition-transform group-hover:rotate-90 duration-200" />
+              <FiSliders size={16} className="text-white group-hover:text-blue-200 transition-transform group-hover:rotate-90 duration-200" />
               <span>Filters</span>
               {activeFilterCount > 0 && (
-                <span className="w-5 h-5 bg-[#0B2868] text-white rounded-full text-[11px] font-bold flex items-center justify-center">
+                <span className="w-5 h-5 bg-white text-[#0B2868] rounded-full text-[11px] font-bold flex items-center justify-center">
                   {activeFilterCount}
                 </span>
               )}
             </button>
 
             {/* Divider */}
-            <div className="h-4 w-[1px] bg-neutral-300" />
+            <div className="h-4 w-[1px] bg-white/25" />
 
-            {/* Sort By Dropdown (Exact Screenshot 1: Sort by: New Arrivals v) */}
-            <div className="flex items-center gap-1.5 text-xs sm:text-sm text-neutral-700">
-              <span className="text-neutral-600 font-normal">Sort by:</span>
+            {/* Sort By Dropdown */}
+            <div className="flex items-center gap-1.5 text-xs sm:text-sm text-blue-100/90">
+              <span className="text-blue-100/80 font-normal">Sort by:</span>
               <div className="relative inline-block">
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="appearance-none bg-transparent pr-5 text-xs sm:text-sm font-semibold text-neutral-900 cursor-pointer focus:outline-none"
+                  className="appearance-none bg-transparent pr-5 text-xs sm:text-sm font-semibold text-white cursor-pointer focus:outline-none"
                 >
-                  <option value="new-arrivals">New Arrivals</option>
-                  <option value="price-low">Price: Low to High</option>
-                  <option value="price-high">Price: High to Low</option>
+                  <option value="new-arrivals" className="text-neutral-900 bg-white">New Arrivals</option>
+                  <option value="price-low" className="text-neutral-900 bg-white">Price: Low to High</option>
+                  <option value="price-high" className="text-neutral-900 bg-white">Price: High to Low</option>
                 </select>
                 <FiChevronDown
                   size={14}
-                  className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none text-neutral-500"
+                  className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none text-white/80"
                 />
               </div>
             </div>
@@ -659,7 +659,7 @@ export default function MensPage() {
 
           {/* Right: View Toggle & Total Items Count */}
           <div className="flex items-center gap-3 sm:gap-4">
-            <div className="flex items-center gap-1 border border-neutral-200 p-0.5 rounded-xs bg-white">
+            <div className="flex items-center gap-1 border border-white/25 p-0.5 rounded-xs bg-white/10">
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
@@ -667,8 +667,8 @@ export default function MensPage() {
                 title="Grid View"
                 className={`p-1.5 rounded-xs transition-colors cursor-pointer ${
                   viewMode === "grid"
-                    ? "bg-black text-white"
-                    : "text-neutral-600 hover:text-black"
+                    ? "bg-white text-[#0B2868]"
+                    : "text-white/80 hover:text-white"
                 }`}
               >
                 <FiGrid size={14} />
@@ -680,14 +680,14 @@ export default function MensPage() {
                 title="List View"
                 className={`p-1.5 rounded-xs transition-colors cursor-pointer ${
                   viewMode === "list"
-                    ? "bg-black text-white"
-                    : "text-neutral-600 hover:text-black"
+                    ? "bg-white text-[#0B2868]"
+                    : "text-white/80 hover:text-white"
                 }`}
               >
                 <FiList size={14} />
               </button>
             </div>
-            <div className="text-xs sm:text-sm font-medium text-neutral-600">
+            <div className="text-xs sm:text-sm font-medium text-blue-100/90">
               {filteredProducts.length.toLocaleString()} Items
             </div>
           </div>
@@ -851,7 +851,7 @@ export default function MensPage() {
               return (
                 <div
                   key={pid}
-                  className="group relative flex flex-col bg-white"
+                  className="group relative flex flex-col bg-white rounded-xl overflow-hidden shadow-sm p-2.5 sm:p-3"
                 >
                   {/* Image Container with 3:4 Aspect Ratio */}
                   <div className="relative w-full aspect-[3/4] bg-neutral-100 overflow-hidden">
@@ -954,8 +954,8 @@ export default function MensPage() {
           </div>
         ) : (
           /* Empty State when no products match filters */
-          <div className="py-20 text-center flex flex-col items-center justify-center">
-            <div className="w-16 h-16 rounded-full bg-neutral-100 flex items-center justify-center mb-4 text-neutral-400">
+          <div className="py-16 px-6 text-center flex flex-col items-center justify-center bg-white rounded-2xl shadow-sm my-4">
+            <div className="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mb-4 text-[#0B2868]">
               <FiSliders size={28} />
             </div>
             <h3 className="text-lg font-bold text-neutral-900 mb-1">

@@ -530,39 +530,51 @@ export default function CartOffCanvas({
       <div
         className={
           isFullPage
-            ? "relative w-full min-h-[calc(100vh-4rem)] bg-white sm:min-h-[calc(100vh-5rem)]"
+            ? "relative w-full min-h-[calc(100vh-4rem)] bg-[#0B2868] sm:min-h-[calc(100vh-5rem)]"
             : `fixed left-0 right-0 top-0 z-50 h-[calc(100vh-220px)] overflow-auto bg-white shadow-2xl transition-all duration-500 ease-out ${isOpen ? "translate-y-0" : "-translate-y-full"
             }`
         }
       >
         {/* Header */}
         <div
-          className={`${isFullPage ? "relative" : "sticky top-0"
-            } z-10 border-b border-gray-200 bg-white p-6`}
+          className={`${
+            isFullPage
+              ? "relative border-b border-white/15 bg-[#0B2868]"
+              : "sticky top-0 border-b border-gray-200 bg-white"
+          } z-10 p-6`}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShoppingBag
                 size={20}
-                className="text-[#0B2868]"
+                className={isFullPage ? "text-white" : "text-[#0B2868]"}
               />
 
-              <h2 className="text-base font-normal text-gray-900 uppercase tracking-widest">
+              <h2
+                className={`text-base font-normal uppercase tracking-widest ${
+                  isFullPage ? "text-white" : "text-gray-900"
+                }`}
+              >
                 Shopping Bag
               </h2>
             </div>
 
             <button
               onClick={onClose}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className={`p-2 rounded-lg transition-colors ${
+                isFullPage ? "hover:bg-white/10" : "hover:bg-gray-100"
+              }`}
               aria-label="Close cart"
             >
-              <X size={18} className="text-gray-500" />
+              <X
+                size={18}
+                className={isFullPage ? "text-white/80" : "text-gray-500"}
+              />
             </button>
           </div>
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+        <div className={`mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8 ${isFullPage ? "pt-6" : ""}`}>
           <div
             className={`grid grid-cols-1 gap-8 ${currentCartItems?.length > 0
                 ? "lg:grid-cols-12"
@@ -570,7 +582,13 @@ export default function CartOffCanvas({
               }`}
           >
             {/* Items List */}
-            <div className="col-span-1 min-w-0 pr-0 lg:col-span-8 lg:pr-4">
+            <div
+              className={`col-span-1 min-w-0 ${
+                isFullPage
+                  ? "bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-white/20"
+                  : "pr-0 lg:pr-4"
+              } lg:col-span-8`}
+            >
               {isLoading && currentCartItems?.length === 0 ? (
                 <div className="text-center py-20 lg:py-32">
                   <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#0B2868] mx-auto" />
@@ -789,7 +807,7 @@ export default function CartOffCanvas({
 
             {/* Order Summary */}
             {currentCartItems?.length > 0 && (
-              <div className="col-span-1 min-w-0 border border-neutral-200 bg-neutral-50 p-6 shadow-sm lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+              <div className="col-span-1 min-w-0 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
                 <h3 className="text-base font-normal uppercase tracking-wider text-gray-900 mb-6">
                   Order Summary
                 </h3>
