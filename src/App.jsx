@@ -40,6 +40,7 @@ import OutfitDetailsPage from "./pages/OutfitDetailsPage.jsx";
 import ShopTheLookPage from "./pages/ShopTheLookPage.jsx";
 import GoogleCallback from "./pages/GoogleCallback.jsx";
 import PaymentInfo from "./pages/PaymentInfo.jsx";
+import FranchiseOpportunityPage from "./pages/FranchiseOpportunityPage.jsx";
 
 // Keep QueryClient singleton outside component to avoid cache loss on re-renders
 const queryClient = new QueryClient({
@@ -139,6 +140,7 @@ function App() {
           <Route path="becomeapartner" element={<BecomeAPartner />} />
           <Route path="becomearider" element={<BecomeARider />} />
           <Route path="franchise" element={<FranchisePage />} />
+          <Route path="franchise-opportunity" element={<FranchiseOpportunityPage />} />
           <Route path="become-a-franchise" element={<FranchisePage />} />
           <Route path="become-a-franchise-partner" element={<FranchisePage />} />
           <Route path="pages/franchise" element={<FranchisePage />} />
