@@ -1,12 +1,29 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowRight } from "react-icons/fi";
+import { fetchShopTheLookVideos } from "../utils/shopTheLookService";
 import { OUTFIT_LOOKS } from "../data/outfitLooks";
 import { TrendingVideoCard } from "../components/Home/TrendingCategorie";
 
 export default function ShopTheLookPage() {
+  const [videos, setVideos] = useState(OUTFIT_LOOKS);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+    let cancelled = false;
+    fetchShopTheLookVideos().then((res) => {
+      if (cancelled) return;
+      if (Array.isArray(res.videos) && res.videos.length > 0) {
+        setVideos(res.videos);
+      } else {
+        setVideos(OUTFIT_LOOKS);
+      }
+      setLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
@@ -35,26 +52,30 @@ export default function ShopTheLookPage() {
             </p>
           </div>
           <span className="text-xs uppercase tracking-widest text-neutral-500">
-            {OUTFIT_LOOKS.length} {OUTFIT_LOOKS.length === 1 ? "Look" : "Looks"}
+            {videos.length} {videos.length === 1 ? "Look" : "Looks"}
           </span>
         </div>
 
-        {/* All Shop the Look Videos */}
-        {OUTFIT_LOOKS.length === 0 ? (
-          <div className="py-16 text-center border border-neutral-200">
-            <p className="text-sm text-neutral-600">
-              No outfit looks available right now.
-            </p>
+        {/* All Shop the Look Videos (Priority 1: Admin API, Priority 2: Default Showcase) */}
+        {loading && videos.length === 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[0, 1, 2, 3].map((idx) => (
+              <div
+                key={idx}
+                className="aspect-[9/16] rounded-2xl bg-neutral-100 animate-pulse"
+              />
+            ))}
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {OUTFIT_LOOKS.map((look) => (
+            {videos.map((look) => (
               <article key={look.id} className="flex flex-col">
                 <TrendingVideoCard item={look} />
                 <div className="pt-3 px-1 flex-1 flex flex-col justify-between gap-2">
                   <div>
                     <Link
                       to={`/outfit/${look.id}`}
+                      state={{ look }}
                       className="block text-sm font-medium uppercase tracking-wider text-neutral-900 hover:text-[#0B2868] transition-colors"
                     >
                       {look.title}
@@ -71,6 +92,7 @@ export default function ShopTheLookPage() {
                     </span>
                     <Link
                       to={`/outfit/${look.id}`}
+                      state={{ look }}
                       className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:text-[#0B2868] transition-colors"
                     >
                       <span>SHOP THE LOOK</span>

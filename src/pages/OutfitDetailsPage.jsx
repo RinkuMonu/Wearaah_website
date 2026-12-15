@@ -1,9 +1,11 @@
-import { useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { FiArrowLeft, FiCheck, FiShoppingBag } from "react-icons/fi";
 import { toast } from "react-toastify";
 import { ALL_PRODUCTS } from "../data/allProducts";
 import { getOutfitLookById } from "../data/outfitLooks";
+import { fetchShopTheLookVideos } from "../utils/shopTheLookService";
+import { normalizeBackendProduct } from "../utils/normalizeProduct";
 import { getCartItems, setCartItems } from "../utils/cartStorage";
 import { resolveImageUrl } from "../utils/resolveImage";
 
@@ -13,15 +15,38 @@ const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
 
 export default function OutfitDetailsPage() {
   const { outfitId } = useParams();
-  const look = getOutfitLookById(outfitId);
+  const location = useLocation();
+  const stateLook = location.state?.look || null;
+  const [fetchedLook, setFetchedLook] = useState(stateLook);
+  const look = fetchedLook || getOutfitLookById(outfitId);
   const [selections, setSelections] = useState({});
   const [addedProductId, setAddedProductId] = useState("");
   const [isAddingOutfit, setIsAddingOutfit] = useState(false);
 
+  useEffect(() => {
+    if (stateLook) {
+      setFetchedLook(stateLook);
+      return undefined;
+    }
+    let cancelled = false;
+    fetchShopTheLookVideos().then((res) => {
+      if (cancelled) return;
+      const found = (res.videos || []).find(
+        (v) => String(v.id || v._id) === String(outfitId)
+      );
+      if (found) setFetchedLook(found);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [outfitId, stateLook]);
+
   const products = useMemo(() => {
     if (!look) return [];
-
-    return look.productIds
+    if (Array.isArray(look.products) && look.products.length > 0) {
+      return look.products.map(normalizeBackendProduct).filter(Boolean);
+    }
+    return (look.productIds || [])
       .map((productId) =>
         ALL_PRODUCTS.find(
           (product) => String(product.id || product._id) === productId

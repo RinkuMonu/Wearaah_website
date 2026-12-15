@@ -850,7 +850,7 @@ export default function Header() {
               <img
                 src="/logo/wearaah-transparent.png"
                 alt="Wearaah"
-                className="h-9 sm:h-11 md:h-12 w-auto aspect-[2/1] max-w-none object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
+                className="h-9 sm:h-11 md:h-12 w-auto max-w-none object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
                 onError={(e) => {
                   e.currentTarget.src = "/logo/WEARAAH_Logo_4K_Transparent.png";
                 }}
@@ -1034,7 +1034,7 @@ export default function Header() {
                 <img
                   src="/logo/WEARAAH_Logo_4K_Transparent.png"
                   alt="Wearaah"
-                  className="h-8 w-auto aspect-[2/1] object-contain shrink-0"
+                  className="h-8 w-auto object-contain shrink-0"
                   onError={(e) => {
                     e.currentTarget.src = "/logo/wearaah-transparent.png";
                   }}
@@ -1341,7 +1341,7 @@ export default function Header() {
                 <img
                   src="/logo/WEARAAH_Logo_4K_Transparent.png"
                   alt="Wearaah"
-                  className="h-8 w-auto aspect-[2/1] object-contain shrink-0"
+                  className="h-8 w-auto object-contain shrink-0"
                   onError={(e) => {
                     e.currentTarget.src = "/logo/wearaah-transparent.png";
                   }}

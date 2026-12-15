@@ -7,10 +7,24 @@ import { fetchCartItems } from "../../features/Cart/cartSlice";
 import { fetchWishlist } from "../../features/Wishlist/wishlistSlice";
 const AuthContext = createContext();
 
+const readStoredUser = () => {
+  try {
+    const raw = localStorage.getItem("user");
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return null;
+    return parsed.user ? parsed : { user: parsed };
+  } catch {
+    return null;
+  }
+};
+
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [token, settoken] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [token, settoken] = useState(() => localStorage.getItem("token") || null);
+  const [user, setUser] = useState(() =>
+    localStorage.getItem("token") ? readStoredUser() : null
+  );
+  const [loading, setLoading] = useState(() => Boolean(localStorage.getItem("token")));
   const [loginOpen, setLoginOpen] = useState(false);
   const [pareantcategory, setPareantcategory] = useState([]);
   const [isSyncing, setIsSyncing] = useState(false);
@@ -18,10 +32,13 @@ export const AuthProvider = ({ children }) => {
     availableBalance: 0,
     superCoinBalance: 0,
   });
-   const dispatch = useDispatch();
-   const hasSynced = useRef(false);
+  const dispatch = useDispatch();
+  const hasSynced = useRef(false);
+
   useEffect(() => {
     const handleForceLogout = () => {
+      setUser(null);
+      settoken(null);
       setLoginOpen(true);
     };
 
@@ -89,30 +106,29 @@ useEffect(() => {
   };
 
   useEffect(() => {
-    const handleForceLogout = () => {
-      setLoginOpen(true);
-    };
-
-    window.addEventListener("force-logout", handleForceLogout);
-
-    return () => {
-      window.removeEventListener("force-logout", handleForceLogout);
-    };
-  }, []);
-
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) {
+    const activeToken = token || localStorage.getItem("token");
+    if (!activeToken) {
       setLoading(false);
-      settoken(token);
+      setUser(null);
       return;
     }
+
+    let cancelled = false;
     const fetchMe = async () => {
       setLoading(true);
       try {
         const res = await api.get("/auth/me");
-        setUser(res.data);
+        if (cancelled) return;
+        const normalizedUser = res.data?.user ? res.data : { user: res.data };
+        setUser(normalizedUser);
+        try {
+          localStorage.setItem(
+            "user",
+            JSON.stringify(res.data?.user || res.data)
+          );
+        } catch {
+          // ignore storage write errors
+        }
 
         if (res.data) {
           await syncLocalWishlistToAPI();
@@ -120,13 +136,24 @@ useEffect(() => {
           dispatch(fetchCartItems());
         }
       } catch (err) {
-        setUser(null);
+        if (cancelled) return;
+        if (err?.response?.status === 401) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          settoken(null);
+          setUser(null);
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     };
 
     fetchMe();
+    return () => {
+      cancelled = true;
+    };
   }, [token, dispatch]);
   useEffect(() => {
     const parentCate = async () => {  

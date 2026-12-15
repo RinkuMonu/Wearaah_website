@@ -64,19 +64,9 @@ export default function FranchiseOpportunity() {
             </motion.div>
 
             <motion.div variants={itemVariants} className="space-y-2">
-              <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-bold uppercase tracking-[0.05em] text-white leading-tight">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold uppercase tracking-[0.05em] text-white leading-[1.15]">
                 OWN YOUR WEARAAH{" "}
-                <span className="relative inline-block px-3 py-0.5 rounded-lg bg-[#E50914] text-white shadow-md shadow-red-950/30">
-                  FRANCHISE
-                  <motion.span
-                    aria-hidden="true"
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true, amount: 0.5 }}
-                    transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="block h-[3px] w-full bg-white/90 rounded-full mt-0.5 origin-left"
-                  />
-                </span>
+                <span className="block text-[#EF4444]">FRANCHISE</span>
               </h2>
               <p className="text-base sm:text-xl font-medium text-blue-100 tracking-wide">
                 Be Part of a Growing Men&apos;s Fashion Brand
