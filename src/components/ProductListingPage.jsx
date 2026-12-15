@@ -606,22 +606,61 @@ const ProductListingPage = () => {
       "slipper",
     ];
 
+    const activeCatSlug = String(category || "").toLowerCase().trim();
+
     return (
       Array.isArray(reduxProducts)
         ? reduxProducts
         : []
     ).filter((product) => {
+      const nameLower = String(product.name || "").toLowerCase();
       const text = `
-        ${product.name || ""}
+        ${nameLower}
         ${product.category || ""}
         ${product.subCategory || ""}
       `.toLowerCase();
 
-      return !forbidden.some((word) =>
-        text.includes(word)
-      );
+      if (forbidden.some((word) => text.includes(word))) {
+        return false;
+      }
+
+      if (activeCatSlug.includes("blazer")) {
+        return /blazer|suit|coat|tuxedo|waistcoat|bandhgala/.test(nameLower);
+      }
+      if (activeCatSlug === "jeans" || activeCatSlug.includes("denim")) {
+        return (
+          /jean|denim/.test(nameLower) &&
+          !/jacket|shirt|blazer|coat/.test(nameLower)
+        );
+      }
+      if (activeCatSlug === "t-shirt" || activeCatSlug === "t-shirts") {
+        return /t-shirt|tshirt|tee\b|polo/.test(nameLower);
+      }
+      if (activeCatSlug === "shirt" || activeCatSlug === "shirts") {
+        return (
+          /shirt/.test(nameLower) &&
+          !/t-shirt|tshirt|sweatshirt|hoodie|blazer|jean/.test(nameLower)
+        );
+      }
+      if (activeCatSlug.includes("hoodie")) {
+        return /hoodie|sweatshirt/.test(nameLower);
+      }
+      if (activeCatSlug.includes("jacket")) {
+        return /jacket|shacket|bomber|aviator|puffer/.test(nameLower);
+      }
+      if (activeCatSlug.includes("short")) {
+        return /short|bermuda/.test(nameLower);
+      }
+      if (activeCatSlug.includes("cargo")) {
+        return /cargo/.test(nameLower);
+      }
+      if (activeCatSlug.includes("track") || activeCatSlug.includes("jogger")) {
+        return /track|jogger/.test(nameLower);
+      }
+
+      return true;
     });
-  }, [reduxProducts]);
+  }, [reduxProducts, category]);
 
   const isLoading = status[key] === "loading";
 
