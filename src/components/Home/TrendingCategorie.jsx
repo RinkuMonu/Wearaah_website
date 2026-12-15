@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -13,10 +13,76 @@ import {
   FiPlay,
 } from "react-icons/fi";
 import { OUTFIT_LOOKS } from "../../data/outfitLooks";
+import api from "../service/axios";
+import {
+  resolveImageUrl,
+  DEFAULT_PLACEHOLDER_LOGO,
+} from "../../utils/resolveImage";
+
+export function normalizeVideoLook(item) {
+  if (!item) return null;
+  const resolvedVideo = item.videoUrl ? resolveImageUrl(item.videoUrl, "") : "";
+  const resolvedPoster = item.poster ? resolveImageUrl(item.poster, "") : "";
+  const comboId = item.comboId || null;
+  const productId = item.productId || null;
+  const targetUrl =
+    item.targetUrl ||
+    (comboId
+      ? `/combo/${comboId}`
+      : productId
+      ? `/product/${productId}`
+      : `/outfit/${item.id}`);
+
+  return {
+    ...item,
+    id: String(item.id || item._id || productId || ""),
+    title: item.title || item.name || "Wearaah Look",
+    name: item.name || item.title || "Wearaah Look",
+    videoUrl: resolvedVideo,
+    poster: resolvedPoster,
+    comboId,
+    productId,
+    targetUrl,
+  };
+}
 
 export function TrendingVideoCard({ item }) {
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [posterFailed, setPosterFailed] = useState(false);
+  const [liveTried, setLiveTried] = useState(false);
+  const [currentVideoSrc, setCurrentVideoSrc] = useState(item.videoUrl || "");
+
+  useEffect(() => {
+    setCurrentVideoSrc(item.videoUrl || "");
+    setVideoFailed(false);
+    setLiveTried(false);
+  }, [item.videoUrl]);
+
+  const targetUrl =
+    item.targetUrl ||
+    (item.comboId
+      ? `/combo/${item.comboId}`
+      : item.productId
+      ? `/product/${item.productId}`
+      : `/outfit/${item.id}`);
+
+  const handleVideoError = () => {
+    if (!liveTried && /\/uploads\//i.test(currentVideoSrc)) {
+      setLiveTried(true);
+      const uploadPath = currentVideoSrc.slice(
+        currentVideoSrc.toLowerCase().indexOf("/uploads/")
+      );
+      const liveUrl = `https://api.wearaah.com${uploadPath}`;
+      if (currentVideoSrc !== liveUrl) {
+        setCurrentVideoSrc(liveUrl);
+        return;
+      }
+    }
+    setVideoFailed(true);
+    setIsPlaying(false);
+  };
 
   const togglePlay = (e) => {
     e.preventDefault();
@@ -34,64 +100,86 @@ export function TrendingVideoCard({ item }) {
     }
   };
 
+  const showWatermark = !currentVideoSrc || videoFailed;
+
   return (
-    <div className="group relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-200 shadow-sm">
-      {item.videoUrl ? (
+    <div className="group relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B2868] via-[#081F54] to-neutral-900 border border-neutral-200 shadow-sm">
+      {!showWatermark ? (
         <video
           ref={videoRef}
-          src={item.videoUrl}
-          poster={item.poster}
+          src={currentVideoSrc}
+          poster={item.poster && !posterFailed ? item.poster : undefined}
           autoPlay
           muted
           loop
           playsInline
+          onError={handleVideoError}
           className="w-full h-full object-cover"
         />
       ) : (
-        <img
-          src={item.poster}
-          alt={item.name}
-          loading="lazy"
-          decoding="async"
-          onError={(e) => {
-            e.currentTarget.src = "/images/1.jpg";
-          }}
-          className={`w-full h-full object-cover transition-transform duration-[4000ms] ease-out ${
-            isPlaying ? "scale-105 group-hover:scale-110" : "scale-100"
-          }`}
-        />
+        <div className="relative w-full h-full flex items-center justify-center">
+          {item.poster && !posterFailed && (
+            <img
+              src={item.poster}
+              alt={item.title}
+              loading="lazy"
+              decoding="async"
+              onError={() => setPosterFailed(true)}
+              className={`absolute inset-0 w-full h-full object-cover transition-transform duration-[4000ms] ease-out ${
+                isPlaying ? "scale-105 group-hover:scale-110" : "scale-100"
+              }`}
+            />
+          )}
+          {/* Transparent Wearaah Logo Watermark */}
+          <div className="relative z-[1] flex flex-col items-center justify-center px-8">
+            <img
+              src={DEFAULT_PLACEHOLDER_LOGO}
+              alt="Wearaah"
+              className="w-40 sm:w-48 opacity-35 drop-shadow-md pointer-events-none select-none"
+            />
+          </div>
+        </div>
       )}
 
-      {/* Subtle Play / Pause Control */}
-      <button
-        type="button"
-        onClick={togglePlay}
-        aria-label={isPlaying ? `Pause ${item.title} video` : `Play ${item.title} video`}
-        className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/55 hover:bg-black text-white backdrop-blur-xs flex items-center justify-center transition-colors cursor-pointer"
-      >
-        {isPlaying ? <FiPause size={13} /> : <FiPlay size={13} className="ml-0.5" />}
-      </button>
+      {/* Subtle Play / Pause Control (only when video is active) */}
+      {!showWatermark && (
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label={isPlaying ? `Pause ${item.title} video` : `Play ${item.title} video`}
+          className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/55 hover:bg-black text-white backdrop-blur-xs flex items-center justify-center transition-colors cursor-pointer"
+        >
+          {isPlaying ? <FiPause size={13} /> : <FiPlay size={13} className="ml-0.5" />}
+        </button>
+      )}
+
+      {/* Combo Badge if linked */}
+      {item.comboId && (
+        <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-[#0B2868]/90 text-white text-[10px] font-semibold uppercase tracking-wider">
+          Combo
+        </span>
+      )}
 
       {/* Gradient Overlay */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
-      {/* Category Overlay & Shop Now */}
+      {/* Title Overlay & CTA */}
       <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-5 flex flex-col items-start text-white">
         <span className="text-[10px] uppercase tracking-[0.2em] text-blue-200 font-medium mb-1">
-          Outfit Inspiration
+          {item.comboName ? item.comboName : "Outfit Inspiration"}
         </span>
-        <h3 className="text-base sm:text-lg font-normal uppercase tracking-wider text-white">
+        <h3 className="text-base sm:text-lg font-normal uppercase tracking-wider text-white line-clamp-2">
           {item.title}
         </h3>
         <span className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black text-[11px] font-semibold uppercase tracking-wider">
-          <span>Shop This Look</span>
+          <span>{item.comboId ? "View Combo" : "Shop This Look"}</span>
           <FiArrowRight size={12} />
         </span>
       </div>
 
       <Link
-        to={`/outfit/${item.id}`}
-        aria-label={`Shop the ${item.title} outfit`}
+        to={targetUrl}
+        aria-label={`Shop ${item.title}`}
         className="absolute inset-0 z-10"
       />
     </div>
@@ -101,6 +189,28 @@ export function TrendingVideoCard({ item }) {
 export default function TrendingCategorie() {
   const [prevEl, setPrevEl] = useState(null);
   const [nextEl, setNextEl] = useState(null);
+  const [looks, setLooks] = useState(OUTFIT_LOOKS.map(normalizeVideoLook));
+
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .get("/videos")
+      .then((res) => {
+        if (cancelled) return;
+        const list = Array.isArray(res?.data?.videos)
+          ? res.data.videos.map(normalizeVideoLook).filter(Boolean)
+          : [];
+        if (list.length > 0) {
+          setLooks(list);
+        }
+      })
+      .catch(() => {
+        // Keep fallback OUTFIT_LOOKS if backend route is unavailable
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <section
@@ -150,7 +260,7 @@ export default function TrendingCategorie() {
           <Swiper
             slidesPerView={3}
             spaceBetween={24}
-            loop={true}
+            loop={looks.length > 3}
             grabCursor={true}
             autoplay={{
               delay: 4500,
@@ -168,9 +278,10 @@ export default function TrendingCategorie() {
               0: { slidesPerView: 1.25, spaceBetween: 14 },
               640: { slidesPerView: 2.15, spaceBetween: 18 },
               1024: { slidesPerView: 3, spaceBetween: 24 },
+              1280: { slidesPerView: 4, spaceBetween: 24 },
             }}
           >
-            {OUTFIT_LOOKS.map((item) => (
+            {looks.map((item) => (
               <SwiperSlide key={item.id}>
                 <TrendingVideoCard item={item} />
               </SwiperSlide>

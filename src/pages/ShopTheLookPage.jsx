@@ -1,12 +1,42 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowRight } from "react-icons/fi";
 import { OUTFIT_LOOKS } from "../data/outfitLooks";
-import { TrendingVideoCard } from "../components/Home/TrendingCategorie";
+import {
+  TrendingVideoCard,
+  normalizeVideoLook,
+} from "../components/Home/TrendingCategorie";
+import api from "../components/service/axios";
 
 export default function ShopTheLookPage() {
+  const [looks, setLooks] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+    let cancelled = false;
+
+    api
+      .get("/videos")
+      .then((res) => {
+        if (cancelled) return;
+        const list = Array.isArray(res?.data?.videos)
+          ? res.data.videos.map(normalizeVideoLook).filter(Boolean)
+          : [];
+        setLooks(list.length > 0 ? list : OUTFIT_LOOKS.map(normalizeVideoLook));
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLooks(OUTFIT_LOOKS.map(normalizeVideoLook));
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
@@ -34,13 +64,25 @@ export default function ShopTheLookPage() {
               Explore outfits. Discover your style.
             </p>
           </div>
-          <span className="text-xs uppercase tracking-widest text-neutral-500">
-            {OUTFIT_LOOKS.length} {OUTFIT_LOOKS.length === 1 ? "Look" : "Looks"}
-          </span>
+          {!loading && (
+            <span className="text-xs uppercase tracking-widest text-neutral-500">
+              {looks.length} {looks.length === 1 ? "Look" : "Looks"}
+            </span>
+          )}
         </div>
 
         {/* All Shop the Look Videos */}
-        {OUTFIT_LOOKS.length === 0 ? (
+        {loading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {Array.from({ length: 8 }).map((_, idx) => (
+              <div key={idx} className="animate-pulse">
+                <div className="aspect-[9/16] w-full rounded-2xl bg-neutral-200" />
+                <div className="mt-3 h-4 w-3/4 bg-neutral-200 rounded" />
+                <div className="mt-2 h-3 w-1/2 bg-neutral-100 rounded" />
+              </div>
+            ))}
+          </div>
+        ) : looks.length === 0 ? (
           <div className="py-16 text-center border border-neutral-200">
             <p className="text-sm text-neutral-600">
               No outfit looks available right now.
@@ -48,14 +90,14 @@ export default function ShopTheLookPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {OUTFIT_LOOKS.map((look) => (
+            {looks.map((look) => (
               <article key={look.id} className="flex flex-col">
                 <TrendingVideoCard item={look} />
                 <div className="pt-3 px-1 flex-1 flex flex-col justify-between gap-2">
                   <div>
                     <Link
-                      to={`/outfit/${look.id}`}
-                      className="block text-sm font-medium uppercase tracking-wider text-neutral-900 hover:text-[#0B2868] transition-colors"
+                      to={look.targetUrl}
+                      className="block text-sm font-medium uppercase tracking-wider text-neutral-900 hover:text-[#0B2868] transition-colors line-clamp-1"
                     >
                       {look.title}
                     </Link>
@@ -67,13 +109,17 @@ export default function ShopTheLookPage() {
                   </div>
                   <div className="pt-1 flex items-center justify-between text-[11px] uppercase tracking-wider">
                     <span className="text-neutral-400">
-                      {Array.isArray(look.productIds) ? look.productIds.length : 0} Pieces
+                      {look.comboId
+                        ? "2-Piece Combo"
+                        : Array.isArray(look.productIds)
+                        ? `${look.productIds.length} Pieces`
+                        : "Featured Look"}
                     </span>
                     <Link
-                      to={`/outfit/${look.id}`}
+                      to={look.targetUrl}
                       className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:text-[#0B2868] transition-colors"
                     >
-                      <span>SHOP THE LOOK</span>
+                      <span>{look.comboId ? "VIEW COMBO" : "SHOP THE LOOK"}</span>
                       <FiArrowRight size={12} />
                     </Link>
                   </div>
