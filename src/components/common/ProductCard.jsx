@@ -411,8 +411,8 @@ const ProductCard = React.memo(function ProductCard({
               onClick={handleQuickAdd}
               disabled={isSoldOut}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-medium uppercase tracking-wider transition-colors ${isSoldOut
-                  ? "bg-neutral-200 text-neutral-500 cursor-not-allowed"
-                  : isAdded
+                ? "bg-neutral-200 text-neutral-500 cursor-not-allowed"
+                : isAdded
                   ? "bg-green-600 text-white"
                   : "bg-[#0B2868] hover:bg-[#081F54] text-white cursor-pointer"
               }`}
@@ -487,12 +487,14 @@ const ProductCard = React.memo(function ProductCard({
           onClick={handleQuickAdd}
           disabled={isSoldOut}
           className={`absolute bottom-3 right-3 w-8 h-8 flex items-center justify-center shadow-xs transition-all duration-200 z-20 ${isSoldOut
-              ? "bg-neutral-300 text-neutral-500 cursor-not-allowed"
-              : "bg-white/90 hover:bg-white text-neutral-800 hover:text-black cursor-pointer"
+            ? "bg-neutral-300 text-neutral-500 cursor-not-allowed"
+            : "bg-white/90 hover:bg-white text-neutral-800 hover:text-black cursor-pointer"
             }`}
           aria-label={isSoldOut ? "Sold out" : "Quick add to bag"}
         >
-          {addedAnim ? (
+          {isSoldOut ? (
+            <span className="text-[8px] font-semibold">OUT</span>
+          ) : addedAnim ? (
             <FiCheck size={14} className="text-[#0B2868]" />
           ) : (
             <FiShoppingBag size={14} strokeWidth={1.5} />
@@ -510,7 +512,7 @@ const ProductCard = React.memo(function ProductCard({
         </Link>
 
         <div className="flex items-baseline gap-2">
-          <span className="text-[13px] sm:text-[14px] font-semibold text-[#171717]">
+          <span className="text-[13px] sm:text-[14px] font-normal sm:font-medium text-[#ED1C24]">
             ₹{CURRENCY_FORMATTER.format(price)}
           </span>
 

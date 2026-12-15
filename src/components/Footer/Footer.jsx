@@ -2,6 +2,7 @@ import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaFacebookF, FaInstagram } from "react-icons/fa6";
 import { useAuth } from "../service/AuthContext";
+import { openCookieSettings } from "../../utils/cookieConsent";
 
 export default function Footer() {
   const navigate = useNavigate();
@@ -159,6 +160,15 @@ export default function Footer() {
                 >
                   Return &amp; Refund Policy
                 </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookieSettings}
+                  className="hover:text-[#0B2868] transition-colors block text-left cursor-pointer"
+                >
+                  Cookie Settings
+                </button>
               </li>
             </ul>
           </div>

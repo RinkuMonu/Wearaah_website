@@ -6,10 +6,12 @@ import { FcGoogle } from "react-icons/fc";
 import api from "../service/axios";
 import { useAuth } from "../service/AuthContext";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { fetchWishlist } from "../../features/Wishlist/wishlistSlice";
 import { syncLocalWishlistToAPI } from "../../utils/wishlistSync";
+import { fetchBanner } from "../../features/Banner/bannerSlice";
+import { resolveImageUrl } from "../../utils/resolveImage";
 
 const envGoogleClientId = (
   import.meta.env.VITE_GOOGLE_CLIENT_ID || ""
@@ -36,6 +38,21 @@ function LoginModalContent({
   const [searchParams] = useSearchParams();
   const dispatch = useDispatch();
 
+  // Login Banner from Redux
+  const loginBanners = useSelector(
+    (state) => state.banner?.banners?.["login-banner"] ?? []
+  );
+
+  const loginBanner = Array.isArray(loginBanners)
+    ? loginBanners.find((banner) => banner?.images || banner?.image)
+    : null;
+
+  const bannerImage = loginBanner?.images || loginBanner?.image;
+
+  const resolvedBannerImage = bannerImage
+    ? resolveImageUrl(bannerImage)
+    : "/images/9.webp";
+
   const [step, setStep] = useState("phone");
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
@@ -58,6 +75,23 @@ function LoginModalContent({
       !rawRedirect.startsWith("//")
       ? rawRedirect
       : null;
+
+  // Fetch Login Banner
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const deviceType =
+      typeof window !== "undefined" && window.innerWidth < 768
+        ? "mobile"
+        : "desktop";
+
+    dispatch(
+      fetchBanner({
+        position: "login-banner",
+        deviceType,
+      })
+    );
+  }, [isOpen, dispatch]);
 
   useEffect(() => {
     if (
@@ -389,6 +423,18 @@ function LoginModalContent({
     }
   };
 
+  const bannerHeading =
+    loginBanner?.heading ||
+    loginBanner?.bannerName ||
+    "Wearaah Private Circle";
+
+  const bannerSubheading =
+    loginBanner?.subheading ||
+    loginBanner?.description ||
+    "Experience Personalized Luxury Fashion & Bespoke Styling";
+
+  const hideBannerContent = loginBanner?.hideOverlayContent === true;
+
   return (
     <>
       {/* Background */}
@@ -402,26 +448,32 @@ function LoginModalContent({
         <div className="w-full max-w-3xl bg-white shadow-2xl border border-neutral-100 overflow-hidden animate-in zoom-in-95 duration-200">
           <div className="grid grid-cols-1 md:grid-cols-2 min-h-[460px]">
 
-            {/* Visual Column */}
+            {/* Dynamic Login Banner */}
             <div className="relative hidden md:block overflow-hidden bg-neutral-900">
-              <div
-                className="absolute inset-0 bg-cover bg-center opacity-85 transition-transform duration-700 hover:scale-105"
-                style={{
-                  backgroundImage: "url('/images/9.webp')",
+              <img
+                src={resolvedBannerImage}
+                alt={bannerHeading}
+                className="absolute inset-0 w-full h-full object-cover opacity-85 transition-transform duration-700 hover:scale-105"
+                onError={(e) => {
+                  if (!e.currentTarget.src.endsWith("/images/9.webp")) {
+                    e.currentTarget.src = "/images/9.webp";
+                  }
                 }}
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
-              <div className="absolute inset-x-6 bottom-8 text-white">
-                <span className="text-[10px] font-bold tracking-[0.25em] text-[#0B2868] uppercase block mb-1">
-                  Wearaah Private Circle
-                </span>
+              {!hideBannerContent && (
+                <div className="absolute inset-x-6 bottom-8 text-white">
+                  <span className="text-[10px] font-bold tracking-[0.25em] text-[#0B2868] uppercase block mb-1">
+                    {bannerHeading}
+                  </span>
 
-                <h4 className="text-xl font-serif font-light leading-snug">
-                  Experience Personalized Luxury Fashion &amp; Bespoke Styling
-                </h4>
-              </div>
+                  <h4 className="text-xl font-serif font-light leading-snug">
+                    {bannerSubheading}
+                  </h4>
+                </div>
+              )}
             </div>
 
             {/* Form Column */}
