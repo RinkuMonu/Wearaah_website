@@ -3,6 +3,7 @@ import Footer from "./components/Footer/Footer";
 import { Outlet, useLocation } from "react-router-dom";
 import { Provider } from "react-redux";
 import { store } from "./store";
+import CookieConsentBanner from "./components/common/CookieConsentBanner";
 
 export default function Layout() {
   const location = useLocation();
@@ -20,6 +21,7 @@ export default function Layout() {
           <Outlet />
         </main>
         {!shouldHideHeaderFooter && <Footer />}
+        <CookieConsentBanner />
       </div>
     </Provider>
   );
