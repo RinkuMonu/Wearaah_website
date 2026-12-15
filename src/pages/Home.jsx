@@ -14,6 +14,7 @@ import CountdownBanner from "../components/Home/BlackFriday";
 import Discount from "../components/Home/Discount";
 import Home_FAQ from "../components/FAQ/Home_FAQ";
 import TrendingCategorie from "../components/Home/TrendingCategorie";
+import FranchiseOpportunity from "../components/Home/FranchiseOpportunity";
 import api from "../components/service/axios";
 
 export default function Home() {
