@@ -384,7 +384,7 @@ export default function CartOffCanvas({
 
   // Calculate tax and discounts
   const tax = useMemo(
-    () => Math.round(subtotal * 0.18),
+    () => Math.round(subtotal * 0.05),
     [subtotal]
   );
 

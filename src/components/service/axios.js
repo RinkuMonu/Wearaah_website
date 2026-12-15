@@ -58,15 +58,41 @@ api.interceptors.request.use((config) => {
 /* =====================
    RESPONSE INTERCEPTOR
 ===================== */
+const PUBLIC_OR_NON_SESSION_PATHS = [
+  "/auth/login",
+  "/auth/send-otp",
+  "/auth/verify-otp",
+  "/auth/google",
+  "/admin/video/public",
+  "/product/web/videos",
+  "/product",
+  "/banner",
+  "/category",
+  "/subcategory",
+  "/faq",
+  "/festival-offer",
+  "/combo",
+];
+
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     const status = error?.response?.status;
+    const requestUrl = String(error?.config?.url || "").toLowerCase();
+    const hadAuthHeader = Boolean(
+      error?.config?.headers?.Authorization || error?.config?.headers?.authorization
+    );
+    const hasStoredToken = Boolean(localStorage.getItem("token"));
 
-    if (status === 401 || status === 403) {
+    const isNonSessionRoute = PUBLIC_OR_NON_SESSION_PATHS.some((prefix) =>
+      requestUrl.includes(prefix)
+    );
+
+    // Only invalidate session when an authenticated user request receives 401
+    // from a user/session endpoint (never on 403 or public/unauthenticated calls).
+    if (status === 401 && hadAuthHeader && hasStoredToken && !isNonSessionRoute) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-
       window.dispatchEvent(new Event("force-logout"));
     }
 

@@ -96,12 +96,21 @@ const CheckoutPage = () => {
   const checkoutMode = location.state?.checkoutMode;
   const isBuyNow = checkoutMode === "buynow";
 
-  // Coupon received from Cart page
-  const couponData = !isBuyNow
-    ? location.state?.couponData
-    : null;
-
-  const couponDiscount = Number(couponData?.discount || 0);
+  // Coupon received from Cart page (and editable directly on Checkout)
+  const initialCouponData = !isBuyNow ? location.state?.couponData : null;
+  const [couponCodeInput, setCouponCodeInput] = useState(
+    initialCouponData?.code || ""
+  );
+  const [couponApplied, setCouponApplied] = useState(
+    Boolean(initialCouponData?.code && Number(initialCouponData?.discount || 0) > 0)
+  );
+  const [couponDiscount, setCouponDiscount] = useState(
+    Number(initialCouponData?.discount || 0)
+  );
+  const [appliedCouponCode, setAppliedCouponCode] = useState(
+    initialCouponData?.code || ""
+  );
+  const [couponLoading, setCouponLoading] = useState(false);
 
   const [toast, setToast] = useState(null);
   const [localCartItems, setLocalCartItems] = useState([]);
@@ -449,9 +458,9 @@ const CheckoutPage = () => {
     return Math.max(0, calculatedSubtotal);
   }, [cart]);
 
-  // Same GST and automatic discount as Cart page
+  // Same GST (5%) and automatic discount as Cart page
   const tax = useMemo(
-    () => Math.round(subtotal * 0.18),
+    () => Math.round(subtotal * 0.05),
     [subtotal]
   );
 
@@ -511,6 +520,69 @@ const CheckoutPage = () => {
     useWallet,
     useCoins,
   ]);
+
+  const applyCheckoutCoupon = async () => {
+    if (!user) {
+      setToast({ type: "error", message: "Please login to apply promo code" });
+      return;
+    }
+    const trimmed = couponCodeInput.trim().toUpperCase();
+    if (!trimmed) {
+      setToast({ type: "error", message: "Please enter a promo code" });
+      return;
+    }
+    if (couponLoading || couponApplied) return;
+
+    try {
+      setCouponLoading(true);
+      const productIds = cart
+        .map((item) => item.productId || item.product?._id)
+        .filter(Boolean);
+
+      const response = await api.post("/coupon/apply", {
+        code: trimmed,
+        subtotal,
+        productIds,
+        deliveryCharge: Number(deliveryData?.price || 0),
+      });
+
+      if (!response.data?.success) {
+        throw new Error(response.data?.message || "Unable to apply promo code");
+      }
+
+      const discountAmount = Number(response.data.totalDiscount ?? 0);
+      const resolvedCode = response.data.coupon?.code || trimmed;
+      setCouponDiscount(discountAmount);
+      setCouponApplied(true);
+      setAppliedCouponCode(resolvedCode);
+      setCouponCodeInput(resolvedCode);
+      setToast({
+        type: "success",
+        message: response.data.message || "Promo code applied successfully!",
+      });
+    } catch (error) {
+      setCouponDiscount(0);
+      setCouponApplied(false);
+      setAppliedCouponCode("");
+      setToast({
+        type: "error",
+        message:
+          error?.response?.data?.message ||
+          error?.message ||
+          "Unable to apply promo code",
+      });
+    } finally {
+      setCouponLoading(false);
+    }
+  };
+
+  const removeCheckoutCoupon = () => {
+    setCouponCodeInput("");
+    setCouponDiscount(0);
+    setCouponApplied(false);
+    setAppliedCouponCode("");
+    setToast({ type: "success", message: "Promo code removed" });
+  };
 
   // Get location (optional)
   const getLocation = () => {
@@ -682,7 +754,7 @@ const CheckoutPage = () => {
         deliveryMethod: deliveryData?.method || "standard",
         coinUsed: usedCoins,
         walletUsed: usedWallet,
-        couponCode: couponData?.code || null,
+        couponCode: couponApplied ? appliedCouponCode : null,
       };
 
       const response = await api.post("/order", payload);
@@ -943,6 +1015,51 @@ const CheckoutPage = () => {
                   )}
                 </div>
 
+                {/* Promo Code Input */}
+                <div className="mb-4 pb-4 border-b border-gray-100">
+                  <label
+                    htmlFor="checkout-promo-code"
+                    className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-2"
+                  >
+                    Promo Code
+                  </label>
+                  <div className="flex gap-2">
+                    <input
+                      id="checkout-promo-code"
+                      type="text"
+                      value={couponCodeInput}
+                      disabled={couponApplied || couponLoading}
+                      onChange={(e) => setCouponCodeInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          applyCheckoutCoupon();
+                        }
+                      }}
+                      placeholder="Enter promo code"
+                      className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:border-[#0B2868] disabled:bg-gray-50 uppercase"
+                    />
+                    {couponApplied ? (
+                      <button
+                        type="button"
+                        onClick={removeCheckoutCoupon}
+                        className="px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-md border border-red-500 text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                      >
+                        Remove
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={applyCheckoutCoupon}
+                        disabled={couponLoading}
+                        className="px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-md bg-[#0B2868] hover:bg-[#082054] text-white disabled:opacity-60 transition-colors cursor-pointer"
+                      >
+                        {couponLoading ? "..." : "Apply"}
+                      </button>
+                    )}
+                  </div>
+                </div>
+
                 {/* Order summary */}
                 <div className="space-y-2 mb-6 text-sm">
                   <div className="flex justify-between py-2 border-b border-gray-100">
@@ -954,7 +1071,7 @@ const CheckoutPage = () => {
 
                   {/* GST */}
                   <div className="flex justify-between py-2 border-b border-gray-100">
-                    <span>Tax (GST 18%)</span>
+                    <span>Tax (GST 5%)</span>
                     <span>
                       ₹{tax.toLocaleString("en-IN")}
                     </span>
@@ -974,7 +1091,7 @@ const CheckoutPage = () => {
                   {couponDiscount > 0 && (
                     <div className="flex justify-between py-2 border-b border-gray-100 text-green-600">
                       <span>
-                        Promo Code ({couponData?.code || "Applied"})
+                        Promo Code ({appliedCouponCode || "Applied"})
                       </span>
 
                       <span>
