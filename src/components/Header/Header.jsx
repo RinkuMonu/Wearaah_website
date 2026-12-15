@@ -38,6 +38,8 @@ const ANNOUNCEMENT_MESSAGES = [
   { text: "BUY JEANS ONLY ₹2599", to: "/mens?category=jeans" },
 ];
 
+const EMPTY_OBJECT = {};
+
 export default function Header() {
   const BASE_URL = import.meta.env.VITE_BASE_URL || "";
   const dispatch = useDispatch();
@@ -133,7 +135,7 @@ export default function Header() {
     setSuppressedMenu(null);
   }, [location.pathname, location.search]);
 
-  const reduxProductsState = useSelector((state) => state.products?.products || {});
+  const reduxProductsState = useSelector((state) => state.products?.products ?? EMPTY_OBJECT);
 
   const allLiveProducts = useMemo(
     () => getAllReduxProducts(reduxProductsState),
@@ -843,12 +845,12 @@ export default function Header() {
           </div>
 
           {/* Center: Brand Logo - WEARAAH (Precisely Centered like reference) */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-auto">
-            <Link to="/" className="py-1 flex items-center justify-center group" aria-label="Wearaah Home">
+          <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 flex items-center justify-center shrink-0 pointer-events-auto">
+            <Link to="/" className="py-1 flex items-center justify-center shrink-0 group" aria-label="Wearaah Home">
               <img
                 src="/logo/wearaah-transparent.png"
                 alt="Wearaah"
-                className="h-10 sm:h-12 md:h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                className="h-9 sm:h-11 md:h-12 w-auto aspect-[2/1] max-w-none object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
                 onError={(e) => {
                   e.currentTarget.src = "/logo/WEARAAH_Logo_4K_Transparent.png";
                 }}
@@ -1032,7 +1034,7 @@ export default function Header() {
                 <img
                   src="/logo/WEARAAH_Logo_4K_Transparent.png"
                   alt="Wearaah"
-                  className="h-8 w-auto object-contain"
+                  className="h-8 w-auto aspect-[2/1] object-contain shrink-0"
                   onError={(e) => {
                     e.currentTarget.src = "/logo/wearaah-transparent.png";
                   }}
@@ -1339,7 +1341,7 @@ export default function Header() {
                 <img
                   src="/logo/WEARAAH_Logo_4K_Transparent.png"
                   alt="Wearaah"
-                  className="h-8 w-auto object-contain"
+                  className="h-8 w-auto aspect-[2/1] object-contain shrink-0"
                   onError={(e) => {
                     e.currentTarget.src = "/logo/wearaah-transparent.png";
                   }}

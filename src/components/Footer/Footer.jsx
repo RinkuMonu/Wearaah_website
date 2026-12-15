@@ -258,9 +258,12 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-2.5 sm:justify-end">
               {/* Google Pay */}
-              <div
-                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-1 shadow-2xs hover:border-neutral-400 transition-colors"
-                title="Google Pay"
+              <Link
+                to="/payment-info"
+                onClick={scrollToTop}
+                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-1 shadow-2xs hover:border-[#0B2868] hover:scale-105 transition-all cursor-pointer"
+                title="Google Pay — View Secure Payment Options"
+                aria-label="Google Pay — View Secure Payment Information"
               >
                 <div className="flex items-center gap-1">
                   <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
@@ -285,12 +288,15 @@ export default function Footer() {
                     Pay
                   </span>
                 </div>
-              </div>
+              </Link>
 
               {/* Mastercard */}
-              <div
-                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-2 shadow-2xs hover:border-neutral-400 transition-colors"
-                title="Mastercard"
+              <Link
+                to="/payment-info"
+                onClick={scrollToTop}
+                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-2 shadow-2xs hover:border-[#0B2868] hover:scale-105 transition-all cursor-pointer"
+                title="Mastercard — View Secure Payment Options"
+                aria-label="Mastercard — View Secure Payment Information"
               >
                 <svg className="h-5 w-auto" viewBox="0 0 36 24" fill="none">
                   <circle cx="13" cy="12" r="9" fill="#EB001B" />
@@ -300,17 +306,20 @@ export default function Footer() {
                     fill="#FF5F00"
                   />
                 </svg>
-              </div>
+              </Link>
 
               {/* Visa */}
-              <div
-                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-2 shadow-2xs hover:border-neutral-400 transition-colors"
-                title="Visa"
+              <Link
+                to="/payment-info"
+                onClick={scrollToTop}
+                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-2 shadow-2xs hover:border-[#0B2868] hover:scale-105 transition-all cursor-pointer"
+                title="Visa — View Secure Payment Options"
+                aria-label="Visa — View Secure Payment Information"
               >
                 <span className="text-[13px] font-black italic tracking-widest text-[#1A1F71] font-sans">
                   VISA
                 </span>
-              </div>
+              </Link>
             </div>
           </div>
 

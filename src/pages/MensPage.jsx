@@ -22,7 +22,7 @@ import {
 import { fetchProducts } from "../features/Productlist/ProductSlice";
 import { useAuth } from "../components/service/AuthContext";
 import { addProductToCart } from "../utils/cartActions";
-import { getAllReduxProducts } from "../utils/normalizeProduct";
+import { getAllReduxProducts, resolveCanonicalCategory } from "../utils/normalizeProduct";
 import CategorySubNav, { matchesSubcategory } from "../components/common/CategorySubNav";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
@@ -61,130 +61,30 @@ export const normalizeCategory = (cat) => {
   ) return "shirts";
   if (lower === "jean" || lower === "denim" || lower === "contemporary-denim") return "jeans";
   if (lower === "trouser" || lower === "chinos") return "trousers";
-  if (
-    lower === "formal-wear" ||
-    lower === "formal" ||
-    lower === "formals" ||
-    lower === "luxury-trousers" ||
-    lower === "sartorial-trousers" ||
-    lower === "luxury-formal-trousers"
-  ) return "formal-wear";
-  if (
-    lower === "blazer" ||
-    lower === "blazers" ||
-    lower === "blazer-coat" ||
-    lower === "blazer-and-coat" ||
-    lower === "blazers-coats" ||
-    lower === "coat" ||
-    lower === "coats" ||
-    lower === "suits" ||
-    lower === "suit" ||
-    lower === "tuxedo" ||
-    lower === "tuxedos" ||
-    lower === "evening-tuxedos" ||
-    lower === "tailored-blazers" ||
-    lower === "milano-tailoring"
-  ) return "blazers";
-  if (lower === "jogger" || lower === "track-pants" || lower === "trackpants" || lower === "pants") return "joggers";
-  if (lower === "short") return "shorts";
-  if (lower === "hoodie" || lower === "hoodies" || lower === "sweatshirt" || lower === "sweatshirts") return "hoodies-sweatshirts";
-  if (lower === "jacket" || lower === "luxury-outerwear" || lower === "designer-outerwear") return "jackets";
-  if (lower === "sweater" || lower === "sweaters" || lower === "flat-knits" || lower === "flatknits" || lower === "fine-knitwear") return "sweaters";
-  if (lower === "cargos") return "cargo";
+  if (lower === "formal-wear" || lower === "formal-pant" || lower === "formal pant" || lower === "formal" || lower === "formals") return "formal-wear";
+  if (lower === "blazer" || lower === "blazers" || lower === "suits" || lower === "suit" || lower === "coats" || lower === "coat" || lower === "tuxedo" || lower === "tuxedos") return "blazers";
+  if (lower === "jogger" || lower === "joggers" || lower === "track-pants" || lower === "trackpants" || lower === "track-pant-and-joggers" || lower === "track pant & joggers") return "joggers";
+  if (lower === "short" || lower === "shorts") return "shorts";
+  if (lower === "hoodie" || lower === "hoodies" || lower === "sweatshirt" || lower === "sweatshirts" || lower === "hoodies-sweatshirts") return "hoodies-sweatshirts";
+  if (lower === "jacket" || lower === "jackets") return "jackets";
+  if (lower === "sweater" || lower === "sweaters" || lower === "flat-knits" || lower === "flatknits") return "sweaters";
+  if (lower === "cargo" || lower === "cargos" || lower === "cargo-pant" || lower === "cargo pant") return "cargo";
   return lower;
 };
 
 export const isCategoryMatch = (p, selectedCategory) => {
   if (!selectedCategory || selectedCategory === "all") return true;
-  const cat = (p.category || "").toLowerCase();
-  const sub = (p.subCategory || "").toLowerCase();
-  const name = (p.name || "").toLowerCase();
+  const canonical =
+    p.canonicalCategory ||
+    resolveCanonicalCategory(p.category, p.subCategory, p.name);
 
-  switch (selectedCategory) {
-    case "t-shirts":
-      return cat === "t-shirts" || cat === "tshirt" || name.includes("t-shirt") || name.includes("tee");
-
-    case "shirts":
-      return (
-        (cat === "shirts" || cat === "shirt" || name.includes("shirt")) &&
-        !name.includes("t-shirt") &&
-        !name.includes("sweatshirt") &&
-        !name.includes("shacket")
-      );
-
-    case "jeans":
-      return cat === "jeans" || cat === "denim" || name.includes("jeans") || name.includes("denim");
-
-    case "trousers":
-      return (
-        cat === "trousers" ||
-        cat === "trouser" ||
-        name.includes("trouser") ||
-        name.includes("chinos") ||
-        (name.includes("pants") && !name.includes("track pants") && !name.includes("cargo"))
-      );
-
-    case "joggers":
-      return (
-        cat === "joggers" ||
-        cat === "track-pants" ||
-        name.includes("jogger") ||
-        name.includes("track pants") ||
-        name.includes("textured joggers")
-      );
-
-    case "shorts":
-      return cat === "shorts" || name.includes("shorts") || name.includes("bermuda");
-
-    case "hoodies-sweatshirts":
-      return (
-        cat === "hoodies-sweatshirts" ||
-        cat === "sweatshirts" ||
-        name.includes("hoodie") ||
-        name.includes("sweatshirt")
-      );
-
-    case "jackets":
-      return (
-        (cat === "jackets" || cat === "jacket" || name.includes("jacket") || name.includes("shacket")) &&
-        !name.includes("hoodie") &&
-        !name.includes("sweatshirt")
-      );
-
-    case "sweaters":
-      return cat === "sweaters" || cat === "flat-knits" || name.includes("sweater") || name.includes("knit") || name.includes("pullover");
-
-    case "cargo":
-      return cat === "cargo" || name.includes("cargo");
-
-    case "formal-wear":
-      return (
-        cat === "formal-wear" ||
-        cat === "trousers" ||
-        cat === "blazers" ||
-        name.includes("formal") ||
-        name.includes("suit") ||
-        name.includes("blazer") ||
-        name.includes("trouser") ||
-        name.includes("oxford") ||
-        name.includes("chino")
-      );
-
-    case "blazers":
-      return (
-        cat === "blazers" ||
-        cat === "suits" ||
-        cat === "coats" ||
-        name.includes("blazer") ||
-        name.includes("suit") ||
-        name.includes("coat") ||
-        name.includes("tuxedo") ||
-        (cat === "jackets" && (name.includes("tailored") || name.includes("blazer") || name.includes("suit")))
-      );
-
-    default:
-      return cat === selectedCategory || sub === selectedCategory;
+  if (selectedCategory === "formal-wear") {
+    return canonical === "formal-wear" || canonical === "trousers";
   }
+  if (selectedCategory === "trousers") {
+    return canonical === "trousers" || canonical === "formal-wear";
+  }
+  return canonical === selectedCategory;
 };
 
 const SIZES = ["S", "M", "L", "XL", "XXL", "30", "32", "34", "36"];
@@ -294,9 +194,11 @@ export default function MensPage() {
     dispatch(fetchProducts({ category: "mens" }));
   }, [dispatch]);
 
-  const reduxProductsState = useSelector((state) => state.products?.products || {});
-  const reduxCartItems = useSelector((state) => state.cart?.cartItems || []);
-  const wishlistItems = useSelector(selectWishlistItems) || [];
+  const EMPTY_OBJ_REF = React.useMemo(() => ({}), []);
+  const EMPTY_ARR_REF = React.useMemo(() => [], []);
+  const reduxProductsState = useSelector((state) => state.products?.products) ?? EMPTY_OBJ_REF;
+  const reduxCartItems = useSelector((state) => state.cart?.cartItems) ?? EMPTY_ARR_REF;
+  const wishlistItems = useSelector(selectWishlistItems) ?? EMPTY_ARR_REF;
 
   // Filter States
   const [selectedCategory, setSelectedCategory] = useState(() => {
@@ -338,8 +240,30 @@ export default function MensPage() {
   }, [categorySlug, searchParams]);
 
   useEffect(() => {
-    dispatch(fetchProducts({}));
+    [1, 2, 3, 4].forEach((page) => {
+      dispatch(fetchProducts({ page, limit: 50 }));
+    });
   }, [dispatch]);
+
+  useEffect(() => {
+    const backendSlugMap = {
+      shirts: "shirt",
+      "t-shirts": "t-shirt",
+      jeans: "jeans",
+      shorts: "shorts",
+      "hoodies-sweatshirts": "hoodie",
+      blazers: "blazer",
+      jackets: "jacket",
+      "formal-wear": "formal-pant",
+      trousers: "formal-pant",
+      joggers: "track-pant-and-joggers",
+      cargo: "cargo-pant",
+    };
+    const slug = backendSlugMap[selectedCategory];
+    if (slug) {
+      dispatch(fetchProducts({ category: slug, limit: 50 }));
+    }
+  }, [dispatch, selectedCategory]);
 
   // Live menswear from backend Redux store
   const allMenswear = useMemo(() => {

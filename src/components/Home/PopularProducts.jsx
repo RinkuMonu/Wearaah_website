@@ -9,10 +9,12 @@ import {
   normalizeBackendProduct,
 } from "../../utils/normalizeProduct";
 
+const EMPTY_OBJECT = {};
+
 export default function PopularProducts() {
   const dispatch = useDispatch();
   const key = JSON.stringify({ isTrending: true });
-  const reduxProductsState = useSelector((state) => state.products?.products || {});
+  const reduxProductsState = useSelector((state) => state.products?.products ?? EMPTY_OBJECT);
   const trendingProducts = reduxProductsState[key];
 
   useEffect(() => {

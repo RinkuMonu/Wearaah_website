@@ -5,13 +5,14 @@ import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import { fatchSubCategory } from "../../features/subCategory/subCategorySlice";
 import ProductCard from "../common/ProductCard";
 import { FiArrowRight } from "react-icons/fi";
-import { getAllReduxProducts, normalizeBackendProduct } from "../../utils/normalizeProduct";
+import { getAllReduxProducts, normalizeBackendProduct, resolveCanonicalCategory } from "../../utils/normalizeProduct";
 
 export default function JoggersSection() {
   const dispatch = useDispatch();
   const [selectedFit, setSelectedFit] = useState("All Jeans");
-  const reduxProductsState = useSelector((state) => state.products?.products || {});
-  const { subcategories } = useSelector((state) => state.subCategory || {});
+  const EMPTY_OBJ_REF = useMemo(() => ({}), []);
+  const reduxProductsState = useSelector((state) => state.products?.products) ?? EMPTY_OBJ_REF;
+  const { subcategories } = useSelector((state) => state.subCategory) ?? EMPTY_OBJ_REF;
 
   const jeansSubCat = useMemo(() => {
     if (!Array.isArray(subcategories)) return null;
@@ -23,7 +24,7 @@ export default function JoggersSection() {
   }, [subcategories]);
 
   useEffect(() => {
-    dispatch(fetchProducts({}));
+    dispatch(fetchProducts({ category: "jeans", limit: 20 }));
     dispatch(fatchSubCategory());
   }, [dispatch]);
 
@@ -46,11 +47,10 @@ export default function JoggersSection() {
       subCatList.length > 0 ? subCatList : getAllReduxProducts(reduxProductsState);
 
     return sourceList.filter((p) => {
-      const catText = `${p.category || ""} ${p.categoryId?.name || ""} ${p.categoryId?.slug || ""} ${p.subCategory || ""} ${p.subCategoryId?.name || ""} ${p.subCategoryId?.slug || ""}`.toLowerCase();
-      const nameText = String(p.name || "").toLowerCase();
-      const isNonJeansApparel = /\b(shirt|t-shirt|tshirt|tee|jacket|hoodie|blazer|coat|kurta)\b/.test(nameText);
-      if (isNonJeansApparel) return false;
-      return catText.includes("jean") || /\bjeans?\b/.test(nameText);
+      const canonical =
+        p.canonicalCategory ||
+        resolveCanonicalCategory(p.category, p.subCategory, p.name);
+      return canonical === "jeans";
     });
   }, [reduxProductsState, jeansSubCat?._id]);
 

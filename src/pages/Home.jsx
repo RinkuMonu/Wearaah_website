@@ -13,7 +13,6 @@ import DesignerShirts from "../components/Home/Kurtasets";
 import CountdownBanner from "../components/Home/BlackFriday";
 import Discount from "../components/Home/Discount";
 import Home_FAQ from "../components/FAQ/Home_FAQ";
-import ComboOffers from "../components/ComboOffers";
 import TrendingCategorie from "../components/Home/TrendingCategorie";
 import api from "../components/service/axios";
 
@@ -69,6 +68,7 @@ export default function Home() {
       <DesignerShirts />
       {renderFestivalOffer("after-shirts")}
       {renderFestivalOffer("before-faq")}
+      <FranchiseOpportunity />
       <Home_FAQ />
     </>
   );

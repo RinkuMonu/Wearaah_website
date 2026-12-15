@@ -1,5 +1,98 @@
 import { resolveImageUrl } from "./resolveImage";
 
+const CATEGORY_ALIAS_MAP = {
+  shirt: "shirts",
+  shirts: "shirts",
+  "designer-shirt": "shirts",
+  "designer-shirts": "shirts",
+  "artisan-shirts": "shirts",
+  "egyptian-cotton-shirts": "shirts",
+  "t-shirt": "t-shirts",
+  tshirt: "t-shirts",
+  tshirts: "t-shirts",
+  "t-shirts": "t-shirts",
+  jean: "jeans",
+  jeans: "jeans",
+  denim: "jeans",
+  "contemporary-denim": "jeans",
+  short: "shorts",
+  shorts: "shorts",
+  hoodie: "hoodies-sweatshirts",
+  hoodies: "hoodies-sweatshirts",
+  sweatshirt: "hoodies-sweatshirts",
+  sweatshirts: "hoodies-sweatshirts",
+  "hoodies-sweatshirts": "hoodies-sweatshirts",
+  blazer: "blazers",
+  blazers: "blazers",
+  "blazer-coat": "blazers",
+  "blazer-and-coat": "blazers",
+  "blazers-coats": "blazers",
+  suit: "blazers",
+  suits: "blazers",
+  coat: "blazers",
+  coats: "blazers",
+  tuxedo: "blazers",
+  tuxedos: "blazers",
+  jacket: "jackets",
+  jackets: "jackets",
+  "formal pant": "formal-wear",
+  "formal-pant": "formal-wear",
+  "formal-wear": "formal-wear",
+  formal: "formal-wear",
+  formals: "formal-wear",
+  trouser: "trousers",
+  trousers: "trousers",
+  chinos: "trousers",
+  "track pant & joggers": "joggers",
+  "track-pant-and-joggers": "joggers",
+  "track-pants": "joggers",
+  trackpants: "joggers",
+  jogger: "joggers",
+  joggers: "joggers",
+  "cargo pant": "cargo",
+  "cargo-pant": "cargo",
+  cargo: "cargo",
+  cargos: "cargo",
+  sweater: "sweaters",
+  sweaters: "sweaters",
+  "flat-knits": "sweaters",
+  flatknits: "sweaters",
+};
+
+/**
+ * Resolves a product's strict canonical category ID based on explicit garment
+ * nouns in the product name (catching mis-tagged DB entries like jeans tagged
+ * as shorts/blazer/jacket) and normalized category/subcategory slugs.
+ */
+export function resolveCanonicalCategory(rawCategory = "", rawSubCategory = "", productName = "") {
+  const name = String(productName || "").toLowerCase();
+  const cat = String(rawCategory || "").trim().toLowerCase();
+  const sub = String(rawSubCategory || "").trim().toLowerCase();
+
+  // 1. Explicit garment noun checks on product name prevent cross-category leaks
+  if (/\b(t-shirt|t-\s*shirt|tshirt|tshirts)\b/.test(name)) return "t-shirts";
+  if (/\b(shorts|bermuda)\b/.test(name)) return "shorts";
+  if (/\b(hoodie|hoodies|sweatshirt|sweatshirts)\b/.test(name)) return "hoodies-sweatshirts";
+  if (/\b(blazer|blazers|tuxedo|tuxedos)\b/.test(name)) return "blazers";
+  if (/\b(jacket|jackets|parka|shacket)\b/.test(name)) return "jackets";
+  if (/\b(track\s*pant|track\s*pants|track\s*trouser|track\s*trousers|jogger|joggers)\b/.test(name)) {
+    return "joggers";
+  }
+  if (/\b(jeans)\b/.test(name)) return "jeans";
+  if (/\b(cargo\s*pant|cargo\s*pants)\b/.test(name)) return "cargo";
+  if (/\b(formal\s*pant|formal\s*pants|formal\s*trouser|formal\s*trousers)\b/.test(name)) {
+    return "formal-wear";
+  }
+  if (/\b(shirt|shirts)\b/.test(name) && !/\b(t-shirt|t-\s*shirt|tshirt|sweatshirt)\b/.test(name)) {
+    return "shirts";
+  }
+
+  // 2. Fallback to normalized backend category or subcategory
+  if (CATEGORY_ALIAS_MAP[cat]) return CATEGORY_ALIAS_MAP[cat];
+  if (CATEGORY_ALIAS_MAP[sub]) return CATEGORY_ALIAS_MAP[sub];
+  return cat || sub || "";
+}
+
 /**
  * Normalizes a live backend product object into the UI product card shape.
  * Returns null if the input is falsy or has no valid identifier.
@@ -97,6 +190,11 @@ export function normalizeBackendProduct(p) {
     front,
     back,
     category: String(categoryName).toLowerCase(),
+    canonicalCategory: resolveCanonicalCategory(
+      categoryName,
+      subCategoryName,
+      p.name || p.title || ""
+    ),
     categoryLabel: categoryName,
     subCategory: String(subCategoryName).toLowerCase(),
     colors,
