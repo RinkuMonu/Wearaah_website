@@ -25,6 +25,7 @@ import OurStory from "./pages/OurStory.jsx";
 import StoreLocator from "./pages/StoreLocator.jsx";
 import ShippingPolicy from "./pages/ShippingPolicy.jsx";
 import TrackOrder from "./pages/TrackOrder.jsx";
+import TrackingPartner from "./pages/TrackingPartner.jsx";
 import ReturnOrder from "./pages/ReturnOrder.jsx";
 import FranchisePage from "./pages/FranchisePage.jsx";
 import ContactUs from "./pages/ContactUs.jsx";
@@ -135,6 +136,7 @@ function App() {
           <Route path="track-order" element={<TrackOrder />} />
           <Route path="pages/track-order" element={<TrackOrder />} />
           <Route path="order-status" element={<TrackOrder />} />
+          <Route path="tracking-partner" element={<TrackingPartner />} />
           <Route path="return-order" element={<ReturnOrder />} />
           <Route path="pages/return-order" element={<ReturnOrder />} />
           <Route path="becomeapartner" element={<BecomeAPartner />} />

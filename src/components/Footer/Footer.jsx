@@ -100,6 +100,15 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  to="/tracking-partner"
+                  onClick={scrollToTop}
+                  className="hover:text-[#0B2868] transition-colors block"
+                >
+                  Tracking Partner
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/return-order"
                   onClick={handleReturnOrderClick}
                   className="hover:text-[#0B2868] transition-colors block"
