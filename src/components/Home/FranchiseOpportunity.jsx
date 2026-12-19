@@ -96,9 +96,9 @@ export default function FranchiseOpportunity() {
               <Link
                 to="/franchise-opportunity"
                 onClick={scrollToTop}
-                className="group relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.12em] shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-0.5"
+                className="group relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white hover:bg-blue-50 text-[#0B2868] text-xs sm:text-sm font-bold uppercase tracking-[0.12em] shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-0.5"
               >
-                <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+                <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-[#0B2868]/10 to-transparent" />
                 <FiCompass size={16} />
                 <span>EXPLORE FRANCHISE OPPORTUNITY</span>
                 <FiArrowRight
