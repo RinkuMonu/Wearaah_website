@@ -3,24 +3,43 @@ import { Link } from "react-router-dom";
 import { FiArrowRight } from "react-icons/fi";
 import { fetchShopTheLookVideos } from "../utils/shopTheLookService";
 import { OUTFIT_LOOKS } from "../data/outfitLooks";
-import { TrendingVideoCard } from "../components/Home/TrendingCategorie";
+import {
+  TrendingVideoCard,
+  normalizeVideoLook,
+} from "../components/Home/TrendingCategorie";
+import api from "../components/service/axios";
 
 export default function ShopTheLookPage() {
-  const [videos, setVideos] = useState(OUTFIT_LOOKS);
+  const [looks, setLooks] = useState(OUTFIT_LOOKS.map(normalizeVideoLook));
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     window.scrollTo(0, 0);
     let cancelled = false;
-    fetchShopTheLookVideos().then((res) => {
-      if (cancelled) return;
-      if (Array.isArray(res.videos) && res.videos.length > 0) {
-        setVideos(res.videos);
-      } else {
-        setVideos(OUTFIT_LOOKS);
-      }
-      setLoading(false);
-    });
+    fetchShopTheLookVideos()
+      .then((res) => {
+        if (cancelled) return;
+        if (Array.isArray(res.videos) && res.videos.length > 0) {
+          setLooks(res.videos.map(normalizeVideoLook).filter(Boolean));
+          setLoading(false);
+          return;
+        }
+        return api
+          .get("/videos")
+          .then((fallbackRes) => {
+            if (cancelled) return;
+            const list = Array.isArray(fallbackRes?.data?.videos)
+              ? fallbackRes.data.videos.map(normalizeVideoLook).filter(Boolean)
+              : [];
+            setLooks(list.length > 0 ? list : OUTFIT_LOOKS.map(normalizeVideoLook));
+          })
+          .catch(() => {
+            if (!cancelled) setLooks(OUTFIT_LOOKS.map(normalizeVideoLook));
+          });
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
     return () => {
       cancelled = true;
     };
@@ -51,32 +70,35 @@ export default function ShopTheLookPage() {
               Explore outfits. Discover your style.
             </p>
           </div>
-          <span className="text-xs uppercase tracking-widest text-neutral-500">
-            {videos.length} {videos.length === 1 ? "Look" : "Looks"}
-          </span>
+          {!loading && (
+            <span className="text-xs uppercase tracking-widest text-neutral-500">
+              {looks.length} {looks.length === 1 ? "Look" : "Looks"}
+            </span>
+          )}
         </div>
 
-        {/* All Shop the Look Videos (Priority 1: Admin API, Priority 2: Default Showcase) */}
-        {loading && videos.length === 0 ? (
+        {/* All Shop the Look Videos */}
+        {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[0, 1, 2, 3].map((idx) => (
-              <div
-                key={idx}
-                className="aspect-[9/16] rounded-2xl bg-neutral-100 animate-pulse"
-              />
+            {Array.from({ length: 8 }).map((_, idx) => (
+              <div key={idx} className="animate-pulse">
+                <div className="aspect-[9/16] w-full rounded-2xl bg-neutral-200" />
+                <div className="mt-3 h-4 w-3/4 bg-neutral-200 rounded" />
+                <div className="mt-2 h-3 w-1/2 bg-neutral-100 rounded" />
+              </div>
             ))}
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {videos.map((look) => (
+            {looks.map((look) => (
               <article key={look.id} className="flex flex-col">
                 <TrendingVideoCard item={look} />
                 <div className="pt-3 px-1 flex-1 flex flex-col justify-between gap-2">
                   <div>
                     <Link
-                      to={`/outfit/${look.id}`}
+                      to={look.targetUrl || `/outfit/${look.id}`}
                       state={{ look }}
-                      className="block text-sm font-medium uppercase tracking-wider text-neutral-900 hover:text-[#0B2868] transition-colors"
+                      className="block text-sm font-medium uppercase tracking-wider text-neutral-900 hover:text-[#0B2868] transition-colors line-clamp-1"
                     >
                       {look.title}
                     </Link>
@@ -88,14 +110,18 @@ export default function ShopTheLookPage() {
                   </div>
                   <div className="pt-1 flex items-center justify-between text-[11px] uppercase tracking-wider">
                     <span className="text-neutral-400">
-                      {Array.isArray(look.productIds) ? look.productIds.length : 0} Pieces
+                      {look.comboId
+                        ? "2-Piece Combo"
+                        : Array.isArray(look.productIds)
+                        ? `${look.productIds.length} Pieces`
+                        : "Featured Look"}
                     </span>
                     <Link
-                      to={`/outfit/${look.id}`}
+                      to={look.targetUrl || `/outfit/${look.id}`}
                       state={{ look }}
                       className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:text-[#0B2868] transition-colors"
                     >
-                      <span>SHOP THE LOOK</span>
+                      <span>{look.comboId ? "VIEW COMBO" : "SHOP THE LOOK"}</span>
                       <FiArrowRight size={12} />
                     </Link>
                   </div>
