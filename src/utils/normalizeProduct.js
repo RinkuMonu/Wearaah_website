@@ -199,6 +199,7 @@ export function normalizeBackendProduct(p) {
     subCategory: String(subCategoryName).toLowerCase(),
     colors,
     sizes,
+    ...(totalStock !== undefined ? { stock: totalStock } : {}),
     isNewArrival: Boolean(p.isNewArrival),
     isTrending: Boolean(p.isTrending),
     isSoldOut: false,

@@ -1,4 +1,3 @@
-
 import api from "../components/service/axios";
 import { addToCart } from "../features/Cart/cartSlice";
 import {
@@ -26,86 +25,154 @@ const getValidStock = (stock) => {
   return parsedStock;
 };
 
-/**
- * Resolves a backend variantId for a product.
- */
-async function resolveBackendVariantId(
-  product,
-  preferredColor = "",
-  preferredSize = ""
-) {
-  const pid = String(product?._id || product?.id || "");
-
-  const variants = Array.isArray(product?.rawVariants)
-    ? product.rawVariants
-    : Array.isArray(product?.variants)
-      ? product.variants
-      : [];
-
+function findMatchingVariant(variants, preferredColor = "", preferredSize = "") {
+  if (!Array.isArray(variants) || variants.length === 0) return null;
   const color = normalize(preferredColor);
   const size = normalize(preferredSize);
 
-  const matchingVariant = variants.find((variant) => {
-    const variantColor = normalize(
-      variant.color || variant.attributes?.color
-    );
-    const variantSize = normalize(
-      variant.size || variant.attributes?.size
-    );
-
-    return (
-      (!color || variantColor === color) &&
-      (!size || variantSize === size)
-    );
+  // 1. Exact match on both color and size (prefer in-stock)
+  const exactInStock = variants.find((v) => {
+    const vc = normalize(v.color || v.attributes?.color);
+    const vs = normalize(v.size || v.attributes?.size);
+    const s = Number(v.stock ?? 0);
+    return (!color || vc === color) && (!size || vs === size) && s > 0;
   });
+  if (exactInStock) return exactInStock;
 
-  if (matchingVariant?._id) {
-    return String(matchingVariant._id);
+  const exactAny = variants.find((v) => {
+    const vc = normalize(v.color || v.attributes?.color);
+    const vs = normalize(v.size || v.attributes?.size);
+    return (!color || vc === color) && (!size || vs === size);
+  });
+  if (exactAny) return exactAny;
+
+  // 2. Match on size only (prefer in-stock)
+  if (size) {
+    const sizeMatch =
+      variants.find(
+        (v) =>
+          normalize(v.size || v.attributes?.size) === size &&
+          Number(v.stock ?? 0) > 0
+      ) ||
+      variants.find((v) => normalize(v.size || v.attributes?.size) === size);
+    if (sizeMatch) return sizeMatch;
   }
 
-  const directVariantId =
-    product?.defaultVariantId ||
-    product?.variantId;
+  // 3. Fallback to first in-stock variant, or first variant
+  return variants.find((v) => Number(v.stock ?? 0) > 0) || variants[0];
+}
 
-  if (directVariantId) {
-    return String(directVariantId);
-  }
-
-  if (!OBJECT_ID_RE.test(pid)) {
-    return "";
-  }
+async function fetchLiveVariantsForProduct(pid) {
+  if (!OBJECT_ID_RE.test(pid)) return { variants: [], product: null };
 
   try {
-    const response = await api.get(
-      `/variant/products/${pid}/variants`
-    );
-
+    const response = await api.get(`/variant/products/${pid}/variants`);
     const list = Array.isArray(response.data?.variants)
       ? response.data.variants
       : Array.isArray(response.data)
         ? response.data
         : [];
-
-    if (!list.length) return "";
-
-    const matched = list.find((variant) => {
-      const variantColor = normalize(
-        variant.color || variant.attributes?.color
-      );
-      const variantSize = normalize(
-        variant.size || variant.attributes?.size
-      );
-
-      return (
-        (!color || variantColor === color) &&
-        (!size || variantSize === size)
-      );
-    });
-
-    return matched?._id ? String(matched._id) : "";
+    if (list.length > 0) {
+      return { variants: list, product: null };
+    }
   } catch {
-    return "";
+    // Fallback to /product/:id below
   }
+
+  try {
+    const prodRes = await api.get(`/product/${pid}`);
+    const p = prodRes.data?.product || null;
+    const list = Array.isArray(prodRes.data?.variants)
+      ? prodRes.data.variants
+      : Array.isArray(p?.variants)
+        ? p.variants
+        : [];
+    return { variants: list, product: p };
+  } catch {
+    return { variants: [], product: null };
+  }
+}
+
+/**
+ * Resolves live variantId and stock from embedded variants or backend API.
+ */
+async function resolveVariantAndStock(
+  product,
+  preferredColor = "",
+  preferredSize = "",
+  passedVariantId = "",
+  passedStock = null
+) {
+  const pid = String(product?._id || product?.id || "");
+  const embeddedVariants = Array.isArray(product?.rawVariants)
+    ? product.rawVariants
+    : Array.isArray(product?.variants)
+      ? product.variants
+      : [];
+
+  let matchedVariant = passedVariantId
+    ? embeddedVariants.find(
+        (v) => String(v?._id || v?.variantId) === String(passedVariantId)
+      )
+    : findMatchingVariant(embeddedVariants, preferredColor, preferredSize);
+
+  let resolvedVariantId =
+    passedVariantId ||
+    (matchedVariant?._id ? String(matchedVariant._id) : "") ||
+    (matchedVariant?.variantId ? String(matchedVariant.variantId) : "") ||
+    String(product?.defaultVariantId || product?.variantId || "");
+
+  let resolvedStock =
+    matchedVariant?.stock !== undefined && matchedVariant?.stock !== null
+      ? matchedVariant.stock
+      : passedStock !== undefined && passedStock !== null && passedStock !== ""
+        ? passedStock
+        : product?.stock;
+
+  // Fetch live inventory from backend whenever variantId or stock is missing
+  if (
+    (!resolvedVariantId ||
+      resolvedStock === null ||
+      resolvedStock === undefined ||
+      resolvedStock === "") &&
+    OBJECT_ID_RE.test(pid)
+  ) {
+    const { variants: liveVariants, product: liveProduct } =
+      await fetchLiveVariantsForProduct(pid);
+
+    if (liveVariants.length > 0) {
+      matchedVariant = passedVariantId
+        ? liveVariants.find(
+            (v) => String(v?._id || v?.variantId) === String(passedVariantId)
+          ) || findMatchingVariant(liveVariants, preferredColor, preferredSize)
+        : findMatchingVariant(liveVariants, preferredColor, preferredSize);
+
+      if (matchedVariant) {
+        resolvedVariantId = String(
+          matchedVariant._id || matchedVariant.variantId || resolvedVariantId || ""
+        );
+        if (matchedVariant.stock !== undefined && matchedVariant.stock !== null) {
+          resolvedStock = matchedVariant.stock;
+        }
+      }
+    }
+
+    if (
+      (resolvedStock === null ||
+        resolvedStock === undefined ||
+        resolvedStock === "") &&
+      liveProduct?.stock !== undefined &&
+      liveProduct?.stock !== null
+    ) {
+      resolvedStock = liveProduct.stock;
+    }
+  }
+
+  return {
+    variantId: resolvedVariantId,
+    stock: resolvedStock,
+    matchedVariant,
+  };
 }
 
 /**
@@ -137,30 +204,62 @@ export async function addProductToCart({
     throw new Error("Please enter a valid quantity.");
   }
 
-  // Strict stock validation for both guest and logged-in users.
-  const currentStock = getValidStock(stock);
+  // Resolve live variant & stock before validating
+  const resolved = await resolveVariantAndStock(
+    product,
+    color,
+    size,
+    variantId,
+    stock
+  );
+
+  const currentStock = getValidStock(resolved.stock);
+  const effectiveVariantId = resolved.variantId;
+  const effectiveSize =
+    resolved.matchedVariant?.size ||
+    resolved.matchedVariant?.attributes?.size ||
+    size;
+  const effectiveColor =
+    resolved.matchedVariant?.color ||
+    resolved.matchedVariant?.attributes?.color ||
+    color;
+  const effectivePrice = Number(
+    resolved.matchedVariant?.price ??
+      resolved.matchedVariant?.sellingPrice ??
+      price ??
+      0
+  );
+  const effectiveMrp = Number(
+    resolved.matchedVariant?.mrp ?? mrp ?? effectivePrice
+  );
 
   if (qty > currentStock) {
-    throw new Error(
-      `Only ${currentStock} item(s) available in stock`
-    );
+    throw new Error(`Only ${currentStock} item(s) available in stock`);
   }
 
   // Logged-in user -> backend cart
   if (user && dispatch) {
-    const resolvedVariantId =
-      variantId ||
-      (await resolveBackendVariantId(product, color, size));
+    if (!effectiveVariantId) {
+      throw new Error("Could not find the selected product variant.");
+    }
 
-    if (!resolvedVariantId) {
-      throw new Error(
-        "Could not find the selected product variant."
-      );
+    const existingLoggedInQty = Array.isArray(reduxCartItems)
+      ? reduxCartItems
+          .filter(
+            (item) =>
+              String(item.variant?._id || item.variantId || "") ===
+              String(effectiveVariantId)
+          )
+          .reduce((sum, item) => sum + Number(item.quantity || 0), 0)
+      : 0;
+
+    if (existingLoggedInQty + qty > currentStock) {
+      throw new Error(`Only ${currentStock} item(s) available in stock`);
     }
 
     await dispatch(
       addToCart({
-        variantId: resolvedVariantId,
+        variantId: effectiveVariantId,
         quantity: qty,
       })
     ).unwrap();
@@ -168,7 +267,7 @@ export async function addProductToCart({
     return {
       ok: true,
       mode: "api",
-      variantId: resolvedVariantId,
+      variantId: effectiveVariantId,
     };
   }
 
@@ -177,37 +276,37 @@ export async function addProductToCart({
 
   const existingIndex = existing.findIndex(
     (item) =>
-      (variantId && item.variantId === variantId) ||
-      (
-        (item.productId === pid || item.id === pid) &&
-        item.size === size &&
-        item.color === color
-      )
+      (effectiveVariantId && item.variantId === effectiveVariantId) ||
+      ((item.productId === pid || item.id === pid) &&
+        item.size === effectiveSize &&
+        item.color === effectiveColor)
   );
 
   const existingQty =
-    existingIndex > -1
-      ? Number(existing[existingIndex].quantity || 0)
-      : 0;
+    existingIndex > -1 ? Number(existing[existingIndex].quantity || 0) : 0;
+
+  if (existingQty + qty > currentStock) {
+    throw new Error(`Only ${currentStock} item(s) available in stock`);
+  }
 
   if (existingIndex > -1) {
     existing[existingIndex].quantity = existingQty + qty;
     existing[existingIndex].stock = currentStock;
 
-    if (variantId) {
-      existing[existingIndex].variantId = variantId;
+    if (effectiveVariantId) {
+      existing[existingIndex].variantId = effectiveVariantId;
     }
   } else {
     existing.push({
-      lineId: `${pid}-${size}-${color}-${Date.now()}`,
+      lineId: `${pid}-${effectiveSize}-${effectiveColor}-${Date.now()}`,
       productId: pid,
       id: pid,
-      ...(variantId ? { variantId } : {}),
+      ...(effectiveVariantId ? { variantId: effectiveVariantId } : {}),
       quantity: qty,
-      size,
-      color,
-      price,
-      mrp,
+      size: effectiveSize,
+      color: effectiveColor,
+      price: effectivePrice,
+      mrp: effectiveMrp,
       name,
       image,
       stock: currentStock,

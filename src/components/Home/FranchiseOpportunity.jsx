@@ -108,7 +108,7 @@ export default function FranchiseOpportunity() {
               </Link>
 
               <Link
-                to="/contact-us"
+                to="/franchise"
                 onClick={scrollToTop}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-blue-50 text-[#0B2868] text-xs sm:text-sm font-bold uppercase tracking-[0.12em] shadow-md transition-all duration-300 hover:-translate-y-0.5"
               >

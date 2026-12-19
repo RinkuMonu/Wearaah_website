@@ -57,6 +57,8 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
   const { user } = useAuth();
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [addedId, setAddedId] = useState("");
+  const [addingId, setAddingId] = useState("");
+  const [selectedSizes, setSelectedSizes] = useState({});
 
   const cartIdentifiers = useMemo(() => {
     const set = new Set();
@@ -135,10 +137,20 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
   }
 
   const handleAddToBag = async (product) => {
-    const id = product.id || product._id;
+    const id = String(product.id || product._id || "");
+    if (!id || addingId === id) return;
+
+    const sizesList = Array.isArray(product.sizes) ? product.sizes.filter(Boolean) : [];
+    const chosenSize = selectedSizes[id] || (sizesList.length === 1 ? sizesList[0] : "");
+
+    if (sizesList.length > 1 && !chosenSize) {
+      toast.info(`Please select a size for ${product.name}`);
+      return;
+    }
+
     const price = Number(product.price || product.startingPrice || 0);
     const mrp = Number(product.originalPrice || product.mrp || 0);
-    const selectedSize = product.sizes?.[0] || "M";
+    const selectedSize = chosenSize || sizesList[0] || "M";
     const selectedColor = product.colors?.[0] || "Standard";
     const rawFront =
       product.front ||
@@ -147,6 +159,7 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
     const frontImage = resolveImageUrl(rawFront, "/images/placeholder.png");
 
     try {
+      setAddingId(id);
       await addProductToCart({
         product,
         quantity: 1,
@@ -167,6 +180,8 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
       setTimeout(() => setAddedId((prev) => (prev === id ? "" : prev)), 1500);
     } catch (err) {
       toast.error(err?.message || "Unable to add item to bag");
+    } finally {
+      setAddingId((prev) => (prev === id ? "" : prev));
     }
   };
 
@@ -273,18 +288,47 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
                       </span>
                     )}
                   </div>
+                  {Array.isArray(product.sizes) && product.sizes.length > 1 && (
+                    <div className="mt-2 flex flex-wrap gap-1">
+                      {product.sizes.slice(0, 5).map((sz) => {
+                        const isPicked = selectedSizes[String(pid)] === sz;
+                        return (
+                          <button
+                            key={sz}
+                            type="button"
+                            onClick={() =>
+                              setSelectedSizes((prev) => ({
+                                ...prev,
+                                [String(pid)]: sz,
+                              }))
+                            }
+                            className={`px-1.5 py-0.5 text-[10px] font-medium border rounded transition-colors cursor-pointer ${
+                              isPicked
+                                ? "bg-[#0B2868] text-white border-[#0B2868]"
+                                : "bg-white text-neutral-700 border-neutral-300 hover:border-[#0B2868]"
+                            }`}
+                          >
+                            {sz}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
 
                 <button
                   type="button"
+                  disabled={addingId === String(pid)}
                   onClick={() => handleAddToBag(product)}
-                  className={`w-full py-2 px-2 border text-[11px] font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                  className={`w-full py-2 px-2 border text-[11px] font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
                     isAdded
                       ? "bg-[#0B2868] text-white border-[#0B2868]"
                       : "bg-white text-[#0B2868] border-[#0B2868]/30 hover:bg-[#0B2868] hover:text-white hover:border-[#0B2868]"
                   }`}
                 >
-                  {isAdded ? (
+                  {addingId === String(pid) ? (
+                    <span>Adding...</span>
+                  ) : isAdded ? (
                     <>
                       <Check size={13} />
                       <span>Added</span>

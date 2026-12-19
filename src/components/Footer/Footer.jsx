@@ -64,7 +64,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  to="/franchise"
+                  to="/franchise-opportunity"
                   onClick={scrollToTop}
                   className="hover:text-[#0B2868] transition-colors block"
                 >
