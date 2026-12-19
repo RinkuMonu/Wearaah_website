@@ -502,17 +502,17 @@ const ProductCard = React.memo(function ProductCard({
         </button>
       </Link>
 
-      <div className="pt-2.5 pb-2 flex flex-col">
+      <div className="px-3 sm:px-4 pt-3 pb-3.5 flex flex-col gap-1.5 min-w-0">
         <Link
           to={linkTo}
-          className="text-[12px] sm:text-[13px] uppercase tracking-wide font-normal text-neutral-800 line-clamp-1 hover:text-black transition-colors mb-1"
+          className="block w-full truncate text-[12px] sm:text-[13px] uppercase tracking-wide font-medium leading-snug text-neutral-900 hover:text-[#0B2868] transition-colors"
           title={name}
         >
           {name}
         </Link>
 
-        <div className="flex items-baseline gap-2">
-          <span className="text-[13px] sm:text-[14px] font-normal sm:font-medium text-[#ED1C24]">
+        <div className="flex items-baseline flex-wrap gap-x-2 gap-y-0.5 min-w-0">
+          <span className="text-[13px] sm:text-[14px] font-semibold text-[#ED1C24]">
             ₹{CURRENCY_FORMATTER.format(price)}
           </span>
 
