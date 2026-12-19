@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -105,7 +106,7 @@ export function TrendingVideoCard({ item }) {
   const showWatermark = !currentVideoSrc || videoFailed;
 
   return (
-    <div className="group relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B2868] via-[#081F54] to-neutral-900 border border-neutral-200 shadow-sm">
+    <div className="group relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B2868] via-[#081F54] to-neutral-900 border border-neutral-200 shadow-sm transition-all duration-400 hover:shadow-xl hover:-translate-y-1">
       {!showWatermark ? (
         <video
           ref={videoRef}
@@ -149,7 +150,7 @@ export function TrendingVideoCard({ item }) {
           type="button"
           onClick={togglePlay}
           aria-label={isPlaying ? `Pause ${item.title} video` : `Play ${item.title} video`}
-          className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/55 hover:bg-black text-white backdrop-blur-xs flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/55 hover:bg-black text-white backdrop-blur-xs flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
         >
           {isPlaying ? <FiPause size={13} /> : <FiPlay size={13} className="ml-0.5" />}
         </button>
@@ -190,6 +191,7 @@ export function TrendingVideoCard({ item }) {
 }
 
 export default function TrendingCategorie() {
+  const prefersReducedMotion = useReducedMotion();
   const [prevEl, setPrevEl] = useState(null);
   const [nextEl, setNextEl] = useState(null);
   const [looks, setLooks] = useState(OUTFIT_LOOKS.map(normalizeVideoLook));
@@ -242,7 +244,13 @@ export default function TrendingCategorie() {
           </Link>
         </div>
 
-        <div className="relative">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative"
+        >
           {/* Left Arrow */}
           <button
             ref={setPrevEl}
@@ -293,7 +301,7 @@ export default function TrendingCategorie() {
               </SwiperSlide>
             ))}
           </Swiper>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

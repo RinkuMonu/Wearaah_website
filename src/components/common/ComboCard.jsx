@@ -90,7 +90,7 @@ export default function ComboCard({ combo, addingId, onAddCombo }) {
   const comboTitle = formatComboTitle(combo?.name);
 
   return (
-    <div className="h-full bg-white border border-neutral-200 rounded-xl flex flex-col p-4 sm:p-5 transition-shadow hover:shadow-lg">
+    <div className="group/combo h-full bg-white border border-neutral-200 rounded-xl flex flex-col p-4 sm:p-5 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
       {/* 1. Header Row: Badge (left) + Combo Name (right) */}
       <div className="flex items-center justify-between gap-2 mb-4 min-h-[28px]">
         <span className="shrink-0 inline-block bg-[#0B2868] text-white text-[10px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded">
@@ -115,7 +115,7 @@ export default function ComboCard({ combo, addingId, onAddCombo }) {
           return (
             <React.Fragment key={product._id || index}>
               {index === 1 && (
-                <div className="self-center flex h-7 w-7 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-neutral-600 shrink-0">
+                <div className="self-center flex h-7 w-7 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-neutral-600 shrink-0 transition-all duration-300 group-hover/combo:scale-110 group-hover/combo:rotate-90 group-hover/combo:border-[#0B2868] group-hover/combo:text-[#0B2868]">
                   <FiPlus size={14} />
                 </div>
               )}
@@ -182,7 +182,7 @@ export default function ComboCard({ combo, addingId, onAddCombo }) {
       <div className="mt-4 grid grid-cols-2 gap-2.5">
         <Link
           to={`/combo/${combo._id}`}
-          className="inline-flex items-center justify-center rounded-lg border border-[#0B2868] px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#0B2868] hover:bg-[#F0F5FC] transition-colors"
+          className="inline-flex items-center justify-center rounded-lg border border-[#0B2868] px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#0B2868] hover:bg-[#F0F5FC] hover:-translate-y-0.5 transition-all duration-300"
         >
           View Combo
         </Link>
@@ -191,7 +191,7 @@ export default function ComboCard({ combo, addingId, onAddCombo }) {
           type="button"
           disabled={addingId === combo._id}
           onClick={() => onAddCombo(combo)}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0B2868] hover:bg-[#081F54] text-white px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0B2868] hover:bg-[#081F54] text-white px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider hover:-translate-y-0.5 hover:shadow-md transition-all duration-300 cursor-pointer disabled:opacity-60"
         >
           <FiShoppingBag size={13} />
           <span>{addingId === combo._id ? "Adding..." : "Add Combo"}</span>

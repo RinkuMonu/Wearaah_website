@@ -1,4 +1,5 @@
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { FaFacebookF, FaInstagram } from "react-icons/fa6";
 import { useAuth } from "../service/AuthContext";
@@ -6,6 +7,7 @@ import { openCookieSettings } from "../../utils/cookieConsent";
 
 export default function Footer() {
   const navigate = useNavigate();
+  const prefersReducedMotion = useReducedMotion();
   const { user, loading: authLoading } = useAuth();
   const isAuthenticated = Boolean(
     user?.user || user || (authLoading && localStorage.getItem("token"))
@@ -36,7 +38,13 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-12 sm:pt-16 pb-10">
         
         {/* ─── 1. MAIN FOUR COLUMNS ─── */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 lg:gap-14 pb-12 sm:pb-14">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 lg:gap-14 pb-12 sm:pb-14"
+        >
           
           {/* Column 1: DISCOVER WEARAAH */}
           <div>
@@ -227,7 +235,7 @@ export default function Footer() {
             </ul>
           </div>
 
-        </div>
+        </motion.div>
 
         {/* ─── 2. SOCIAL MEDIA & SECURE PAYMENT BAR ─── */}
         <div className="border-t border-neutral-200/90 pt-8 sm:pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8">

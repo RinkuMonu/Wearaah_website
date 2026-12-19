@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FiRefreshCw, FiCheckCircle, FiClock, FiHelpCircle } from "react-icons/fi";
+import RefundReturnAnimation from "../components/RefundReturnAnimation";
 
 export default function RefundPolicy() {
   useEffect(() => {
@@ -10,17 +11,25 @@ export default function RefundPolicy() {
   return (
     <div className="w-full bg-white text-neutral-900 font-sans">
       {/* ─── HEADER ─── */}
-      <section className="bg-neutral-50 border-b border-neutral-200 py-12 sm:py-16 px-6 sm:px-8 text-center">
-        <div className="max-w-4xl mx-auto">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2868]">
-            Customer Assurance
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 mt-2 mb-3">
-            Return &amp; Refund Policy
-          </h1>
-          <p className="text-xs sm:text-sm text-neutral-500 font-normal">
-            7-Day Hassle-Free Doorstep Returns &amp; Easy Size Exchanges
-          </p>
+      <section className="bg-neutral-50 border-b border-neutral-200 py-12 sm:py-16 px-6 sm:px-8">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[1fr_0.85fr] gap-8 lg:gap-12 items-center">
+          <div className="text-center md:text-left">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2868]">
+              Customer Assurance
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 mt-2 mb-3">
+              Return &amp; Refund Policy
+            </h1>
+            <p className="text-xs sm:text-sm text-neutral-500 font-normal">
+              7-Day Hassle-Free Doorstep Returns &amp; Easy Size Exchanges
+            </p>
+          </div>
+          <div className="w-full max-w-sm mx-auto md:max-w-none bg-white border border-neutral-200 p-4 sm:p-6">
+            <RefundReturnAnimation />
+            <p className="text-[11px] text-neutral-500 text-center mt-3">
+              7-day easy returns &amp; verified refunds
+            </p>
+          </div>
         </div>
       </section>
 

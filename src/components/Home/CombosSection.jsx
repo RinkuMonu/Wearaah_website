@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
@@ -24,6 +25,7 @@ import ComboCard, {
 export default function CombosSection() {
   const dispatch = useDispatch();
   const { user } = useAuth();
+  const prefersReducedMotion = useReducedMotion();
 
   const [combos, setCombos] = useState([]);
   const [addingId, setAddingId] = useState("");
@@ -201,15 +203,25 @@ export default function CombosSection() {
               1024: { slidesPerView: 3, spaceBetween: 24 },
             }}
           >
-            {combos.map((combo) => (
+            {combos.map((combo, idx) => (
               <SwiperSlide key={combo._id} className="!h-auto flex">
-                <div className="w-full">
+                <motion.div
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: Math.min(idx * 0.08, 0.3),
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="w-full"
+                >
                   <ComboCard
                     combo={combo}
                     addingId={addingId}
                     onAddCombo={handleAddCombo}
                   />
-                </div>
+                </motion.div>
               </SwiperSlide>
             ))}
           </Swiper>
