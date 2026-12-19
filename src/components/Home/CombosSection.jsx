@@ -1,71 +1,25 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { FiArrowRight, FiPlus, FiShoppingBag } from "react-icons/fi";
+import { FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { toast } from "react-toastify";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 import api from "../service/axios";
 import { useAuth } from "../service/AuthContext";
 import { addToCart } from "../../features/Cart/cartSlice";
 import { getCartItems, setCartItems } from "../../utils/cartStorage";
 import {
   resolveImageUrl,
-  handleImageFallback,
   DEFAULT_PLACEHOLDER_LOGO,
-  isPlaceholderLogo,
 } from "../../utils/resolveImage";
-
-const formatINR = (amount) =>
-  new Intl.NumberFormat("en-IN", {
-    maximumFractionDigits: 0,
-  }).format(Number(amount || 0));
-
-const getFirstVariant = (product) => {
-  if (!product) return null;
-
-  if (Array.isArray(product.variants) && product.variants.length > 0) {
-    return (
-      product.variants.find((v) => v?.variantId || v?._id) || null
-    );
-  }
-
-  if (product.variantId) {
-    return {
-      variantId: product.variantId,
-      price: Number(product.price ?? product.sellingPrice ?? 0),
-      mrp: Number(product.mrp ?? product.price ?? 0),
-      size: product.size || "M",
-      color: product.color || "Default",
-      stock: Number(product.stock ?? 999),
-      variantImages: product.colorVariants?.[0]?.images || product.productImage || [],
-    };
-  }
-
-  return null;
-};
-
-const getVariantImage = (variant) => {
-  const image = variant?.variantImages?.[0];
-
-  if (typeof image === "string") return image;
-
-  return image?.url || image?.image || image?.path || "";
-};
-
-function getPrimaryProductImage(product) {
-  const variant = getFirstVariant(product);
-  const cvImage = product?.colorVariants?.[0]?.images?.[0];
-  const cvUrl = typeof cvImage === "string" ? cvImage : cvImage?.url || "";
-
-  const image =
-    getVariantImage(variant) ||
-    cvUrl ||
-    (Array.isArray(product?.productImage)
-      ? product.productImage[0]
-      : product?.productImage);
-
-  return resolveImageUrl(image, DEFAULT_PLACEHOLDER_LOGO);
-}
+import ComboCard, {
+  getFirstVariant,
+  getVariantImage,
+} from "../common/ComboCard";
 
 export default function CombosSection() {
   const dispatch = useDispatch();
@@ -73,6 +27,8 @@ export default function CombosSection() {
 
   const [combos, setCombos] = useState([]);
   const [addingId, setAddingId] = useState("");
+  const [prevEl, setPrevEl] = useState(null);
+  const [nextEl, setNextEl] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -81,16 +37,12 @@ export default function CombosSection() {
       .get("/combos")
       .then((res) => {
         if (!cancelled && res?.data?.success) {
-          setCombos(
-            Array.isArray(res.data.combos)
-              ? res.data.combos
-              : []
-          );
+          const raw = Array.isArray(res.data.combos) ? res.data.combos : [];
+          setCombos(raw.filter((c) => c && c.isActive !== false));
         }
       })
       .catch((error) => {
         console.error("Fetch Public Combos Error:", error);
-
         if (!cancelled) {
           setCombos([]);
         }
@@ -104,12 +56,12 @@ export default function CombosSection() {
   const handleAddCombo = async (combo) => {
     const products = combo?.products || [];
 
-    if (products.length !== 2) {
+    if (products.length < 2) {
       toast.error("Combo products are unavailable.");
       return;
     }
 
-    const validProducts = products.map((product) => ({
+    const validProducts = products.slice(0, 2).map((product) => ({
       product,
       variant: getFirstVariant(product),
     }));
@@ -141,16 +93,13 @@ export default function CombosSection() {
           const variantId = variant.variantId;
 
           const index = next.findIndex(
-            (cartItem) =>
-              String(cartItem.variantId || "") ===
-              String(variantId)
+            (cartItem) => String(cartItem.variantId || "") === String(variantId)
           );
 
           if (index >= 0) {
             next[index] = {
               ...next[index],
-              quantity:
-                Number(next[index].quantity || 1) + 1,
+              quantity: Number(next[index].quantity || 1) + 1,
             };
           } else {
             const productImage =
@@ -164,14 +113,9 @@ export default function CombosSection() {
               productId: product._id,
               variantId,
               name: product.name,
-              price: Number(
-                variant.price || variant.sellingPrice || 0
-              ),
+              price: Number(variant.price || variant.sellingPrice || 0),
               mrp: Number(variant.mrp || 0),
-              image: resolveImageUrl(
-                productImage,
-                DEFAULT_PLACEHOLDER_LOGO
-              ),
+              image: resolveImageUrl(productImage, DEFAULT_PLACEHOLDER_LOGO),
               size: variant.size || "M",
               color: variant.color || "Default",
               quantity: 1,
@@ -187,10 +131,7 @@ export default function CombosSection() {
       toast.success(`"${combo.name}" added to your bag!`);
     } catch (error) {
       console.error("Add Combo To Cart Error:", error);
-
-      toast.error(
-        error?.message || "Could not add combo to bag."
-      );
+      toast.error(error?.message || "Could not add combo to bag.");
     } finally {
       setAddingId("");
     }
@@ -215,7 +156,7 @@ export default function CombosSection() {
           </div>
 
           <Link
-            to="/productlist"
+            to="/combos"
             className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white hover:text-blue-200 transition-colors"
           >
             <span>Explore Catalog</span>
@@ -223,178 +164,55 @@ export default function CombosSection() {
           </Link>
         </div>
 
-        {/* Combo Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-          {combos.map((combo) => {
-            const products = combo.products || [];
-
-            if (products.length !== 2) return null;
-
-            const [first, second] = products;
-
-            const firstVariant = getFirstVariant(first);
-            const secondVariant = getFirstVariant(second);
-
-            if (!firstVariant || !secondVariant) return null;
-
-            const firstPrice = Number(
-              firstVariant.price ||
-              firstVariant.sellingPrice ||
-              0
-            );
-
-            const secondPrice = Number(
-              secondVariant.price ||
-              secondVariant.sellingPrice ||
-              0
-            );
-
-            const combinedPrice = firstPrice + secondPrice;
-
-            const combinedMrp =
-              Number(firstVariant.mrp || firstPrice) +
-              Number(secondVariant.mrp || secondPrice);
-
-            return (
-              <div
-                key={combo._id}
-                className="bg-white border border-neutral-200 flex flex-col justify-between p-4 sm:p-5 transition-shadow hover:shadow-md"
+        {/* Responsive Combo Carousel (Desktop: 3, Tablet: 2, Mobile: 1 with swipe) */}
+        <div className="relative">
+          {combos.length > 1 && (
+            <>
+              <button
+                ref={setPrevEl}
+                type="button"
+                aria-label="Previous combos"
+                className="hidden sm:flex absolute left-2 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 hover:bg-black text-black hover:text-white border border-neutral-200 shadow-md items-center justify-center transition-colors cursor-pointer"
               >
-                <div>
+                <FiChevronLeft size={20} />
+              </button>
+              <button
+                ref={setNextEl}
+                type="button"
+                aria-label="Next combos"
+                className="hidden sm:flex absolute right-2 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 hover:bg-black text-black hover:text-white border border-neutral-200 shadow-md items-center justify-center transition-colors cursor-pointer"
+              >
+                <FiChevronRight size={20} />
+              </button>
+            </>
+          )}
 
-                  {/* Combo Heading */}
-                  <div className="flex items-center justify-between gap-2 mb-4">
-
-                    <span className="inline-block bg-black text-white text-[10px] uppercase tracking-[0.16em] px-2.5 py-1">
-                      2-Piece Combo
-                    </span>
-
-                    <Link
-                      to={`/combo/${combo._id}`}
-                      className="text-sm font-semibold uppercase tracking-wider text-[#08266B] hover:text-[#ED1C24] transition-colors truncate"
-                    >
-                      {combo.name}
-                    </Link>
-
-                  </div>
-
-                  {/* Paired Products */}
-                  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5">
-
-                    {[first, second].map((product, index) => {
-                      const variant =
-                        index === 0
-                          ? firstVariant
-                          : secondVariant;
-
-                      const price = Number(
-                        variant.price ||
-                        variant.sellingPrice ||
-                        0
-                      );
-
-                      return (
-                        <div
-                          key={product._id}
-                          className="contents"
-                        >
-                          {index === 1 && (
-                            <div className="flex h-7 w-7 items-center justify-center rounded-full border border-neutral-200 bg-neutral-50 text-neutral-600">
-                              <FiPlus size={14} />
-                            </div>
-                          )}
-
-                          <Link
-                            to={`/combo/${combo._id}`}
-                            className="group block text-center"
-                          >
-                            <div className="aspect-[3/4] w-full overflow-hidden bg-neutral-100 border border-neutral-100">
-                              <img
-                                src={getPrimaryProductImage(product)}
-                                alt={product.name}
-                                loading="lazy"
-                                onError={(e) =>
-                                  handleImageFallback(
-                                    e,
-                                    DEFAULT_PLACEHOLDER_LOGO
-                                  )
-                                }
-                                className={
-                                  isPlaceholderLogo(getPrimaryProductImage(product))
-                                    ? "h-full w-full object-contain p-[22%] opacity-30 bg-neutral-100"
-                                    : "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                }
-                              />
-                            </div>
-
-                            <p className="mt-2 text-xs font-medium text-neutral-900 line-clamp-1 group-hover:text-[#ED1C24] transition-colors">
-                              {product.name}
-                            </p>
-
-                            {price > 0 && (
-                              <p className="text-xs text-neutral-500 mt-0.5">
-                                ₹{formatINR(price)}
-                              </p>
-                            )}
-                          </Link>
-                        </div>
-                      );
-                    })}
-
-                  </div>
+          <Swiper
+            slidesPerView={1}
+            spaceBetween={24}
+            grabCursor={true}
+            navigation={{ prevEl, nextEl }}
+            pagination={{ clickable: true }}
+            modules={[Navigation, Pagination]}
+            className="!pb-10"
+            breakpoints={{
+              0: { slidesPerView: 1, spaceBetween: 16 },
+              640: { slidesPerView: 2, spaceBetween: 20 },
+              1024: { slidesPerView: 3, spaceBetween: 24 },
+            }}
+          >
+            {combos.map((combo) => (
+              <SwiperSlide key={combo._id} className="!h-auto flex">
+                <div className="w-full">
+                  <ComboCard
+                    combo={combo}
+                    addingId={addingId}
+                    onAddCombo={handleAddCombo}
+                  />
                 </div>
-
-                {/* Combo Footer */}
-                <div className="mt-5 pt-4 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-3">
-
-                  <div>
-                    <p className="text-[10px] uppercase tracking-widest text-neutral-400">
-                      Combo Total
-                    </p>
-
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-base font-semibold text-neutral-900">
-                        {combinedPrice > 0
-                          ? `₹${formatINR(combinedPrice)}`
-                          : "View Prices"}
-                      </span>
-
-                      {combinedMrp > combinedPrice && (
-                        <span className="text-xs text-neutral-400 line-through">
-                          ₹{formatINR(combinedMrp)}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {/* View Combo */}
-                    <Link
-                      to={`/combo/${combo._id}`}
-                      className="inline-flex items-center justify-center border border-[#0B2868] px-3 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-[#0B2868] hover:bg-[#0B2868]/5 transition-colors"
-                    >
-                      View Combo
-                    </Link>
-
-                    {/* Add Combo */}
-                    <button
-                      type="button"
-                      disabled={addingId === combo._id}
-                      onClick={() => handleAddCombo(combo)}
-                      className="inline-flex items-center gap-2 bg-[#0B2868] hover:bg-[#081F54] text-white px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer disabled:opacity-60"
-                    >
-                      <FiShoppingBag size={14} />
-                      <span>
-                        {addingId === combo._id ? "Adding..." : "Add Combo"}
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
       </div>
     </section>

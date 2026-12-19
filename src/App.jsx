@@ -42,6 +42,8 @@ import ShopTheLookPage from "./pages/ShopTheLookPage.jsx";
 import GoogleCallback from "./pages/GoogleCallback.jsx";
 import PaymentInfo from "./pages/PaymentInfo.jsx";
 import FranchiseOpportunityPage from "./pages/FranchiseOpportunityPage.jsx";
+import CombosPage from "./pages/CombosPage.jsx";
+import RecentlyViewedPage from "./pages/RecentlyViewedPage.jsx";
 
 // Keep QueryClient singleton outside component to avoid cache loss on re-renders
 const queryClient = new QueryClient({
@@ -102,6 +104,8 @@ function App() {
           <Route path="productdetail" element={<ProductDetailPage />} />
           <Route path="product/:id" element={<ProductDetailPage />} />
           <Route path="combo/:comboId" element={<ComboDetailPage />} />
+          <Route path="combos" element={<CombosPage />} />
+          <Route path="recently-viewed" element={<RecentlyViewedPage />} />
           <Route path="outfit/:outfitId" element={<OutfitDetailsPage />} />
           <Route path="shop-the-look" element={<ShopTheLookPage />} />
           <Route path="checkout" element={<CheckoutPage />} />

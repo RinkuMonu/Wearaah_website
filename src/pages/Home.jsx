@@ -15,6 +15,7 @@ import Discount from "../components/Home/Discount";
 import Home_FAQ from "../components/FAQ/Home_FAQ";
 import TrendingCategorie from "../components/Home/TrendingCategorie";
 import FranchiseOpportunity from "../components/Home/FranchiseOpportunity";
+import RecentlyViewedSection from "../components/Home/RecentlyViewedSection";
 import api from "../components/service/axios";
 
 export default function Home() {
@@ -48,6 +49,7 @@ export default function Home() {
       <CategoryStories />
       {renderFestivalOffer("after-categories-strip")}
       <TopProducts />
+      <RecentlyViewedSection />
       {renderFestivalOffer("after-top-products")}
       <CategoriesSection />
       {renderFestivalOffer("after-top-categories")}

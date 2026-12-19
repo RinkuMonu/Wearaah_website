@@ -24,6 +24,7 @@ import api from "../components/service/axios";
 import ProductCard from "../components/common/ProductCard";
 import ProductRatingsReviews from "../components/ProductRatingsReviews";
 import ProductImageMagnifier from "../components/common/ProductImageMagnifier";
+import { addRecentlyViewedProduct } from "../utils/recentlyViewed";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
@@ -77,6 +78,13 @@ export default function ProductDetailPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [productId]);
+
+  // Track recently viewed product automatically when loaded
+  useEffect(() => {
+    if (product && !productNotFound && (product.id || product._id)) {
+      addRecentlyViewedProduct(product);
+    }
+  }, [product, productNotFound]);
 
   // Load product data
   useEffect(() => {
