@@ -405,15 +405,7 @@ export default function Header() {
                   >
                     <Link
                       to={to}
-                      onClick={(e) => {
-                        if (isMens) {
-                          e.preventDefault();
-                          setSuppressedMenu(null);
-                          setHoveredMenu((prev) => (prev === "mens" ? null : "mens"));
-                          return;
-                        }
-                        handleMenuClick(id);
-                      }}
+                      onClick={() => handleMenuClick(id)}
                       className={`py-1 transition-colors duration-200 flex items-center gap-1 relative font-semibold cursor-pointer select-none ${
                         isSale
                           ? isMenuOpen
@@ -850,7 +842,7 @@ export default function Header() {
               <img
                 src="/logo/wearaah-transparent.png"
                 alt="Wearaah"
-                className="h-9 sm:h-11 md:h-12 w-auto max-w-none object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
+                className="h-11 sm:h-14 md:h-[60px] w-auto max-w-none object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
                 onError={(e) => {
                   e.currentTarget.src = "/logo/WEARAAH_Logo_4K_Transparent.png";
                 }}
@@ -1086,20 +1078,30 @@ export default function Header() {
                 HOME
               </Link>
               <div>
-                <button
-                  onClick={() =>
-                    setMobileExpandedSection(mobileExpandedSection === "mens" ? null : "mens")
-                  }
-                  className="w-full flex items-center justify-between p-3 text-sm font-bold text-neutral-900 hover:bg-neutral-50 rounded-lg uppercase tracking-wider text-left font-display"
-                >
-                  <span>MENS</span>
-                  <MdKeyboardArrowDown
-                    className={`transition-transform duration-200 ${
-                      mobileExpandedSection === "mens" ? "rotate-180 text-[#0B2868]" : "text-neutral-400"
-                    }`}
-                    size={20}
-                  />
-                </button>
+                <div className="w-full flex items-center justify-between rounded-lg hover:bg-neutral-50">
+                  <Link
+                    to="/mens"
+                    onClick={() => setMobileDrawerOpen(false)}
+                    className="flex-1 p-3 text-sm font-bold text-neutral-900 uppercase tracking-wider text-left font-display"
+                  >
+                    MENS
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label="Toggle MENS categories"
+                    onClick={() =>
+                      setMobileExpandedSection(mobileExpandedSection === "mens" ? null : "mens")
+                    }
+                    className="p-3 text-neutral-500 hover:text-[#0B2868] cursor-pointer"
+                  >
+                    <MdKeyboardArrowDown
+                      className={`transition-transform duration-200 ${
+                        mobileExpandedSection === "mens" ? "rotate-180 text-[#0B2868]" : "text-neutral-400"
+                      }`}
+                      size={20}
+                    />
+                  </button>
+                </div>
                 {mobileExpandedSection === "mens" && (
                   <div className="ml-3 pl-3 border-l-2 border-[#0B2868] space-y-1 py-1">
                     <Link

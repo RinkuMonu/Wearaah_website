@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import TrackingRiderAnimation from "../components/TrackingRiderAnimation";
 import {
   FiCheckCircle,
   FiClock,
@@ -65,48 +66,7 @@ export default function TrackingPartner() {
               </p>
             </div>
             <div className="w-full max-w-sm mx-auto md:max-w-none bg-white border border-neutral-200 p-4 sm:p-6">
-              <svg
-                viewBox="0 0 420 300"
-                role="img"
-                aria-label="Illustration of a parcel moving from dispatch to delivery"
-                className="w-full h-auto"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-              >
-                <rect x="1" y="1" width="418" height="298" rx="8" fill="#F8F9FA" />
-                <path
-                  d="M75 208C105 208 106 108 163 108H256C309 108 305 208 354 208"
-                  stroke="#B8C6E2"
-                  strokeWidth="4"
-                  strokeDasharray="8 9"
-                  strokeLinecap="round"
-                />
-                <circle cx="76" cy="208" r="22" fill="#E8EDF7" />
-                <circle cx="76" cy="208" r="9" fill="#0B2868" />
-                <circle cx="354" cy="208" r="22" fill="#E8EDF7" />
-                <path
-                  d="M354 193C346.82 193 341 198.82 341 206C341 215.75 354 228 354 228C354 228 367 215.75 367 206C367 198.82 361.18 193 354 193Z"
-                  fill="#0B2868"
-                />
-                <circle cx="354" cy="206" r="4" fill="white" />
-                <rect x="171" y="64" width="78" height="75" rx="5" fill="#0B2868" />
-                <path d="M171 83L210 101L249 83" stroke="white" strokeWidth="3" />
-                <path d="M210 101V139" stroke="white" strokeWidth="3" />
-                <path d="M190 74L229 92" stroke="#9FB2D8" strokeWidth="3" />
-                <rect x="186" y="45" width="48" height="8" rx="4" fill="#D9E1F0" />
-                <rect x="164" y="151" width="92" height="30" rx="15" fill="white" />
-                <circle cx="179" cy="166" r="5" fill="#16A34A" />
-                <path d="M177 166L179 168L182 164" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                <rect x="190" y="163" width="47" height="5" rx="2.5" fill="#D1D5DB" />
-                <path d="M55 246H365" stroke="#E5E7EB" strokeWidth="2" strokeLinecap="round" />
-                <rect x="291" y="226" width="54" height="28" rx="3" fill="#0B2868" />
-                <path d="M345 234H358L370 245V254H345V234Z" fill="#193D80" />
-                <rect x="352" y="238" width="8" height="8" rx="1" fill="#DCE6F6" />
-                <circle cx="305" cy="257" r="6" fill="#252525" />
-                <circle cx="305" cy="257" r="2" fill="white" />
-                <circle cx="356" cy="257" r="6" fill="#252525" />
-                <circle cx="356" cy="257" r="2" fill="white" />
-              </svg>
+              <TrackingRiderAnimation />
               <p className="text-[11px] text-neutral-500 text-center mt-3">
                 From our warehouse to your doorstep
               </p>

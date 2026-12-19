@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -13,6 +14,7 @@ const EMPTY_ARRAY = [];
 const HeroBanner = React.memo(function HeroBanner() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const prefersReducedMotion = useReducedMotion();
   const [swiper, setSwiper] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -102,7 +104,7 @@ const HeroBanner = React.memo(function HeroBanner() {
                 onClick={() => handleBannerClick(slide)}
                 className="relative w-full h-full cursor-pointer flex items-center justify-center overflow-hidden"
               >
-                {/* Background Image with subtle scale */}
+                {/* Background Image with subtle slow zoom */}
                 {bgUrl && (
                   <img
                     src={bgUrl}
@@ -111,7 +113,11 @@ const HeroBanner = React.memo(function HeroBanner() {
                     fetchPriority={idx === 0 ? "high" : "low"}
                     decoding="async"
                     onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
-                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
+                    className={`absolute inset-0 w-full h-full object-cover object-center transition-transform duration-[6000ms] ease-out ${
+                      !prefersReducedMotion && activeIndex === idx
+                        ? "scale-105"
+                        : "scale-100"
+                    }`}
                   />
                 )}
 
@@ -122,7 +128,13 @@ const HeroBanner = React.memo(function HeroBanner() {
 
                 {/* Content Overlay */}
                 {!slide.hideOverlayContent && (
-                  <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-4 text-center text-white sm:px-6 lg:px-8">
+                  <motion.div
+                    key={`hero-overlay-${slide._id || idx}-${activeIndex === idx ? "active" : "idle"}`}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                    className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-4 text-center text-white sm:px-6 lg:px-8"
+                  >
                     {heading && (
                       <h1 className="mb-3 max-w-full break-words text-3xl font-semibold uppercase leading-[1.05] tracking-[0.06em] drop-shadow-lg sm:mb-4 sm:text-4xl sm:tracking-[0.1em] md:text-5xl lg:text-6xl">
                         {heading}
@@ -140,20 +152,20 @@ const HeroBanner = React.memo(function HeroBanner() {
                           e.stopPropagation();
                           handleBannerClick(slide);
                         }}
-                        className="min-h-[44px] max-w-full px-6 sm:px-7 py-3 bg-[#0B2868] text-white hover:bg-[#081F54] transition-all duration-300 text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] shadow-md flex items-center justify-center gap-2 group cursor-pointer"
+                        className="min-h-[44px] max-w-full px-6 sm:px-7 py-3 bg-[#0B2868] text-white hover:bg-[#081F54] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg text-xs font-medium uppercase tracking-[0.14em] sm:tracking-[0.16em] shadow-md flex items-center justify-center gap-2 group cursor-pointer"
                       >
                         <span>{ctaLabel}</span>
-                        <FiArrowRight className="transition-transform group-hover:translate-x-1" />
+                        <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
                       </button>
                       <Link
                         to="/productlist"
                         onClick={(e) => e.stopPropagation()}
-                        className="min-h-[44px] px-6 py-3 border border-white hover:bg-white hover:text-black text-white transition-colors duration-300 text-xs font-medium uppercase tracking-[0.16em] hidden md:inline-flex items-center justify-center cursor-pointer"
+                        className="min-h-[44px] px-6 py-3 border border-white hover:bg-white hover:text-black text-white transition-all duration-300 hover:-translate-y-0.5 text-xs font-medium uppercase tracking-[0.16em] hidden md:inline-flex items-center justify-center cursor-pointer"
                       >
                         View All Catalog
                       </Link>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
               </div>
             </SwiperSlide>

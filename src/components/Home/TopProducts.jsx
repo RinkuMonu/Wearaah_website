@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fatchBrands } from "../../features/Brands/brandSlice";
@@ -13,6 +14,7 @@ const EMPTY_ARRAY = [];
 
 const TopProducts = React.memo(function TopProducts() {
   const dispatch = useDispatch();
+  const prefersReducedMotion = useReducedMotion();
   const newArrivalKey = JSON.stringify({ isNewArrival: true });
   const liveNewArrivals = useSelector(
     (state) => state.products?.products?.[newArrivalKey]
@@ -92,13 +94,20 @@ const TopProducts = React.memo(function TopProducts() {
         {/* 4-column balanced Product Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
           {displayProducts.slice(0, 8).map((product, idx) => (
-            <div
+            <motion.div
               key={product.id}
-              className="tp-fade-up transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg rounded-sm"
-              style={{ animationDelay: `${Math.min(idx * 60, 420)}ms` }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{
+                duration: 0.5,
+                delay: Math.min(idx * 0.05, 0.35),
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg rounded-sm"
             >
               <ProductCard product={product} />
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
