@@ -180,7 +180,7 @@ const Address = ({ onAddressChange }) => {
               type="checkbox"
               checked={useSaved}
               onChange={(e) => setUseSaved(e.target.checked)}
-              className="w-4 h-4 text-[#0B2868] border-gray-300 rounded focus:ring-[#0B2868]"
+              className="w-4 h-4 text-[#102A55] border-gray-300 rounded focus:ring-[#102A55]"
             />
             <span className="text-sm font-medium text-gray-900">
               Use saved address
@@ -195,7 +195,7 @@ const Address = ({ onAddressChange }) => {
                   onClick={() => handleSelectAddress(address)}
                   className={`p-4 border rounded-lg cursor-pointer transition-all ${
                     selectedAddress?.id === address.id
-                      ? "border-[#0B2868] bg-[#0B2868]/5 ring-2 ring-[#0B2868]/20"
+                      ? "border-[#102A55] bg-[#102A55]/5 ring-2 ring-[#102A55]/20"
                       : "border-gray-200 hover:border-gray-300"
                   }`}
                 >
@@ -234,7 +234,7 @@ const Address = ({ onAddressChange }) => {
               name="firstName"
               value={formData.firstName}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B2868]/20 focus:border-[#0B2868] transition-all"
+              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#102A55]/20 focus:border-[#102A55] transition-all"
               placeholder="Enter first name"
             />
           </div>
@@ -248,7 +248,7 @@ const Address = ({ onAddressChange }) => {
               name="lastName"
               value={formData.lastName}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B2868]/20 focus:border-[#0B2868] transition-all"
+              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#102A55]/20 focus:border-[#102A55] transition-all"
               placeholder="Enter last name"
             />
           </div>
@@ -264,7 +264,7 @@ const Address = ({ onAddressChange }) => {
               name="email"
               value={formData.email}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B2868]/20 focus:border-[#0B2868] transition-all"
+              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#102A55]/20 focus:border-[#102A55] transition-all"
               placeholder="your@email.com"
             />
           </div>
@@ -278,7 +278,7 @@ const Address = ({ onAddressChange }) => {
               name="phone"
               value={formData.phone}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B2868]/20 focus:border-[#0B2868] transition-all"
+              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#102A55]/20 focus:border-[#102A55] transition-all"
               placeholder="+91 98765 43210"
             />
           </div>
@@ -291,7 +291,7 @@ const Address = ({ onAddressChange }) => {
               name="alternatePhone"
               value={formData.alternatePhone}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B2868]/20 focus:border-[#0B2868] transition-all"
+              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#102A55]/20 focus:border-[#102A55] transition-all"
               placeholder="+91 98765 43210"
             />
           </div>
@@ -320,7 +320,7 @@ const Address = ({ onAddressChange }) => {
               name="address"
               value={formData.address}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 pr-12 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B2868]/20 focus:border-[#0B2868] transition-all"
+              className="w-full px-4 py-3 pr-12 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#102A55]/20 focus:border-[#102A55] transition-all"
               placeholder="Start typing your address for autocomplete"
             />
             <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
@@ -357,7 +357,7 @@ const Address = ({ onAddressChange }) => {
               name="city"
               value={formData.city}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B2868]/20 focus:border-[#0B2868] transition-all"
+              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#102A55]/20 focus:border-[#102A55] transition-all"
               placeholder="Jaipur"
             />
           </div>
@@ -371,7 +371,7 @@ const Address = ({ onAddressChange }) => {
               name="state"
               value={formData.state}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B2868]/20 focus:border-[#0B2868] transition-all"
+              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#102A55]/20 focus:border-[#102A55] transition-all"
               placeholder="Rajasthan"
             />
           </div>
@@ -385,7 +385,7 @@ const Address = ({ onAddressChange }) => {
               name="zip"
               value={formData.zip}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B2868]/20 focus:border-[#0B2868] transition-all"
+              className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#102A55]/20 focus:border-[#102A55] transition-all"
               placeholder="302001"
             />
           </div>
@@ -397,7 +397,7 @@ const Address = ({ onAddressChange }) => {
             type="checkbox"
             checked={saveAddressForNextTime}
             onChange={handleSaveAddressToggle}
-            className="w-4 h-4 text-[#0B2868] border-gray-300 rounded focus:ring-[#0B2868]"
+            className="w-4 h-4 text-[#102A55] border-gray-300 rounded focus:ring-[#102A55]"
           />
           <label
             htmlFor="save-address"

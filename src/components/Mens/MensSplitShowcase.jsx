@@ -92,7 +92,7 @@ export default function MensSplitShowcase() {
             {/* Outer Left Arrow */}
             <button
               onClick={handlePrev}
-              className="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white shadow-md border border-neutral-200 text-neutral-800 hover:text-[#0B2868] flex items-center justify-center transition-all cursor-pointer hover:scale-110"
+              className="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white shadow-md border border-neutral-200 text-neutral-800 hover:text-[#102A55] flex items-center justify-center transition-all cursor-pointer hover:scale-110"
               aria-label="Previous product"
             >
               <FiChevronLeft size={18} />
@@ -121,12 +121,12 @@ export default function MensSplitShowcase() {
                 {/* Top-Right Wishlist Heart */}
                 <button
                   onClick={handleWishlist}
-                  className="absolute top-3 right-3 p-1.5 text-neutral-600 hover:text-[#0B2868] transition-colors cursor-pointer z-10"
+                  className="absolute top-3 right-3 p-1.5 text-neutral-600 hover:text-[#102A55] transition-colors cursor-pointer z-10"
                   aria-label="Wishlist"
                 >
                   <FiHeart
                     size={18}
-                    className={isWishlisted ? "fill-[#0B2868] text-[#0B2868]" : ""}
+                    className={isWishlisted ? "fill-[#102A55] text-[#102A55]" : ""}
                   />
                 </button>
 
@@ -142,12 +142,12 @@ export default function MensSplitShowcase() {
               <div className="pt-3">
                 <Link
                   to={currentItem.to}
-                  className="block text-xs sm:text-[13px] font-medium uppercase tracking-wider text-neutral-900 hover:text-[#0B2868] transition-colors truncate"
+                  className="block text-xs sm:text-[13px] font-medium uppercase tracking-wider text-neutral-900 hover:text-[#102A55] transition-colors truncate"
                 >
                   {currentItem.title}
                 </Link>
                 <div className="mt-1 flex items-center gap-2">
-                  <span className="text-xs sm:text-[13px] font-semibold text-[#0B2868]">
+                  <span className="text-xs sm:text-[13px] font-semibold text-[#102A55]">
                     Rs. {currentItem.price.toLocaleString("en-IN")}.00
                   </span>
                   <span className="text-[11px] text-neutral-400 line-through">
@@ -160,7 +160,7 @@ export default function MensSplitShowcase() {
             {/* Outer Right Arrow */}
             <button
               onClick={handleNext}
-              className="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white shadow-md border border-neutral-200 text-neutral-800 hover:text-[#0B2868] flex items-center justify-center transition-all cursor-pointer hover:scale-110"
+              className="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white shadow-md border border-neutral-200 text-neutral-800 hover:text-[#102A55] flex items-center justify-center transition-all cursor-pointer hover:scale-110"
               aria-label="Next product"
             >
               <FiChevronRight size={18} />
@@ -189,7 +189,7 @@ export default function MensSplitShowcase() {
               <div className="mt-4 inline-block">
                 <Link
                   to="/productlist?category=mens&search=Print"
-                  className="text-xs sm:text-sm uppercase tracking-[0.25em] font-bold text-white pb-1.5 border-b-2 border-[#0B2868] hover:border-white transition-all inline-block drop-shadow-md"
+                  className="text-xs sm:text-sm uppercase tracking-[0.25em] font-bold text-white pb-1.5 border-b-2 border-[#102A55] hover:border-white transition-all inline-block drop-shadow-md"
                 >
                   EXPLORE ALL
                 </Link>

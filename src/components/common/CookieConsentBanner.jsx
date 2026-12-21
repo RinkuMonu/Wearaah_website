@@ -157,11 +157,11 @@ export default function CookieConsentBanner() {
             className="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-lg z-50 bg-white border border-neutral-200 rounded-2xl shadow-2xl p-5 sm:p-6 text-neutral-900"
           >
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[#F0F5FC] border border-[#0B2868]/15 text-[#0B2868] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#F0F5FC] border border-[#102A55]/15 text-[#102A55] flex items-center justify-center shrink-0">
                 <CookieIcon className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
-                <h2 className="text-base sm:text-lg font-semibold text-[#0B2868]">
+                <h2 className="text-base sm:text-lg font-semibold text-[#102A55]">
                   We Value Your Privacy
                 </h2>
                 <p className="mt-1.5 text-xs sm:text-sm text-neutral-600 leading-relaxed">
@@ -170,7 +170,7 @@ export default function CookieConsentBanner() {
                   manage your preferences at any time.{" "}
                   <Link
                     to="/privacy"
-                    className="font-semibold text-[#0B2868] underline underline-offset-2 hover:opacity-80"
+                    className="font-semibold text-[#102A55] underline underline-offset-2 hover:opacity-80"
                   >
                     Privacy Policy
                   </Link>
@@ -182,21 +182,21 @@ export default function CookieConsentBanner() {
               <button
                 type="button"
                 onClick={handleAcceptAll}
-                className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-[#0B2868] hover:bg-[#082054] text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-[#102A55] hover:bg-[#082054] text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 Accept All
               </button>
               <button
                 type="button"
                 onClick={handleRejectAll}
-                className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white hover:bg-[#F0F5FC] text-[#0B2868] border border-[#0B2868] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white hover:bg-[#F0F5FC] text-[#102A55] border border-[#102A55] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 Reject All
               </button>
               <button
                 type="button"
                 onClick={() => setShowSettings(true)}
-                className="w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-[#F0F5FC] text-[#0B2868] border border-neutral-300 hover:border-[#0B2868] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                className="w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-[#F0F5FC] text-[#102A55] border border-neutral-300 hover:border-[#102A55] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 <FiSliders size={13} />
                 <span>Cookie Settings</span>
@@ -229,7 +229,7 @@ export default function CookieConsentBanner() {
               className="w-full sm:max-w-xl bg-white rounded-t-2xl sm:rounded-2xl border border-neutral-200 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
             >
               {/* Header */}
-              <div className="px-5 sm:px-6 py-4 bg-[#0B2868] text-white flex items-center justify-between gap-3">
+              <div className="px-5 sm:px-6 py-4 bg-[#102A55] text-white flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <CookieIcon className="w-5 h-5 text-white shrink-0" />
                   <div>
@@ -266,7 +266,7 @@ export default function CookieConsentBanner() {
                             {cat.title}
                           </h3>
                           {cat.locked && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0B2868]/10 text-[#0B2868] text-[10px] font-bold uppercase tracking-wider">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#102A55]/10 text-[#102A55] text-[10px] font-bold uppercase tracking-wider">
                               <FiLock size={10} />
                               <span>Always Active</span>
                             </span>
@@ -285,7 +285,7 @@ export default function CookieConsentBanner() {
                         disabled={cat.locked}
                         onClick={() => toggleCategory(cat.key)}
                         className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-                          enabled ? "bg-[#0B2868]" : "bg-neutral-300"
+                          enabled ? "bg-[#102A55]" : "bg-neutral-300"
                         } ${cat.locked ? "opacity-75 cursor-not-allowed" : "cursor-pointer"}`}
                       >
                         <span
@@ -304,7 +304,7 @@ export default function CookieConsentBanner() {
                 <button
                   type="button"
                   onClick={handleSavePreferences}
-                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-white hover:bg-[#F0F5FC] text-[#0B2868] border border-[#0B2868] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-white hover:bg-[#F0F5FC] text-[#102A55] border border-[#102A55] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   <FiCheck size={14} />
                   <span>Save My Preferences</span>
@@ -312,7 +312,7 @@ export default function CookieConsentBanner() {
                 <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#0B2868] hover:bg-[#082054] text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#102A55] hover:bg-[#082054] text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   Accept All
                 </button>

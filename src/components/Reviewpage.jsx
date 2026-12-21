@@ -144,7 +144,7 @@ const ReviewModal = ({ item, existingReview, onClose, onSuccess }) => {
               value={form.title}
               onChange={(e) => set("title", e.target.value)}
               placeholder="Summarise your experience..."
-              className="w-full px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0B2868]/30 focus:border-[#0B2868] transition-all"
+              className="w-full px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#102A55]/30 focus:border-[#102A55] transition-all"
             />
           </div>
 
@@ -156,7 +156,7 @@ const ReviewModal = ({ item, existingReview, onClose, onSuccess }) => {
               onChange={(e) => set("comment", e.target.value)}
               placeholder="Tell us about the fit, quality, and your overall experience..."
               rows={4}
-              className="w-full px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0B2868]/30 focus:border-[#0B2868] transition-all resize-none"
+              className="w-full px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#102A55]/30 focus:border-[#102A55] transition-all resize-none"
             />
           </div>
 
@@ -185,7 +185,7 @@ const ReviewModal = ({ item, existingReview, onClose, onSuccess }) => {
             <button
               onClick={handleSubmit}
               disabled={loading}
-              className="flex-1 py-3 rounded-xl bg-[#0B2868] hover:bg-[#081F54] text-white text-sm font-semibold transition-all hover:shadow-lg hover:shadow-[#0B2868]/25 disabled:opacity-60 flex items-center justify-center gap-2"
+              className="flex-1 py-3 rounded-xl bg-[#102A55] hover:bg-[#0A1D3D] text-white text-sm font-semibold transition-all hover:shadow-lg hover:shadow-[#102A55]/25 disabled:opacity-60 flex items-center justify-center gap-2"
             >
               {loading && <FiLoader size={14} className="animate-spin" />}
               {isEdit ? "Update Review" : "Submit Review"}
@@ -216,7 +216,7 @@ const ReviewCard = ({ review, onEdit, onDelete, onLike }) => {
       {/* Top row */}
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-full bg-[#0B2868] flex items-center justify-center text-white text-sm font-bold shrink-0">
+          <div className="w-9 h-9 rounded-full bg-[#102A55] flex items-center justify-center text-white text-sm font-bold shrink-0">
             {review.title?.[0]?.toUpperCase() || "R"}
           </div>
           <div>
@@ -238,9 +238,9 @@ const ReviewCard = ({ review, onEdit, onDelete, onLike }) => {
       {/* Breakdown pills */}
       {(bd.fit || bd.quality || bd.valueForMoney) ? (
         <div className="flex flex-wrap gap-2 mb-3">
-          {bd.fit > 0 && <span className="text-[11px] bg-blue-50 border border-blue-100 text-[#0B2868] px-2.5 py-1 rounded-full font-medium">Fit: {bd.fit}/5</span>}
-          {bd.quality > 0 && <span className="text-[11px] bg-blue-50 border border-blue-100 text-[#0B2868] px-2.5 py-1 rounded-full font-medium">Quality: {bd.quality}/5</span>}
-          {bd.valueForMoney > 0 && <span className="text-[11px] bg-blue-50 border border-blue-100 text-[#0B2868] px-2.5 py-1 rounded-full font-medium">Value: {bd.valueForMoney}/5</span>}
+          {bd.fit > 0 && <span className="text-[11px] bg-blue-50 border border-blue-100 text-[#102A55] px-2.5 py-1 rounded-full font-medium">Fit: {bd.fit}/5</span>}
+          {bd.quality > 0 && <span className="text-[11px] bg-blue-50 border border-blue-100 text-[#102A55] px-2.5 py-1 rounded-full font-medium">Quality: {bd.quality}/5</span>}
+          {bd.valueForMoney > 0 && <span className="text-[11px] bg-blue-50 border border-blue-100 text-[#102A55] px-2.5 py-1 rounded-full font-medium">Value: {bd.valueForMoney}/5</span>}
         </div>
       ) : null}
 
@@ -251,8 +251,8 @@ const ReviewCard = ({ review, onEdit, onDelete, onLike }) => {
           disabled={likeLoading}
           className={`flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full transition-all
             ${review.isLiked
-              ? "bg-[#0B2868] text-white"
-              : "bg-gray-100 text-gray-500 hover:bg-[#0B2868]/10 hover:text-[#0B2868]"
+              ? "bg-[#102A55] text-white"
+              : "bg-gray-100 text-gray-500 hover:bg-[#102A55]/10 hover:text-[#102A55]"
             } disabled:opacity-50`}
         >
           <FiThumbsUp size={12} />
@@ -261,7 +261,7 @@ const ReviewCard = ({ review, onEdit, onDelete, onLike }) => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => onEdit(review)}
-            className="flex items-center gap-1 text-xs font-medium text-gray-400 hover:text-[#0B2868] px-2 py-1.5 rounded-lg hover:bg-[#0B2868]/10 transition-all"
+            className="flex items-center gap-1 text-xs font-medium text-gray-400 hover:text-[#102A55] px-2 py-1.5 rounded-lg hover:bg-[#102A55]/10 transition-all"
           >
             <FiEdit3 size={12} /> Edit
           </button>
@@ -283,8 +283,8 @@ const ReviewCard = ({ review, onEdit, onDelete, onLike }) => {
 const OrderItemRow = ({ item, order, existingReview, onWriteReview }) => (
   <div className="flex items-center justify-between gap-4 p-4 bg-gray-50 hover:bg-blue-50/50 rounded-xl border border-gray-100 hover:border-blue-200 transition-all group">
     <div className="flex items-center gap-3 min-w-0">
-      <div className="w-10 h-10 rounded-xl bg-[#0B2868]/10 flex items-center justify-center shrink-0">
-        <FiPackage size={16} className="text-[#0B2868]" />
+      <div className="w-10 h-10 rounded-xl bg-[#102A55]/10 flex items-center justify-center shrink-0">
+        <FiPackage size={16} className="text-[#102A55]" />
       </div>
       <div className="min-w-0">
         <p className="text-sm font-semibold text-gray-900 truncate">{item.productName}</p>
@@ -302,7 +302,7 @@ const OrderItemRow = ({ item, order, existingReview, onWriteReview }) => (
         </div>
         <button
           onClick={() => onWriteReview(item, order, existingReview)}
-          className="text-xs text-[#0B2868] hover:text-[#081F54] font-medium px-2 py-1 rounded-lg hover:bg-[#0B2868]/10 transition-all"
+          className="text-xs text-[#102A55] hover:text-[#0A1D3D] font-medium px-2 py-1 rounded-lg hover:bg-[#102A55]/10 transition-all"
         >
           Edit
         </button>
@@ -310,7 +310,7 @@ const OrderItemRow = ({ item, order, existingReview, onWriteReview }) => (
     ) : (
       <button
         onClick={() => onWriteReview(item, order, null)}
-        className="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-[#0B2868] border border-[#0B2868]/40 hover:border-[#0B2868] hover:bg-[#0B2868] hover:text-white px-3 py-1.5 rounded-xl transition-all group-hover:shadow-sm"
+        className="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-[#102A55] border border-[#102A55]/40 hover:border-[#102A55] hover:bg-[#102A55] hover:text-white px-3 py-1.5 rounded-xl transition-all group-hover:shadow-sm"
       >
         <FiEdit3 size={12} /> Write Review
       </button>
@@ -444,7 +444,7 @@ const allItems = orders.flatMap((order) =>
     <>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap');
-        .tab-active   { color: #0B2868; border-bottom: 2px solid #0B2868; }
+        .tab-active   { color: #102A55; border-bottom: 2px solid #102A55; }
         .tab-inactive { color: #9ca3af; border-bottom: 2px solid transparent; }
       `}</style>
 
@@ -519,7 +519,7 @@ const allItems = orders.flatMap((order) =>
               { label: "Reviewed",     value: totalReviews,           accent: true },
               { label: "Pending",      value: pendingItems.length },
             ].map(({ label, value, accent }) => (
-              <div key={label} className={`rounded-2xl p-4 text-center border transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${accent ? "bg-[#0B2868] border-[#0B2868] text-white" : "bg-white border-gray-100 hover:border-[#0B2868]/40"}`}>
+              <div key={label} className={`rounded-2xl p-4 text-center border transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${accent ? "bg-[#102A55] border-[#102A55] text-white" : "bg-white border-gray-100 hover:border-[#102A55]/40"}`}>
                 <p className={`text-2xl font-bold ${accent ? "text-white" : "text-gray-900"}`}>{value}</p>
                 <p className={`text-xs mt-0.5 ${accent ? "text-white/80" : "text-gray-500"}`}>{label}</p>
               </div>
@@ -541,7 +541,7 @@ const allItems = orders.flatMap((order) =>
                 >
                   {tab.label}
                   <span className={`text-xs px-1.5 py-0.5 rounded-full font-bold
-                    ${activeTab === tab.id ? "bg-[#0B2868] text-white" : "bg-gray-100 text-gray-500"}`}>
+                    ${activeTab === tab.id ? "bg-[#102A55] text-white" : "bg-gray-100 text-gray-500"}`}>
                     {tab.count}
                   </span>
                 </button>
@@ -551,7 +551,7 @@ const allItems = orders.flatMap((order) =>
             <div className="p-4 sm:p-5">
               {ordersLoading ? (
                 <div className="flex flex-col items-center justify-center py-16 gap-3">
-                  <div className="w-8 h-8 border-2 border-[#0B2868] border-t-transparent rounded-full animate-spin" />
+                  <div className="w-8 h-8 border-2 border-[#102A55] border-t-transparent rounded-full animate-spin" />
                   <p className="text-sm text-gray-400">Loading orders...</p>
                 </div>
               ) : (
@@ -591,7 +591,7 @@ const allItems = orders.flatMap((order) =>
                       <p className="text-xs text-gray-400">Your submitted reviews will appear here.</p>
                       <button
                         onClick={() => setActiveTab("pending")}
-                        className="mt-2 text-xs font-semibold text-[#0B2868] border border-[#0B2868]/40 px-4 py-2 rounded-xl hover:bg-[#0B2868] hover:text-white transition-all"
+                        className="mt-2 text-xs font-semibold text-[#102A55] border border-[#102A55]/40 px-4 py-2 rounded-xl hover:bg-[#102A55] hover:text-white transition-all"
                       >
                         Write your first review →
                       </button>
@@ -630,7 +630,7 @@ const allItems = orders.flatMap((order) =>
               <button
                 onClick={() => fetchOrders(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-[#0B2868] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-[#102A55] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 <FiChevronLeft size={16} /> Previous
               </button>
@@ -640,7 +640,7 @@ const allItems = orders.flatMap((order) =>
               <button
                 onClick={() => fetchOrders(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-[#0B2868] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-[#102A55] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Next <FiChevronRight size={16} />
               </button>

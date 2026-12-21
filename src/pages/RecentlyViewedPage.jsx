@@ -63,7 +63,7 @@ export default function RecentlyViewedPage() {
   return (
     <div className="min-h-screen bg-[#F0F5FC] text-neutral-900">
       {/* Header Banner */}
-      <section className="bg-[#0B2868] text-white border-b border-white/15">
+      <section className="bg-[#102A55] text-white border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <Link
             to="/"
@@ -101,10 +101,10 @@ export default function RecentlyViewedPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         {displayProducts.length === 0 ? (
           <div className="bg-white rounded-2xl border border-neutral-200 p-12 text-center max-w-xl mx-auto space-y-4">
-            <div className="w-14 h-14 mx-auto rounded-full bg-[#F0F5FC] text-[#0B2868] flex items-center justify-center">
+            <div className="w-14 h-14 mx-auto rounded-full bg-[#F0F5FC] text-[#102A55] flex items-center justify-center">
               <FiShoppingBag size={24} />
             </div>
-            <h2 className="text-xl font-semibold text-[#0B2868]">
+            <h2 className="text-xl font-semibold text-[#102A55]">
               No Recently Viewed Products
             </h2>
             <p className="text-sm text-neutral-600">
@@ -113,7 +113,7 @@ export default function RecentlyViewedPage() {
             </p>
             <Link
               to="/mens"
-              className="inline-flex items-center px-6 py-3 rounded-xl bg-[#0B2868] hover:bg-[#082054] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+              className="inline-flex items-center px-6 py-3 rounded-xl bg-[#102A55] hover:bg-[#082054] text-white text-xs font-semibold uppercase tracking-wider transition-colors"
             >
               Explore Men&apos;s Collection
             </Link>

@@ -353,33 +353,33 @@ export default function SalePage() {
     (availabilityOnlyInStock ? 1 : 0);
 
   return (
-    <div className="w-full min-h-screen bg-[#0B2868] font-sans text-white">
+    <div className="w-full min-h-screen bg-[#F7F6F2] font-sans text-[#102A55]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-4 sm:py-6">
         
         {/* ─── 1. BREADCRUMBS: Home / Sale or Home / Sale / [Category] ─── */}
-        <nav aria-label="Breadcrumb" className="flex items-center text-xs text-blue-100/80 mb-2">
-          <Link to="/" className="hover:text-white transition-colors">
+        <nav aria-label="Breadcrumb" className="flex items-center text-xs text-[#475569] mb-2">
+          <Link to="/" className="hover:text-[#102A55] transition-colors">
             Home
           </Link>
-          <span className="mx-2 text-white/40">/</span>
+          <span className="mx-2 text-neutral-300">/</span>
           {selectedCategory !== "all" ? (
             <>
-              <Link to="/sale" className="hover:text-white transition-colors">
+              <Link to="/sale" className="hover:text-[#102A55] transition-colors">
                 Sale
               </Link>
-              <span className="mx-2 text-white/40">/</span>
-              <span className="text-white font-semibold">
+              <span className="mx-2 text-neutral-300">/</span>
+              <span className="text-[#102A55] font-semibold">
                 {SALE_CATEGORIES.find((c) => c.id === selectedCategory)?.label || selectedCategory}
               </span>
             </>
           ) : (
-            <span className="text-white font-semibold">Sale</span>
+            <span className="text-[#102A55] font-semibold">Sale</span>
           )}
         </nav>
 
         {/* ─── 2. PAGE HEADING WITH SALE BADGE ─── */}
         <div className="flex items-center gap-3 mb-5">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#102A55]">
             {selectedCategory === "all"
               ? "Sale"
               : SALE_CATEGORIES.find((c) => c.id === selectedCategory)?.label || "Sale"}
@@ -397,30 +397,30 @@ export default function SalePage() {
         />
 
         {/* ─── 3. CONTROLS BAR: Filters, Sort By, & Item Count ─── */}
-        <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-y border-white/20 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-y border-[#EAEAEA] mb-6">
           {/* Left: Filters Button & Sort By */}
           <div className="flex items-center gap-4 sm:gap-6">
             {/* Filters Button */}
             <button
               type="button"
               onClick={() => setIsFilterDrawerOpen(true)}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white hover:text-blue-200 py-1 px-1 cursor-pointer transition-colors group"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#102A55] hover:text-[#102A55] py-1 px-1 cursor-pointer transition-colors group"
             >
-              <FiSliders size={16} className="text-white group-hover:text-blue-200 transition-transform group-hover:rotate-90 duration-200" />
+              <FiSliders size={16} className="text-[#102A55] group-hover:text-[#102A55] transition-transform group-hover:rotate-90 duration-200" />
               <span>Filters</span>
               {activeFilterCount > 0 && (
-                <span className="w-5 h-5 bg-white text-[#0B2868] rounded-full text-[11px] font-bold flex items-center justify-center">
+                <span className="w-5 h-5 bg-[#102A55] text-white rounded-full text-[11px] font-bold flex items-center justify-center">
                   {activeFilterCount}
                 </span>
               )}
             </button>
 
             {/* Divider */}
-            <div className="h-4 w-[1px] bg-white/25" />
+            <div className="h-4 w-[1px] bg-[#EAEAEA]" />
 
             {/* Sort By Dropdown */}
-            <div className="flex items-center gap-1.5 text-xs sm:text-sm text-blue-100/90">
-              <span className="text-blue-100/80 font-normal">Sort by:</span>
+            <div className="flex items-center gap-1.5 text-xs sm:text-sm text-[#475569]">
+              <span className="text-[#475569] font-normal">Sort by:</span>
               <div className="relative inline-block">
                 <select
                   value={sortBy}
@@ -442,7 +442,7 @@ export default function SalePage() {
 
           {/* Right: View Toggle & Total Items Count */}
           <div className="flex items-center gap-3 sm:gap-4">
-            <div className="flex items-center gap-1 border border-white/25 p-0.5 rounded-xs bg-white/10">
+            <div className="flex items-center gap-1 border border-[#EAEAEA] p-0.5 rounded-xs bg-white">
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
@@ -450,7 +450,7 @@ export default function SalePage() {
                 title="Grid View"
                 className={`p-1.5 rounded-xs transition-colors cursor-pointer ${
                   viewMode === "grid"
-                    ? "bg-white text-[#0B2868]"
+                    ? "bg-white text-[#102A55]"
                     : "text-white/80 hover:text-white"
                 }`}
               >
@@ -463,14 +463,14 @@ export default function SalePage() {
                 title="List View"
                 className={`p-1.5 rounded-xs transition-colors cursor-pointer ${
                   viewMode === "list"
-                    ? "bg-white text-[#0B2868]"
+                    ? "bg-white text-[#102A55]"
                     : "text-white/80 hover:text-white"
                 }`}
               >
                 <FiList size={14} />
               </button>
             </div>
-            <div className="text-xs sm:text-sm font-medium text-blue-100/90">
+            <div className="text-xs sm:text-sm font-medium text-[#475569]">
               {filteredProducts.length.toLocaleString()} Sale Items
             </div>
           </div>
@@ -730,7 +730,7 @@ export default function SalePage() {
 
           {/* Drawer Container */}
           <div className="fixed inset-y-0 left-0 max-w-full flex">
-            <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col">
+            <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col animate-drawer-in">
               
               {/* Drawer Header */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200">

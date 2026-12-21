@@ -180,7 +180,7 @@ export default function FranchiseHandshakeHero({
           <defs>
             <radialGradient id="handshakeGlow" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.45" />
-              <stop offset="55%" stopColor="#0B2868" stopOpacity="0.16" />
+              <stop offset="55%" stopColor="#102A55" stopOpacity="0.16" />
               <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
             </radialGradient>
             <clipPath id="leftPhoneClip">
@@ -347,9 +347,9 @@ export default function FranchiseHandshakeHero({
         </svg>
 
         {/* Bottom Caption Strip */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B2868]/75 via-[#0B2868]/15 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#102A55]/75 via-[#102A55]/15 to-transparent" />
         <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#0B2868]/90 border border-white/20 text-xs font-semibold uppercase tracking-wider text-white">
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#102A55]/90 border border-white/20 text-xs font-semibold uppercase tracking-wider text-white">
             <FiMapPin className="text-red-400 shrink-0" size={14} />
             <span>{badgeText}</span>
           </div>

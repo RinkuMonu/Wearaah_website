@@ -81,7 +81,7 @@ export default function Discount() {
   if (displayProducts.length === 0) return null;
 
   return (
-    <section className="py-12 sm:py-16 bg-[#0B2868] border-b border-white/15 cv-auto">
+    <section className="py-12 sm:py-16 bg-[#F7F6F2] border-b border-[#EAEAEA] cv-auto">
       <style>{`
         @keyframes trendingFadeUp {
           from {
@@ -98,18 +98,18 @@ export default function Discount() {
         }
       `}</style>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-8 pb-3 border-b border-white/20 tr-fade-up">
+        <div className="flex items-center justify-between mb-8 pb-3 border-b border-[#EAEAEA] tr-fade-up">
           <div>
-            <h2 className="text-xl sm:text-2xl font-semibold text-white uppercase tracking-[0.14em]">
+            <h2 className="text-xl sm:text-2xl font-medium text-[#102A55] uppercase tracking-[0.14em]">
               Trending Products
             </h2>
-            <p className="text-xs text-white/75 tracking-wider mt-1 uppercase">
+            <p className="text-xs text-[#475569] tracking-wider mt-1 uppercase">
               Trending Pieces You'll Want
             </p>
           </div>
           <Link
             to="/productlist"
-            className="px-4 py-2 rounded-full bg-white hover:bg-white/90 text-[#0B2868] text-xs font-semibold uppercase tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md inline-flex items-center gap-1.5"
+            className="px-4 py-2 rounded-full bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />

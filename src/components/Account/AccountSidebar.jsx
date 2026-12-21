@@ -38,36 +38,40 @@ export default function AccountSidebar({ activeId }) {
 
   return (
     <aside className="w-full lg:sticky lg:top-24 lg:w-72 lg:self-start">
-      <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
-        {ACCOUNT_MENU_ITEMS.map((item) => {
-          const isActive = activeId === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => navigate(item.path)}
-              className={`group flex shrink-0 items-center gap-2.5 rounded-2xl p-2 px-3 transition-all lg:mb-2 lg:w-full cursor-pointer ${
-                isActive
-                  ? "bg-white text-[#0B2868] font-semibold shadow-sm"
-                  : "text-white/90 hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-white/10 hover:text-white"
-              }`}
-            >
-              <item.icon className="text-xl shrink-0" />
-              <span className="whitespace-nowrap text-sm lg:text-base">
-                {item.label}
-              </span>
-            </button>
-          );
-        })}
+      <div className="bg-white border border-[#EAEAEA] rounded-2xl p-2.5 sm:p-3 shadow-xs">
+        <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
+          {ACCOUNT_MENU_ITEMS.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => navigate(item.path)}
+                className={`group flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 transition-all lg:w-full cursor-pointer ${
+                  isActive
+                    ? "bg-[#102A55] text-white font-semibold shadow-xs"
+                    : "text-[#102A55] hover:bg-[#F7F6F2] hover:text-[#102A55]"
+                }`}
+              >
+                <item.icon className="text-lg shrink-0" />
+                <span className="whitespace-nowrap text-sm">
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
 
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="group flex shrink-0 items-center gap-2.5 rounded-2xl p-2 px-3 text-red-200 transition-all hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-red-500/20 hover:text-white lg:mb-2 lg:w-full cursor-pointer"
-        >
-          <RiLogoutCircleLine className="text-xl shrink-0" />
-          <span className="whitespace-nowrap text-sm lg:text-base">Log out</span>
-        </button>
+          <div className="hidden lg:block my-2 border-t border-[#EAEAEA]" />
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="group flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-[#D62828] transition-all hover:bg-red-50 lg:w-full cursor-pointer"
+          >
+            <RiLogoutCircleLine className="text-lg shrink-0" />
+            <span className="whitespace-nowrap text-sm font-medium">Log out</span>
+          </button>
+        </div>
       </div>
     </aside>
   );

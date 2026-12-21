@@ -118,28 +118,28 @@ export default function CombosPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F0F5FC] text-neutral-900">
+    <div className="min-h-screen bg-[#F7F6F2] text-[#102A55]">
       {/* Header Banner */}
-      <section className="bg-[#0B2868] text-white border-b border-white/15">
+      <section className="bg-white text-[#102A55] border-b border-[#EAEAEA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-blue-100 hover:text-white transition-colors mb-5"
+            className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[#102A55] hover:text-[#0A1D3D] transition-colors mb-5"
           >
             <FiArrowLeft size={14} />
             <span>Back to Home</span>
           </Link>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.08em] text-white">
+              <h1 className="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.08em] text-[#102A55]">
                 EXPLORE ALL COMBOS
               </h1>
-              <p className="mt-2 text-sm sm:text-base text-blue-100/90">
+              <p className="mt-2 text-sm sm:text-base text-[#475569]">
                 Complete your look with perfectly paired styles.
               </p>
             </div>
             {!loading && (
-              <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold uppercase tracking-widest text-white">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#102A55] text-xs font-semibold uppercase tracking-widest text-white">
                 {combos.length} {combos.length === 1 ? "Combo" : "Combos"}
               </span>
             )}
@@ -160,7 +160,7 @@ export default function CombosPage() {
           </div>
         ) : combos.length === 0 ? (
           <div className="bg-white rounded-2xl border border-neutral-200 p-12 text-center space-y-3">
-            <h2 className="text-lg font-semibold text-[#0B2868]">
+            <h2 className="text-lg font-semibold text-[#102A55]">
               No Active Combos Available
             </h2>
             <p className="text-sm text-neutral-600">
@@ -168,7 +168,7 @@ export default function CombosPage() {
             </p>
             <Link
               to="/mens"
-              className="inline-flex items-center px-6 py-3 rounded-xl bg-[#0B2868] text-white text-xs font-semibold uppercase tracking-wider"
+              className="inline-flex items-center px-6 py-3 rounded-xl bg-[#102A55] text-white text-xs font-semibold uppercase tracking-wider"
             >
               Browse Men&apos;s Collection
             </Link>

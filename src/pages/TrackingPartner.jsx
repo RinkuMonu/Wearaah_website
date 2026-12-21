@@ -45,7 +45,7 @@ export default function TrackingPartner() {
             aria-label="Breadcrumb"
             className="text-xs text-neutral-500 mb-6 flex items-center gap-1.5"
           >
-            <Link to="/" className="hover:text-[#0B2868] transition-colors">
+            <Link to="/" className="hover:text-[#102A55] transition-colors">
               Home
             </Link>
             <span className="text-neutral-300">/</span>
@@ -53,7 +53,7 @@ export default function TrackingPartner() {
           </nav>
           <div className="grid grid-cols-1 md:grid-cols-[1fr_0.8fr] gap-8 lg:gap-12 items-center">
             <div className="max-w-3xl">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2868]">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#102A55]">
                 Customer Support
               </span>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight mt-2 mb-4">
@@ -78,21 +78,21 @@ export default function TrackingPartner() {
       <section className="max-w-5xl mx-auto px-6 sm:px-8 py-10 sm:py-14">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
           <div className="border border-neutral-200 bg-neutral-50 p-5">
-            <FiTruck className="text-[#0B2868] mb-3" size={23} />
+            <FiTruck className="text-[#102A55] mb-3" size={23} />
             <h2 className="text-xs font-bold uppercase tracking-wider">Trusted delivery network</h2>
             <p className="text-sm text-neutral-600 leading-relaxed mt-2">
               Your order is matched with a carrier based on delivery serviceability.
             </p>
           </div>
           <div className="border border-neutral-200 bg-neutral-50 p-5">
-            <FiMapPin className="text-[#0B2868] mb-3" size={23} />
+            <FiMapPin className="text-[#102A55] mb-3" size={23} />
             <h2 className="text-xs font-bold uppercase tracking-wider">Track shipment updates</h2>
             <p className="text-sm text-neutral-600 leading-relaxed mt-2">
               Follow your order from your account or the tracking link shared after dispatch.
             </p>
           </div>
           <div className="border border-neutral-200 bg-neutral-50 p-5">
-            <FiShield className="text-[#0B2868] mb-3" size={23} />
+            <FiShield className="text-[#102A55] mb-3" size={23} />
             <h2 className="text-xs font-bold uppercase tracking-wider">Support from Wearaah</h2>
             <p className="text-sm text-neutral-600 leading-relaxed mt-2">
               If something goes wrong, contact us and we can help follow up on your shipment.
@@ -102,7 +102,7 @@ export default function TrackingPartner() {
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-14">
           <div className="lg:col-span-2">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0B2868] mb-2">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#102A55] mb-2">
               Our delivery network
             </p>
             <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-tight mb-3">
@@ -118,7 +118,7 @@ export default function TrackingPartner() {
                   key={partner}
                   className="border border-neutral-200 px-4 py-3 text-sm font-semibold text-neutral-800 flex items-center gap-2"
                 >
-                  <FiCheckCircle className="text-[#0B2868] shrink-0" size={16} />
+                  <FiCheckCircle className="text-[#102A55] shrink-0" size={16} />
                   {partner}
                 </li>
               ))}
@@ -130,7 +130,7 @@ export default function TrackingPartner() {
           </div>
 
           <div className="lg:col-span-3">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0B2868] mb-2">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#102A55] mb-2">
               Shipment journey
             </p>
             <h2 className="text-xl sm:text-2xl font-bold uppercase tracking-tight mb-5">
@@ -140,7 +140,7 @@ export default function TrackingPartner() {
               {deliveryStages.map((stage, index) => (
                 <li key={stage.title} className="flex gap-4 pb-5">
                   <div className="flex flex-col items-center">
-                    <span className="w-8 h-8 border border-[#0B2868] text-[#0B2868] text-xs font-bold flex items-center justify-center shrink-0">
+                    <span className="w-8 h-8 border border-[#102A55] text-[#102A55] text-xs font-bold flex items-center justify-center shrink-0">
                       {index + 1}
                     </span>
                     {index < deliveryStages.length - 1 && (
@@ -164,7 +164,7 @@ export default function TrackingPartner() {
         <div className="max-w-5xl mx-auto px-6 sm:px-8 py-10 sm:py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <FiClock className="text-[#0B2868]" size={19} />
+              <FiClock className="text-[#102A55]" size={19} />
               <h2 className="text-base font-bold uppercase tracking-wider">
                 Tracking hasn&apos;t updated?
               </h2>
@@ -178,7 +178,7 @@ export default function TrackingPartner() {
           </div>
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <FiHelpCircle className="text-[#0B2868]" size={19} />
+              <FiHelpCircle className="text-[#102A55]" size={19} />
               <h2 className="text-base font-bold uppercase tracking-wider">
                 Need help with a delivery?
               </h2>
@@ -190,7 +190,7 @@ export default function TrackingPartner() {
             </p>
             <Link
               to="/contact-us"
-              className="inline-flex items-center mt-4 text-sm font-semibold text-[#0B2868] underline underline-offset-4 hover:text-black"
+              className="inline-flex items-center mt-4 text-sm font-semibold text-[#102A55] underline underline-offset-4 hover:text-black"
             >
               Contact Customer Support
             </Link>

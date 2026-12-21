@@ -252,12 +252,12 @@ const NewArrivalItemCard = ({ product }) => {
         <button
           type="button"
           onClick={handleWishlist}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-neutral-800 hover:text-[#0B2868] flex items-center justify-center transition-all shadow-xs cursor-pointer z-10"
+          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-neutral-800 hover:text-[#102A55] flex items-center justify-center transition-all shadow-xs cursor-pointer z-10"
           aria-label="Wishlist"
         >
           <FiHeart
             size={16}
-            className={isWishlisted ? "fill-[#0B2868] text-[#0B2868]" : ""}
+            className={isWishlisted ? "fill-[#102A55] text-[#102A55]" : ""}
           />
         </button>
 
@@ -270,7 +270,7 @@ const NewArrivalItemCard = ({ product }) => {
         <button
           type="button"
           onClick={handleQuickAdd}
-          className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-neutral-900 hover:text-[#0B2868] flex items-center justify-center transition-all shadow-xs cursor-pointer opacity-90 group-hover:opacity-100 z-10"
+          className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-neutral-900 hover:text-[#102A55] flex items-center justify-center transition-all shadow-xs cursor-pointer opacity-90 group-hover:opacity-100 z-10"
           aria-label="Add to bag"
         >
           <FiShoppingBag size={15} />
@@ -282,7 +282,7 @@ const NewArrivalItemCard = ({ product }) => {
           to={`/productdetail?id=${productId}&name=${encodeURIComponent(
             product.name || ""
           )}`}
-          className="block text-xs sm:text-[13px] font-medium uppercase tracking-wider text-neutral-900 hover:text-[#0B2868] transition-colors truncate"
+          className="block text-xs sm:text-[13px] font-medium uppercase tracking-wider text-neutral-900 hover:text-[#102A55] transition-colors truncate"
         >
           {product.name}
         </Link>
@@ -1122,7 +1122,7 @@ const ProductListingPage = () => {
 
         <button
           onClick={() => dispatch(fetchProducts(buildParams()))}
-          className="mt-6 px-6 py-2.5 bg-[#0B2868] hover:bg-[#081F54] text-white text-xs uppercase tracking-wider font-medium transition-colors"
+          className="mt-6 px-6 py-2.5 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs uppercase tracking-wider font-medium transition-colors"
         >
           Retry
         </button>
@@ -1176,7 +1176,7 @@ const ProductListingPage = () => {
               <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[1.08] font-display">
                 LIGHT,<br />
                 BREEZY AND PERFECT<br />
-                <span className="text-[#0B2868]">FOR THE SEASON!</span>
+                <span className="text-[#102A55]">FOR THE SEASON!</span>
               </h2>
 
               <p className="mt-4 text-xs sm:text-sm uppercase tracking-[0.2em] text-neutral-500 font-medium">
@@ -1236,7 +1236,7 @@ const ProductListingPage = () => {
                   onClick={() => setActiveNewArrivalTab(tab.id)}
                   className={`px-4 py-1.5 text-xs font-semibold tracking-wider uppercase transition-all rounded-full cursor-pointer whitespace-nowrap ${
                     activeNewArrivalTab === tab.id
-                      ? "bg-[#0B2868] text-white shadow-xs"
+                      ? "bg-[#102A55] text-white shadow-xs"
                       : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
                     }`}
                 >
@@ -1479,7 +1479,7 @@ const ProductListingPage = () => {
 
                       <span
                         className={`text-xs uppercase tracking-wider ${
-                          isActiveTile ? "font-semibold text-[#0B2868]" : "font-normal text-neutral-700"
+                          isActiveTile ? "font-semibold text-[#102A55]" : "font-normal text-neutral-700"
                         }`}
                       >
                         {tile.name}
@@ -1492,7 +1492,7 @@ const ProductListingPage = () => {
 
           <div className="flex items-center justify-between w-full lg:w-auto gap-3">
             <button
-              className="lg:hidden px-4 py-2 bg-[#0B2868] hover:bg-[#081F54] text-white text-xs uppercase tracking-wider font-medium"
+              className="lg:hidden px-4 py-2 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs uppercase tracking-wider font-medium"
               onClick={() => setShowMobileFilters((v) => !v)}
             >
               Filter &amp; Sort
@@ -1673,7 +1673,7 @@ const ProductListingPage = () => {
           <main className="w-full lg:flex-1 relative">
             {loadState === "loading" && (
               <div className="absolute inset-0 bg-white/60 flex items-center justify-center z-10">
-                <div className="h-10 w-10 border-4 border-[#0B2868] border-t-transparent rounded-full animate-spin" />
+                <div className="h-10 w-10 border-4 border-[#102A55] border-t-transparent rounded-full animate-spin" />
               </div>
             )}
 

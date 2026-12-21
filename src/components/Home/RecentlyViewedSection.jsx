@@ -71,23 +71,23 @@ export default function RecentlyViewedSection() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="py-12 sm:py-16 bg-[#0B2868] border-b border-white/15"
+      className="py-10 sm:py-14 bg-[#F7F6F2] border-b border-[#EAEAEA]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-white/20">
+        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-[#EAEAEA]">
           <div>
-            <h2 className="text-xl sm:text-2xl font-normal text-white uppercase tracking-[0.14em]">
+            <h2 className="text-xl sm:text-2xl font-medium text-[#102A55] uppercase tracking-[0.14em]">
               RECENTLY VIEWED
             </h2>
-            <p className="text-xs text-white/75 tracking-wider mt-1 uppercase">
+            <p className="text-xs text-[#475569] tracking-wider mt-1 uppercase">
               Pick up where you left off.
             </p>
           </div>
           <Link
             to="/recently-viewed"
             onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
-            className="text-xs font-normal uppercase tracking-[0.15em] text-white hover:text-blue-200 pb-0.5 border-b border-white/70 hover:border-white transition-all inline-flex items-center gap-1.5"
+            className="text-xs font-medium uppercase tracking-[0.15em] text-[#102A55] hover:text-[#0A1D3D] pb-0.5 border-b border-[#102A55]/40 hover:border-[#102A55] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />
@@ -102,7 +102,7 @@ export default function RecentlyViewedSection() {
                 ref={setPrevEl}
                 type="button"
                 aria-label="Previous recently viewed products"
-                className="hidden sm:flex absolute left-2 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 hover:bg-black text-black hover:text-white border border-neutral-200 shadow-md items-center justify-center transition-colors cursor-pointer"
+                className="hidden sm:flex absolute left-2 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white hover:bg-[#102A55] text-[#102A55] hover:text-white border border-[#EAEAEA] shadow-sm items-center justify-center transition-colors cursor-pointer"
               >
                 <FiChevronLeft size={20} />
               </button>
@@ -110,7 +110,7 @@ export default function RecentlyViewedSection() {
                 ref={setNextEl}
                 type="button"
                 aria-label="Next recently viewed products"
-                className="hidden sm:flex absolute right-2 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 hover:bg-black text-black hover:text-white border border-neutral-200 shadow-md items-center justify-center transition-colors cursor-pointer"
+                className="hidden sm:flex absolute right-2 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white hover:bg-[#102A55] text-[#102A55] hover:text-white border border-[#EAEAEA] shadow-sm items-center justify-center transition-colors cursor-pointer"
               >
                 <FiChevronRight size={20} />
               </button>

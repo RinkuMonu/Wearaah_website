@@ -101,7 +101,7 @@ export default function MensHeroSection() {
           <div className="mt-6 inline-block">
             <Link
               to="/productlist?category=mens"
-              className="text-xs sm:text-sm uppercase tracking-[0.25em] font-semibold text-white pb-1.5 border-b-2 border-[#0B2868] hover:border-white transition-all inline-block drop-shadow-xs"
+              className="text-xs sm:text-sm uppercase tracking-[0.25em] font-semibold text-white pb-1.5 border-b-2 border-[#102A55] hover:border-white transition-all inline-block drop-shadow-xs"
             >
               SHOP CLASSICS
             </Link>
@@ -135,18 +135,18 @@ export default function MensHeroSection() {
                   </h3>
                   <button
                     onClick={handleWishlist}
-                    className="p-1 text-neutral-500 hover:text-[#0B2868] transition-colors"
+                    className="p-1 text-neutral-500 hover:text-[#102A55] transition-colors"
                     aria-label="Wishlist"
                   >
                     <FiHeart
                       size={15}
-                      className={isWishlisted ? "fill-[#0B2868] text-[#0B2868]" : ""}
+                      className={isWishlisted ? "fill-[#102A55] text-[#102A55]" : ""}
                     />
                   </button>
                 </div>
 
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-xs sm:text-sm font-semibold text-[#0B2868]">
+                  <span className="text-xs sm:text-sm font-semibold text-[#102A55]">
                     Rs. {currentProd.price.toLocaleString("en-IN")}.00
                   </span>
                   <span className="text-[10px] sm:text-[11px] text-neutral-400 line-through">
@@ -157,7 +157,7 @@ export default function MensHeroSection() {
 
               <Link
                 to={currentProd.to}
-                className="mt-3 block text-center text-[10px] sm:text-[11px] font-bold tracking-widest uppercase py-2 bg-neutral-900 text-white hover:bg-[#0B2868] transition-colors"
+                className="mt-3 block text-center text-[10px] sm:text-[11px] font-bold tracking-widest uppercase py-2 bg-neutral-900 text-white hover:bg-[#102A55] transition-colors"
               >
                 CHOOSE OPTIONS
               </Link>
@@ -172,7 +172,7 @@ export default function MensHeroSection() {
                   key={idx}
                   onClick={() => setActiveSlide(idx)}
                   className={`w-2 h-2 rounded-full transition-all ${
-                    activeSlide === idx ? "bg-[#0B2868] w-5" : "bg-neutral-300"
+                    activeSlide === idx ? "bg-[#102A55] w-5" : "bg-neutral-300"
                   }`}
                   aria-label={`Slide ${idx + 1}`}
                 />
@@ -182,14 +182,14 @@ export default function MensHeroSection() {
             <div className="flex items-center gap-2 text-neutral-700">
               <button
                 onClick={handlePrev}
-                className="p-1 hover:text-[#0B2868] transition-colors cursor-pointer"
+                className="p-1 hover:text-[#102A55] transition-colors cursor-pointer"
                 aria-label="Previous"
               >
                 <FiChevronLeft size={16} />
               </button>
               <button
                 onClick={handleNext}
-                className="p-1 hover:text-[#0B2868] transition-colors cursor-pointer"
+                className="p-1 hover:text-[#102A55] transition-colors cursor-pointer"
                 aria-label="Next"
               >
                 <FiChevronRight size={16} />

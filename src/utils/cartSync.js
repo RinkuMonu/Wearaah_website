@@ -7,6 +7,9 @@ import api from "../components/service/axios";
 // Use the same cart key that you use in cartStorage.js
 const CART_STORAGE_KEY = "lionies_cart_v1";
 
+const isValidObjectId = (value) =>
+  typeof value === "string" && /^[a-f\d]{24}$/i.test(value.trim());
+
 export const syncLocalCartToAPI = async () => {
     
   try {
@@ -14,49 +17,51 @@ export const syncLocalCartToAPI = async () => {
     const localCart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
     
     if (!localCart || localCart.length === 0) {
-      console.log("No local cart items to sync");
       return { success: true, synced: 0 };
     }
-
-    console.log(`Syncing ${localCart.length} items from localStorage to API`);
 
     let syncedCount = 0;
     let failedItems = [];
     let errorMessages = [];
 
-    // Sync each item to API
+    // Sync each item with a valid backend variantId to API
     for (const item of localCart) {
+      const resolvedVariantId = item?.variantId || item?.variant?._id;
+      if (!isValidObjectId(resolvedVariantId)) {
+        // Skip guest/catalog items without a valid backend variant ObjectId
+        continue;
+      }
+
       try {
         const cartItemData = {
-          variantId: item.variantId,
-          quantity: item.quantity,
+          variantId: resolvedVariantId,
+          quantity: Number(item.quantity || 1),
         };
 
         const response = await api.post("/cart/add", cartItemData);
         
         if (response.data?.success) {
           syncedCount++;
-          console.log(`✓ Synced item: ${item.name || item.variantId} (Qty: ${item.quantity})`);
         } else {
           failedItems.push(item);
           errorMessages.push(`Failed to sync ${item.name}: ${response.data?.message || "Unknown error"}`);
         }
       } catch (error) {
-        console.error(`✗ Failed to sync item ${item.variantId}:`, error);
         failedItems.push(item);
         errorMessages.push(`Error syncing ${item.name}: ${error.response?.data?.message || error.message}`);
       }
     }
 
-    // Clear localStorage cart after successful sync (only if at least one item synced)
-    if (syncedCount > 0) {
-      localStorage.removeItem(CART_STORAGE_KEY);
-      console.log(`✓ Cleared localStorage cart after syncing ${syncedCount} items`);
-      
-      // Dispatch event to update cart trigger
-      window.dispatchEvent(new Event("cartUpdated"));
-    } else if (failedItems.length > 0) {
-      console.warn(`⚠ Failed to sync ${failedItems.length} items, keeping them in localStorage`);
+    // Clear synced items (or stale invalid items when none failed)
+    if (syncedCount > 0 || failedItems.length === 0) {
+      if (failedItems.length === 0) {
+        localStorage.removeItem(CART_STORAGE_KEY);
+      } else {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(failedItems));
+      }
+      if (syncedCount > 0) {
+        window.dispatchEvent(new Event("cartUpdated"));
+      }
     }
 
     return {
@@ -93,30 +98,32 @@ export const mergeLocalCartWithAPI = async () => {
     let updatedCount = 0;
 
     for (const item of localCart) {
+      const resolvedVariantId = item?.variantId || item?.variant?._id;
+      if (!isValidObjectId(resolvedVariantId)) {
+        continue;
+      }
       try {
         // First check if item already exists in API cart
         const cartResponse = await api.get("/cart");
         const existingItem = cartResponse.data?.data?.items?.find(
-          apiItem => apiItem.variantId?._id === item.variantId
+          apiItem => apiItem.variantId?._id === resolvedVariantId
         );
 
         if (existingItem) {
           // Update quantity if item exists
-          const newQuantity = existingItem.quantity + item.quantity;
+          const newQuantity = existingItem.quantity + Number(item.quantity || 1);
           await api.put(`/cart/updateCart`, {
-            variantId: item.variantId,
+            variantId: resolvedVariantId,
             quantity: newQuantity
           });
           updatedCount++;
-          console.log(`✓ Updated existing item: ${item.name} (${existingItem.quantity} → ${newQuantity})`);
         } else {
           // Add new item if doesn't exist
           await api.post("/cart/add", {
-            variantId: item.variantId,
-            quantity: item.quantity
+            variantId: resolvedVariantId,
+            quantity: Number(item.quantity || 1)
           });
           mergedCount++;
-          console.log(`✓ Added new item: ${item.name} (Qty: ${item.quantity})`);
         }
       } catch (error) {
         console.error(`Failed to merge item ${item.variantId}:`, error);

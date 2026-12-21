@@ -5,16 +5,19 @@
     --font-sans: 'Jost', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-display: 'Jost', 'Montserrat', -apple-system, sans-serif;
 
-    --color-primary: #0B2868;
-    --color-primary-dark: #081F54;
+    --color-primary: #102A55;
+    --color-primary-dark: #0A1D3D;
     --color-secondary: #FFFFFF;
-    --color-light-blue: #F0F5FC;
-    --color-text: #171717;
-    --color-text-secondary: #6B7280;
-    --color-killer-red: #ED1C24;
-    --color-killer-red-dark: #C4122F;
-    --color-gray-bg: #F0F5FC;
-    --color-border: #E5E7EB;
+    --color-bg-offwhite: #F7F6F2;
+    --color-bg-white: #FFFFFF;
+    --color-light-blue: #F0F4FA;
+    --color-charcoal: #242424;
+    --color-text: #242424;
+    --color-text-secondary: #5A5A5A;
+    --color-killer-red: #D62828;
+    --color-killer-red-dark: #B51F1F;
+    --color-gray-bg: #F7F6F2;
+    --color-border: #EAEAEA;
   }
 
   html {
@@ -25,7 +28,7 @@
   }
 
   header {
-    background-color: #0B2868 !important;
+    background-color: #102A55 !important;
     color: #FFFFFF !important;
   }
 
@@ -38,8 +41,8 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #FFFFFF;
-    color: #171717;
+    background-color: #F7F6F2;
+    color: #242424;
     overflow-x: clip;
     margin: 0;
     padding: 0;
@@ -62,7 +65,7 @@
 
   /* Consistent focus ring */
   *:focus-visible {
-    outline: 2px solid #0B2868;
+    outline: 2px solid #102A55;
     outline-offset: 2px;
   }
 }
@@ -79,15 +82,15 @@
 
 /* Killer Red & Contrast Accents */
 .text-killer-red {
-  color: #ED1C24;
+  color: #D62828;
 }
 
 .bg-killer-red {
-  background-color: #ED1C24;
+  background-color: #D62828;
 }
 
 .border-killer-red {
-  border-color: #ED1C24;
+  border-color: #D62828;
 }
 
 /* Custom Scrollbars */
@@ -101,12 +104,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #111111;
+  background: #242424;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0B2868;
+  background: #102A55;
 }
 
 /* Hide scrollbar utility */
@@ -148,6 +151,36 @@
   background: linear-gradient(90deg, #F4F4F5 25%, #E4E4E7 50%, #F4F4F5 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes chipPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-chip-in {
+  animation: chipPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Smooth Image Zoom Hover */
@@ -278,7 +311,7 @@
 
 /* Official Wearaah Header & Footer Theme */
 footer {
-  background-color: #0B2868 !important;
+  background-color: #102A55 !important;
   color: #FFFFFF !important;
 }
 
@@ -294,11 +327,33 @@ footer li {
 }
 
 footer .bg-white span {
-  color: #111827 !important;
+  color: #102A55 !important;
+}
+
+footer ul a {
+  position: relative;
+  display: inline-block !important;
+}
+
+footer ul a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.85);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+footer ul a:hover::after {
+  transform: scaleX(1);
 }
 
 header .bg-white {
-  background-color: #0B2868 !important;
+  background-color: #102A55 !important;
   color: #FFFFFF !important;
 }
 

@@ -74,20 +74,20 @@ export default function JoggersSection() {
     : "/mens?category=jeans";
 
   return (
-    <section className="py-12 sm:py-16 bg-[#0B2868] border-b border-white/15 cv-auto">
+    <section className="py-12 sm:py-16 bg-white border-b border-[#EAEAEA] cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-baseline justify-between mb-6 pb-3 border-b border-white/20">
+        <div className="flex items-baseline justify-between mb-6 pb-3 border-b border-[#EAEAEA]">
           <div>
-            <h2 className="text-xl sm:text-2xl font-normal text-white uppercase tracking-[0.14em]">
+            <h2 className="text-xl sm:text-2xl font-medium text-[#102A55] uppercase tracking-[0.14em]">
               Jeans
             </h2>
-            <p className="text-xs text-white/75 tracking-wider mt-1 uppercase">
+            <p className="text-xs text-[#475569] tracking-wider mt-1 uppercase">
               Shop now for ultimate comfort
             </p>
           </div>
           <Link
             to={jeansLink}
-            className="text-xs font-normal uppercase tracking-[0.15em] text-white hover:text-blue-200 pb-0.5 border-b border-white/70 hover:border-white transition-all inline-flex items-center gap-1.5"
+            className="text-xs font-medium uppercase tracking-[0.15em] text-[#102A55] hover:text-[#0A1D3D] pb-0.5 border-b border-[#102A55]/40 hover:border-[#102A55] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />
@@ -103,8 +103,8 @@ export default function JoggersSection() {
               onClick={() => setSelectedFit(fit)}
               className={`px-4 py-1.5 text-xs font-normal uppercase tracking-wider whitespace-nowrap transition-all border cursor-pointer ${
                 selectedFit === fit
-                  ? "bg-white text-[#0B2868] border-white font-medium"
-                  : "bg-white/10 text-white border-white/25 hover:bg-white/20"
+                  ? "bg-[#102A55] text-white border-[#102A55] font-medium"
+                  : "bg-[#F7F6F2] text-[#102A55] border-[#EAEAEA] hover:border-[#102A55]/40"
               }`}
             >
               {fit}
@@ -113,14 +113,14 @@ export default function JoggersSection() {
         </div>
 
         {displayProducts.length === 0 ? (
-          <div className="py-10 text-center border border-dashed border-white/25 rounded-lg">
-            <p className="text-xs uppercase tracking-wider text-white/80">
+          <div className="py-10 text-center border border-dashed border-[#EAEAEA] rounded-lg">
+            <p className="text-xs uppercase tracking-wider text-[#475569]">
               No {selectedFit} jeans found.
             </p>
             <button
               type="button"
               onClick={() => setSelectedFit("All Jeans")}
-              className="mt-3 px-4 py-1.5 bg-white text-[#0B2868] text-xs font-semibold uppercase tracking-wider cursor-pointer"
+              className="mt-3 px-4 py-1.5 bg-white text-[#102A55] text-xs font-semibold uppercase tracking-wider cursor-pointer"
             >
               Show All Jeans
             </button>

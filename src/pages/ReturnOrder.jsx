@@ -271,48 +271,48 @@ export default function ReturnOrder() {
   if (authLoading || (!isAuthenticated && loading)) {
     return (
       <div className="min-h-[65vh] bg-white flex items-center justify-center">
-        <div className="h-10 w-10 border-4 border-[#0B2868] border-t-transparent rounded-full animate-spin" />
+        <div className="h-10 w-10 border-4 border-[#102A55] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <section className="min-h-screen bg-[#0B2868] px-3 py-6 sm:px-6 lg:px-8 font-sans text-white">
-      <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
+    <section className="min-h-screen bg-[#F7F6F2] px-3 py-6 sm:px-6 lg:px-8 font-sans text-[#102A55]">
+      <div className="max-w-7xl mx-auto flex flex-col gap-6 lg:flex-row lg:gap-8">
         <AccountSidebar activeId="return-order" />
 
         <div className="flex-1 min-w-0">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs text-blue-100/80 mb-3"
+            className="flex items-center gap-1.5 text-xs text-[#475569] mb-3"
           >
-            <Link to="/" className="hover:text-white transition-colors">
+            <Link to="/" className="hover:text-[#102A55] transition-colors">
               Home
             </Link>
-            <span className="text-white/40">/</span>
-            <Link to="/userprofile" className="hover:text-white transition-colors">
+            <span className="text-neutral-300">/</span>
+            <Link to="/userprofile" className="hover:text-[#102A55] transition-colors">
               My Account
             </Link>
-            <span className="text-white/40">/</span>
-            <span className="text-white font-medium">Return Your Order</span>
+            <span className="text-neutral-300">/</span>
+            <span className="text-[#102A55] font-medium">Return Your Order</span>
           </nav>
 
           {/* Page Header */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white border border-white/20 flex items-center justify-center text-[#0B2868] shrink-0 mt-0.5 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-white border border-[#EAEAEA] flex items-center justify-center text-[#102A55] shrink-0 mt-0.5 shadow-xs">
               <FiRefreshCw size={18} />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#102A55]">
                 Return Your Order
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-blue-100/80">
+              <p className="mt-1 text-xs sm:text-sm text-[#475569]">
                 Select an eligible delivered item from your orders to initiate a return.{" "}
                 <Link
                   to="/refund"
-                  className="text-white font-medium underline hover:text-blue-200"
+                  className="text-[#102A55] font-medium underline hover:text-[#0A1D3D]"
                 >
                   View Return &amp; Refund Policy
                 </Link>
@@ -321,7 +321,7 @@ export default function ReturnOrder() {
           </div>
           <Link
             to="/track-order"
-            className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-xs font-medium text-neutral-800 hover:border-[#0B2868] hover:text-[#0B2868] transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#EAEAEA] bg-white px-4 py-2.5 text-xs font-medium text-[#102A55] hover:border-[#102A55] hover:text-[#102A55] transition-colors"
           >
             <FiPackage size={15} />
             <span>Track Your Order</span>
@@ -388,7 +388,7 @@ export default function ReturnOrder() {
                         className={`px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
                           isRejected
                             ? "bg-red-50 text-red-700 border border-red-200"
-                            : "bg-blue-50 text-[#0B2868] border border-blue-200"
+                            : "bg-blue-50 text-[#102A55] border border-blue-200"
                         }`}
                       >
                         {status}
@@ -407,7 +407,7 @@ export default function ReturnOrder() {
                               <span
                                 className={`px-2 py-0.5 text-[10px] uppercase tracking-wider border ${
                                   done
-                                    ? "bg-[#0B2868] text-white border-[#0B2868]"
+                                    ? "bg-[#102A55] text-white border-[#102A55]"
                                     : "bg-neutral-50 text-neutral-400 border-neutral-200"
                                 }`}
                               >
@@ -431,7 +431,7 @@ export default function ReturnOrder() {
         {/* Loading / Error / Empty / Orders List */}
         {loading ? (
           <div className="py-16 text-center">
-            <div className="h-10 w-10 border-4 border-[#0B2868] border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="h-10 w-10 border-4 border-[#102A55] border-t-transparent rounded-full animate-spin mx-auto" />
             <p className="mt-4 text-xs uppercase tracking-wider text-neutral-500">
               Loading your orders...
             </p>
@@ -443,14 +443,14 @@ export default function ReturnOrder() {
             <button
               type="button"
               onClick={loadOrdersAndReturns}
-              className="mt-4 px-5 py-2 bg-black text-white text-xs uppercase tracking-wider font-semibold hover:bg-[#0B2868] transition-colors cursor-pointer"
+              className="mt-4 px-5 py-2 bg-black text-white text-xs uppercase tracking-wider font-semibold hover:bg-[#102A55] transition-colors cursor-pointer"
             >
               Retry
             </button>
           </div>
         ) : orders.length === 0 ? (
           <div className="rounded-2xl border border-neutral-200 bg-white p-10 sm:p-14 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0B2868] flex items-center justify-center mx-auto mb-3">
+            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#102A55] flex items-center justify-center mx-auto mb-3">
               <FiRefreshCw size={22} />
             </div>
             <h2 className="text-base sm:text-lg font-semibold text-neutral-900">
@@ -462,7 +462,7 @@ export default function ReturnOrder() {
             </p>
             <Link
               to="/mens"
-              className="mt-6 inline-block rounded-xl bg-[#0B2868] text-white px-6 py-2.5 text-xs font-medium hover:bg-black transition-colors"
+              className="mt-6 inline-block rounded-xl bg-[#102A55] text-white px-6 py-2.5 text-xs font-medium hover:bg-black transition-colors"
             >
               Explore Collection
             </Link>
@@ -477,7 +477,7 @@ export default function ReturnOrder() {
               return (
                 <article
                   key={order._id}
-                  className="rounded-2xl border border-neutral-200 bg-white overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#0B2868]/30"
+                  className="rounded-2xl border border-neutral-200 bg-white overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#102A55]/30"
                 >
                   {/* Order Header */}
                   <div className="bg-neutral-50/70 px-5 sm:px-6 py-4 border-b border-neutral-200/80 grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs items-center">
@@ -517,7 +517,7 @@ export default function ReturnOrder() {
                       <span className="text-neutral-400 text-[11px] block mb-1">
                         Delivery Status
                       </span>
-                      <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium capitalize bg-blue-50 text-[#0B2868] border border-blue-200/70">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium capitalize bg-blue-50 text-[#102A55] border border-blue-200/70">
                         {String(order.orderStatus || "pending").replace(/_/g, " ")}
                       </span>
                     </div>
@@ -596,7 +596,7 @@ export default function ReturnOrder() {
                               <button
                                 type="button"
                                 onClick={() => openReturnForm(order, item, remainingQty)}
-                                className="w-full sm:w-auto rounded-xl px-5 py-2.5 bg-[#0B2868] hover:bg-black text-white text-xs font-medium tracking-wide transition-colors cursor-pointer"
+                                className="w-full sm:w-auto rounded-xl px-5 py-2.5 bg-[#102A55] hover:bg-black text-white text-xs font-medium tracking-wide transition-colors cursor-pointer"
                               >
                                 Return Item
                               </button>
@@ -627,7 +627,7 @@ export default function ReturnOrder() {
             <div className="w-full max-w-lg bg-white border border-neutral-200 shadow-2xl p-6 my-8">
               <div className="flex items-start justify-between gap-4 pb-3 border-b border-neutral-200">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#0B2868]">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#102A55]">
                     Order #{selectedTarget.order.orderNumber || selectedTarget.order._id}
                   </span>
                   <h2 className="mt-0.5 text-base font-bold uppercase tracking-wider text-neutral-900">
@@ -754,7 +754,7 @@ export default function ReturnOrder() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-5 py-2.5 bg-[#0B2868] hover:bg-black text-white text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-50 cursor-pointer"
+                    className="px-5 py-2.5 bg-[#102A55] hover:bg-black text-white text-xs font-semibold uppercase tracking-wider transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     {submitting ? "Submitting..." : "Submit Return Request"}
                   </button>

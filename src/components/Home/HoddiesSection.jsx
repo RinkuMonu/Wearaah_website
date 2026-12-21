@@ -63,20 +63,20 @@ export default function HoddiesSection() {
   if (displayCategories.length === 0) return null;
 
   return (
-    <section className="py-12 sm:py-16 bg-[#0B2868] border-b border-white/15 cv-auto">
+    <section className="py-12 sm:py-16 bg-white border-b border-[#EAEAEA] cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-white/20">
+        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-[#EAEAEA]">
           <div>
-            <h2 className="text-xl sm:text-2xl font-normal text-white uppercase tracking-[0.14em]">
+            <h2 className="text-xl sm:text-2xl font-medium text-[#102A55] uppercase tracking-[0.14em]">
               Most Selling Categories
             </h2>
-            <p className="text-xs text-blue-100/80 tracking-wider mt-1 uppercase">
+            <p className="text-xs text-[#475569] tracking-wider mt-1 uppercase">
               Browse Popular Categories
             </p>
           </div>
           <Link
             to="/productlist"
-            className="text-xs font-medium uppercase tracking-[0.15em] text-white hover:text-blue-200 pb-0.5 border-b border-white/70 hover:border-white transition-all inline-flex items-center gap-1.5"
+            className="text-xs font-medium uppercase tracking-[0.15em] text-[#102A55] hover:text-[#0A1D3D] pb-0.5 border-b border-[#102A55]/40 hover:border-[#102A55] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />
@@ -91,15 +91,15 @@ export default function HoddiesSection() {
             >
               <div className="flex items-center justify-between gap-4 h-full">
                 <div className="flex-1 min-w-0">
-                  <span className="text-[10px] text-[#0B2868] font-semibold uppercase tracking-[0.2em] block mb-1">
+                  <span className="text-[10px] text-[#102A55] font-semibold uppercase tracking-[0.2em] block mb-1">
                     {category.subtitle}
                   </span>
-                  <h3 className="text-base sm:text-lg font-medium uppercase text-neutral-900 mb-4 leading-tight group-hover:text-[#0B2868] transition-colors">
+                  <h3 className="text-base sm:text-lg font-medium uppercase text-neutral-900 mb-4 leading-tight group-hover:text-[#102A55] transition-colors">
                     {category.name}
                   </h3>
                   <Link
                     to={`/productlist?category=${encodeURIComponent(category.slug)}&ctd=${category._id}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0B2868] hover:bg-[#081F54] text-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#102A55] hover:bg-[#0A1D3D] text-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
                   >
                     <span>Shop Now</span>
                     <FiArrowRight size={12} className="transition-transform group-hover:translate-x-1" />

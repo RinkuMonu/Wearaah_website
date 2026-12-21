@@ -61,6 +61,20 @@ function autoStartBackendPlugin() {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), autoStartBackendPlugin()],
+  build: {
+    chunkSizeWarningLimit: 650,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "vendor-react": ["react", "react-dom", "react-router-dom"],
+          "vendor-redux": ["@reduxjs/toolkit", "react-redux", "@tanstack/react-query"],
+          "vendor-motion": ["framer-motion"],
+          "vendor-swiper": ["swiper"],
+          "vendor-icons": ["react-icons", "lucide-react"],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     proxy: {

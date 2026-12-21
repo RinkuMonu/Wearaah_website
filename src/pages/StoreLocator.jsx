@@ -47,7 +47,7 @@ export default function StoreLocator() {
       {/* ─── 1. PAGE HEADER ─── */}
       <section className="bg-neutral-50 border-b border-neutral-200 py-12 sm:py-16 px-6 sm:px-8 text-center">
         <div className="max-w-4xl mx-auto">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2868] bg-[#0B2868]/5 px-3 py-1 rounded-full inline-block mb-3">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#102A55] bg-[#102A55]/5 px-3 py-1 rounded-full inline-block mb-3">
             Physical Store
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 mt-2 mb-3">
@@ -68,7 +68,7 @@ export default function StoreLocator() {
             
             {/* Business & Brand Header */}
             <div className="border-b border-neutral-200 pb-5 mb-5">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#0B2868] bg-[#0B2868]/10 px-2 py-0.5 rounded-xs">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#102A55] bg-[#102A55]/10 px-2 py-0.5 rounded-xs">
                 Business &amp; Store Information
               </span>
               <h2 className="text-2xl font-black uppercase tracking-tight text-neutral-900 mt-3">
@@ -82,7 +82,7 @@ export default function StoreLocator() {
             {/* Address Breakdown Table / Grid */}
             <div className="space-y-3 py-2 text-xs sm:text-sm">
               <div className="flex items-start gap-2.5">
-                <FiMapPin className="text-[#0B2868] shrink-0 mt-1" size={17} />
+                <FiMapPin className="text-[#102A55] shrink-0 mt-1" size={17} />
                 <div className="w-full">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                     Store Address
@@ -128,7 +128,7 @@ export default function StoreLocator() {
 
             {/* Operating Hours */}
             <div className="py-4 border-t border-neutral-200 mt-4 flex items-start gap-2.5">
-              <FiClock className="text-[#0B2868] shrink-0 mt-0.5" size={16} />
+              <FiClock className="text-[#102A55] shrink-0 mt-0.5" size={16} />
               <div className="w-full">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-1">
                   Store Timings
@@ -147,11 +147,11 @@ export default function StoreLocator() {
             {/* Contact details */}
             <div className="py-3 border-t border-neutral-200 text-xs flex flex-wrap gap-4 text-neutral-600">
               <p className="flex items-center gap-1.5">
-                <FiPhone className="text-[#0B2868]" size={14} />
+                <FiPhone className="text-[#102A55]" size={14} />
                 <span>{BUSINESS_DETAILS.phone}</span>
               </p>
               <p className="flex items-center gap-1.5">
-                <FiMail className="text-[#0B2868]" size={14} />
+                <FiMail className="text-[#102A55]" size={14} />
                 <span>{BUSINESS_DETAILS.email}</span>
               </p>
             </div>
@@ -162,7 +162,7 @@ export default function StoreLocator() {
                 href={BUSINESS_DETAILS.directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 px-6 bg-[#0B2868] hover:bg-black text-white text-xs font-bold uppercase tracking-[0.16em] text-center transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs rounded-xs"
+                className="w-full py-3.5 px-6 bg-[#102A55] hover:bg-black text-white text-xs font-bold uppercase tracking-[0.16em] text-center transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs rounded-xs"
               >
                 <FiNavigation size={16} />
                 <span>Get Directions</span>
