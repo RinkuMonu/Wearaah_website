@@ -113,6 +113,15 @@ export default function Header() {
   const { subcategories } = useSelector((state) => state.subCategory);
   const { brands } = useSelector((state) => state.brands);
   const wishlistItems = useSelector(selectWishlistItems);
+  const heroBanners = useSelector(
+    (state) => state.banner?.banners?.["homepage-top"]
+  );
+  const hasHeroBanner =
+    Array.isArray(heroBanners) &&
+    heroBanners.some((s) => {
+      const img = String(s?.images || s?.image || "").trim();
+      return img && !/your-domain\.com/i.test(img);
+    });
   const prefersReducedMotion = useReducedMotion();
 
   const { loginOpen, setLoginOpen, user } = useAuth();
@@ -440,8 +449,22 @@ export default function Header() {
       </div>
 
       {/* ─── 2. MAIN HEADER ─── */}
+      {(() => {
+        const isHomePage = location.pathname === "/";
+        const isTransparent =
+          isHomePage &&
+          hasHeroBanner &&
+          !isSticky &&
+          !hoveredMenu &&
+          !desktopSearchOpen &&
+          !mobileDrawerOpen;
+        return (
       <header
-        className={`sticky top-0 left-0 right-0 w-full z-40 transition-transform duration-300 ease-out will-change-transform bg-white border-b border-neutral-200/70 ${
+        className={`sticky top-0 left-0 right-0 w-full z-40 transition-all duration-300 ease-out will-change-transform ${
+          isTransparent
+            ? "header-transparent border-b border-white/25"
+            : "bg-[#102A55] border-b border-white/10"
+        } ${
           isSticky ? "shadow-xs" : ""
         } ${isVisible || hoveredMenu || desktopSearchOpen || mobileDrawerOpen ? "translate-y-0" : "-translate-y-full"}`}
       >
@@ -1100,6 +1123,8 @@ export default function Header() {
           )}
 
       </header>
+        );
+      })()}
 
       {/* ─── 3. MOBILE SLIDE-OVER NAVIGATION DRAWER ─── */}
       {mobileDrawerOpen && (

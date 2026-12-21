@@ -441,11 +441,11 @@ export default function HangingWardrobeSection() {
   return (
     <section
       id="hanging-wardrobe"
-      className="py-14 sm:py-20 bg-[#F7F6F2] border-b border-[#EAEAEA] overflow-hidden"
+      className="py-8 sm:py-10 bg-[#F7F6F2] border-b border-[#EAEAEA] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* ─── HEADER ROW ─── */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4 border-b border-[#E2DFD7]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 pb-3 border-b border-[#E2DFD7]">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
               Boutique Wardrobe
