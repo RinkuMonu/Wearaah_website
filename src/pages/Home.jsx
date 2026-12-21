@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import HeroBanner from "../components/Home/HeroBanner";
 import CategoryStories from "../components/Home/CategoryStories";
 import TopProducts from "../components/Home/TopProducts";
-import PopularProducts from "../components/Home/PopularProducts";
 import CombosSection from "../components/Home/CombosSection";
 import JoggersSection from "../components/Home/JoggersSection";
 import CategoriesSection from "../components/Home/CategoriesSection";
@@ -11,7 +10,6 @@ import CasualTrousers from "../components/Home/CasualTrousers";
 import Blazercoat from "../components/Home/Blazercoat";
 import DesignerShirts from "../components/Home/Kurtasets";
 import CountdownBanner from "../components/Home/BlackFriday";
-import Discount from "../components/Home/Discount";
 import Home_FAQ from "../components/FAQ/Home_FAQ";
 import TrendingCategorie from "../components/Home/TrendingCategorie";
 import FranchiseOpportunity from "../components/Home/FranchiseOpportunity";
@@ -60,9 +58,7 @@ export default function Home() {
       {renderFestivalOffer("after-top-products")}
       <CategoriesSection />
       {renderFestivalOffer("after-top-categories")}
-      <Discount />
       {renderFestivalOffer("after-trending")}
-      <PopularProducts />
       {renderFestivalOffer("after-popular")}
       <CombosSection />
       <JoggersSection />
