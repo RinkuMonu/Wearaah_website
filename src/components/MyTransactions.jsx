@@ -119,7 +119,7 @@ export default function MyTransactions() {
           </div>
 
           <div className="p-4 rounded-xl border border-blue-100 bg-blue-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-            <div className="flex items-center justify-between text-xs text-[#0B2868] font-medium">
+            <div className="flex items-center justify-between text-xs text-[#102A55] font-medium">
               <span>Total Spent</span>
               <FiCreditCard />
             </div>

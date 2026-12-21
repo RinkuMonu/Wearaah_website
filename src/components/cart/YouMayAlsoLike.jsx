@@ -208,8 +208,8 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
               onClick={() => setSelectedCategory(chip.id)}
               className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide border transition-colors cursor-pointer ${
                 isActive
-                  ? "bg-[#0B2868] text-white border-[#0B2868]"
-                  : "bg-white text-neutral-700 border-neutral-300 hover:border-[#0B2868] hover:text-[#0B2868]"
+                  ? "bg-[#102A55] text-white border-[#102A55]"
+                  : "bg-white text-neutral-700 border-neutral-300 hover:border-[#102A55] hover:text-[#102A55]"
               }`}
             >
               {chip.label}
@@ -262,7 +262,7 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
                   <Link
                     to={`/product/${pid}`}
                     onClick={onNavigateToProduct}
-                    className="block text-xs font-medium text-neutral-900 hover:text-[#0B2868] transition-colors line-clamp-1"
+                    className="block text-xs font-medium text-neutral-900 hover:text-[#102A55] transition-colors line-clamp-1"
                   >
                     {product.name}
                   </Link>
@@ -304,8 +304,8 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
                             }
                             className={`px-1.5 py-0.5 text-[10px] font-medium border rounded transition-colors cursor-pointer ${
                               isPicked
-                                ? "bg-[#0B2868] text-white border-[#0B2868]"
-                                : "bg-white text-neutral-700 border-neutral-300 hover:border-[#0B2868]"
+                                ? "bg-[#102A55] text-white border-[#102A55]"
+                                : "bg-white text-neutral-700 border-neutral-300 hover:border-[#102A55]"
                             }`}
                           >
                             {sz}
@@ -322,8 +322,8 @@ export default function YouMayAlsoLike({ cartItems = [], onNavigateToProduct }) 
                   onClick={() => handleAddToBag(product)}
                   className={`w-full py-2 px-2 border text-[11px] font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
                     isAdded
-                      ? "bg-[#0B2868] text-white border-[#0B2868]"
-                      : "bg-white text-[#0B2868] border-[#0B2868]/30 hover:bg-[#0B2868] hover:text-white hover:border-[#0B2868]"
+                      ? "bg-[#102A55] text-white border-[#102A55]"
+                      : "bg-white text-[#102A55] border-[#102A55]/30 hover:bg-[#102A55] hover:text-white hover:border-[#102A55]"
                   }`}
                 >
                   {addingId === String(pid) ? (

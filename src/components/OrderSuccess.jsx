@@ -14,7 +14,7 @@ import {
 import api from "./service/axios";
 import { resolveImageUrl } from "../utils/resolveImage";
 
-const CONFETTI_COLORS = ["#0B2868", "#1E40AF", "#64748B", "#94A3B8", "#CBD5E1"];
+const CONFETTI_COLORS = ["#102A55", "#1E40AF", "#64748B", "#94A3B8", "#CBD5E1"];
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
@@ -121,7 +121,7 @@ const AnimatedCheck = () => (
       cx="40"
       cy="40"
       r="36"
-      stroke="#0B2868"
+      stroke="#102A55"
       strokeWidth="3.2"
       strokeLinecap="round"
       strokeDasharray="226"
@@ -130,7 +130,7 @@ const AnimatedCheck = () => (
     />
     <polyline
       points="24,41 35,52 56,30"
-      stroke="#0B2868"
+      stroke="#102A55"
       strokeWidth="4.5"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -157,7 +157,7 @@ const OrderItemRow = ({ item }) => {
             className="w-full h-full object-cover"
           />
         ) : (
-          <FiShoppingBag className="text-[#0B2868]" size={20} />
+          <FiShoppingBag className="text-[#102A55]" size={20} />
         )}
       </div>
       <div className="flex-1 min-w-0">
@@ -293,7 +293,7 @@ const OrderSuccess = () => {
           position: absolute;
           inset: -8px;
           border-radius: 9999px;
-          border: 2px solid #0B2868;
+          border: 2px solid #102A55;
           animation: pulseRing 2s ease-out 0.7s infinite;
         }
       `}</style>
@@ -314,7 +314,7 @@ const OrderSuccess = () => {
               </div>
             </div>
 
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0B2868]">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
               Order Confirmation
             </span>
 
@@ -332,13 +332,13 @@ const OrderSuccess = () => {
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
                   Order ID
                 </span>
-                <span className="text-sm font-mono font-semibold text-[#0B2868]">
+                <span className="text-sm font-mono font-semibold text-[#102A55]">
                   {displayOrderNumber}
                 </span>
                 <button
                   type="button"
                   onClick={copyOrderId}
-                  className="inline-flex items-center gap-1 rounded-lg bg-white border border-neutral-200 px-2.5 py-1 text-[11px] font-medium text-neutral-700 hover:border-[#0B2868] hover:text-[#0B2868] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg bg-white border border-neutral-200 px-2.5 py-1 text-[11px] font-medium text-neutral-700 hover:border-[#102A55] hover:text-[#102A55] transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
@@ -358,7 +358,7 @@ const OrderSuccess = () => {
               <button
                 type="button"
                 onClick={handleTrackOrder}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B2868] hover:bg-[#081F54] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider px-5 py-3.5 transition-all shadow-sm cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider px-5 py-3.5 transition-all shadow-sm cursor-pointer"
               >
                 <FiTruck size={15} />
                 <span>Track Your Order</span>
@@ -368,7 +368,7 @@ const OrderSuccess = () => {
               <button
                 type="button"
                 onClick={handleContinueShopping}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-slate-50 text-[#0B2868] border border-[#0B2868]/30 hover:border-[#0B2868] text-xs sm:text-sm font-semibold uppercase tracking-wider px-5 py-3.5 transition-all cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-slate-50 text-[#102A55] border border-[#102A55]/30 hover:border-[#102A55] text-xs sm:text-sm font-semibold uppercase tracking-wider px-5 py-3.5 transition-all cursor-pointer"
               >
                 <FiShoppingBag size={15} />
                 <span>Continue Shopping</span>
@@ -379,7 +379,7 @@ const OrderSuccess = () => {
           {/* Real Order Details Grid */}
           {loadingOrder ? (
             <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm p-8 text-center">
-              <div className="h-8 w-8 border-4 border-[#0B2868] border-t-transparent rounded-full animate-spin mx-auto" />
+              <div className="h-8 w-8 border-4 border-[#102A55] border-t-transparent rounded-full animate-spin mx-auto" />
               <p className="mt-3 text-xs uppercase tracking-wider text-neutral-500">
                 Loading your order details...
               </p>
@@ -389,7 +389,7 @@ const OrderSuccess = () => {
               {/* Order & Payment Summary Card */}
               <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm p-6">
                 <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-neutral-100">
-                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#0B2868] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#102A55] flex items-center justify-center">
                     <FiCreditCard size={16} />
                   </div>
                   <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-900">
@@ -411,7 +411,7 @@ const OrderSuccess = () => {
                       <FiPackage size={14} className="text-neutral-400" />
                       Estimated Delivery
                     </dt>
-                    <dd className="font-semibold text-[#0B2868]">{estimatedDelivery}</dd>
+                    <dd className="font-semibold text-[#102A55]">{estimatedDelivery}</dd>
                   </div>
 
                   <div className="flex items-center justify-between gap-3">
@@ -471,7 +471,7 @@ const OrderSuccess = () => {
                         <dt className="font-semibold text-neutral-900">
                           {isCOD ? "Total Payable on Delivery" : "Total Order Amount"}
                         </dt>
-                        <dd className="text-lg font-bold text-[#0B2868]">
+                        <dd className="text-lg font-bold text-[#102A55]">
                           ₹{CURRENCY_FORMATTER.format(Number(finalAmount))}
                         </dd>
                       </div>
@@ -485,7 +485,7 @@ const OrderSuccess = () => {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-neutral-100">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#0B2868] flex items-center justify-center">
+                      <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#102A55] flex items-center justify-center">
                         <FiShoppingBag size={16} />
                       </div>
                       <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-900">
@@ -515,7 +515,7 @@ const OrderSuccess = () => {
                 {orderData?.shippingAddress && (
                   <div className="mt-4 pt-4 border-t border-neutral-100">
                     <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-1.5">
-                      <FiMapPin size={13} className="text-[#0B2868]" />
+                      <FiMapPin size={13} className="text-[#102A55]" />
                       <span>Delivery Address</span>
                     </div>
                     <p className="text-xs text-neutral-700 leading-relaxed">

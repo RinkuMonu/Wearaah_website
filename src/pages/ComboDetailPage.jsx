@@ -372,7 +372,7 @@ export default function ComboDetailPage() {
           </p>
           <Link
             to="/#shop-combos"
-            className="mt-6 inline-flex items-center gap-2 bg-[#0B2868] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#081F54] transition-colors"
+            className="mt-6 inline-flex items-center gap-2 bg-[#102A55] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#0A1D3D] transition-colors"
           >
             <FiArrowLeft size={14} />
             <span>Back to Combos</span>
@@ -420,7 +420,7 @@ export default function ComboDetailPage() {
 
           <button
             onClick={handleBackToCombos}
-            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-neutral-800 hover:text-[#0B2868] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-neutral-800 hover:text-[#102A55] transition-colors cursor-pointer"
           >
             <FiArrowLeft /> Back
           </button>
@@ -429,7 +429,7 @@ export default function ComboDetailPage() {
 
       <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12 lg:px-8">
         <div className="mb-9 text-center">
-          <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-[#0B2868]">
+          <p className="text-[10px] font-medium uppercase tracking-[0.35em] text-[#102A55]">
             Wearaah · Curated Together
           </p>
           <h1 className="mt-3 text-2xl font-normal uppercase tracking-[0.15em] text-neutral-900 sm:text-4xl">
@@ -571,8 +571,8 @@ export default function ComboDetailPage() {
                                   updateProductSelection(product, "size", size)
                                 }
                                 className={`min-w-10 border px-3 py-2 text-xs transition ${selectedSize === size
-                                  ? "border-[#0B2868] bg-[#0B2868] text-white"
-                                  : "border-neutral-200 text-neutral-700 hover:border-[#0B2868]"
+                                  ? "border-[#102A55] bg-[#102A55] text-white"
+                                  : "border-neutral-200 text-neutral-700 hover:border-[#102A55]"
                                   }`}
                               >
                                 {size}
@@ -593,8 +593,8 @@ export default function ComboDetailPage() {
                                   updateProductSelection(product, "color", color)
                                 }
                                 className={`border px-3 py-2 text-xs transition ${selectedColor === color
-                                  ? "border-[#0B2868] bg-[#0B2868] text-white"
-                                  : "border-neutral-200 text-neutral-700 hover:border-[#0B2868]"
+                                  ? "border-[#102A55] bg-[#102A55] text-white"
+                                  : "border-neutral-200 text-neutral-700 hover:border-[#102A55]"
                                   }`}
                               >
                                 {color}
@@ -722,7 +722,7 @@ export default function ComboDetailPage() {
               disabled={addingToCart}
               className={`mt-7 flex w-full items-center justify-center gap-2 px-5 py-4 text-xs font-semibold uppercase tracking-[0.18em] transition ${isAddedToCart
                 ? "bg-green-700 text-white"
-                : "bg-[#0B2868] text-white hover:bg-[#081F54] disabled:cursor-not-allowed disabled:bg-neutral-300"
+                : "bg-[#102A55] text-white hover:bg-[#0A1D3D] disabled:cursor-not-allowed disabled:bg-neutral-300"
                 }`}
             >
               {addingToCart ? (

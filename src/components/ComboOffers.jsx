@@ -400,7 +400,7 @@ export default function ComboOffers({ mode, cartItems = [] }) {
       id={mode === "home" ? "shop-combos" : undefined}
       className={
         mode === "home"
-          ? "border-b border-white/15 bg-[#0B2868] py-12 sm:py-16"
+          ? "border-b border-white/15 bg-[#102A55] py-12 sm:py-16"
           : "mt-8 min-w-0 border-t border-neutral-200 pt-6"
       }
     >
@@ -572,7 +572,7 @@ export default function ComboOffers({ mode, cartItems = [] }) {
                   {mode === "home" ? (
                     <Link
                       to={`/combo/${combo.comboId}`}
-                      className="mt-3 inline-flex w-full items-center justify-center bg-[#0B2868] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#081F54]"
+                      className="mt-3 inline-flex w-full items-center justify-center bg-[#102A55] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#0A1D3D]"
                     >
                       Shop Combo
                     </Link>
@@ -581,7 +581,7 @@ export default function ComboOffers({ mode, cartItems = [] }) {
                       type="button"
                       disabled={addingComboId === combo.comboId}
                       onClick={() => addComboToCart(combo, products)}
-                      className="mt-3 w-full bg-[#0B2868] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#081F54] disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:text-neutral-600"
+                      className="mt-3 w-full bg-[#102A55] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#0A1D3D] disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:text-neutral-600"
                     >
                       {addingComboId === combo.comboId
                         ? "Adding..."

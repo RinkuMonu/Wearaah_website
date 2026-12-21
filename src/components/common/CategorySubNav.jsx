@@ -259,7 +259,7 @@ export default function CategorySubNav({
               onClick={() => onSelectSubcategory(chip.id)}
               className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-medium tracking-wide border transition-colors cursor-pointer ${
                 isActive
-                  ? "bg-white text-[#0B2868] border-white font-semibold shadow-sm"
+                  ? "bg-white text-[#102A55] border-white font-semibold shadow-sm"
                   : "bg-white/10 text-white border-white/25 hover:bg-white/20"
               }`}
             >

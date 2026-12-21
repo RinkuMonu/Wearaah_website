@@ -60,7 +60,7 @@ export default function CategoryStories() {
   if (storyCategories.length === 0) return null;
 
   return (
-    <section className="bg-[#0B2868] border-b border-white/15 py-4 sm:py-6 overflow-x-hidden">
+    <section className="bg-[#F7F6F2] border-b border-[#EAEAEA] py-4 sm:py-6 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-start lg:justify-center gap-4 sm:gap-6 lg:gap-8 overflow-x-auto no-scrollbar scroll-smooth py-1">
           {storyCategories.map((item) => (
@@ -69,7 +69,7 @@ export default function CategoryStories() {
               to={item.link}
               className="flex flex-col items-center group shrink-0 min-w-[56px] min-h-[44px]"
             >
-              <div className="relative p-[2.5px] rounded-full bg-gradient-to-tr from-neutral-300 via-neutral-200 to-neutral-400 group-hover:from-[#ED1C24] group-hover:to-[#000000] transition-all duration-300 shadow-sm group-hover:shadow-md">
+              <div className="relative p-[2.5px] rounded-full bg-gradient-to-tr from-[#EAEAEA] via-neutral-300 to-neutral-400 group-hover:from-[#102A55] group-hover:to-[#D62828] transition-all duration-300 shadow-xs group-hover:shadow-md">
                 <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden p-0.5 bg-white">
                   {item.image && (
                     <img
@@ -81,17 +81,17 @@ export default function CategoryStories() {
                   )}
                 </div>
                 {item.isHot && (
-                  <span className="absolute -top-1 -right-1 bg-[#ED1C24] text-white text-[9px] font-normal uppercase px-1.5 py-0.5 rounded-full tracking-wider shadow-xs">
+                  <span className="absolute -top-1 -right-1 bg-[#D62828] text-white text-[9px] font-normal uppercase px-1.5 py-0.5 rounded-full tracking-wider shadow-xs">
                     HOT
                   </span>
                 )}
                 {item.isSale && (
-                  <span className="absolute -top-1 -right-1 bg-black text-white text-[9px] font-normal uppercase px-1.5 py-0.5 rounded-full tracking-wider shadow-xs">
+                  <span className="absolute -top-1 -right-1 bg-[#102A55] text-white text-[9px] font-normal uppercase px-1.5 py-0.5 rounded-full tracking-wider shadow-xs">
                     SALE
                   </span>
                 )}
               </div>
-              <span className="mt-2 text-[10px] sm:text-xs font-normal uppercase tracking-wider text-white group-hover:text-blue-200 transition-colors text-center">
+              <span className="mt-2 text-[10px] sm:text-xs font-medium uppercase tracking-wider text-[#102A55] group-hover:text-[#102A55] transition-colors text-center">
                 {item.name}
               </span>
             </Link>

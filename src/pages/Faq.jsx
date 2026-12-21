@@ -118,17 +118,17 @@ const Faq = () => {
     const IconComponent = tabs.find(tab => tab.key === activeTab)?.icon || FaShippingFast;
 
     return (
-        <div className="min-h-screen bg-white py-12 px-4 sm:px-6 lg:px-8 font-sans">
+        <div className="min-h-screen bg-[#F7F6F2] py-12 px-4 sm:px-6 lg:px-8 font-sans">
             <div className="max-w-7xl mx-auto">
                 {/* PAGE HEADER */}
-                <div className="border-b border-neutral-200 pb-6 mb-10">
-                    <span className="text-[11px] font-normal tracking-[0.2em] uppercase text-neutral-400">
+                <div className="border-b border-[#EAEAEA] pb-6 mb-10">
+                    <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#102A55]">
                         CUSTOMER CARE
                     </span>
-                    <h1 className="text-2xl sm:text-3xl font-normal tracking-wide uppercase text-neutral-900 mt-1">
+                    <h1 className="text-2xl sm:text-3xl font-medium tracking-wide uppercase text-[#102A55] mt-1">
                         Frequently Asked Questions
                     </h1>
-                    <p className="text-xs uppercase tracking-wider text-neutral-500 mt-1">
+                    <p className="text-xs uppercase tracking-wider text-[#475569] mt-1">
                         Everything you need to know about shopping, orders, shipping, and returns with Wearaah
                     </p>
                 </div>
@@ -138,13 +138,13 @@ const Faq = () => {
                     <div className="lg:col-span-1">
                         <div className="sticky top-24 space-y-6">
                             {/* SEARCH */}
-                            <div className="border border-neutral-200 p-4">
+                            <div className="bg-white border border-[#EAEAEA] p-4 rounded-xl">
                                 <div className="relative">
-                                    <HiOutlineSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 w-4 h-4" />
+                                    <HiOutlineSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569] w-4 h-4" />
                                     <input
                                         type="text"
                                         placeholder="Search questions..."
-                                        className="w-full pl-10 pr-3 py-2 border border-neutral-200 text-xs uppercase tracking-wider focus:border-black focus:outline-none transition-colors"
+                                        className="w-full pl-10 pr-3 py-2 border border-[#EAEAEA] text-xs uppercase tracking-wider text-[#102A55] focus:border-[#102A55] focus:outline-none transition-colors rounded-lg"
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
                                     />
@@ -152,13 +152,13 @@ const Faq = () => {
                             </div>
 
                             {/* TABS */}
-                            <div className="border border-neutral-200">
-                                <div className="p-4 border-b border-neutral-200 bg-neutral-50">
-                                    <h3 className="text-xs font-medium uppercase tracking-[0.16em] text-neutral-900 flex items-center gap-2">
+                            <div className="bg-white border border-[#EAEAEA] rounded-xl overflow-hidden">
+                                <div className="p-4 border-b border-[#EAEAEA] bg-[#F7F6F2]">
+                                    <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#102A55] flex items-center gap-2">
                                         Categories
                                     </h3>
                                 </div>
-                                <nav className="max-h-96 overflow-y-auto divide-y divide-neutral-100">
+                                <nav className="max-h-96 overflow-y-auto divide-y divide-[#EAEAEA]">
                                     {tabs.map((tab) => {
                                         const Icon = tab.icon;
                                         const isSel = activeTab === tab.key;
@@ -172,15 +172,15 @@ const Faq = () => {
                                                 }}
                                                 className={`w-full flex items-center justify-between p-3.5 text-xs uppercase tracking-wider transition-colors text-left ${
                                                     isSel
-                                                        ? "bg-black text-white font-normal"
-                                                        : "text-neutral-700 hover:bg-neutral-50 hover:text-black"
+                                                        ? "bg-[#102A55] text-white font-medium"
+                                                        : "text-[#102A55] hover:bg-[#F7F6F2] hover:text-[#102A55]"
                                                 }`}
                                             >
                                                 <div className="flex items-center gap-3">
-                                                    <Icon className={`w-4 h-4 ${isSel ? "text-white" : "text-neutral-400"}`} />
+                                                    <Icon className={`w-4 h-4 ${isSel ? "text-white" : "text-[#475569]"}`} />
                                                     <span>{tab.label}</span>
                                                 </div>
-                                                <span className={`text-[10px] ${isSel ? "text-neutral-300" : "text-neutral-400"}`}>
+                                                <span className={`text-[10px] ${isSel ? "text-blue-200" : "text-[#475569]"}`}>
                                                     →
                                                 </span>
                                             </button>
@@ -190,21 +190,21 @@ const Faq = () => {
                             </div>
 
                             {/* CONTACT */}
-                            <div className="border border-neutral-200 p-5 bg-neutral-50">
-                                <h4 className="text-xs font-medium uppercase tracking-[0.16em] text-neutral-900 mb-2 flex items-center gap-2">
-                                    <FaHeadset className="w-4 h-4 text-black" />
+                            <div className="border border-[#EAEAEA] p-5 bg-white rounded-xl">
+                                <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#102A55] mb-2 flex items-center gap-2">
+                                    <FaHeadset className="w-4 h-4 text-[#102A55]" />
                                     Still Have Questions?
                                 </h4>
-                                <p className="text-[11px] uppercase tracking-wider text-neutral-500 mb-4">
+                                <p className="text-[11px] uppercase tracking-wider text-[#475569] mb-4">
                                     Our support team is ready to assist you.
                                 </p>
-                                <div className="space-y-2 text-xs uppercase tracking-wider text-neutral-800">
-                                    <a href="tel:+918306216137" className="flex items-center gap-2.5 hover:text-black">
-                                        <FaPhoneAlt className="w-3.5 h-3.5 text-neutral-500" />
+                                <div className="space-y-2 text-xs uppercase tracking-wider text-[#102A55]">
+                                    <a href="tel:+918306216137" className="flex items-center gap-2.5 hover:text-[#0A1D3D]">
+                                        <FaPhoneAlt className="w-3.5 h-3.5 text-[#102A55]" />
                                         +91 83062 16137
                                     </a>
-                                    <a href="mailto:wearaahsupport@gmail.com" className="flex items-center gap-2.5 hover:text-black">
-                                        <RiCustomerService2Fill className="w-4 h-4 text-neutral-500" />
+                                    <a href="mailto:wearaahsupport@gmail.com" className="flex items-center gap-2.5 hover:text-[#0A1D3D]">
+                                        <RiCustomerService2Fill className="w-4 h-4 text-[#102A55]" />
                                         wearaahsupport@gmail.com
                                     </a>
                                 </div>
@@ -214,16 +214,16 @@ const Faq = () => {
 
                     {/* MAIN CONTENT */}
                     <div className="lg:col-span-3">
-                        <div className="border border-neutral-200">
+                        <div className="bg-white border border-[#EAEAEA] rounded-xl overflow-hidden">
                             {/* SECTION TITLE BAR */}
-                            <div className="bg-black p-5 text-white flex items-center justify-between">
+                            <div className="bg-[#102A55] p-5 text-white flex items-center justify-between">
                                 <div className="flex items-center gap-3">
-                                    <IconComponent className="w-5 h-5 text-white/80" />
+                                    <IconComponent className="w-5 h-5 text-blue-200" />
                                     <div>
-                                        <h2 className="text-sm font-normal uppercase tracking-[0.16em] text-white">
+                                        <h2 className="text-sm font-medium uppercase tracking-[0.16em] text-white">
                                             {tabs.find(t => t.key === activeTab)?.label}
                                         </h2>
-                                        <p className="text-[10px] uppercase tracking-wider text-neutral-400 mt-0.5">
+                                        <p className="text-[10px] uppercase tracking-wider text-blue-200 mt-0.5">
                                             {filteredFaqs.length} Answers Available
                                         </p>
                                     </div>
@@ -231,7 +231,7 @@ const Faq = () => {
                                 {searchQuery && (
                                     <button
                                         onClick={() => setSearchQuery("")}
-                                        className="text-xs uppercase tracking-wider text-neutral-300 hover:text-white underline"
+                                        className="text-xs uppercase tracking-wider text-blue-200 hover:text-white underline"
                                     >
                                         Clear Search
                                     </button>
@@ -239,7 +239,7 @@ const Faq = () => {
                             </div>
 
                             {/* ACCORDION */}
-                            <div className="divide-y divide-neutral-200 p-6">
+                            <div className="divide-y divide-[#EAEAEA] p-6">
                                 {filteredFaqs.length > 0 ? (
                                     filteredFaqs.map((item) => (
                                         <div key={item.id} className="py-4 first:pt-0 last:pb-0">
@@ -247,20 +247,20 @@ const Faq = () => {
                                                 onClick={() => toggleAccordion(item.id)}
                                                 className="w-full flex justify-between items-center text-left py-2 group focus:outline-none"
                                             >
-                                                <h3 className="text-xs sm:text-sm font-normal uppercase tracking-wider text-neutral-900 group-hover:text-black pr-4">
+                                                <h3 className="text-xs sm:text-sm font-medium uppercase tracking-wider text-[#102A55] group-hover:text-[#0A1D3D] pr-4">
                                                     {item.question}
                                                 </h3>
                                                 <div className="shrink-0 ml-4">
                                                     <IoIosArrowDown 
-                                                        className={`w-4 h-4 text-neutral-400 transition-transform duration-200 ${
-                                                            openAccordion === item.id ? 'rotate-180 text-black' : ''
+                                                        className={`w-4 h-4 text-[#475569] transition-transform duration-200 ${
+                                                            openAccordion === item.id ? 'rotate-180 text-[#102A55]' : ''
                                                         }`} 
                                                     />
                                                 </div>
                                             </button>
 
                                             {openAccordion === item.id && (
-                                                <div className="mt-3 pt-3 border-t border-neutral-100 text-xs text-neutral-600 leading-relaxed uppercase tracking-wider">
+                                                <div className="mt-3 pt-3 border-t border-[#EAEAEA] text-xs text-[#475569] leading-relaxed uppercase tracking-wider">
                                                     <p>{item.answer}</p>
                                                 </div>
                                             )}
@@ -277,7 +277,7 @@ const Faq = () => {
                                         </p>
                                         <button
                                             onClick={() => setSearchQuery("")}
-                                            className="px-6 py-2.5 bg-[#0B2868] text-white text-xs uppercase tracking-widest hover:bg-[#081F54] transition-colors"
+                                            className="px-6 py-2.5 bg-[#102A55] text-white text-xs uppercase tracking-widest hover:bg-[#0A1D3D] transition-colors"
                                         >
                                             Reset Search
                                         </button>

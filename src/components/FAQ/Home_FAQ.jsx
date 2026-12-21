@@ -62,32 +62,32 @@ export default function Home_FAQ() {
   const toggle = (id) => setOpenId((prev) => (prev === id ? null : id));
 
   return (
-    <section className="py-12 sm:py-16 bg-[#0B2868] border-t border-white/15">
+    <section className="py-12 sm:py-16 bg-[#F7F6F2] border-t border-[#EAEAEA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-12 lg:gap-16 items-start">
           {/* Left Sticky Info Column */}
           <div className="lg:sticky lg:top-28">
-            <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-blue-200 uppercase mb-2">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-[#102A55] uppercase mb-2">
               <FiHelpCircle size={14} />
               <span>SUPPORT & ASSISTANCE</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-normal text-white leading-snug mb-3 uppercase tracking-[0.1em]">
+            <h2 className="text-2xl sm:text-3xl font-medium text-[#102A55] leading-snug mb-3 uppercase tracking-[0.1em]">
               Got questions?<br />We've got answers.
             </h2>
-            <p className="text-xs sm:text-sm text-white/80 font-light leading-relaxed mb-8">
+            <p className="text-xs sm:text-sm text-[#475569] font-normal leading-relaxed mb-8">
               Everything you need to know about shopping with us. Can't find what you're looking for? Reach out to our team.
             </p>
 
-            <div className="p-6 bg-white/[0.08] border border-white/20 rounded-xl">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-white mb-1.5">
+            <div className="p-6 bg-white border border-[#EAEAEA] rounded-xl">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#102A55] mb-1.5">
                 Need Help with Sizing or Orders?
               </h4>
-              <p className="text-xs text-blue-100/80 mb-4 font-normal">
+              <p className="text-xs text-[#475569] mb-4 font-normal">
                 Our customer assistance team is available Monday through Saturday.
               </p>
               <a
                 href="mailto:wearaahsupport@gmail.com"
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white hover:text-blue-200 hover:underline transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#102A55] hover:underline transition-colors"
               >
                 <FiMail size={14} />
                 <span>wearaahsupport@gmail.com</span>
@@ -96,7 +96,7 @@ export default function Home_FAQ() {
           </div>
 
           {/* Right Accordion */}
-          <div className="divide-y divide-white/15 border border-white/20 bg-white/[0.07] rounded-xl p-6 sm:p-8">
+          <div className="divide-y divide-[#EAEAEA] border border-[#EAEAEA] bg-white rounded-xl p-6 sm:p-8">
             {faqs.map((faq) => {
               const isOpen = openId === faq._id;
               return (
@@ -109,8 +109,8 @@ export default function Home_FAQ() {
                     <span
                       className={`text-sm transition-colors ${
                         isOpen
-                          ? "text-white font-semibold"
-                          : "text-blue-100/90 font-normal group-hover:text-white"
+                          ? "text-[#102A55] font-semibold"
+                          : "text-[#102A55] font-normal group-hover:text-[#102A55]"
                       }`}
                     >
                       {faq.question}
@@ -118,8 +118,8 @@ export default function Home_FAQ() {
                     <span
                       className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 transition-all ${
                         isOpen
-                          ? "bg-white border-white text-[#0B2868] rotate-180"
-                          : "border-white/30 bg-white/10 text-white group-hover:border-white group-hover:bg-white/20"
+                          ? "bg-[#102A55] border-[#102A55] text-white rotate-180"
+                          : "border-[#EAEAEA] bg-[#F7F6F2] text-[#102A55] group-hover:border-[#102A55] group-hover:text-[#102A55]"
                       }`}
                     >
                       <FiChevronDown size={14} />
@@ -131,7 +131,7 @@ export default function Home_FAQ() {
                       isOpen ? "max-h-96 pt-3" : "max-h-0"
                     }`}
                   >
-                    <p className="text-xs sm:text-sm text-blue-100/85 leading-relaxed font-normal">
+                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed font-normal">
                       {faq.answer}
                     </p>
                   </div>

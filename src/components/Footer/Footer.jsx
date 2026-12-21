@@ -1,13 +1,25 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { FaFacebookF, FaInstagram } from "react-icons/fa6";
+import { FiArrowUp, FiCheck } from "react-icons/fi";
 import { useAuth } from "../service/AuthContext";
 import { openCookieSettings } from "../../utils/cookieConsent";
+
+const footerColumnVariants = {
+  hidden: { opacity: 0, y: 14 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
 export default function Footer() {
   const navigate = useNavigate();
   const prefersReducedMotion = useReducedMotion();
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterStatus, setNewsletterStatus] = useState("idle"); // idle | loading | success
   const { user, loading: authLoading } = useAuth();
   const isAuthenticated = Boolean(
     user?.user || user || (authLoading && localStorage.getItem("token"))
@@ -33,21 +45,36 @@ export default function Footer() {
     }
   };
 
+  const handleNewsletterSubmit = (e) => {
+    e.preventDefault();
+    const trimmed = newsletterEmail.trim();
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return;
+    setNewsletterStatus("loading");
+    setTimeout(() => {
+      setNewsletterStatus("success");
+      setNewsletterEmail("");
+      setTimeout(() => setNewsletterStatus("idle"), 3500);
+    }, 650);
+  };
+
   return (
-    <footer className="w-full bg-[#F8F9FA] text-neutral-800 font-sans border-t border-neutral-200 select-none">
+    <footer className="w-full bg-[#F8F9FA] text-neutral-800 font-sans border-t border-neutral-200 select-none overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-12 sm:pt-16 pb-10">
         
-        {/* ─── 1. MAIN FOUR COLUMNS ─── */}
+        {/* ─── 1. MAIN FOUR COLUMNS (Staggered Reveal) ─── */}
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={prefersReducedMotion ? false : "hidden"}
+          whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.08 } },
+          }}
           className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 lg:gap-14 pb-12 sm:pb-14"
         >
           
           {/* Column 1: DISCOVER WEARAAH */}
-          <div>
+          <motion.div variants={prefersReducedMotion ? undefined : footerColumnVariants}>
             <h4 className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-neutral-700 mb-4 sm:mb-5">
               DISCOVER WEARAAH
             </h4>
@@ -56,7 +83,7 @@ export default function Footer() {
                 <Link
                   to="/our-story"
                   onClick={scrollToTop}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Our Story
                 </Link>
@@ -65,7 +92,7 @@ export default function Footer() {
                 <Link
                   to="/store-locator"
                   onClick={scrollToTop}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Store Locator
                 </Link>
@@ -74,16 +101,16 @@ export default function Footer() {
                 <Link
                   to="/franchise-opportunity"
                   onClick={scrollToTop}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Become a Franchise Partner
                 </Link>
               </li>
             </ul>
-          </div>
+          </motion.div>
 
           {/* Column 2: CUSTOMER SUPPORT */}
-          <div>
+          <motion.div variants={prefersReducedMotion ? undefined : footerColumnVariants}>
             <h4 className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-neutral-700 mb-4 sm:mb-5">
               CUSTOMER SUPPORT
             </h4>
@@ -92,7 +119,7 @@ export default function Footer() {
                 <Link
                   to="/contact-us"
                   onClick={scrollToTop}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Contact Us
                 </Link>
@@ -101,7 +128,7 @@ export default function Footer() {
                 <Link
                   to="/track-order"
                   onClick={handleTrackOrderClick}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Track Your Order
                 </Link>
@@ -110,7 +137,7 @@ export default function Footer() {
                 <Link
                   to="/tracking-partner"
                   onClick={scrollToTop}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Tracking Partner
                 </Link>
@@ -119,7 +146,7 @@ export default function Footer() {
                 <Link
                   to="/return-order"
                   onClick={handleReturnOrderClick}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Return Your Order
                 </Link>
@@ -128,16 +155,16 @@ export default function Footer() {
                 <Link
                   to="/faq"
                   onClick={scrollToTop}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   FAQs
                 </Link>
               </li>
             </ul>
-          </div>
+          </motion.div>
 
           {/* Column 3: INFORMATION */}
-          <div>
+          <motion.div variants={prefersReducedMotion ? undefined : footerColumnVariants}>
             <h4 className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-neutral-700 mb-4 sm:mb-5">
               INFORMATION
             </h4>
@@ -146,7 +173,7 @@ export default function Footer() {
                 <Link
                   to="/privacy"
                   onClick={scrollToTop}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Privacy Policy
                 </Link>
@@ -155,7 +182,7 @@ export default function Footer() {
                 <Link
                   to="/terms"
                   onClick={scrollToTop}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Terms and Conditions
                 </Link>
@@ -164,7 +191,7 @@ export default function Footer() {
                 <Link
                   to="/shipping-policy"
                   onClick={scrollToTop}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Shipping Policy
                 </Link>
@@ -173,7 +200,7 @@ export default function Footer() {
                 <Link
                   to="/refund"
                   onClick={scrollToTop}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Return &amp; Refund Policy
                 </Link>
@@ -182,17 +209,17 @@ export default function Footer() {
                 <button
                   type="button"
                   onClick={openCookieSettings}
-                  className="hover:text-[#0B2868] transition-colors block text-left cursor-pointer"
+                  className="hover:text-[#102A55] transition-colors block text-left cursor-pointer"
                 >
                   Cookie Settings
                 </button>
               </li>
             </ul>
-          </div>
+          </motion.div>
 
           {/* Column 4: MEN */}
-          <div>
-            <h4 className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#0B2868] mb-4 sm:mb-5">
+          <motion.div variants={prefersReducedMotion ? undefined : footerColumnVariants}>
+            <h4 className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#102A55] mb-4 sm:mb-5">
               MEN
             </h4>
             <ul className="space-y-2.5 sm:space-y-3 text-[13px] sm:text-[14px] text-neutral-800 font-normal">
@@ -200,7 +227,7 @@ export default function Footer() {
                 <Link
                   to="/productlist?search=Shirt"
                   onClick={scrollToTop}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Topwear
                 </Link>
@@ -209,7 +236,7 @@ export default function Footer() {
                 <Link
                   to="/productlist?search=Jeans"
                   onClick={scrollToTop}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Bottomwear
                 </Link>
@@ -218,7 +245,7 @@ export default function Footer() {
                 <Link
                   to="/mens?category=jackets"
                   onClick={scrollToTop}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Jackets &amp; Outerwear
                 </Link>
@@ -227,15 +254,64 @@ export default function Footer() {
                 <Link
                   to="/mens?category=trousers"
                   onClick={scrollToTop}
-                  className="hover:text-[#0B2868] transition-colors block"
+                  className="hover:text-[#102A55] transition-colors block"
                 >
                   Trousers &amp; Chinos
                 </Link>
               </li>
             </ul>
-          </div>
+          </motion.div>
 
         </motion.div>
+
+        {/* ─── NEWSLETTER BAR ─── */}
+        <div className="border-t border-white/15 py-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-blue-200">
+              JOIN THE WEARAAH EDIT
+            </p>
+            <p className="text-xs text-white/80 mt-1">
+              Early access to new menswear drops, seasonal edits, and private offers.
+            </p>
+          </div>
+          <form
+            onSubmit={handleNewsletterSubmit}
+            className="w-full md:w-auto flex items-center gap-2"
+          >
+            <input
+              type="email"
+              required
+              value={newsletterEmail}
+              onChange={(e) => setNewsletterEmail(e.target.value)}
+              placeholder="Enter your email"
+              disabled={newsletterStatus === "loading"}
+              className="w-full sm:w-64 px-4 py-2.5 rounded-full bg-white text-[#102A55] placeholder:text-neutral-400 text-xs outline-none border border-white/20"
+            />
+            <button
+              type="submit"
+              disabled={newsletterStatus === "loading"}
+              className="shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-white hover:bg-blue-50 text-[#102A55] text-xs font-bold uppercase tracking-[0.14em] transition-all duration-250 hover:-translate-y-0.5 active:scale-95 disabled:opacity-70 cursor-pointer min-w-[118px]"
+            >
+              {newsletterStatus === "loading" ? (
+                <>
+                  <span className="w-3.5 h-3.5 border-2 border-[#102A55] border-t-transparent rounded-full animate-spin" />
+                  <span>Joining</span>
+                </>
+              ) : newsletterStatus === "success" ? (
+                <motion.span
+                  initial={prefersReducedMotion ? false : { scale: 0.85, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  className="inline-flex items-center gap-1 text-emerald-700"
+                >
+                  <FiCheck size={14} />
+                  <span>Subscribed</span>
+                </motion.span>
+              ) : (
+                <span>Subscribe</span>
+              )}
+            </button>
+          </form>
+        </div>
 
         {/* ─── 2. SOCIAL MEDIA & SECURE PAYMENT BAR ─── */}
         <div className="border-t border-neutral-200/90 pt-8 sm:pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8">
@@ -261,7 +337,7 @@ export default function Footer() {
                 href="https://www.facebook.com/share/1KUqJy9e25/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#1877F2] transition-transform duration-200 hover:scale-110 p-1 cursor-pointer"
+                className="text-[#1877F2] transition-all duration-300 ease-out hover:-translate-y-1 hover:rotate-6 hover:scale-110 p-1.5 cursor-pointer"
                 aria-label="Facebook"
               >
                 <FaFacebookF size={18} />
@@ -270,7 +346,7 @@ export default function Footer() {
                 href="https://www.instagram.com/wearaah_com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-transform duration-200 hover:scale-110 p-1 cursor-pointer"
+                className="transition-all duration-300 ease-out hover:-translate-y-1 hover:-rotate-6 hover:scale-110 p-1.5 cursor-pointer"
                 aria-label="Instagram"
               >
                 <FaInstagram size={20} style={{ fill: "url(#wearaah-ig-gradient)" }} />
@@ -288,7 +364,7 @@ export default function Footer() {
               <Link
                 to="/payment-info"
                 onClick={scrollToTop}
-                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-1 shadow-2xs hover:border-[#0B2868] hover:scale-105 transition-all cursor-pointer"
+                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-1 shadow-2xs hover:border-[#102A55] hover:scale-105 transition-all cursor-pointer"
                 title="Google Pay — View Secure Payment Options"
                 aria-label="Google Pay — View Secure Payment Information"
               >
@@ -321,7 +397,7 @@ export default function Footer() {
               <Link
                 to="/payment-info"
                 onClick={scrollToTop}
-                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-2 shadow-2xs hover:border-[#0B2868] hover:scale-105 transition-all cursor-pointer"
+                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-2 shadow-2xs hover:border-[#102A55] hover:scale-105 transition-all cursor-pointer"
                 title="Mastercard — View Secure Payment Options"
                 aria-label="Mastercard — View Secure Payment Information"
               >
@@ -339,7 +415,7 @@ export default function Footer() {
               <Link
                 to="/payment-info"
                 onClick={scrollToTop}
-                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-2 shadow-2xs hover:border-[#0B2868] hover:scale-105 transition-all cursor-pointer"
+                className="w-14 sm:w-16 h-8 sm:h-9 bg-white border border-neutral-200 rounded flex items-center justify-center px-2 shadow-2xs hover:border-[#102A55] hover:scale-105 transition-all cursor-pointer"
                 title="Visa — View Secure Payment Options"
                 aria-label="Visa — View Secure Payment Information"
               >
@@ -352,11 +428,23 @@ export default function Footer() {
 
         </div>
 
-        {/* ─── 3. COPYRIGHT BAR ─── */}
-        <div className="pt-8 sm:pt-10 border-t border-white/20 mt-8 sm:mt-10 text-center">
+        {/* ─── 3. COPYRIGHT BAR & BACK TO TOP ─── */}
+        <div className="pt-6 sm:pt-8 border-t border-white/20 mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-[12px] sm:text-[13px] text-white/90 font-normal">
             &copy; 2026 <strong className="font-bold text-white">Wearaah</strong>.
           </p>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Back to top"
+            className="group inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-white/25 bg-white/10 hover:bg-white hover:text-[#102A55] text-white text-[11px] font-semibold uppercase tracking-[0.14em] transition-all duration-250 hover:-translate-y-0.5 cursor-pointer"
+          >
+            <span>Back to Top</span>
+            <FiArrowUp
+              size={13}
+              className="transition-transform duration-250 group-hover:-translate-y-0.5"
+            />
+          </button>
         </div>
 
       </div>

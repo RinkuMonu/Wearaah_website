@@ -234,7 +234,7 @@ export default function ContactUs() {
 
                 {/* CUSTOMER SUPPORT */}
                 <div className="pb-5 flex items-start gap-3.5">
-                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#0B2868]">
+                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#102A55]">
                     <FiClock size={18} />
                   </div>
 
@@ -255,7 +255,7 @@ export default function ContactUs() {
 
                 {/* EMAIL */}
                 <div className="py-5 flex items-start gap-3.5">
-                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#0B2868]">
+                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#102A55]">
                     <FiMail size={18} />
                   </div>
 
@@ -266,7 +266,7 @@ export default function ContactUs() {
 
                     <a
                       href={`mailto:${CONTACT_DETAILS.email}`}
-                      className="text-xs sm:text-sm text-neutral-800 hover:text-[#0B2868] font-medium transition-colors break-all"
+                      className="text-xs sm:text-sm text-neutral-800 hover:text-[#102A55] font-medium transition-colors break-all"
                     >
                       {CONTACT_DETAILS.email}
                     </a>
@@ -275,7 +275,7 @@ export default function ContactUs() {
 
                 {/* PHONE */}
                 <div className="py-5 flex items-start gap-3.5">
-                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#0B2868]">
+                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#102A55]">
                     <FiPhone size={18} />
                   </div>
 
@@ -286,7 +286,7 @@ export default function ContactUs() {
 
                     <a
                       href={`tel:${CONTACT_DETAILS.phone.replace(/\s+/g, "")}`}
-                      className="text-xs sm:text-sm text-neutral-800 hover:text-[#0B2868] font-medium transition-colors"
+                      className="text-xs sm:text-sm text-neutral-800 hover:text-[#102A55] font-medium transition-colors"
                     >
                       {CONTACT_DETAILS.phone}
                     </a>
@@ -295,7 +295,7 @@ export default function ContactUs() {
 
                 {/* BUSINESS ADDRESS */}
                 <div className="pt-5 flex items-start gap-3.5">
-                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#0B2868]">
+                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#102A55]">
                     <FiMapPin size={18} />
                   </div>
 
@@ -379,7 +379,7 @@ export default function ContactUs() {
                       placeholder="Enter your full name"
                       className={`w-full px-3.5 py-2.5 min-h-[44px] bg-white border text-sm text-neutral-900 focus:outline-none transition-colors ${errors.name
                           ? "border-red-500 focus:border-red-600"
-                          : "border-neutral-300 focus:border-[#0B2868]"
+                          : "border-neutral-300 focus:border-[#102A55]"
                         }`}
                     />
 
@@ -408,7 +408,7 @@ export default function ContactUs() {
                       placeholder="e.g. you@example.com"
                       className={`w-full px-3.5 py-2.5 min-h-[44px] bg-white border text-sm text-neutral-900 focus:outline-none transition-colors ${errors.email
                           ? "border-red-500 focus:border-red-600"
-                          : "border-neutral-300 focus:border-[#0B2868]"
+                          : "border-neutral-300 focus:border-[#102A55]"
                         }`}
                     />
 
@@ -452,7 +452,7 @@ export default function ContactUs() {
                       placeholder="10-digit mobile number"
                       className={`w-full px-3.5 py-2.5 min-h-[44px] bg-white border text-sm text-neutral-900 focus:outline-none transition-colors ${errors.mobile
                           ? "border-red-500 focus:border-red-600"
-                          : "border-neutral-300 focus:border-[#0B2868]"
+                          : "border-neutral-300 focus:border-[#102A55]"
                         }`}
                     />
 
@@ -481,7 +481,7 @@ export default function ContactUs() {
                       placeholder="How can we help you?"
                       className={`w-full px-3.5 py-2.5 min-h-[44px] bg-white border text-sm text-neutral-900 focus:outline-none transition-colors ${errors.subject
                           ? "border-red-500 focus:border-red-600"
-                          : "border-neutral-300 focus:border-[#0B2868]"
+                          : "border-neutral-300 focus:border-[#102A55]"
                         }`}
                     />
 
@@ -511,7 +511,7 @@ export default function ContactUs() {
                     placeholder="Write your message or query in detail..."
                     className={`w-full px-3.5 py-2.5 bg-white border text-sm text-neutral-900 focus:outline-none transition-colors resize-y ${errors.message
                         ? "border-red-500 focus:border-red-600"
-                        : "border-neutral-300 focus:border-[#0B2868]"
+                        : "border-neutral-300 focus:border-[#102A55]"
                       }`}
                   />
 
@@ -527,7 +527,7 @@ export default function ContactUs() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full sm:w-auto min-h-[44px] px-8 py-3.5 bg-black hover:bg-[#0B2868] text-white text-xs sm:text-sm font-bold uppercase tracking-[0.16em] transition-colors inline-flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-full sm:w-auto min-h-[44px] px-8 py-3.5 bg-black hover:bg-[#102A55] text-white text-xs sm:text-sm font-bold uppercase tracking-[0.16em] transition-colors inline-flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <FiSend size={15} />
 

@@ -144,22 +144,22 @@ export default function CombosSection() {
   return (
     <section
       id="shop-combos"
-      className="py-12 sm:py-16 bg-[#0B2868] border-b border-white/15"
+      className="py-12 sm:py-16 bg-[#F7F6F2] border-b border-[#EAEAEA]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-white/20">
+        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-[#EAEAEA]">
           <div>
-            <h2 className="text-xl sm:text-2xl font-normal text-white uppercase tracking-[0.14em]">
+            <h2 className="text-xl sm:text-2xl font-medium text-[#102A55] uppercase tracking-[0.14em]">
               Shop Combos
             </h2>
-            <p className="text-xs text-white/75 tracking-wider mt-1 uppercase">
+            <p className="text-xs text-[#475569] tracking-wider mt-1 uppercase">
               Curated 2-Piece Outfit Pairs — Complete Your Look
             </p>
           </div>
 
           <Link
             to="/combos"
-            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-white hover:text-blue-200 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#102A55] hover:text-[#0A1D3D] pb-0.5 border-b border-[#102A55]/40 hover:border-[#102A55] transition-colors"
           >
             <span>Explore Catalog</span>
             <FiArrowRight />

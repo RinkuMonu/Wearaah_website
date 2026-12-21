@@ -21,7 +21,7 @@ export default function ShippingPolicyAnimation() {
           </linearGradient>
 
           <linearGradient id="shipGroundGrad" x1="35" y1="265" x2="425" y2="295" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#0B2868" />
+            <stop offset="0%" stopColor="#102A55" />
             <stop offset="100%" stopColor="#123A8C" />
           </linearGradient>
 
@@ -81,7 +81,7 @@ export default function ShippingPolicyAnimation() {
           <text
             x="28"
             y="17.5"
-            fill="#0B2868"
+            fill="#102A55"
             fontSize="9.5"
             fontWeight="700"
             letterSpacing="0.8"
@@ -94,7 +94,7 @@ export default function ShippingPolicyAnimation() {
         {/* ─── RIGHT: DISPATCH & ROUTE TRACKING CARD ─── */}
         <g transform="translate(256, 28)">
           {/* Card Shadow */}
-          <rect x="4" y="4" width="174" height="142" rx="14" fill="#0B2868" opacity="0.07" />
+          <rect x="4" y="4" width="174" height="142" rx="14" fill="#102A55" opacity="0.07" />
           <rect
             x="0"
             y="0"
@@ -107,7 +107,7 @@ export default function ShippingPolicyAnimation() {
           />
 
           {/* Card Header */}
-          <rect x="14" y="14" width="84" height="18" rx="9" fill="#0B2868" />
+          <rect x="14" y="14" width="84" height="18" rx="9" fill="#102A55" />
           <text
             x="56"
             y="26"
@@ -121,7 +121,7 @@ export default function ShippingPolicyAnimation() {
             24–48H DISPATCH
           </text>
           <circle cx="154" cy="23" r="4" fill="#DBEAFE" />
-          <circle cx="154" cy="23" r="2" fill="#0B2868" />
+          <circle cx="154" cy="23" r="2" fill="#102A55" />
 
           {/* Route Map Visual */}
           <rect x="14" y="42" width="146" height="64" rx="10" fill="#FFFFFF" stroke="#E2EBF8" strokeWidth="1" />
@@ -153,7 +153,7 @@ export default function ShippingPolicyAnimation() {
           />
 
           {/* Origin Hub Pin (Jaipur) */}
-          <circle cx="32" cy="86" r="6" fill="#0B2868" />
+          <circle cx="32" cy="86" r="6" fill="#102A55" />
           <circle cx="32" cy="86" r="2.5" fill="#FFFFFF" />
 
           {/* Destination Pin */}
@@ -161,7 +161,7 @@ export default function ShippingPolicyAnimation() {
           <path d="M 137.5 60 L 139.2 61.8 L 142.8 58.2" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
 
           {/* Bottom Metrics Row */}
-          <text x="16" y="123" fill="#0B2868" fontSize="9.5" fontWeight="800" fontFamily="sans-serif">
+          <text x="16" y="123" fill="#102A55" fontSize="9.5" fontWeight="800" fontFamily="sans-serif">
             19,000+ PIN CODES
           </text>
           <text x="16" y="134" fill="#64748B" fontSize="8" fontWeight="600" fontFamily="sans-serif">
@@ -173,20 +173,20 @@ export default function ShippingPolicyAnimation() {
         <g transform="translate(278, 190)">
           {/* Back Box */}
           <rect x="34" y="0" width="66" height="44" rx="2" fill="#E3EEFC" stroke="#B6CEF0" strokeWidth="1.1" />
-          <rect x="61" y="0" width="12" height="17" fill="#0B2868" opacity="0.88" />
+          <rect x="61" y="0" width="12" height="17" fill="#102A55" opacity="0.88" />
 
           {/* Front Left Box */}
           <rect x="0" y="20" width="62" height="58" rx="2" fill="url(#shipBoxFront)" stroke="#9ABCEB" strokeWidth="1.2" />
-          <rect x="25" y="20" width="12" height="24" fill="#0B2868" />
+          <rect x="25" y="20" width="12" height="24" fill="#102A55" />
           <rect x="7" y="62" width="22" height="9" rx="1.5" fill="#FFFFFF" stroke="#BFDBFE" strokeWidth="0.8" />
           <circle cx="12" cy="66.5" r="1.8" fill="#E50914" />
-          <line x1="16" y1="66.5" x2="26" y2="66.5" stroke="#0B2868" strokeWidth="1.3" strokeLinecap="round" />
+          <line x1="16" y1="66.5" x2="26" y2="66.5" stroke="#102A55" strokeWidth="1.3" strokeLinecap="round" />
 
           {/* Front Right Wide Box */}
           <rect x="54" y="34" width="76" height="44" rx="2" fill="#D5E5FA" stroke="#9ABCEB" strokeWidth="1.2" />
           <rect x="54" y="34" width="12" height="44" fill="#BDD4F5" />
           <rect x="73" y="62" width="24" height="8" rx="1.5" fill="#FFFFFF" stroke="#BFDBFE" strokeWidth="0.8" />
-          <line x1="77" y1="66" x2="93" y2="66" stroke="#0B2868" strokeWidth="1.3" strokeLinecap="round" />
+          <line x1="77" y1="66" x2="93" y2="66" stroke="#102A55" strokeWidth="1.3" strokeLinecap="round" />
         </g>
 
         {/* ─── LEFT/CENTER: WEARAAH EXPRESS DELIVERY VAN ─── */}
@@ -218,9 +218,9 @@ export default function ShippingPolicyAnimation() {
               strokeWidth="1.4"
             />
             {/* Navy Cargo Stripe */}
-            <rect x="16" y="72" width="126" height="12" fill="#0B2868" />
+            <rect x="16" y="72" width="126" height="12" fill="#102A55" />
             {/* Branded Wearaah Badge on Cargo Side */}
-            <rect x="34" y="26" width="88" height="32" rx="6" fill="#0B2868" />
+            <rect x="34" y="26" width="88" height="32" rx="6" fill="#102A55" />
             <text
               x="78"
               y="46"
@@ -239,7 +239,7 @@ export default function ShippingPolicyAnimation() {
             {/* Cab */}
             <path
               d="M 142 32 H 178 C 186 32 192 38 196 48 L 204 68 C 206 72 206 78 206 84 V 96 H 142 V 32 Z"
-              fill="#0B2868"
+              fill="#102A55"
             />
             {/* Windshield */}
             <path
@@ -262,8 +262,8 @@ export default function ShippingPolicyAnimation() {
             >
               <circle cx="0" cy="0" r="17" fill="#0F172A" stroke="#FFFFFF" strokeWidth="2" />
               <circle cx="0" cy="0" r="8" fill="#DBEAFE" />
-              <line x1="-6" y1="0" x2="6" y2="0" stroke="#0B2868" strokeWidth="1.8" />
-              <line x1="0" y1="-6" x2="0" y2="6" stroke="#0B2868" strokeWidth="1.8" />
+              <line x1="-6" y1="0" x2="6" y2="0" stroke="#102A55" strokeWidth="1.8" />
+              <line x1="0" y1="-6" x2="0" y2="6" stroke="#102A55" strokeWidth="1.8" />
             </motion.g>
           </g>
 
@@ -276,8 +276,8 @@ export default function ShippingPolicyAnimation() {
             >
               <circle cx="0" cy="0" r="17" fill="#0F172A" stroke="#FFFFFF" strokeWidth="2" />
               <circle cx="0" cy="0" r="8" fill="#DBEAFE" />
-              <line x1="-6" y1="0" x2="6" y2="0" stroke="#0B2868" strokeWidth="1.8" />
-              <line x1="0" y1="-6" x2="0" y2="6" stroke="#0B2868" strokeWidth="1.8" />
+              <line x1="-6" y1="0" x2="6" y2="0" stroke="#102A55" strokeWidth="1.8" />
+              <line x1="0" y1="-6" x2="0" y2="6" stroke="#102A55" strokeWidth="1.8" />
             </motion.g>
           </g>
         </g>

@@ -98,7 +98,7 @@ export default function ShopTheLookPage() {
                     <Link
                       to={look.targetUrl || `/outfit/${look.id}`}
                       state={{ look }}
-                      className="block text-sm font-medium uppercase tracking-wider text-neutral-900 hover:text-[#0B2868] transition-colors line-clamp-1"
+                      className="block text-sm font-medium uppercase tracking-wider text-neutral-900 hover:text-[#102A55] transition-colors line-clamp-1"
                     >
                       {look.title}
                     </Link>
@@ -119,7 +119,7 @@ export default function ShopTheLookPage() {
                     <Link
                       to={look.targetUrl || `/outfit/${look.id}`}
                       state={{ look }}
-                      className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:text-[#0B2868] transition-colors"
+                      className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:text-[#102A55] transition-colors"
                     >
                       <span>{look.comboId ? "VIEW COMBO" : "SHOP THE LOOK"}</span>
                       <FiArrowRight size={12} />

@@ -27,7 +27,7 @@ const Delivery = ({ onDeliveryChange }) => {
       desc: "5–7 business days",
       price: "FREE",
       renderIcon: (isSelected) => (
-        <FiTruck className={`w-6 h-6 ${isSelected ? "text-[#0B2868]" : "text-gray-700"}`} />
+        <FiTruck className={`w-6 h-6 ${isSelected ? "text-[#102A55]" : "text-gray-700"}`} />
       ),
     },
     {
@@ -36,7 +36,7 @@ const Delivery = ({ onDeliveryChange }) => {
       desc: "2–3 business days",
       price: "₹99",
       renderIcon: (isSelected) => (
-        <FiZap className={`w-6 h-6 ${isSelected ? "text-[#0B2868]" : "text-gray-700"}`} />
+        <FiZap className={`w-6 h-6 ${isSelected ? "text-[#102A55]" : "text-gray-700"}`} />
       ),
     },
     {
@@ -45,7 +45,7 @@ const Delivery = ({ onDeliveryChange }) => {
       desc: "Ready in 24 hours",
       price: "FREE",
       renderIcon: (isSelected) => (
-        <FiMapPin className={`w-6 h-6 ${isSelected ? "text-[#0B2868]" : "text-gray-700"}`} />
+        <FiMapPin className={`w-6 h-6 ${isSelected ? "text-[#102A55]" : "text-gray-700"}`} />
       ),
     },
   ];
@@ -67,8 +67,8 @@ const Delivery = ({ onDeliveryChange }) => {
               key={option.id}
               className={`group cursor-pointer p-4 border-2 rounded-xl hover:shadow-md transition-all duration-200 flex flex-col items-center text-center space-y-2.5 bg-white ${
                 isSelected
-                  ? "border-[#0B2868] bg-[#0B2868]/[0.04] ring-2 ring-[#0B2868]/15 shadow-md"
-                  : "border-gray-200 hover:border-[#0B2868]/40"
+                  ? "border-[#102A55] bg-[#102A55]/[0.04] ring-2 ring-[#102A55]/15 shadow-md"
+                  : "border-gray-200 hover:border-[#102A55]/40"
               }`}
             >
               <input
@@ -82,8 +82,8 @@ const Delivery = ({ onDeliveryChange }) => {
               <div
                 className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors ${
                   isSelected
-                    ? "bg-[#0B2868]/10"
-                    : "bg-slate-100 group-hover:bg-[#0B2868]/5"
+                    ? "bg-[#102A55]/10"
+                    : "bg-slate-100 group-hover:bg-[#102A55]/5"
                 }`}
               >
                 {option.renderIcon(isSelected)}
@@ -92,8 +92,8 @@ const Delivery = ({ onDeliveryChange }) => {
                 <div
                   className={`font-semibold text-sm transition-colors ${
                     isSelected
-                      ? "text-[#0B2868]"
-                      : "text-gray-900 group-hover:text-[#0B2868]"
+                      ? "text-[#102A55]"
+                      : "text-gray-900 group-hover:text-[#102A55]"
                   }`}
                 >
                   {option.title}
@@ -101,7 +101,7 @@ const Delivery = ({ onDeliveryChange }) => {
                 <div className="text-xs text-gray-500">{option.desc}</div>
                 <div
                   className={`font-bold text-sm pt-0.5 ${
-                    isSelected ? "text-[#0B2868]" : "text-gray-900"
+                    isSelected ? "text-[#102A55]" : "text-gray-900"
                   }`}
                 >
                   {option.price}

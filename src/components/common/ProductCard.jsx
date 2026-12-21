@@ -79,6 +79,7 @@ const ProductCard = React.memo(function ProductCard({
   const wishlistItems = useSelector(selectWishlistItems) ?? EMPTY_ARRAY_REF;
   const reduxCartItems = useSelector((state) => state.cart?.cartItems) ?? EMPTY_ARRAY_REF;
   const [addedAnim, setAddedAnim] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
   const [isCardHovered, setIsCardHovered] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
@@ -233,6 +234,7 @@ const ProductCard = React.memo(function ProductCard({
     const selectedSize = product.sizes?.[0] || "M";
     const selectedColor = product.colors?.[0] || "Standard";
 
+    setIsAdding(true);
     try {
       await addProductToCart({
         product,
@@ -255,6 +257,8 @@ const ProductCard = React.memo(function ProductCard({
       setTimeout(() => setAddedAnim(false), 1800);
     } catch (err) {
       toast.error(err?.message || "Failed to add item to bag");
+    } finally {
+      setIsAdding(false);
     }
   };
 
@@ -348,7 +352,7 @@ const ProductCard = React.memo(function ProductCard({
 
                 <Link
                   to={linkTo}
-                  className="text-xs sm:text-sm md:text-base font-medium text-neutral-900 hover:text-black line-clamp-2 leading-snug transition-colors block"
+                  className="text-xs sm:text-sm md:text-base font-medium text-[#102A55] hover:text-[#0A1D3D] line-clamp-2 leading-snug transition-colors block"
                   title={name}
                 >
                   {name}
@@ -389,7 +393,7 @@ const ProductCard = React.memo(function ProductCard({
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-neutral-100">
             <div className="flex items-baseline flex-wrap gap-x-2 gap-y-0.5">
-              <span className="text-sm sm:text-base font-bold text-[#ED1C24]">
+              <span className="text-sm sm:text-base font-bold text-[#D62828]">
                 ₹{CURRENCY_FORMATTER.format(price)}
               </span>
 
@@ -400,7 +404,7 @@ const ProductCard = React.memo(function ProductCard({
               )}
 
               {discountPercent > 0 && (
-                <span className="text-xs font-semibold text-red-600">
+                <span className="text-xs font-semibold text-[#D62828]">
                   ({discountPercent}% OFF)
                 </span>
               )}
@@ -409,15 +413,20 @@ const ProductCard = React.memo(function ProductCard({
             <button
               type="button"
               onClick={handleQuickAdd}
-              disabled={isSoldOut}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-medium uppercase tracking-wider transition-colors ${isSoldOut
+              disabled={isSoldOut || isAdding}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-medium uppercase tracking-wider transition-all duration-200 ${isSoldOut
                 ? "bg-neutral-200 text-neutral-500 cursor-not-allowed"
                 : isAdded
-                  ? "bg-green-600 text-white"
-                  : "bg-[#0B2868] hover:bg-[#081F54] text-white cursor-pointer"
+                  ? "bg-emerald-600 text-white scale-[1.02]"
+                  : "bg-[#102A55] hover:bg-[#0A1D3D] text-white cursor-pointer active:scale-95"
               }`}
             >
-              {isAdded ? (
+              {isAdding ? (
+                <>
+                  <span className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <span>Adding...</span>
+                </>
+              ) : isAdded ? (
                 <>
                   <FiCheck size={13} />
                   <span>Added</span>
@@ -438,13 +447,13 @@ const ProductCard = React.memo(function ProductCard({
   // GRID VIEW
   return (
     <div
-      className="group relative flex flex-col bg-white"
+      className="group relative flex flex-col bg-white border border-[#EAEAEA] rounded-lg overflow-hidden transition-all duration-300 hover:border-[#D0D0CC]"
       onMouseEnter={handleCardMouseEnter}
       onMouseLeave={handleCardMouseLeave}
     >
       <Link
         to={linkTo}
-        className="relative block w-full aspect-[3/4] overflow-hidden bg-neutral-100"
+        className="relative block w-full aspect-[3/4] overflow-hidden bg-[#F7F6F2]"
       >
         {imageTrack}
 
@@ -454,11 +463,11 @@ const ProductCard = React.memo(function ProductCard({
               SOLD OUT
             </span>
           ) : discountPercent > 0 ? (
-            <span className="px-2.5 py-0.5 bg-black text-white text-[10px] font-normal tracking-widest uppercase">
+            <span className="px-2.5 py-0.5 bg-[#D62828] text-white text-[10px] font-medium tracking-widest uppercase transition-transform duration-300 group-hover:scale-105">
               {discountPercent}% OFF
             </span>
           ) : product.isNewArrival ? (
-            <span className="px-2.5 py-0.5 bg-black text-white text-[10px] font-normal tracking-widest uppercase">
+            <span className="px-2.5 py-0.5 bg-[#102A55] text-white text-[10px] font-medium tracking-widest uppercase">
               NEW
             </span>
           ) : null}
@@ -467,17 +476,17 @@ const ProductCard = React.memo(function ProductCard({
         <button
           type="button"
           onClick={handleToggleWishlist}
-          className="absolute top-3 right-3 p-1.5 text-neutral-600 hover:text-black transition-transform duration-200 hover:scale-110 z-20"
+          className="absolute top-3 right-3 p-1.5 text-neutral-600 hover:text-black transition-transform duration-200 hover:scale-110 active:scale-95 z-20"
           aria-label="Add to wishlist"
         >
           <FiHeart
             size={18}
             strokeWidth={1.5}
-            className={
+            className={`transition-all duration-250 ${
               isWishlisted
-                ? "text-[#ED1C24] fill-[#ED1C24]"
-                : "text-neutral-700 hover:text-black"
-            }
+                ? "text-[#D62828] fill-[#D62828] scale-110"
+                : "text-neutral-700 hover:text-[#102A55]"
+            }`}
           />
         </button>
 
@@ -485,34 +494,38 @@ const ProductCard = React.memo(function ProductCard({
         <button
           type="button"
           onClick={handleQuickAdd}
-          disabled={isSoldOut}
-          className={`absolute bottom-3 right-3 w-8 h-8 flex items-center justify-center shadow-xs transition-all duration-200 z-20 ${isSoldOut
+          disabled={isSoldOut || isAdding}
+          className={`absolute bottom-3 right-3 w-8 h-8 flex items-center justify-center rounded-sm shadow-xs transition-all duration-250 z-20 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 ${isSoldOut
             ? "bg-neutral-300 text-neutral-500 cursor-not-allowed"
-            : "bg-white/90 hover:bg-white text-neutral-800 hover:text-black cursor-pointer"
+            : isAdded
+            ? "bg-emerald-600 text-white !opacity-100 !translate-y-0"
+            : "bg-white/95 hover:bg-[#102A55] text-[#102A55] hover:text-white cursor-pointer"
             }`}
           aria-label={isSoldOut ? "Sold out" : "Quick add to bag"}
         >
           {isSoldOut ? (
             <span className="text-[8px] font-semibold">OUT</span>
+          ) : isAdding ? (
+            <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
           ) : addedAnim ? (
-            <FiCheck size={14} className="text-[#0B2868]" />
+            <FiCheck size={14} />
           ) : (
             <FiShoppingBag size={14} strokeWidth={1.5} />
           )}
         </button>
       </Link>
 
-      <div className="px-3 sm:px-4 pt-3 pb-3.5 flex flex-col gap-1.5 min-w-0">
+      <div className="px-3.5 sm:px-4 pt-3 pb-3.5 flex flex-col gap-1.5 min-w-0">
         <Link
           to={linkTo}
-          className="block w-full truncate text-[12px] sm:text-[13px] uppercase tracking-wide font-medium leading-snug text-neutral-900 hover:text-[#0B2868] transition-colors"
+          className="block w-full truncate text-[12px] sm:text-[13px] uppercase tracking-wide font-semibold leading-snug text-[#102A55] hover:text-[#1D4ED8] transition-colors"
           title={name}
         >
           {name}
         </Link>
 
         <div className="flex items-baseline flex-wrap gap-x-2 gap-y-0.5 min-w-0">
-          <span className="text-[13px] sm:text-[14px] font-semibold text-[#ED1C24]">
+          <span className="text-[13px] sm:text-[14px] font-semibold text-[#D62828]">
             ₹{CURRENCY_FORMATTER.format(price)}
           </span>
 

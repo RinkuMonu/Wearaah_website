@@ -21,7 +21,7 @@ export default function RefundReturnAnimation() {
           </linearGradient>
 
           <linearGradient id="groundOvalGrad" x1="35" y1="265" x2="425" y2="295" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#0B2868" />
+            <stop offset="0%" stopColor="#102A55" />
             <stop offset="100%" stopColor="#123A8C" />
           </linearGradient>
 
@@ -31,7 +31,7 @@ export default function RefundReturnAnimation() {
           </linearGradient>
 
           <linearGradient id="returnPillGrad" x1="98" y1="54" x2="210" y2="88" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#0B2868" />
+            <stop offset="0%" stopColor="#102A55" />
             <stop offset="100%" stopColor="#1D4ED8" />
           </linearGradient>
 
@@ -55,7 +55,7 @@ export default function RefundReturnAnimation() {
         {/* ─── RIGHT: MOBILE RETURN APP UI MOCKUP ─── */}
         <g transform="translate(226, 22)">
           {/* Subtle Card Shadow */}
-          <rect x="4" y="4" width="142" height="248" rx="14" fill="#0B2868" opacity="0.06" />
+          <rect x="4" y="4" width="142" height="248" rx="14" fill="#102A55" opacity="0.06" />
           {/* Phone / App Screen */}
           <rect
             x="0"
@@ -104,7 +104,7 @@ export default function RefundReturnAnimation() {
             }
             transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
           >
-            <rect x="19" y="116" width="104" height="24" rx="12" fill="#0B2868" />
+            <rect x="19" y="116" width="104" height="24" rx="12" fill="#102A55" />
             <text
               x="71"
               y="131.5"
@@ -124,25 +124,25 @@ export default function RefundReturnAnimation() {
         <g>
           {/* Back Top Box */}
           <rect x="276" y="172" width="84" height="44" rx="2" fill="#E2EEFC" stroke="#B6CEF0" strokeWidth="1.1" />
-          <rect x="311" y="172" width="14" height="18" fill="#0B2868" opacity="0.85" />
+          <rect x="311" y="172" width="14" height="18" fill="#102A55" opacity="0.85" />
           <rect x="282" y="204" width="22" height="7" rx="1" fill="#FFFFFF" opacity="0.85" />
 
           {/* Front Left Tall Box */}
           <rect x="248" y="196" width="66" height="76" rx="2" fill="url(#parcelFrontGrad)" stroke="#9ABCEB" strokeWidth="1.2" />
-          <rect x="275" y="196" width="12" height="30" fill="#0B2868" />
+          <rect x="275" y="196" width="12" height="30" fill="#102A55" />
           <rect x="254" y="256" width="24" height="9" rx="1.5" fill="#FFFFFF" stroke="#BFDBFE" strokeWidth="0.8" />
-          <line x1="258" y1="260.5" x2="274" y2="260.5" stroke="#0B2868" strokeWidth="1.4" strokeLinecap="round" />
+          <line x1="258" y1="260.5" x2="274" y2="260.5" stroke="#102A55" strokeWidth="1.4" strokeLinecap="round" />
 
           {/* Front Middle Wide Box */}
           <rect x="304" y="216" width="108" height="56" rx="2" fill="#D5E5FA" stroke="#9ABCEB" strokeWidth="1.2" />
           <rect x="304" y="216" width="14" height="56" fill="#C0D7F6" />
           <rect x="322" y="256" width="26" height="9" rx="1.5" fill="#FFFFFF" stroke="#BFDBFE" strokeWidth="0.8" />
           <circle cx="327" cy="260.5" r="2" fill="#E50914" />
-          <line x1="332" y1="260.5" x2="344" y2="260.5" stroke="#0B2868" strokeWidth="1.4" strokeLinecap="round" />
+          <line x1="332" y1="260.5" x2="344" y2="260.5" stroke="#102A55" strokeWidth="1.4" strokeLinecap="round" />
 
           {/* Front Small Box (bottom right) */}
           <rect x="366" y="228" width="48" height="44" rx="2" fill="url(#parcelSideGrad)" stroke="#89B0E6" strokeWidth="1.2" />
-          <rect x="385" y="228" width="10" height="18" fill="#0B2868" opacity="0.9" />
+          <rect x="385" y="228" width="10" height="18" fill="#102A55" opacity="0.9" />
           <rect x="372" y="258" width="20" height="8" rx="1" fill="#FFFFFF" opacity="0.9" />
         </g>
 
@@ -153,12 +153,12 @@ export default function RefundReturnAnimation() {
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           >
             {/* Soft Drop Shadow */}
-            <rect x="2" y="4" width="118" height="36" rx="10" fill="#0B2868" opacity="0.16" />
+            <rect x="2" y="4" width="118" height="36" rx="10" fill="#102A55" opacity="0.16" />
             {/* Pill Body */}
             <rect x="0" y="0" width="118" height="36" rx="10" fill="url(#returnPillGrad)" />
             {/* Avatar Circle */}
             <circle cx="20" cy="18" r="11" fill="#FFFFFF" />
-            <circle cx="20" cy="15.5" r="4" fill="#0B2868" />
+            <circle cx="20" cy="15.5" r="4" fill="#102A55" />
             <path d="M 13.5 24.5 C 14.5 20.5 25.5 20.5 26.5 24.5" fill="#3B82F6" />
 
             {/* "RETURN" Text + Red Status Dot */}
@@ -194,7 +194,7 @@ export default function RefundReturnAnimation() {
           {/* Front Leg */}
           <path d="M 16 96 L 20 154 L 11 154 L 6 100 Z" fill="#0F172A" />
           {/* Shoes */}
-          <ellipse cx="17" cy="156" rx="8" ry="3.5" fill="#0B2868" />
+          <ellipse cx="17" cy="156" rx="8" ry="3.5" fill="#102A55" />
           <ellipse cx="32" cy="151" rx="8" ry="3.5" fill="#1E3A8A" />
 
           {/* Torso / Delivery Jacket */}
@@ -210,7 +210,7 @@ export default function RefundReturnAnimation() {
           {/* Hair / Ear */}
           <path d="M 14 19 C 13 12 22 9 29 12" fill="#0F172A" />
           {/* Delivery Cap */}
-          <path d="M 12 16 C 12 8 28 6 33 14 L 41 16 L 12 16 Z" fill="#0B2868" />
+          <path d="M 12 16 C 12 8 28 6 33 14 L 41 16 L 12 16 Z" fill="#102A55" />
           <rect x="13" y="14" width="21" height="2.5" rx="1" fill="#3B82F6" />
 
           {/* Reaching Arm (animated smoothly toward parcel) */}
@@ -240,8 +240,8 @@ export default function RefundReturnAnimation() {
             <path d="M 42 98 L 24 156 L 31 158 L 52 102 Z" fill="#1E293B" />
             <path d="M 52 98 L 62 158 L 69 156 L 60 98 Z" fill="#0F172A" />
             {/* Shoes */}
-            <path d="M 22 156 L 32 159 L 21 163 Z" fill="#0B2868" />
-            <path d="M 60 156 L 71 158 L 60 163 Z" fill="#0B2868" />
+            <path d="M 22 156 L 32 159 L 21 163 Z" fill="#102A55" />
+            <path d="M 60 156 L 71 158 L 60 163 Z" fill="#102A55" />
 
             {/* Torso (Crisp Light-Blue / White Wearaah Top) */}
             <path d="M 40 42 L 60 40 L 63 98 L 41 98 Z" fill="#FFFFFF" stroke="#BFDBFE" strokeWidth="1.2" />
@@ -252,7 +252,7 @@ export default function RefundReturnAnimation() {
             <circle cx="48" cy="22" r="10" fill="#FDBA9A" />
             <path
               d="M 44 12 C 55 10 64 18 64 36 L 64 62 L 56 62 L 55 30 C 52 22 44 20 40 20 Z"
-              fill="#0B2868"
+              fill="#102A55"
             />
 
             {/* Arms Holding & Extending Return Parcel */}
@@ -269,7 +269,7 @@ export default function RefundReturnAnimation() {
                 {/* Right Side Shading for 3D Depth */}
                 <rect x="33" y="0" width="11" height="38" rx="1" fill="#A5C3EC" />
                 {/* Navy Tape */}
-                <rect x="14" y="0" width="8" height="16" fill="#0B2868" />
+                <rect x="14" y="0" width="8" height="16" fill="#102A55" />
                 {/* Minimal Red Return Tag */}
                 <rect x="4" y="27" width="13" height="6" rx="1" fill="#E50914" />
               </g>
