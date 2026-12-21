@@ -69,7 +69,7 @@ export default function CategoryStories() {
               to={item.link}
               className="flex flex-col items-center group shrink-0 min-w-[56px] min-h-[44px]"
             >
-              <div className="relative p-[1px] rounded-full bg-gradient-to-tr from-[#E2E0D8] via-[#D8D6CE] to-[#CFCBC2] group-hover:from-[#102A55] group-hover:to-[#D62828] transition-all duration-300 group-hover:shadow-sm">
+              <div className="relative p-[1px] rounded-full bg-gradient-to-tr from-[#E2E0D8] via-[#D8D6CE] to-[#CFCBC2] group-hover:from-[#102A55] group-hover:via-[#102A55] group-hover:to-[#102A55] group-hover:ring-1 group-hover:ring-[#102A55] transition-all duration-300 group-hover:shadow-sm">
                 <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden bg-white">
                   {item.image && (
                     <img
