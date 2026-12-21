@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fatchBrands } from "../../features/Brands/brandSlice";
@@ -13,6 +14,7 @@ const EMPTY_ARRAY = [];
 
 const TopProducts = React.memo(function TopProducts() {
   const dispatch = useDispatch();
+  const prefersReducedMotion = useReducedMotion();
   const newArrivalKey = JSON.stringify({ isNewArrival: true });
   const liveNewArrivals = useSelector(
     (state) => state.products?.products?.[newArrivalKey]
@@ -53,7 +55,7 @@ const TopProducts = React.memo(function TopProducts() {
     : "";
 
   return (
-    <section className="w-full py-10 sm:py-16 bg-[#0B2868] border-b border-white/15 overflow-x-hidden">
+    <section className="w-full py-10 sm:py-16 bg-white border-b border-[#EAEAEA] overflow-x-hidden">
       <style>{`
         @keyframes topProductsFadeUp {
           from {
@@ -71,18 +73,18 @@ const TopProducts = React.memo(function TopProducts() {
       `}</style>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex items-center justify-between gap-3 mb-6 sm:mb-8 pb-3 border-b border-white/20 tp-fade-up">
+        <div className="flex items-center justify-between gap-3 mb-6 sm:mb-8 pb-3 border-b border-[#EAEAEA] tp-fade-up">
           <div>
-            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-white uppercase tracking-[0.1em] sm:tracking-[0.14em]">
+            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-[#102A55] uppercase tracking-[0.1em] sm:tracking-[0.14em]">
               New Arrival Products
             </h2>
-            <p className="text-[11px] sm:text-xs text-white/75 tracking-wider mt-1 uppercase">
+            <p className="text-[11px] sm:text-xs text-[#475569] tracking-wider mt-1 uppercase">
               Shop now for ultimate comfort
             </p>
           </div>
           <Link
             to="/new-arrivals"
-            className="min-h-[44px] lg:min-h-0 shrink-0 px-4 py-2 rounded-full bg-white hover:bg-white/90 text-[#0B2868] text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md inline-flex items-center gap-1.5"
+            className="min-h-[44px] lg:min-h-0 shrink-0 px-4 py-2 rounded-full bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />
@@ -92,13 +94,20 @@ const TopProducts = React.memo(function TopProducts() {
         {/* 4-column balanced Product Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
           {displayProducts.slice(0, 8).map((product, idx) => (
-            <div
+            <motion.div
               key={product.id}
-              className="tp-fade-up transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg rounded-sm"
-              style={{ animationDelay: `${Math.min(idx * 60, 420)}ms` }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{
+                duration: 0.5,
+                delay: Math.min(idx * 0.05, 0.35),
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg rounded-sm"
             >
               <ProductCard product={product} />
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -125,7 +134,7 @@ const TopProducts = React.memo(function TopProducts() {
                 <h3 className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-normal uppercase mb-3 sm:mb-4 text-white leading-tight tracking-wider">
                   {banners?.[0]?.bannerName || "UP TO 50% OFF SELECTED MENSWEAR"}
                 </h3>
-                <span className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-[#0B2868] text-white text-xs font-medium uppercase tracking-wider group-hover:bg-white group-hover:text-[#0B2868] transition-all">
+                <span className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-[#102A55] text-white text-xs font-medium uppercase tracking-wider group-hover:bg-white group-hover:text-[#102A55] transition-all">
                   Shop The Sale &rarr;
                 </span>
               </div>

@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { fetchCategories } from "../../features/Category/categorySlice";
@@ -16,6 +17,7 @@ const EMPTY_OBJECT = {};
 
 export default function CategoriesSection() {
   const dispatch = useDispatch();
+  const prefersReducedMotion = useReducedMotion();
   const { categories } = useSelector((state) => state.category ?? EMPTY_OBJECT);
   const reduxProductsState = useSelector((state) => state.products?.products ?? EMPTY_OBJECT);
   const banners = useSelector(
@@ -81,21 +83,21 @@ export default function CategoriesSection() {
     : null;
 
   return (
-    <section className="py-12 sm:py-16 bg-[#0B2868] border-b border-white/15">
+    <section className="py-12 sm:py-16 bg-white border-b border-[#EAEAEA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-white/20">
+        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-[#EAEAEA]">
           <div>
-            <h2 className="text-xl sm:text-2xl font-normal text-white uppercase tracking-[0.14em]">
+            <h2 className="text-xl sm:text-2xl font-medium text-[#102A55] uppercase tracking-[0.14em]">
               Top Categories
             </h2>
-            <p className="text-xs text-white/75 tracking-wider mt-1 uppercase">
+            <p className="text-xs text-[#475569] tracking-wider mt-1 uppercase">
               Browse Popular Categories
             </p>
           </div>
           <Link
             to="/productlist"
-            className="text-xs font-normal uppercase tracking-[0.15em] text-white hover:text-blue-200 pb-0.5 border-b border-white/70 hover:border-white transition-all inline-flex items-center gap-1.5"
+            className="text-xs font-medium uppercase tracking-[0.15em] text-[#102A55] hover:text-[#0A1D3D] pb-0.5 border-b border-[#102A55]/40 hover:border-[#102A55] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />
@@ -104,34 +106,45 @@ export default function CategoriesSection() {
 
         {/* Responsive Category Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {categoriesToRender.map((category) => (
-            <Link
+          {categoriesToRender.map((category, idx) => (
+            <motion.div
               key={category._id}
-              to={`/productlist?category=${encodeURIComponent(category.slug)}&ctd=${category._id}`}
-              className="group relative block aspect-[3/4] overflow-hidden bg-neutral-900 shadow-sm hover:shadow-lg transition-all duration-500 border border-neutral-200"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{
+                duration: 0.5,
+                delay: Math.min(idx * 0.05, 0.3),
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
-              <img
-                src={category.image}
-                alt={category.name}
-                className="w-full h-full object-cover transition-[transform,opacity] duration-500 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
-                loading="lazy"
-                decoding="async"
-                onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
-              />
+              <Link
+                to={`/productlist?category=${encodeURIComponent(category.slug)}&ctd=${category._id}`}
+                className="group relative block aspect-[3/4] overflow-hidden bg-neutral-900 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-400 border border-neutral-200"
+              >
+                <img
+                  src={category.image}
+                  alt={category.name}
+                  className="w-full h-full object-cover transition-[transform,opacity] duration-600 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                  loading="lazy"
+                  decoding="async"
+                  onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
+                />
 
-              {/* Gradient Vignette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                {/* Gradient Vignette */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
 
-              {/* Text Information */}
-              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex flex-col items-center text-center text-white">
-                <span className="text-[10px] tracking-[0.2em] uppercase text-blue-200 font-normal mb-1">
-                  MENSWEAR
-                </span>
-                <h3 className="text-sm sm:text-base font-normal uppercase tracking-wider text-white group-hover:text-blue-200 transition-colors duration-300">
-                  {category.name}
-                </h3>
-              </div>
-            </Link>
+                {/* Text Information */}
+                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex flex-col items-center text-center text-white transition-transform duration-300 group-hover:-translate-y-1">
+                  <span className="text-[10px] tracking-[0.2em] uppercase text-blue-200 font-normal mb-1 transition-opacity duration-300 group-hover:opacity-100">
+                    MENSWEAR
+                  </span>
+                  <h3 className="text-sm sm:text-base font-normal uppercase tracking-wider text-white group-hover:text-blue-200 transition-colors duration-300">
+                    {category.name}
+                  </h3>
+                </div>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </div>

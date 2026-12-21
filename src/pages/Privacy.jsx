@@ -33,7 +33,7 @@ export default function PrivacyPolicy() {
       {/* ─── HEADER ─── */}
       <section className="bg-neutral-50 border-b border-neutral-200 py-12 sm:py-16 px-6 sm:px-8 text-center">
         <div className="max-w-4xl mx-auto privacy-fade-up">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#0B2868]">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#102A55]">
             Legal &amp; Compliance
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 mt-2 mb-3">
@@ -49,16 +49,16 @@ export default function PrivacyPolicy() {
       <section className="max-w-4xl mx-auto px-6 sm:px-8 py-12 sm:py-16">
         <div className="space-y-10 text-neutral-700">
           
-          <div className="text-sm sm:text-[15px] leading-relaxed border-l-2 border-[#0B2868] pl-4 py-3 bg-neutral-50/60 rounded-r-sm privacy-fade-up-1 transition-all duration-300 hover:shadow-sm">
+          <div className="text-sm sm:text-[15px] leading-relaxed border-l-2 border-[#102A55] pl-4 py-3 bg-neutral-50/60 rounded-r-sm privacy-fade-up-1 transition-all duration-300 hover:shadow-sm">
             <p>
               At <strong>Wearaah</strong>, your privacy and personal data security are of utmost importance. This Privacy Policy outlines the information we collect, how we protect it, and your rights concerning your personal data when using <strong>www.wearaah.com</strong>.
             </p>
           </div>
 
           {/* Section 1 */}
-          <div className="p-6 sm:p-7 rounded-sm border border-neutral-200/80 bg-white privacy-fade-up-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#0B2868]/30">
+          <div className="p-6 sm:p-7 rounded-sm border border-neutral-200/80 bg-white privacy-fade-up-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#102A55]/30">
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#0B2868]">1.</span> Personal Information We Collect
+              <span className="text-[#102A55]">1.</span> Personal Information We Collect
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>When you visit or make a purchase on Wearaah, we collect the following categories of information:</p>
@@ -75,9 +75,9 @@ export default function PrivacyPolicy() {
           </div>
 
           {/* Section 2 */}
-          <div className="p-6 sm:p-7 rounded-sm border border-neutral-200/80 bg-white privacy-fade-up-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#0B2868]/30">
+          <div className="p-6 sm:p-7 rounded-sm border border-neutral-200/80 bg-white privacy-fade-up-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#102A55]/30">
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#0B2868]">2.</span> How We Use Your Information
+              <span className="text-[#102A55]">2.</span> How We Use Your Information
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>We use your information exclusively for legitimate business purposes:</p>
@@ -92,9 +92,9 @@ export default function PrivacyPolicy() {
           </div>
 
           {/* Section 3 */}
-          <div className="p-6 sm:p-7 rounded-sm border border-neutral-200/80 bg-white privacy-fade-up-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#0B2868]/30">
+          <div className="p-6 sm:p-7 rounded-sm border border-neutral-200/80 bg-white privacy-fade-up-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#102A55]/30">
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#0B2868]">3.</span> Sharing With Trusted Third Parties
+              <span className="text-[#102A55]">3.</span> Sharing With Trusted Third Parties
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>
@@ -111,7 +111,7 @@ export default function PrivacyPolicy() {
           {/* Section 4 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#0B2868]">4.</span> Cookies &amp; Tracking Technologies
+              <span className="text-[#102A55]">4.</span> Cookies &amp; Tracking Technologies
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>
@@ -123,7 +123,7 @@ export default function PrivacyPolicy() {
           {/* Section 5 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#0B2868]">5.</span> Your Rights &amp; Data Choices
+              <span className="text-[#102A55]">5.</span> Your Rights &amp; Data Choices
             </h2>
             <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed">
               <p>You have full ownership of your personal data:</p>
@@ -138,7 +138,7 @@ export default function PrivacyPolicy() {
           {/* Section 6 */}
           <div>
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900 mb-3 flex items-center gap-2">
-              <span className="text-[#0B2868]">6.</span> Contact Our Privacy Desk
+              <span className="text-[#102A55]">6.</span> Contact Our Privacy Desk
             </h2>
             <p className="text-sm sm:text-[15px] leading-relaxed">
               For any questions, grievances, or requests regarding this Privacy Policy, please write to us:

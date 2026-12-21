@@ -12,7 +12,7 @@ const DEFAULT_OFFER = {
   ctaText: "Shop Black Friday Deals",
   ctaLink: "/productlist?category=sale",
   accentColor: "#ED1C24",
-  backgroundColor: "#0B2868",
+  backgroundColor: "#102A55",
   backgroundImage: "/images/31.webp",
   endDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
   isActive: true,

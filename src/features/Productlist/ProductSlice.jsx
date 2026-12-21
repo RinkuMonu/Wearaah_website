@@ -20,7 +20,7 @@ export const fetchProducts = createAsyncThunk(
     condition: (params, { getState }) => {
       const key = JSON.stringify(params);
       const status = getState()?.products?.status?.[key];
-      return status !== "loading";
+      return status !== "loading" && status !== "succeeded";
     },
   },
 );

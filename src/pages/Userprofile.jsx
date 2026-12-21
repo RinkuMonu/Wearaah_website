@@ -592,43 +592,46 @@ export default function UserProfilePage() {
   ];
 
   return (
-    <div className="min-h-screen px-3 py-6 sm:px-6 lg:px-8 bg-[#0B2868] text-white">
-      <div>
+    <div className="min-h-screen px-3 py-6 sm:px-6 lg:px-8 bg-[#F7F6F2] text-[#102A55]">
+      <div className="max-w-7xl mx-auto">
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-8 pb-10 sm:pb-14">
           <div className="w-full lg:sticky lg:top-24 lg:w-72 lg:self-start">
-            <div className="flex gap-2 overflow-x-auto pb-2 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
-              {SIDEBAR_ITEMS.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => handleSidebarClick(item.id)}
-                  className={`group flex shrink-0 items-center gap-2 rounded-2xl p-2 px-3 transition-all lg:mb-3 lg:w-full cursor-pointer ${
-                    activeTab === item.id
-                      ? "bg-white text-[#0B2868] font-semibold shadow-sm"
-                      : "text-white/90 hover:rounded-br-[40px] hover:rounded-tl-[40px] hover:bg-white/10 hover:text-white"
-                  }`}
-                >
-                  <item.icon className="text-xl" />
-                  <span className="whitespace-nowrap text-sm lg:text-lg">
-                    {item.label}
-                  </span>
+            <div className="bg-white border border-[#EAEAEA] rounded-2xl p-2.5 sm:p-3 shadow-xs">
+              <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
+                {SIDEBAR_ITEMS.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => handleSidebarClick(item.id)}
+                    className={`group flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 transition-all lg:w-full cursor-pointer ${
+                      activeTab === item.id
+                        ? "bg-[#102A55] text-white font-semibold shadow-xs"
+                        : "text-[#102A55] hover:bg-[#F7F6F2] hover:text-[#102A55]"
+                    }`}
+                  >
+                    <item.icon className="text-lg shrink-0" />
+                    <span className="whitespace-nowrap text-sm">
+                      {item.label}
+                    </span>
+                  </button>
+                ))}
+                <div className="hidden lg:block my-2 border-t border-[#EAEAEA]" />
+                <button className="flex shrink-0 items-center gap-2.5 rounded-xl bg-red-50 border border-red-200/70 px-3.5 py-2.5 text-[#D62828] hover:bg-red-100/70 transition-colors lg:w-full cursor-pointer">
+                  <MdOutlineDeleteSweep className="text-lg shrink-0" />
+                  <span className="whitespace-nowrap text-sm font-medium">Delete Account</span>
                 </button>
-              ))}
-              <button className="mb-2 lg:mb-6 flex shrink-0 items-center gap-3 rounded-2xl rounded-br-[40px] rounded-tl-[40px] bg-red-500/15 border border-red-400/30 p-3 text-red-200 hover:bg-red-500/25 hover:text-white transition-colors lg:w-full lg:p-4 cursor-pointer">
-                <MdOutlineDeleteSweep className="text-lg" />
-                <span className="whitespace-nowrap">Delete Account</span>
-              </button>
+              </div>
             </div>
           </div>
 
-          <div className="flex-1 space-y-8">
+          <div className="flex-1 space-y-8 min-w-0">
             {activeTab === "profile" && (
               <>
                 <div>
-                  <h1 className="flex items-center gap-2 text-2xl text-white lg:text-3xl">
-                    <LuUserRoundCheck className="text-2xl text-white" />
+                  <h1 className="flex items-center gap-2 text-2xl font-semibold text-[#102A55] lg:text-3xl">
+                    <LuUserRoundCheck className="text-2xl text-[#102A55]" />
                     Personal Data
                   </h1>
-                  <p className="mt-2 text-blue-100/80">
+                  <p className="mt-2 text-sm text-[#475569]">
                     Enter personal data so you do not fill it manually when
                     placing order
                   </p>
@@ -780,7 +783,7 @@ export default function UserProfilePage() {
                       <label
                         htmlFor="profile-avatar-upload"
                         title="Change profile photo"
-                        className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#0B2868] hover:bg-black text-white flex items-center justify-center shadow-md cursor-pointer transition-colors"
+                        className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#102A55] hover:bg-[#0A1D3D] text-white flex items-center justify-center shadow-md cursor-pointer transition-colors"
                       >
                         <FiEdit2 size={12} style={{ color: "#FFFFFF" }} />
                       </label>

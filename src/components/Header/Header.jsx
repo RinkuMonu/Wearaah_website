@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, useMemo } from "react";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   FiTruck,
@@ -32,6 +33,71 @@ const MENU_LINKS = [
   { to: "/sale", label: "SALE", id: "sale" },
 ];
 
+function MagneticNavLink({
+  to,
+  label,
+  isSale,
+  isMenuOpen,
+  isActive,
+  onClick,
+  prefersReducedMotion,
+}) {
+  const ref = useRef(null);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 260, damping: 20 });
+  const sy = useSpring(my, { stiffness: 260, damping: 20 });
+
+  const handleMouseMove = (e) => {
+    if (prefersReducedMotion || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
+    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 4;
+    mx.set(dx);
+    my.set(dy);
+  };
+
+  const handleMouseLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={prefersReducedMotion ? undefined : { x: sx, y: sy }}
+    >
+      <Link
+        to={to}
+        onClick={onClick}
+        className={`group py-1 transition-colors duration-200 flex items-center gap-1 relative font-semibold cursor-pointer select-none ${
+          isSale
+            ? "text-red-300 hover:text-white"
+            : "text-white hover:text-blue-100"
+        }`}
+      >
+        <span>{label}</span>
+        {isActive && (
+          <motion.span
+            layoutId="wearaah-active-nav"
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            className={`absolute -bottom-0.5 left-0 right-0 h-[2px] rounded-full ${
+              isSale ? "bg-[#D62828]" : "bg-white"
+            }`}
+          />
+        )}
+        <span
+          className={`absolute -bottom-0.5 left-0 right-0 h-[2px] transition-transform duration-250 ease-out origin-left group-hover:scale-x-100 ${
+            isMenuOpen && !isActive ? "scale-x-100" : "scale-x-0"
+          } ${isSale ? "bg-[#D62828]" : "bg-white/85"}`}
+        />
+      </Link>
+    </motion.div>
+  );
+}
+
 const ANNOUNCEMENT_MESSAGES = [
   { text: "DISCOVER THE LATEST MEN'S COLLECTION", to: "/shop-the-look" },
   { text: "UPGRADE YOUR STYLE WITH WEARAAH", to: "/mens" },
@@ -47,6 +113,7 @@ export default function Header() {
   const { subcategories } = useSelector((state) => state.subCategory);
   const { brands } = useSelector((state) => state.brands);
   const wishlistItems = useSelector(selectWishlistItems);
+  const prefersReducedMotion = useReducedMotion();
 
   const { loginOpen, setLoginOpen, user } = useAuth();
   const [showAllMenu, setShowAllMenu] = useState(false);
@@ -362,9 +429,9 @@ export default function Header() {
                   tabIndex={copyIdx === 1 ? -1 : undefined}
                   className="flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap transition-opacity duration-200 hover:opacity-80"
                 >
-                  <span className="text-[#0B2868] font-black text-xs sm:text-sm">&gt;</span>
+                  <span className="text-[#102A55] font-black text-xs sm:text-sm">&gt;</span>
                   <span className="text-white/95">{message.text}</span>
-                  <span className="text-[#0B2868] font-black text-xs sm:text-sm">&lt;</span>
+                  <span className="text-[#102A55] font-black text-xs sm:text-sm">&lt;</span>
                 </Link>
               ))}
             </div>
@@ -384,7 +451,7 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileDrawerOpen(true)}
-              className="lg:hidden p-2 text-neutral-900 hover:text-[#0B2868] focus:outline-none"
+              className="lg:hidden p-2 text-neutral-900 hover:text-[#102A55] focus:outline-none"
               aria-label="Open navigation menu"
             >
               <FiMenu size={22} strokeWidth={1.5} />
@@ -396,6 +463,10 @@ export default function Header() {
                 const isNewArrival = id === "new-arrivals";
                 const isSale = id === "sale";
                 const isMenuOpen = hoveredMenu === id;
+                const isActive =
+                  to === "/"
+                    ? location.pathname === "/"
+                    : location.pathname.startsWith(to);
                 return (
                   <div
                     key={label}
@@ -403,42 +474,23 @@ export default function Header() {
                     onMouseEnter={() => handleMouseEnter(id)}
                     onMouseLeave={() => handleMouseLeave(id)}
                   >
-                    <Link
+                    <MagneticNavLink
                       to={to}
-                      onClick={(e) => {
-                        if (isMens) {
-                          e.preventDefault();
-                          setSuppressedMenu(null);
-                          setHoveredMenu((prev) => (prev === "mens" ? null : "mens"));
-                          return;
-                        }
-                        handleMenuClick(id);
-                      }}
-                      className={`py-1 transition-colors duration-200 flex items-center gap-1 relative font-semibold cursor-pointer select-none ${
-                        isSale
-                          ? isMenuOpen
-                            ? "text-red-700"
-                            : "text-red-600 hover:text-red-700"
-                          : isMenuOpen
-                          ? "text-[#0B2868]"
-                          : "text-neutral-900 hover:text-[#0B2868]"
-                      }`}
-                    >
-                      <span>{label}</span>
-                      <span
-                        className={`absolute bottom-0 left-0 right-0 h-[2px] transition-transform duration-200 origin-left ${
-                          isMenuOpen ? "scale-x-100" : "scale-x-0"
-                        } ${isSale ? "bg-red-600" : "bg-[#0B2868]"}`}
-                      />
-                    </Link>
+                      label={label}
+                      isSale={isSale}
+                      isMenuOpen={isMenuOpen}
+                      isActive={isActive}
+                      onClick={() => handleMenuClick(id)}
+                      prefersReducedMotion={prefersReducedMotion}
+                    />
 
-                    {/* Mega Menu: MENS (Exact Screenshot 1) */}
+                    {/* Mega Menu: MENS (Fade + Slide + Subtle Scale + Staggered Columns) */}
                     {isMens && (
                       <div
-                        className={`fixed top-[64px] sm:top-[80px] left-0 right-0 w-full bg-white shadow-xl border-t border-neutral-100 transition-all duration-200 z-50 ${
+                        className={`fixed top-[64px] sm:top-[80px] left-0 right-0 w-full bg-white shadow-xl border-t border-neutral-100 transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] origin-top z-50 ${
                           isMenuOpen
-                            ? "opacity-100 visible pointer-events-auto"
-                            : "opacity-0 invisible pointer-events-none"
+                            ? "opacity-100 translate-y-0 scale-100 visible pointer-events-auto"
+                            : "opacity-0 -translate-y-2 scale-[0.985] invisible pointer-events-none"
                         }`}
                         onMouseEnter={() => handleMouseEnter(id)}
                         onMouseLeave={() => handleMouseLeave(id)}
@@ -458,21 +510,21 @@ export default function Header() {
                               <Link
                                 to="/mens"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-semibold transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-semibold transition-colors"
                               >
                                 All Products
                               </Link>
                               <Link
                                 to="/mens?category=t-shirts"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 T-Shirts
                               </Link>
                               <Link
                                 to="/mens?category=shirts"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 Shirts
                               </Link>
@@ -484,7 +536,7 @@ export default function Header() {
                                 <Link
                                   to="/mens?category=jeans"
                                   onClick={handleSublinkClick}
-                                  className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                  className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                                 >
                                   Jeans
                                 </Link>
@@ -492,14 +544,14 @@ export default function Header() {
                               <Link
                                 to="/mens?category=trousers"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 Trousers
                               </Link>
                               <Link
                                 to="/mens?category=joggers"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 Track Pants &amp; Joggers
                               </Link>
@@ -510,21 +562,21 @@ export default function Header() {
                               <Link
                                 to="/mens?category=hoodies-sweatshirts"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 Hoodies &amp; Sweatshirts
                               </Link>
                               <Link
                                 to="/mens?category=jackets"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 Jackets
                               </Link>
                               <Link
                                 to="/mens?category=sweaters"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 Sweaters
                               </Link>
@@ -535,14 +587,14 @@ export default function Header() {
                               <Link
                                 to="/mens?category=shorts"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 Shorts
                               </Link>
                               <Link
                                 to="/mens?category=cargo"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 Cargo
                               </Link>
@@ -570,13 +622,13 @@ export default function Header() {
                       </div>
                     )}
 
-                    {/* Mega Menu: NEW ARRIVALS (Same layout, styling & hover interaction as MENS) */}
+                    {/* Mega Menu: NEW ARRIVALS (Fade + Slide + Subtle Scale) */}
                     {isNewArrival && (
                       <div
-                        className={`fixed top-[64px] sm:top-[80px] left-0 right-0 w-full bg-white shadow-xl border-t border-neutral-100 transition-all duration-200 z-50 ${
+                        className={`fixed top-[64px] sm:top-[80px] left-0 right-0 w-full bg-white shadow-xl border-t border-neutral-100 transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] origin-top z-50 ${
                           isMenuOpen
-                            ? "opacity-100 visible pointer-events-auto"
-                            : "opacity-0 invisible pointer-events-none"
+                            ? "opacity-100 translate-y-0 scale-100 visible pointer-events-auto"
+                            : "opacity-0 -translate-y-2 scale-[0.985] invisible pointer-events-none"
                         }`}
                         onMouseEnter={() => handleMouseEnter(id)}
                         onMouseLeave={() => handleMouseLeave(id)}
@@ -596,21 +648,21 @@ export default function Header() {
                               <Link
                                 to="/new-arrivals"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-semibold transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-semibold transition-colors"
                               >
                                 View All New Arrivals
                               </Link>
                               <Link
                                 to="/new-arrivals?category=t-shirts"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 New In T-Shirts
                               </Link>
                               <Link
                                 to="/new-arrivals?category=shirts"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 New In Shirts
                               </Link>
@@ -622,7 +674,7 @@ export default function Header() {
                                 <Link
                                   to="/new-arrivals?category=jeans"
                                   onClick={handleSublinkClick}
-                                  className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                  className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                                 >
                                   New In Jeans
                                 </Link>
@@ -630,14 +682,14 @@ export default function Header() {
                               <Link
                                 to="/new-arrivals?category=trousers"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 New In Trousers
                               </Link>
                               <Link
                                 to="/new-arrivals?category=joggers"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 New In Track Pants &amp; Joggers
                               </Link>
@@ -648,21 +700,21 @@ export default function Header() {
                               <Link
                                 to="/new-arrivals?category=hoodies-sweatshirts"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 New In Hoodies &amp; Sweatshirts
                               </Link>
                               <Link
                                 to="/new-arrivals?category=jackets"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 New In Jackets
                               </Link>
                               <Link
                                 to="/new-arrivals?category=sweaters"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 New In Sweaters
                               </Link>
@@ -673,14 +725,14 @@ export default function Header() {
                               <Link
                                 to="/new-arrivals?category=shorts"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 New In Shorts
                               </Link>
                               <Link
                                 to="/new-arrivals?category=cargo"
                                 onClick={handleSublinkClick}
-                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#0B2868] font-normal transition-colors"
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
                               >
                                 New In Cargo
                               </Link>
@@ -845,25 +897,30 @@ export default function Header() {
           </div>
 
           {/* Center: Brand Logo - WEARAAH (Precisely Centered like reference) */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 flex items-center justify-center shrink-0 pointer-events-auto">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -4, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 flex items-center justify-center shrink-0 pointer-events-auto"
+          >
             <Link to="/" className="py-1 flex items-center justify-center shrink-0 group" aria-label="Wearaah Home">
               <img
                 src="/logo/wearaah-transparent.png"
                 alt="Wearaah"
-                className="h-9 sm:h-11 md:h-12 w-auto max-w-none object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
+                className="h-11 sm:h-14 md:h-[60px] w-auto max-w-none object-contain shrink-0 transition-transform duration-300 ease-out group-hover:scale-105"
                 onError={(e) => {
                   e.currentTarget.src = "/logo/WEARAAH_Logo_4K_Transparent.png";
                 }}
               />
             </Link>
-          </div>
+          </motion.div>
 
           {/* Right: Minimalist Outline Utility Icons */}
           <div className="flex items-center justify-end space-x-4 sm:space-x-6 text-neutral-900">
             {/* Search Toggle Icon */}
             <button
               onClick={() => setDesktopSearchOpen(!desktopSearchOpen)}
-              className="p-1.5 hover:text-[#0B2868] transition-colors cursor-pointer"
+              className="p-1.5 hover:text-[#102A55] transition-colors cursor-pointer"
               aria-label="Search"
             >
               <FiSearch size={20} strokeWidth={1.5} />
@@ -872,7 +929,7 @@ export default function Header() {
             {/* Track Order Truck Icon (Matching Reference Screenshot) */}
             <Link
               to="/track-order"
-              className="p-1.5 hover:text-[#0B2868] transition-colors relative hidden sm:block"
+              className="p-1.5 hover:text-[#102A55] transition-colors relative hidden sm:block"
               aria-label="Track Order"
               title="Track Order"
             >
@@ -882,14 +939,38 @@ export default function Header() {
             {/* Wishlist Icon */}
             <Link
               to="/wishlist"
-              className="relative p-1.5 hover:text-[#0B2868] transition-colors"
+              className="group relative p-1.5 hover:text-blue-200 transition-colors"
               aria-label="Wishlist"
             >
-              <FiHeart size={20} strokeWidth={1.5} />
+              <motion.span
+                key={`heart-${wishlistItems?.length || 0}`}
+                initial={false}
+                animate={
+                  (wishlistItems?.length || 0) > 0 && !prefersReducedMotion
+                    ? { scale: [1, 1.24, 0.96, 1] }
+                    : undefined
+                }
+                transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-flex items-center justify-center"
+              >
+                <FiHeart
+                  size={20}
+                  strokeWidth={1.5}
+                  className={`transition-all duration-250 ease-out group-hover:scale-110 ${
+                    wishlistItems?.length > 0 ? "fill-current" : ""
+                  }`}
+                />
+              </motion.span>
               {wishlistItems?.length > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#0B2868] text-white text-[10px] font-semibold rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center shadow-xs">
+                <motion.span
+                  key={`wbadge-${wishlistItems.length}`}
+                  initial={prefersReducedMotion ? false : { scale: 0.75 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 0.22, ease: "easeOut" }}
+                  className="absolute -top-1 -right-1 bg-[#102A55] text-white text-[10px] font-semibold rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center shadow-xs transition-transform duration-200 group-hover:scale-105"
+                >
                   {wishlistItems.length > 99 ? "99+" : wishlistItems.length}
-                </span>
+                </motion.span>
               )}
             </Link>
 
@@ -906,7 +987,7 @@ export default function Header() {
             {user?.user ? (
               <Link
                 to="/userprofile"
-                className="p-1.5 hover:text-[#0B2868] transition-colors"
+                className="p-1.5 hover:text-[#102A55] transition-colors"
                 aria-label="User profile"
               >
                 {profileAvatar ? (
@@ -922,7 +1003,7 @@ export default function Header() {
             ) : (
               <button
                 onClick={() => setLoginOpen(true)}
-                className="p-1.5 hover:text-[#0B2868] transition-colors cursor-pointer"
+                className="p-1.5 hover:text-[#102A55] transition-colors cursor-pointer"
                 aria-label="Sign In"
               >
                 {profileAvatar ? (
@@ -1070,7 +1151,7 @@ export default function Header() {
                     setMobileDrawerOpen(false);
                     setLoginOpen(true);
                   }}
-                  className="w-full py-2.5 px-4 bg-[#0B2868] hover:bg-black text-white text-xs font-black uppercase tracking-wider text-center transition-colors font-display"
+                  className="w-full py-2.5 px-4 bg-[#102A55] hover:bg-black text-white text-xs font-black uppercase tracking-wider text-center transition-colors font-display"
                 >
                   Sign In / Register
                 </button>
@@ -1086,26 +1167,36 @@ export default function Header() {
                 HOME
               </Link>
               <div>
-                <button
-                  onClick={() =>
-                    setMobileExpandedSection(mobileExpandedSection === "mens" ? null : "mens")
-                  }
-                  className="w-full flex items-center justify-between p-3 text-sm font-bold text-neutral-900 hover:bg-neutral-50 rounded-lg uppercase tracking-wider text-left font-display"
-                >
-                  <span>MENS</span>
-                  <MdKeyboardArrowDown
-                    className={`transition-transform duration-200 ${
-                      mobileExpandedSection === "mens" ? "rotate-180 text-[#0B2868]" : "text-neutral-400"
-                    }`}
-                    size={20}
-                  />
-                </button>
+                <div className="w-full flex items-center justify-between rounded-lg hover:bg-neutral-50">
+                  <Link
+                    to="/mens"
+                    onClick={() => setMobileDrawerOpen(false)}
+                    className="flex-1 p-3 text-sm font-bold text-neutral-900 uppercase tracking-wider text-left font-display"
+                  >
+                    MENS
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label="Toggle MENS categories"
+                    onClick={() =>
+                      setMobileExpandedSection(mobileExpandedSection === "mens" ? null : "mens")
+                    }
+                    className="p-3 text-neutral-500 hover:text-[#102A55] cursor-pointer"
+                  >
+                    <MdKeyboardArrowDown
+                      className={`transition-transform duration-200 ${
+                        mobileExpandedSection === "mens" ? "rotate-180 text-[#102A55]" : "text-neutral-400"
+                      }`}
+                      size={20}
+                    />
+                  </button>
+                </div>
                 {mobileExpandedSection === "mens" && (
-                  <div className="ml-3 pl-3 border-l-2 border-[#0B2868] space-y-1 py-1">
+                  <div className="ml-3 pl-3 border-l-2 border-[#102A55] space-y-1 py-1">
                     <Link
                       to="/mens"
                       onClick={() => setMobileDrawerOpen(false)}
-                      className="block p-2 text-xs font-bold text-[#0B2868] uppercase tracking-wider"
+                      className="block p-2 text-xs font-bold text-[#102A55] uppercase tracking-wider"
                     >
                       View All Men's →
                     </Link>
@@ -1183,18 +1274,18 @@ export default function Header() {
                   <MdKeyboardArrowDown
                     className={`transition-transform duration-200 ${
                       mobileExpandedSection === "new-arrivals"
-                        ? "rotate-180 text-[#0B2868]"
+                        ? "rotate-180 text-[#102A55]"
                         : "text-neutral-400"
                     }`}
                     size={20}
                   />
                 </button>
                 {mobileExpandedSection === "new-arrivals" && (
-                  <div className="ml-3 pl-3 border-l-2 border-[#0B2868] space-y-1 py-1">
+                  <div className="ml-3 pl-3 border-l-2 border-[#102A55] space-y-1 py-1">
                     <Link
                       to="/new-arrivals"
                       onClick={() => setMobileDrawerOpen(false)}
-                      className="block p-2 text-xs font-bold text-[#0B2868] uppercase tracking-wider"
+                      className="block p-2 text-xs font-bold text-[#102A55] uppercase tracking-wider"
                     >
                       View All New Arrivals →
                     </Link>
@@ -1295,9 +1386,9 @@ export default function Header() {
                 <Link
                   to="/track-order"
                   onClick={() => setMobileDrawerOpen(false)}
-                  className="flex items-center gap-3 p-3 text-xs font-semibold uppercase tracking-wider text-neutral-800 hover:text-[#0B2868] hover:bg-neutral-50 rounded-lg"
+                  className="flex items-center gap-3 p-3 text-xs font-semibold uppercase tracking-wider text-neutral-800 hover:text-[#102A55] hover:bg-neutral-50 rounded-lg"
                 >
-                  <FiTruck size={17} className="text-[#0B2868]" />
+                  <FiTruck size={17} className="text-[#102A55]" />
                   <span>Track Order</span>
                 </Link>
                 <Link
@@ -1364,7 +1455,7 @@ export default function Header() {
                     key={item._id}
                     to={`/productlist?subCategoryId=${item._id}&subCategory=${item.slug}`}
                     onClick={() => setShowAllMenu(false)}
-                    className="flex flex-col items-center text-center p-3.5 rounded-xl border border-neutral-200 hover:border-[#0B2868] hover:shadow-md transition-all group bg-neutral-50/50 hover:bg-white"
+                    className="flex flex-col items-center text-center p-3.5 rounded-xl border border-neutral-200 hover:border-[#102A55] hover:shadow-md transition-all group bg-neutral-50/50 hover:bg-white"
                   >
                     <div className="w-16 h-16 rounded-full overflow-hidden bg-neutral-100 mb-2.5 shadow-xs">
                       <img
@@ -1374,7 +1465,7 @@ export default function Header() {
                         onError={handleImageError}
                       />
                     </div>
-                    <span className="text-xs font-black uppercase tracking-wider text-neutral-900 group-hover:text-[#0B2868] truncate w-full font-display">
+                    <span className="text-xs font-black uppercase tracking-wider text-neutral-900 group-hover:text-[#102A55] truncate w-full font-display">
                       {item.name}
                     </span>
                   </Link>

@@ -15,7 +15,6 @@ export default function ShopTheLookPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
     let cancelled = false;
-
     api
       .get("/videos")
       .then((res) => {
@@ -26,14 +25,11 @@ export default function ShopTheLookPage() {
         setLooks(list.length > 0 ? list : OUTFIT_LOOKS.map(normalizeVideoLook));
       })
       .catch(() => {
-        if (!cancelled) {
-          setLooks(OUTFIT_LOOKS.map(normalizeVideoLook));
-        }
+        if (!cancelled) setLooks(OUTFIT_LOOKS.map(normalizeVideoLook));
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
-
     return () => {
       cancelled = true;
     };
@@ -82,12 +78,6 @@ export default function ShopTheLookPage() {
               </div>
             ))}
           </div>
-        ) : looks.length === 0 ? (
-          <div className="py-16 text-center border border-neutral-200">
-            <p className="text-sm text-neutral-600">
-              No outfit looks available right now.
-            </p>
-          </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {looks.map((look) => (
@@ -96,8 +86,9 @@ export default function ShopTheLookPage() {
                 <div className="pt-3 px-1 flex-1 flex flex-col justify-between gap-2">
                   <div>
                     <Link
-                      to={look.targetUrl}
-                      className="block text-sm font-medium uppercase tracking-wider text-neutral-900 hover:text-[#0B2868] transition-colors line-clamp-1"
+                      to={look.targetUrl || `/outfit/${look.id}`}
+                      state={{ look }}
+                      className="block text-sm font-medium uppercase tracking-wider text-neutral-900 hover:text-[#102A55] transition-colors line-clamp-1"
                     >
                       {look.title}
                     </Link>
@@ -116,8 +107,9 @@ export default function ShopTheLookPage() {
                         : "Featured Look"}
                     </span>
                     <Link
-                      to={look.targetUrl}
-                      className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:text-[#0B2868] transition-colors"
+                      to={look.targetUrl || `/outfit/${look.id}`}
+                      state={{ look }}
+                      className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:text-[#102A55] transition-colors"
                     >
                       <span>{look.comboId ? "VIEW COMBO" : "SHOP THE LOOK"}</span>
                       <FiArrowRight size={12} />

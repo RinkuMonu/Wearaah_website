@@ -52,7 +52,7 @@ const SimilerProduct = () => {
     };
 
     return (
-        <section className="py-16 bg-[#0B2868]">
+        <section className="py-16 bg-[#102A55]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between mb-8">
                     <div>

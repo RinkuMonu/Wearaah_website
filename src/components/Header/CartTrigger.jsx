@@ -1,4 +1,5 @@
-import { useEffect, useState, useCallback, useMemo, useLayoutEffect } from "react";
+import { useEffect, useState, useCallback, useMemo, useLayoutEffect, useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { FiShoppingCart } from "react-icons/fi";
 import { CART_UPDATED_EVENT, getCartCount } from "../../utils/cartStorage";
 import { useAuth } from "../service/AuthContext";
@@ -16,6 +17,16 @@ export default function CartTrigger({ onOpen }) {
   
   const [cartCount, setCartCount] = useState(0);
   const [isInitialized, setIsInitialized] = useState(false);
+  const [bounceKey, setBounceKey] = useState(0);
+  const prevCountRef = useRef(0);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (isInitialized && cartCount > prevCountRef.current) {
+      setBounceKey((k) => k + 1);
+    }
+    prevCountRef.current = cartCount;
+  }, [cartCount, isInitialized]);
 
   // Memoized count calculation - removed useCallback dependency issues
   const getCount = useCallback(() => {
@@ -104,16 +115,34 @@ export default function CartTrigger({ onOpen }) {
       className="relative p-1.5 text-neutral-900 hover:text-black transition-colors focus:outline-none cursor-pointer flex items-center justify-center"
       aria-label="Shopping cart"
     >
-      <FiShoppingCart 
-        size={20} 
-        strokeWidth={1.5}
-        className="transition-transform duration-200 hover:scale-105" 
-      />
+      <motion.span
+        key={bounceKey}
+        initial={false}
+        animate={
+          bounceKey > 0 && !prefersReducedMotion
+            ? { scale: [1, 1.24, 0.94, 1], y: [0, -3, 0] }
+            : undefined
+        }
+        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+        className="inline-flex items-center justify-center"
+      >
+        <FiShoppingCart
+          size={20}
+          strokeWidth={1.5}
+          className="transition-transform duration-200 hover:scale-105"
+        />
+      </motion.span>
 
       {displayCount && (
-        <span className="absolute -top-1 -right-1.5 bg-[#0B2868] text-white text-[10px] font-semibold rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center shadow-xs">
+        <motion.span
+          key={`badge-${displayCount}`}
+          initial={prefersReducedMotion ? false : { scale: 0.8 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 0.22, ease: "easeOut" }}
+          className="absolute -top-1 -right-1.5 bg-[#102A55] text-white text-[10px] font-semibold rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center shadow-xs"
+        >
           {displayCount}
-        </span>
+        </motion.span>
       )}
     </button>
   );

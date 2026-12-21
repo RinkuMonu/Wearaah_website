@@ -175,7 +175,7 @@ export default function SearchProductPage() {
               </p>
               <Link
                 to="/productlist"
-                className="inline-block mt-6 px-6 py-2.5 bg-[#0B2868] hover:bg-[#081F54] text-white text-xs font-normal uppercase tracking-widest transition-colors"
+                className="inline-block mt-6 px-6 py-2.5 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-normal uppercase tracking-widest transition-colors"
               >
                 Browse All Products
               </Link>

@@ -22,13 +22,13 @@ const SupportAccordion = ({ isOpenGrid = false }) => {
         className="group flex items-center py-4 rounded-2xl justify-between px-5 w-full bg-white border border-gray-200 shadow-sm hover:border-blue-200 hover:shadow-md transition-all duration-300 cursor-pointer"
       >
         <div className="flex items-center gap-2.5">
-          <FaHeadset className="text-xl text-[#0B2868] transition-colors" />
+          <FaHeadset className="text-xl text-[#102A55] transition-colors" />
           <span className="font-semibold text-sm text-neutral-900">
             Support
           </span>
         </div>
         <FaChevronDown 
-          className={`text-sm text-[#0B2868] transition-all duration-300 ${
+          className={`text-sm text-[#102A55] transition-all duration-300 ${
             isOpen ? 'rotate-180' : ''
           }`} 
         />
@@ -48,14 +48,14 @@ const SupportAccordion = ({ isOpenGrid = false }) => {
           <ul className="space-y-2 text-sm text-neutral-700">
             {supportConditions.map((condition, index) => (
               <li key={index} className="flex items-start gap-3 p-3 pl-0 bg-white/60 rounded-xl hover:bg-white transition-colors">
-                <div className="w-6 h-6 bg-[#0B2868] rounded-full flex items-center justify-center text-white text-xs font-bold mt-0.5 shrink-0">
+                <div className="w-6 h-6 bg-[#102A55] rounded-full flex items-center justify-center text-white text-xs font-bold mt-0.5 shrink-0">
                   ✓
                 </div>
                 <span className='text-black'>{condition}</span>
               </li>
             ))}
           </ul>
-          <button className="w-full mt-4 bg-[#0B2868] hover:bg-[#081F54] text-white py-2.5 px-4 rounded-xl font-semibold text-sm transition-all duration-300 shadow-md hover:shadow-lg">
+          <button className="w-full mt-4 bg-[#102A55] hover:bg-[#0A1D3D] text-white py-2.5 px-4 rounded-xl font-semibold text-sm transition-all duration-300 shadow-md hover:shadow-lg">
             Contact Support
           </button>
         </div>

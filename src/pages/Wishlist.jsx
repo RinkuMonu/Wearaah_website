@@ -114,10 +114,10 @@ const Wishlist = () => {
 
   if (authLoading) {
     return (
-      <section className="w-full min-h-[70vh] bg-[#0B2868] py-16 flex items-center justify-center">
+      <section className="w-full min-h-[70vh] bg-[#F7F6F2] py-16 flex items-center justify-center">
         <div className="max-w-md mx-auto px-6 text-center">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white mx-auto" />
-          <p className="text-blue-100/80 text-xs tracking-wider uppercase mt-4">Loading your wishlist...</p>
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#102A55] mx-auto" />
+          <p className="text-[#475569] text-xs tracking-wider uppercase mt-4">Loading your wishlist...</p>
         </div>
       </section>
     );
@@ -125,14 +125,14 @@ const Wishlist = () => {
 
   if (!isAuthenticated) {
     return (
-      <section className="w-full min-h-[70vh] bg-[#0B2868] py-16 px-4">
-        <div className="max-w-md mx-auto bg-white rounded-2xl p-8 text-center shadow-sm">
-          <Heart size={44} strokeWidth={1.5} className="mx-auto text-[#0B2868]/30 mb-4" />
-          <h2 className="text-xl font-semibold text-neutral-900 uppercase tracking-wider mb-2">Login to view your wishlist</h2>
-          <p className="text-neutral-500 text-xs mb-6">Save your favorite menswear pieces and access them across all your devices.</p>
+      <section className="w-full min-h-[70vh] bg-[#F7F6F2] py-16 px-4">
+        <div className="max-w-md mx-auto bg-white border border-[#EAEAEA] rounded-2xl p-8 text-center shadow-xs">
+          <Heart size={44} strokeWidth={1.5} className="mx-auto text-[#102A55]/30 mb-4" />
+          <h2 className="text-xl font-semibold text-[#102A55] uppercase tracking-wider mb-2">Login to view your wishlist</h2>
+          <p className="text-[#475569] text-xs mb-6">Save your favorite menswear pieces and access them across all your devices.</p>
           <button 
             onClick={() => navigate('/login?redirect=/wishlist')}
-            className="bg-[#0B2868] hover:bg-[#081F54] text-white px-8 py-3 rounded-lg text-xs font-medium uppercase tracking-[0.16em] transition-colors cursor-pointer"
+            className="bg-[#102A55] hover:bg-[#0A1D3D] text-white px-8 py-3 rounded-lg text-xs font-medium uppercase tracking-[0.16em] transition-colors cursor-pointer"
           >
             Sign In / Register
           </button>
@@ -143,10 +143,10 @@ const Wishlist = () => {
 
   if (isLoading && wishlistItems.length === 0) {
     return (
-      <section className="w-full min-h-[70vh] bg-[#0B2868] py-16 flex items-center justify-center">
+      <section className="w-full min-h-[70vh] bg-[#F7F6F2] py-16 flex items-center justify-center">
         <div className="max-w-md mx-auto px-6 text-center">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white mx-auto" />
-          <p className="text-blue-100/80 text-xs tracking-wider uppercase mt-4">Loading your wishlist...</p>
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#102A55] mx-auto" />
+          <p className="text-[#475569] text-xs tracking-wider uppercase mt-4">Loading your wishlist...</p>
         </div>
       </section>
     );
@@ -159,31 +159,31 @@ const Wishlist = () => {
   };
 
   return (
-    <section className="w-full min-h-[75vh] bg-[#0B2868] py-10 sm:py-14">
+    <section className="w-full min-h-[75vh] bg-[#F7F6F2] py-10 sm:py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-white/20">
+        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-[#EAEAEA]">
           <div>
-            <h1 className="text-xl sm:text-2xl font-normal uppercase tracking-[0.14em] text-white">
+            <h1 className="text-xl sm:text-2xl font-medium uppercase tracking-[0.14em] text-[#102A55]">
               My Wishlist
             </h1>
-            <p className="text-xs text-blue-100/80 tracking-wider uppercase mt-1">
+            <p className="text-xs text-[#475569] tracking-wider uppercase mt-1">
               {wishlistItems.length} {wishlistItems.length === 1 ? 'ITEM' : 'ITEMS'} SAVED
             </p>
           </div>
         </div>
 
         {wishlistItems.length === 0 ? (
-          <div className="text-center py-20 rounded-2xl border border-neutral-200 bg-white shadow-sm">
-            <Heart size={48} strokeWidth={1.2} className="mx-auto text-[#0B2868]/30 mb-4" />
-            <h3 className="text-base font-medium uppercase tracking-wider text-neutral-900">Your wishlist is empty</h3>
-            <p className="text-neutral-500 text-xs mt-2 max-w-sm mx-auto">
+          <div className="text-center py-20 rounded-2xl border border-[#EAEAEA] bg-white shadow-xs">
+            <Heart size={48} strokeWidth={1.2} className="mx-auto text-[#102A55]/30 mb-4" />
+            <h3 className="text-base font-medium uppercase tracking-wider text-[#102A55]">Your wishlist is empty</h3>
+            <p className="text-[#475569] text-xs mt-2 max-w-sm mx-auto">
               Explore our denim, shirts, and tailored collections to save your favorite styles.
             </p>
             <a
               href="/productlist"
-              className="inline-block mt-6 px-8 py-3 rounded-lg bg-[#0B2868] hover:bg-[#081F54] text-white text-xs font-medium uppercase tracking-[0.16em] transition-colors"
+              className="inline-block mt-6 px-8 py-3 rounded-lg bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-medium uppercase tracking-[0.16em] transition-colors"
             >
               Start Exploring
             </a>
@@ -226,7 +226,7 @@ const Wishlist = () => {
                     aria-label="Remove from wishlist"
                   >
                     {removingItems[wishlistId] ? (
-                      <Loader size={12} className="animate-spin text-[#0B2868]" />
+                      <Loader size={12} className="animate-spin text-[#102A55]" />
                     ) : (
                       <X size={14} />
                     )}
@@ -263,7 +263,7 @@ const Wishlist = () => {
                     </h3>
 
                     <div className="flex items-baseline gap-2 mb-3">
-                      <span className="text-[13px] sm:text-[14px] font-medium text-[#0B2868]">
+                      <span className="text-[13px] sm:text-[14px] font-medium text-[#102A55]">
                         ₹{productPrice.toLocaleString('en-IN')}
                       </span>
                       {productMrp > productPrice && (
@@ -279,7 +279,7 @@ const Wishlist = () => {
                       className={`w-full py-2.5 text-xs font-medium uppercase tracking-[0.14em] flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                         isOutOfStock 
                           ? 'bg-neutral-100 text-neutral-400 cursor-not-allowed' 
-                          : 'bg-[#0B2868] hover:bg-[#081F54] text-white'
+                          : 'bg-[#102A55] hover:bg-[#0A1D3D] text-white'
                       }`}
                     >
                       {movingItems[wishlistId] ? (

@@ -41,13 +41,13 @@ export default function KidsOnTheMoveBanner() {
           </h2>
 
           <h3 className="mt-2 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black lowercase tracking-tight text-white leading-[0.95] drop-shadow-xl font-display">
-            built for kids on the <span className="text-[#0B2868] drop-shadow-md">move.</span>
+            built for kids on the <span className="text-[#102A55] drop-shadow-md">move.</span>
           </h3>
 
           <div className="mt-8">
             <Link
               to="/productlist?gender=Kids"
-              className="text-xs sm:text-sm uppercase tracking-[0.25em] font-bold text-white pb-2 border-b-2 border-[#0B2868] hover:border-white transition-all inline-block drop-shadow-md"
+              className="text-xs sm:text-sm uppercase tracking-[0.25em] font-bold text-white pb-2 border-b-2 border-[#102A55] hover:border-white transition-all inline-block drop-shadow-md"
             >
               EXPLORE NOW
             </Link>
@@ -62,7 +62,7 @@ export default function KidsOnTheMoveBanner() {
           <div className="relative w-full max-w-3xl aspect-video bg-black rounded-lg overflow-hidden shadow-2xl">
             <button
               onClick={() => setIsPlaying(false)}
-              className="absolute top-4 right-4 text-white text-2xl font-bold z-10 hover:text-[#0B2868] cursor-pointer"
+              className="absolute top-4 right-4 text-white text-2xl font-bold z-10 hover:text-[#102A55] cursor-pointer"
             >
               &times;
             </button>

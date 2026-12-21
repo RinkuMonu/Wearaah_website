@@ -224,7 +224,7 @@ export default function KidsCatalogGrid({ selectedAge }) {
                 onClick={() => setActiveCategory(tab.id)}
                 className={`px-4 py-1.5 text-xs font-semibold tracking-wider uppercase transition-all rounded-full cursor-pointer whitespace-nowrap ${
                   activeCategory === tab.id
-                    ? "bg-[#0B2868] text-white shadow-xs"
+                    ? "bg-[#102A55] text-white shadow-xs"
                     : "bg-white text-neutral-700 hover:bg-neutral-200 border border-neutral-200"
                 }`}
               >

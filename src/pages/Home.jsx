@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import HeroBanner from "../components/Home/HeroBanner";
 import CategoryStories from "../components/Home/CategoryStories";
 import TopProducts from "../components/Home/TopProducts";
@@ -15,7 +15,12 @@ import Discount from "../components/Home/Discount";
 import Home_FAQ from "../components/FAQ/Home_FAQ";
 import TrendingCategorie from "../components/Home/TrendingCategorie";
 import FranchiseOpportunity from "../components/Home/FranchiseOpportunity";
+import RecentlyViewedSection from "../components/Home/RecentlyViewedSection";
 import api from "../components/service/axios";
+
+const HangingWardrobeSection = lazy(() =>
+  import("../components/Home/HangingWardrobeSection")
+);
 
 export default function Home() {
   const [festivalOffer, setFestivalOffer] = useState(undefined);
@@ -47,7 +52,11 @@ export default function Home() {
       {renderFestivalOffer("after-hero")}
       <CategoryStories />
       {renderFestivalOffer("after-categories-strip")}
+      <Suspense fallback={null}>
+        <HangingWardrobeSection />
+      </Suspense>
       <TopProducts />
+      <RecentlyViewedSection />
       {renderFestivalOffer("after-top-products")}
       <CategoriesSection />
       {renderFestivalOffer("after-top-categories")}

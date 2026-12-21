@@ -31,7 +31,7 @@ export default function KidsHeroAgeSection({ onSelectAge, selectedAge }) {
           <div className="md:col-span-4 flex flex-col justify-center text-left z-10">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 leading-[1.05] font-display">
               DISCOVER KIDS<br />
-              <span className="text-[#0B2868]">COLLECTION</span>
+              <span className="text-[#102A55]">COLLECTION</span>
             </h1>
 
             <p className="mt-4 text-xs sm:text-sm text-neutral-500 font-normal leading-relaxed max-w-sm">
@@ -41,7 +41,7 @@ export default function KidsHeroAgeSection({ onSelectAge, selectedAge }) {
             <div className="mt-6 sm:mt-8">
               <a
                 href="#kids-catalog"
-                className="px-8 py-3 bg-black hover:bg-[#0B2868] text-white text-xs uppercase tracking-widest font-semibold transition-all inline-block shadow-sm"
+                className="px-8 py-3 bg-black hover:bg-[#102A55] text-white text-xs uppercase tracking-widest font-semibold transition-all inline-block shadow-sm"
               >
                 EXPLORE ALL
               </a>
@@ -72,20 +72,20 @@ export default function KidsHeroAgeSection({ onSelectAge, selectedAge }) {
                   onClick={() => handleAgeClick(age.id)}
                   className={`group flex items-center gap-2 text-left text-sm sm:text-base lg:text-lg font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "text-[#0B2868] translate-x-1"
+                      ? "text-[#102A55] translate-x-1"
                       : "text-neutral-400 hover:text-neutral-900"
                   }`}
                 >
                   <span
                     className={`transition-all duration-200 ${
                       isActive
-                        ? "text-[#0B2868] font-black opacity-100 text-lg"
+                        ? "text-[#102A55] font-black opacity-100 text-lg"
                         : "opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0"
                     }`}
                   >
                     &gt;
                   </span>
-                  <span className={isActive ? "border-b border-[#0B2868] pb-0.5" : ""}>
+                  <span className={isActive ? "border-b border-[#102A55] pb-0.5" : ""}>
                     {age.label}
                   </span>
                 </button>

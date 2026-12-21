@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -57,8 +58,30 @@ export function TrendingVideoCard({ item }) {
   useEffect(() => {
     setCurrentVideoSrc(item.videoUrl || "");
     setVideoFailed(false);
+    setPosterFailed(false);
     setLiveTried(false);
   }, [item.videoUrl]);
+
+  // Pause offscreen videos automatically to save CPU/GPU & bandwidth
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!el) return;
+        if (entry.isIntersecting && isPlaying) {
+          el.play().catch(() => {});
+        } else {
+          el.pause();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isPlaying, currentVideoSrc]);
 
   const targetUrl =
     item.targetUrl ||
@@ -103,12 +126,13 @@ export function TrendingVideoCard({ item }) {
   const showWatermark = !currentVideoSrc || videoFailed;
 
   return (
-    <div className="group relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B2868] via-[#081F54] to-neutral-900 border border-neutral-200 shadow-sm">
+    <div className="group relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#102A55] via-[#0A1D3D] to-neutral-900 border border-neutral-200 shadow-sm transition-all duration-400 hover:shadow-xl hover:-translate-y-1">
       {!showWatermark ? (
         <video
           ref={videoRef}
           src={currentVideoSrc}
           poster={item.poster && !posterFailed ? item.poster : undefined}
+          preload="metadata"
           autoPlay
           muted
           loop
@@ -147,7 +171,7 @@ export function TrendingVideoCard({ item }) {
           type="button"
           onClick={togglePlay}
           aria-label={isPlaying ? `Pause ${item.title} video` : `Play ${item.title} video`}
-          className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/55 hover:bg-black text-white backdrop-blur-xs flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/55 hover:bg-black text-white backdrop-blur-xs flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
         >
           {isPlaying ? <FiPause size={13} /> : <FiPlay size={13} className="ml-0.5" />}
         </button>
@@ -155,7 +179,7 @@ export function TrendingVideoCard({ item }) {
 
       {/* Combo Badge if linked */}
       {item.comboId && (
-        <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-[#0B2868]/90 text-white text-[10px] font-semibold uppercase tracking-wider">
+        <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-[#102A55]/90 text-white text-[10px] font-semibold uppercase tracking-wider">
           Combo
         </span>
       )}
@@ -179,6 +203,7 @@ export function TrendingVideoCard({ item }) {
 
       <Link
         to={targetUrl}
+        state={{ look: item }}
         aria-label={`Shop ${item.title}`}
         className="absolute inset-0 z-10"
       />
@@ -187,6 +212,7 @@ export function TrendingVideoCard({ item }) {
 }
 
 export default function TrendingCategorie() {
+  const prefersReducedMotion = useReducedMotion();
   const [prevEl, setPrevEl] = useState(null);
   const [nextEl, setNextEl] = useState(null);
   const [looks, setLooks] = useState(OUTFIT_LOOKS.map(normalizeVideoLook));
@@ -215,28 +241,34 @@ export default function TrendingCategorie() {
   return (
     <section
       id="shop-the-look"
-      className="py-12 sm:py-16 bg-[#0B2868] border-b border-white/15 cv-auto"
+      className="py-12 sm:py-16 bg-[#F7F6F2] border-b border-[#EAEAEA] cv-auto"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-white/20">
+        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-[#EAEAEA]">
           <div>
-            <h2 className="text-xl sm:text-2xl font-normal text-white uppercase tracking-[0.14em]">
+            <h2 className="text-xl sm:text-2xl font-medium text-[#102A55] uppercase tracking-[0.14em]">
               SHOP THE LOOK
             </h2>
-            <p className="text-xs text-white/75 tracking-wider mt-1 uppercase">
+            <p className="text-xs text-[#475569] tracking-wider mt-1 uppercase">
               Discover the complete outfit. Shop every piece.
             </p>
           </div>
           <Link
             to="/shop-the-look"
-            className="text-xs font-normal uppercase tracking-[0.15em] text-white hover:text-blue-200 pb-0.5 border-b border-white/70 hover:border-white transition-all inline-flex items-center gap-1.5"
+            className="text-xs font-medium uppercase tracking-[0.15em] text-[#102A55] hover:text-[#0A1D3D] pb-0.5 border-b border-[#102A55]/40 hover:border-[#102A55] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />
           </Link>
         </div>
 
-        <div className="relative">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative"
+        >
           {/* Left Arrow */}
           <button
             ref={setPrevEl}
@@ -287,7 +319,7 @@ export default function TrendingCategorie() {
               </SwiperSlide>
             ))}
           </Swiper>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

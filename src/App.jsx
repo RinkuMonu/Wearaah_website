@@ -1,46 +1,63 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import Layout from "./layout.jsx";
 import Home from "./pages/Home";
 import "./index.css";
-import PrivacyPolicy from "./pages/Privacy.jsx";
-import TermsConditions from "./pages/Terms.jsx";
-import RefundPolicy from "./pages/Refund.jsx";
 import LoginModal from "./components/Header/Login.jsx";
-import UserProfilePage from "./pages/Userprofile.jsx";
-import Wishlist from "./pages/Wishlist.jsx";
-import ProductListingPage from "./components/ProductListingPage.jsx";
-import CheckoutPage from "./components/Checkout.jsx";
-import { AddProductWithVariant } from "./components/admin/addProduct.jsx";
-import ProductDetailPage from "./pages/Productdetail.jsx";
-import PartnerPage from "./pages/Partner.jsx";
-import Faq from "./pages/Faq.jsx";
-import Kids from "./pages/Kids.jsx";
-import MensPage from "./pages/MensPage.jsx";
-import SalePage from "./pages/SalePage.jsx";
-import NewArrivalsPage from "./pages/NewArrivalsPage.jsx";
-import BecomeAPartner from "./pages/BecomeAPartner.jsx";
 import ScrollToTop from "./components/Scrolltop.jsx";
-import BecomeARider from "./pages/BecomeARider.jsx";
-import OurStory from "./pages/OurStory.jsx";
-import StoreLocator from "./pages/StoreLocator.jsx";
-import ShippingPolicy from "./pages/ShippingPolicy.jsx";
-import TrackOrder from "./pages/TrackOrder.jsx";
-import ReturnOrder from "./pages/ReturnOrder.jsx";
-import FranchisePage from "./pages/FranchisePage.jsx";
-import ContactUs from "./pages/ContactUs.jsx";
-import ComboDetailPage from "./pages/ComboDetailPage.jsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import OrderSuccess from "./components/OrderSuccess.jsx";
-import ReviewPage from "./components/Reviewpage.jsx";
-import SearchProductPage from "./components/SearchProductPage.jsx";
-import CartPage from "./pages/Cart.jsx";
-import OutfitDetailsPage from "./pages/OutfitDetailsPage.jsx";
-import ShopTheLookPage from "./pages/ShopTheLookPage.jsx";
-import GoogleCallback from "./pages/GoogleCallback.jsx";
-import PaymentInfo from "./pages/PaymentInfo.jsx";
-import FranchiseOpportunityPage from "./pages/FranchiseOpportunityPage.jsx";
+
+const PrivacyPolicy = lazy(() => import("./pages/Privacy.jsx"));
+const TermsConditions = lazy(() => import("./pages/Terms.jsx"));
+const RefundPolicy = lazy(() => import("./pages/Refund.jsx"));
+const UserProfilePage = lazy(() => import("./pages/Userprofile.jsx"));
+const Wishlist = lazy(() => import("./pages/Wishlist.jsx"));
+const ProductListingPage = lazy(() => import("./components/ProductListingPage.jsx"));
+const CheckoutPage = lazy(() => import("./components/Checkout.jsx"));
+const AddProductWithVariant = lazy(() =>
+  import("./components/admin/addProduct.jsx").then((m) => ({
+    default: m.AddProductWithVariant,
+  }))
+);
+const ProductDetailPage = lazy(() => import("./pages/Productdetail.jsx"));
+const PartnerPage = lazy(() => import("./pages/Partner.jsx"));
+const Faq = lazy(() => import("./pages/Faq.jsx"));
+const Kids = lazy(() => import("./pages/Kids.jsx"));
+const MensPage = lazy(() => import("./pages/MensPage.jsx"));
+const SalePage = lazy(() => import("./pages/SalePage.jsx"));
+const NewArrivalsPage = lazy(() => import("./pages/NewArrivalsPage.jsx"));
+const BecomeAPartner = lazy(() => import("./pages/BecomeAPartner.jsx"));
+const BecomeARider = lazy(() => import("./pages/BecomeARider.jsx"));
+const OurStory = lazy(() => import("./pages/OurStory.jsx"));
+const StoreLocator = lazy(() => import("./pages/StoreLocator.jsx"));
+const ShippingPolicy = lazy(() => import("./pages/ShippingPolicy.jsx"));
+const TrackOrder = lazy(() => import("./pages/TrackOrder.jsx"));
+const TrackingPartner = lazy(() => import("./pages/TrackingPartner.jsx"));
+const ReturnOrder = lazy(() => import("./pages/ReturnOrder.jsx"));
+const FranchisePage = lazy(() => import("./pages/FranchisePage.jsx"));
+const ContactUs = lazy(() => import("./pages/ContactUs.jsx"));
+const ComboDetailPage = lazy(() => import("./pages/ComboDetailPage.jsx"));
+const OrderSuccess = lazy(() => import("./components/OrderSuccess.jsx"));
+const ReviewPage = lazy(() => import("./components/Reviewpage.jsx"));
+const SearchProductPage = lazy(() => import("./components/SearchProductPage.jsx"));
+const CartPage = lazy(() => import("./pages/Cart.jsx"));
+const OutfitDetailsPage = lazy(() => import("./pages/OutfitDetailsPage.jsx"));
+const ShopTheLookPage = lazy(() => import("./pages/ShopTheLookPage.jsx"));
+const GoogleCallback = lazy(() => import("./pages/GoogleCallback.jsx"));
+const PaymentInfo = lazy(() => import("./pages/PaymentInfo.jsx"));
+const FranchiseOpportunityPage = lazy(() => import("./pages/FranchiseOpportunityPage.jsx"));
+const CombosPage = lazy(() => import("./pages/CombosPage.jsx"));
+const RecentlyViewedPage = lazy(() => import("./pages/RecentlyViewedPage.jsx"));
+
+function RouteFallback() {
+  return (
+    <div className="min-h-[60vh] bg-[#F7F6F2] flex items-center justify-center">
+      <div className="h-9 w-9 border-3 border-[#102A55] border-t-transparent rounded-full animate-spin" />
+    </div>
+  );
+}
 
 // Keep QueryClient singleton outside component to avoid cache loss on re-renders
 const queryClient = new QueryClient({
@@ -75,6 +92,7 @@ function App() {
         pauseOnHover={false}
         theme="dark"
       />
+      <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
@@ -101,6 +119,8 @@ function App() {
           <Route path="productdetail" element={<ProductDetailPage />} />
           <Route path="product/:id" element={<ProductDetailPage />} />
           <Route path="combo/:comboId" element={<ComboDetailPage />} />
+          <Route path="combos" element={<CombosPage />} />
+          <Route path="recently-viewed" element={<RecentlyViewedPage />} />
           <Route path="outfit/:outfitId" element={<OutfitDetailsPage />} />
           <Route path="shop-the-look" element={<ShopTheLookPage />} />
           <Route path="checkout" element={<CheckoutPage />} />
@@ -135,6 +155,7 @@ function App() {
           <Route path="track-order" element={<TrackOrder />} />
           <Route path="pages/track-order" element={<TrackOrder />} />
           <Route path="order-status" element={<TrackOrder />} />
+          <Route path="tracking-partner" element={<TrackingPartner />} />
           <Route path="return-order" element={<ReturnOrder />} />
           <Route path="pages/return-order" element={<ReturnOrder />} />
           <Route path="becomeapartner" element={<BecomeAPartner />} />
@@ -152,14 +173,14 @@ function App() {
             path="*"
             element={
               <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4 py-20">
-                <span className="text-xs uppercase tracking-widest text-[#0B2868] font-semibold mb-2">Error 404</span>
-                <h1 className="text-6xl md:text-8xl font-serif text-neutral-900 font-bold mb-4">404</h1>
+                <span className="text-xs uppercase tracking-widest text-[#102A55] font-semibold mb-2">Error 404</span>
+                <h1 className="text-6xl md:text-8xl font-serif text-[#102A55] font-bold mb-4">404</h1>
                 <p className="text-lg text-neutral-500 max-w-md mb-8">
                   The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
                 </p>
                 <a
                   href="/"
-                  className="inline-flex items-center px-8 py-3 bg-[#121212] text-white text-xs uppercase tracking-wider font-semibold rounded-none hover:bg-[#0B2868] transition-colors duration-300"
+                  className="inline-flex items-center px-8 py-3 bg-[#102A55] text-white text-xs uppercase tracking-wider font-semibold rounded-none hover:bg-[#0A1D3D] transition-colors duration-300"
                 >
                   Return to Home
                 </a>
@@ -168,6 +189,7 @@ function App() {
           />
         </Route>
       </Routes>
+      </Suspense>
     </QueryClientProvider>
   );
 }

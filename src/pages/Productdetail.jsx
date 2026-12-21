@@ -24,6 +24,7 @@ import api from "../components/service/axios";
 import ProductCard from "../components/common/ProductCard";
 import ProductRatingsReviews from "../components/ProductRatingsReviews";
 import ProductImageMagnifier from "../components/common/ProductImageMagnifier";
+import { addRecentlyViewedProduct } from "../utils/recentlyViewed";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
@@ -77,6 +78,13 @@ export default function ProductDetailPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [productId]);
+
+  // Track recently viewed product automatically when loaded
+  useEffect(() => {
+    if (product && !productNotFound && (product.id || product._id)) {
+      addRecentlyViewedProduct(product);
+    }
+  }, [product, productNotFound]);
 
   // Load product data
   useEffect(() => {
@@ -860,7 +868,7 @@ export default function ProductDetailPage() {
     return (
       <div className="min-h-[70vh] flex items-center justify-center bg-white px-4">
         <div className="text-center">
-          <div className="w-10 h-10 border-2 border-[#0B2868] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <div className="w-10 h-10 border-2 border-[#102A55] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-xs uppercase tracking-wider text-neutral-500">
             {productNotFound
               ? "Product not found."
@@ -1146,7 +1154,7 @@ export default function ProductDetailPage() {
                   <button
                     type="button"
                     onClick={() => setIsSizeGuideOpen(true)}
-                    className="text-xs sm:text-sm text-[#0B2868] hover:underline font-semibold cursor-pointer"
+                    className="text-xs sm:text-sm text-[#102A55] hover:underline font-semibold cursor-pointer"
                   >
                     Size Guide
                   </button>
@@ -1225,7 +1233,7 @@ export default function ProductDetailPage() {
                 className={`w-full py-3.5 sm:py-4 px-6 text-sm font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-xs ${
                   isAddedToCart
                     ? "bg-green-700 text-white"
-                    : "bg-[#0B2868] hover:bg-[#081F54] text-white"
+                    : "bg-[#102A55] hover:bg-[#0A1D3D] text-white"
                 }`}
               >
                 {isAddedToCart ? (
@@ -1269,7 +1277,7 @@ export default function ProductDetailPage() {
 
                 <button
                   type="submit"
-                  className="shrink-0 px-5 py-2.5 min-h-[44px] bg-transparent border border-[#0B2868] text-[#0B2868] hover:bg-[#0B2868] hover:text-white text-xs uppercase tracking-wider font-bold transition-colors cursor-pointer"
+                  className="shrink-0 px-5 py-2.5 min-h-[44px] bg-transparent border border-[#102A55] text-[#102A55] hover:bg-[#102A55] hover:text-white text-xs uppercase tracking-wider font-bold transition-colors cursor-pointer"
                 >
                   APPLY
                 </button>
@@ -1322,13 +1330,13 @@ export default function ProductDetailPage() {
                   <button
                     type="button"
                     onClick={() => toggleAccordion("details")}
-                    className="w-full flex items-center justify-between text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#0B2868] transition-colors cursor-pointer text-left"
+                    className="w-full flex items-center justify-between text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#102A55] transition-colors cursor-pointer text-left"
                   >
                     <span>Product Details</span>
 
                     <FiChevronDown
                       size={16}
-                      className={`transition-transform duration-200 ${openAccordions.details ? "rotate-180 text-[#0B2868]" : "text-neutral-400"
+                      className={`transition-transform duration-200 ${openAccordions.details ? "rotate-180 text-[#102A55]" : "text-neutral-400"
                         }`}
                     />
                   </button>
@@ -1394,13 +1402,13 @@ export default function ProductDetailPage() {
                   <button
                     type="button"
                     onClick={() => toggleAccordion("moreInfo")}
-                    className="w-full flex items-center justify-between text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#0B2868] transition-colors cursor-pointer text-left"
+                    className="w-full flex items-center justify-between text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#102A55] transition-colors cursor-pointer text-left"
                   >
                     <span>More Info</span>
 
                     <FiChevronDown
                       size={16}
-                      className={`transition-transform duration-200 ${openAccordions.moreInfo ? "rotate-180 text-[#0B2868]" : "text-neutral-400"
+                      className={`transition-transform duration-200 ${openAccordions.moreInfo ? "rotate-180 text-[#102A55]" : "text-neutral-400"
                         }`}
                     />
                   </button>

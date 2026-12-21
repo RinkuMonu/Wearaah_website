@@ -465,7 +465,7 @@ function LoginModalContent({
 
               {!hideBannerContent && (
                 <div className="absolute inset-x-6 bottom-8 text-white">
-                  <span className="text-[10px] font-bold tracking-[0.25em] text-[#0B2868] uppercase block mb-1">
+                  <span className="text-[10px] font-bold tracking-[0.25em] text-[#102A55] uppercase block mb-1">
                     {bannerHeading}
                   </span>
 
@@ -496,7 +496,7 @@ function LoginModalContent({
                   }}
                 />
 
-                <div className="text-[10px] font-bold tracking-[0.25em] text-[#0B2868] uppercase mb-1">
+                <div className="text-[10px] font-bold tracking-[0.25em] text-[#102A55] uppercase mb-1">
                   Client Portal
                 </div>
 
@@ -525,7 +525,7 @@ function LoginModalContent({
                       Mobile Number
                     </label>
 
-                    <div className="flex items-center border border-neutral-300 focus-within:border-[#0B2868] transition-colors rounded-xs overflow-hidden">
+                    <div className="flex items-center border border-neutral-300 focus-within:border-[#102A55] transition-colors rounded-xs overflow-hidden">
                       <span className="px-3 py-3 text-xs font-semibold text-neutral-500 bg-neutral-50 border-r border-neutral-200">
                         +91
                       </span>
@@ -557,7 +557,7 @@ function LoginModalContent({
                     type="button"
                     disabled={!isValidPhone || loading}
                     onClick={sendOtp}
-                    className="w-full py-3.5 px-4 bg-[#0B2868] hover:bg-[#081F54] text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
+                    className="w-full py-3.5 px-4 bg-[#102A55] hover:bg-[#0A1D3D] text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
                   >
                     {loading ? "Sending Passcode..." : "Send Verification Code"}
                   </button>
@@ -698,7 +698,7 @@ function LoginModalContent({
                         setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
                       }
                       maxLength={6}
-                      className="w-full px-4 py-3 text-center text-xl tracking-[0.4em] font-mono border border-neutral-300 focus:border-[#0B2868] transition-colors outline-none rounded-xs"
+                      className="w-full px-4 py-3 text-center text-xl tracking-[0.4em] font-mono border border-neutral-300 focus:border-[#102A55] transition-colors outline-none rounded-xs"
                       autoFocus
                     />
                   </div>
@@ -713,7 +713,7 @@ function LoginModalContent({
                     type="button"
                     onClick={verifyOtp}
                     disabled={otp.length !== 6 || loading}
-                    className="w-full py-3.5 px-4 bg-neutral-950 hover:bg-[#0B2868] hover:text-white text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
+                    className="w-full py-3.5 px-4 bg-neutral-950 hover:bg-[#102A55] hover:text-white text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
                   >
                     {loading ? "Verifying..." : "Verify & Access Bag"}
                   </button>
@@ -735,7 +735,7 @@ function LoginModalContent({
                       type="button"
                       onClick={sendOtp}
                       disabled={loading}
-                      className="text-xs text-[#0B2868] hover:underline disabled:opacity-50"
+                      className="text-xs text-[#102A55] hover:underline disabled:opacity-50"
                     >
                       Resend Code
                     </button>

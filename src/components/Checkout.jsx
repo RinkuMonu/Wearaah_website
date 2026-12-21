@@ -829,7 +829,7 @@ const CheckoutPage = () => {
 
           <button
             onClick={() => navigate("/productlist")}
-            className="bg-[#0B2868] hover:bg-[#081F54] text-white px-6 py-2 rounded-md transition-colors"
+            className="bg-[#102A55] hover:bg-[#0A1D3D] text-white px-6 py-2 rounded-md transition-colors"
           >
             Continue Shopping
           </button>
@@ -870,7 +870,7 @@ const CheckoutPage = () => {
 
             <div className="w-16 h-px bg-gray-200" />
 
-            <span className="text-[#0B2868] font-semibold">
+            <span className="text-[#102A55] font-semibold">
               2. Address
             </span>
 
@@ -883,7 +883,7 @@ const CheckoutPage = () => {
 
           {/* Buy Now banner */}
           {isBuyNow && (
-            <div className="mb-6 bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 text-sm text-[#0B2868] flex items-center gap-2">
+            <div className="mb-6 bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 text-sm text-[#102A55] flex items-center gap-2">
               <span className="font-semibold">Buy Now</span>
               {" "}— you're checking out with a single item directly.
             </div>
@@ -920,7 +920,7 @@ const CheckoutPage = () => {
                 <div className="space-y-4 mb-6 max-h-72 overflow-y-auto">
                   {isLoading ? (
                     <div className="text-center py-8">
-                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0B2868] mx-auto" />
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#102A55] mx-auto" />
                     </div>
                   ) : (
                     cart.map((item) => (
@@ -1037,7 +1037,7 @@ const CheckoutPage = () => {
                         }
                       }}
                       placeholder="Enter promo code"
-                      className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:border-[#0B2868] disabled:bg-gray-50 uppercase"
+                      className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:border-[#102A55] disabled:bg-gray-50 uppercase"
                     />
                     {couponApplied ? (
                       <button
@@ -1052,7 +1052,7 @@ const CheckoutPage = () => {
                         type="button"
                         onClick={applyCheckoutCoupon}
                         disabled={couponLoading}
-                        className="px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-md bg-[#0B2868] hover:bg-[#082054] text-white disabled:opacity-60 transition-colors cursor-pointer"
+                        className="px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-md bg-[#102A55] hover:bg-[#082054] text-white disabled:opacity-60 transition-colors cursor-pointer"
                       >
                         {couponLoading ? "..." : "Apply"}
                       </button>
@@ -1189,7 +1189,7 @@ const CheckoutPage = () => {
                       Total
                     </span>
 
-                    <span className="text-2xl font-semibold text-[#0B2868]">
+                    <span className="text-2xl font-semibold text-[#102A55]">
                       ₹{finalTotal.toLocaleString("en-IN")}
                     </span>
                   </div>
@@ -1203,7 +1203,7 @@ const CheckoutPage = () => {
                 <button
                   onClick={handlePlaceOrder}
                   disabled={loading || isLoading || !cart.length}
-                  className="w-full bg-[#0B2868] text-white py-3 px-4 text-sm font-semibold hover:bg-[#081F54] transition-colors border border-[#0B2868] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-[#102A55] text-white py-3 px-4 text-sm font-semibold hover:bg-[#0A1D3D] transition-colors border border-[#102A55] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {loading ? "Loading..." : "Place Order"}
                 </button>

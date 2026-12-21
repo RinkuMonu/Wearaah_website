@@ -530,7 +530,7 @@ export default function CartOffCanvas({
       <div
         className={
           isFullPage
-            ? "relative w-full min-h-[calc(100vh-4rem)] bg-[#0B2868] sm:min-h-[calc(100vh-5rem)]"
+            ? "relative w-full min-h-[calc(100vh-4rem)] bg-[#F7F6F2] sm:min-h-[calc(100vh-5rem)]"
             : `fixed left-0 right-0 top-0 z-50 h-[calc(100vh-220px)] overflow-auto bg-white shadow-2xl transition-all duration-500 ease-out ${isOpen ? "translate-y-0" : "-translate-y-full"
             }`
         }
@@ -539,21 +539,19 @@ export default function CartOffCanvas({
         <div
           className={`${
             isFullPage
-              ? "relative border-b border-white/15 bg-[#0B2868]"
+              ? "relative border-b border-[#EAEAEA] bg-white"
               : "sticky top-0 border-b border-gray-200 bg-white"
           } z-10 p-6`}
         >
-          <div className="flex items-center justify-between">
+          <div className="max-w-7xl mx-auto flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShoppingBag
                 size={20}
-                className={isFullPage ? "text-white" : "text-[#0B2868]"}
+                className="text-[#102A55]"
               />
 
               <h2
-                className={`text-base font-normal uppercase tracking-widest ${
-                  isFullPage ? "text-white" : "text-gray-900"
-                }`}
+                className="text-base font-medium uppercase tracking-widest text-[#102A55]"
               >
                 Shopping Bag
               </h2>
@@ -561,14 +559,12 @@ export default function CartOffCanvas({
 
             <button
               onClick={onClose}
-              className={`p-2 rounded-lg transition-colors ${
-                isFullPage ? "hover:bg-white/10" : "hover:bg-gray-100"
-              }`}
+              className="p-2 rounded-lg transition-colors hover:bg-[#F7F6F2]"
               aria-label="Close cart"
             >
               <X
                 size={18}
-                className={isFullPage ? "text-white/80" : "text-gray-500"}
+                className="text-[#475569]"
               />
             </button>
           </div>
@@ -591,7 +587,7 @@ export default function CartOffCanvas({
             >
               {isLoading && currentCartItems?.length === 0 ? (
                 <div className="text-center py-20 lg:py-32">
-                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#0B2868] mx-auto" />
+                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#102A55] mx-auto" />
 
                   <p className="text-gray-500 mt-4 font-normal">
                     Loading your shopping bag...
@@ -619,7 +615,7 @@ export default function CartOffCanvas({
                     onClick={() => {
                       if (!isFullPage) onClose();
                     }}
-                    className="inline-block bg-[#0B2868] text-white px-7 py-3 font-normal text-xs uppercase tracking-[0.15em] hover:bg-[#081F54] transition-all duration-200"
+                    className="inline-block bg-[#102A55] text-white px-7 py-3 font-normal text-xs uppercase tracking-[0.15em] hover:bg-[#0A1D3D] transition-all duration-200"
                   >
                     Start Shopping &rarr;
                   </Link>
@@ -736,7 +732,10 @@ export default function CartOffCanvas({
                                 <Minus size={16} />
                               </button>
 
-                              <span className="w-10 text-center font-normal text-sm text-black">
+                              <span
+                                key={`${productId}-${item.quantity}`}
+                                className="w-10 text-center font-medium text-sm text-[#102A55] animate-chip-in inline-block"
+                              >
                                 {item.quantity}
                               </span>
 
@@ -1000,7 +999,7 @@ export default function CartOffCanvas({
 
                       return stock === 0;
                     })
-                      ? "bg-[#0B2868] hover:bg-[#081F54] text-white shadow-sm cursor-pointer"
+                      ? "bg-[#102A55] hover:bg-[#0A1D3D] text-white shadow-sm cursor-pointer"
                       : "bg-gray-200 text-gray-400 cursor-not-allowed shadow-none"
                     }`}
                 >

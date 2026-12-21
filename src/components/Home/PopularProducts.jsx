@@ -40,26 +40,26 @@ export default function PopularProducts() {
   if (displayProducts.length === 0) return null;
 
   return (
-    <section className="py-12 sm:py-16 bg-[#0B2868] border-b border-white/15 cv-auto">
+    <section className="py-12 sm:py-16 bg-white border-b border-[#EAEAEA] cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-white/20">
+        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-[#EAEAEA]">
           <div>
             <div className="flex items-center gap-3">
-              <h2 className="text-xl sm:text-2xl font-normal text-white uppercase tracking-[0.14em]">
+              <h2 className="text-xl sm:text-2xl font-medium text-[#102A55] uppercase tracking-[0.14em]">
                 50% Discount
               </h2>
-              <span className="bg-white text-[#0B2868] text-[10px] font-semibold uppercase px-2 py-0.5 tracking-wider">
+              <span className="bg-[#D62828] text-white text-[10px] font-semibold uppercase px-2 py-0.5 tracking-wider">
                 FLAT 50% OFF
               </span>
             </div>
-            <p className="text-xs text-white/75 tracking-wider mt-1 uppercase">
+            <p className="text-xs text-[#475569] tracking-wider mt-1 uppercase">
               Browse Popular Categories
             </p>
           </div>
           <Link
             to="/sale"
-            className="text-xs font-normal uppercase tracking-[0.15em] text-white hover:text-blue-200 pb-0.5 border-b border-white/70 hover:border-white transition-all inline-flex items-center gap-1.5"
+            className="text-xs font-medium uppercase tracking-[0.15em] text-[#102A55] hover:text-[#0A1D3D] pb-0.5 border-b border-[#102A55]/40 hover:border-[#102A55] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />

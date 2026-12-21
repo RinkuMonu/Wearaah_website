@@ -54,7 +54,7 @@ function RatingStars({ rating, size = 16 }) {
           size={size}
           className={
             star <= Math.round(rating)
-              ? "fill-[#0B2868] text-[#0B2868]"
+              ? "fill-[#102A55] text-[#102A55]"
               : "text-neutral-300"
           }
         />
@@ -69,7 +69,7 @@ function PhotoThumbnail({ photo, onClick, label }) {
       type="button"
       onClick={onClick}
       aria-label={`View ${label}`}
-      className="h-16 w-16 shrink-0 overflow-hidden border border-neutral-200 bg-neutral-100 hover:border-[#0B2868] sm:h-20 sm:w-20"
+      className="h-16 w-16 shrink-0 overflow-hidden border border-neutral-200 bg-neutral-100 hover:border-[#102A55] sm:h-20 sm:w-20"
     >
       <img
         src={photo.src}
@@ -207,7 +207,7 @@ function ReviewForm({ onClose, onSubmit, loading }) {
       <section className="max-h-[90vh] w-full max-w-xl overflow-y-auto border border-neutral-200 bg-white shadow-2xl">
         <header className="sticky top-0 z-10 flex items-center justify-between border-b border-neutral-200 bg-white px-5 py-4">
           <div>
-            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0B2868]">
+            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#102A55]">
               Wearaah feedback
             </p>
             <h2 className="font-serif text-xl text-neutral-900">
@@ -245,7 +245,7 @@ function ReviewForm({ onClose, onSubmit, loading }) {
                     size={27}
                     className={
                       star <= rating
-                        ? "fill-[#0B2868] text-[#0B2868]"
+                        ? "fill-[#102A55] text-[#102A55]"
                         : "text-neutral-300"
                     }
                   />
@@ -269,7 +269,7 @@ function ReviewForm({ onClose, onSubmit, loading }) {
               maxLength={90}
               required
               placeholder="Sum up your experience"
-              className="min-h-11 w-full border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-[#0B2868]"
+              className="min-h-11 w-full border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-[#102A55]"
             />
           </div>
 
@@ -285,7 +285,7 @@ function ReviewForm({ onClose, onSubmit, loading }) {
               required
               rows={4}
               placeholder="Share details about the fit, fabric, and feel..."
-              className="w-full resize-y border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-[#0B2868]"
+              className="w-full resize-y border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-[#102A55]"
             />
           </div>
 
@@ -299,7 +299,7 @@ function ReviewForm({ onClose, onSubmit, loading }) {
               </span>
             </div>
 
-            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 border border-neutral-300 px-3 text-xs font-semibold hover:border-[#0B2868]">
+            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 border border-neutral-300 px-3 text-xs font-semibold hover:border-[#102A55]">
               <FiCamera size={15} />
               Choose photos
               <input
@@ -325,7 +325,7 @@ function ReviewForm({ onClose, onSubmit, loading }) {
                       type="button"
                       onClick={() => removePhoto(photo.preview)}
                       disabled={loading}
-                      className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#0B2868] text-white"
+                      className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#102A55] text-white"
                     >
                       <FiX size={13} />
                     </button>
@@ -358,7 +358,7 @@ function ReviewForm({ onClose, onSubmit, loading }) {
             <button
               type="submit"
               disabled={loading}
-              className="min-h-11 bg-[#0B2868] px-6 text-xs font-semibold uppercase tracking-wider text-white disabled:opacity-60"
+              className="min-h-11 bg-[#102A55] px-6 text-xs font-semibold uppercase tracking-wider text-white disabled:opacity-60"
             >
               {loading ? "Submitting..." : "Submit Review"}
             </button>
@@ -578,7 +578,7 @@ export default function ProductRatingsReviews({ variantId }) {
               <span className="font-semibold text-neutral-900">
                 {averageRating.toFixed(1)}
               </span>
-              <FiStar size={13} className="fill-[#0B2868] text-[#0B2868]" />
+              <FiStar size={13} className="fill-[#102A55] text-[#102A55]" />
               <span>/ 5</span>
               <span>·</span>
               <span>{totalRatings} reviews</span>
@@ -587,7 +587,7 @@ export default function ProductRatingsReviews({ variantId }) {
 
           <FiChevronDown
             size={19}
-            className={`shrink-0 text-[#0B2868] transition-transform ${isExpanded ? "rotate-180" : ""
+            className={`shrink-0 text-[#102A55] transition-transform ${isExpanded ? "rotate-180" : ""
               }`}
           />
         </button>
@@ -601,7 +601,7 @@ export default function ProductRatingsReviews({ variantId }) {
             }
             setIsFormOpen(true);
           }}
-          className="min-h-10 shrink-0 border border-[#0B2868] bg-[#0B2868] px-4 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#061C4F]"
+          className="min-h-10 shrink-0 border border-[#102A55] bg-[#102A55] px-4 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#061C4F]"
         >
           Write a Review
         </button>
@@ -633,7 +633,7 @@ export default function ProductRatingsReviews({ variantId }) {
               <span className="font-serif text-4xl leading-none text-neutral-900">
                 {averageRating.toFixed(1)}
               </span>
-              <FiStar size={20} className="fill-[#0B2868] text-[#0B2868]" />
+              <FiStar size={20} className="fill-[#102A55] text-[#102A55]" />
             </div>
 
             <div className="mt-1.5">
@@ -658,7 +658,7 @@ export default function ProductRatingsReviews({ variantId }) {
 
                 <div className="h-1.5 overflow-hidden bg-neutral-100">
                   <div
-                    className="h-full bg-[#0B2868]"
+                    className="h-full bg-[#102A55]"
                     style={{
                       width: `${(ratingCounts[rating] / maxRatingCount) * 100}%`,
                     }}
@@ -716,7 +716,7 @@ export default function ProductRatingsReviews({ variantId }) {
                 aria-pressed={activeRating === null}
                 onClick={() => setActiveRating(null)}
                 className={`shrink-0 border px-2.5 py-1.5 text-[11px] ${activeRating === null
-                    ? "border-[#0B2868] bg-[#0B2868] text-white"
+                    ? "border-[#102A55] bg-[#102A55] text-white"
                     : "border-neutral-300 text-neutral-700"
                   }`}
               >
@@ -734,7 +734,7 @@ export default function ProductRatingsReviews({ variantId }) {
                     )
                   }
                   className={`flex shrink-0 items-center gap-1 border px-2.5 py-1.5 text-[11px] ${activeRating === rating
-                      ? "border-[#0B2868] bg-[#0B2868] text-white"
+                      ? "border-[#102A55] bg-[#102A55] text-white"
                       : "border-neutral-300 text-neutral-700"
                     }`}
                 >
@@ -749,7 +749,7 @@ export default function ProductRatingsReviews({ variantId }) {
                 aria-pressed={withPhotos}
                 onClick={() => setWithPhotos((current) => !current)}
                 className={`inline-flex min-h-9 w-fit items-center gap-1.5 border px-2.5 text-[11px] ${withPhotos
-                    ? "border-[#0B2868] bg-[#0B2868] text-white"
+                    ? "border-[#102A55] bg-[#102A55] text-white"
                     : "border-neutral-300 text-neutral-700"
                   }`}
               >
@@ -776,7 +776,7 @@ export default function ProductRatingsReviews({ variantId }) {
                 {visibleReviews.map((review) => (
                   <article key={review.id} className="py-3.5 sm:py-4">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1 bg-[#0B2868] px-2 py-1 text-[10px] font-semibold text-white">
+                      <span className="inline-flex items-center gap-1 bg-[#102A55] px-2 py-1 text-[10px] font-semibold text-white">
                         {review.rating}
                         <FiStar size={10} className="fill-white text-white" />
                       </span>
@@ -827,8 +827,8 @@ export default function ProductRatingsReviews({ variantId }) {
                         disabled={Boolean(reactionLoading[review.id])}
                         onClick={() => handleReaction(review.id, "like")}
                         className={`inline-flex items-center gap-1.5 text-xs transition-colors disabled:opacity-50 ${review.isLiked
-                            ? "font-semibold text-[#0B2868]"
-                            : "text-neutral-600 hover:text-[#0B2868]"
+                            ? "font-semibold text-[#102A55]"
+                            : "text-neutral-600 hover:text-[#102A55]"
                           }`}
                       >
                         <FiThumbsUp size={15} />
@@ -840,8 +840,8 @@ export default function ProductRatingsReviews({ variantId }) {
                         disabled={Boolean(reactionLoading[review.id])}
                         onClick={() => handleReaction(review.id, "dislike")}
                         className={`inline-flex items-center gap-1.5 text-xs transition-colors disabled:opacity-50 ${review.isDisliked
-                            ? "font-semibold text-[#0B2868]"
-                            : "text-neutral-600 hover:text-[#0B2868]"
+                            ? "font-semibold text-[#102A55]"
+                            : "text-neutral-600 hover:text-[#102A55]"
                           }`}
                       >
                         <FiThumbsDown size={15} />
