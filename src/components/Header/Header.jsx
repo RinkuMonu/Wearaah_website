@@ -98,6 +98,92 @@ function MagneticNavLink({
   );
 }
 
+const MEGA_MENU_FALLBACK_SLIDES = {
+  mens: ["/images/15.jpg", "/images/2.jpg", "/images/3.jpg"],
+  newArrivals: ["/images/1.jpg", "/images/4.jpg", "/images/5.jpg"],
+  sale: ["/images/12.webp", "/images/10.webp", "/images/11.webp"],
+};
+
+function MegaMenuPromoSlider({
+  to,
+  images,
+  alt,
+  fallbackImage,
+  isOpen,
+  onClick,
+}) {
+  const [slideIdx, setSlideIdx] = useState(0);
+
+  const slides = useMemo(() => {
+    const valid = (Array.isArray(images) ? images : []).filter(Boolean);
+    const merged = [...valid];
+    for (const fb of fallbackImage) {
+      if (merged.length >= 3) break;
+      if (!merged.includes(fb)) merged.push(fb);
+    }
+    return merged.slice(0, 3);
+  }, [images, fallbackImage]);
+
+  useEffect(() => {
+    if (!isOpen || slides.length <= 1) return undefined;
+    const timer = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % slides.length);
+    }, 2600);
+    return () => clearInterval(timer);
+  }, [isOpen, slides.length]);
+
+  useEffect(() => {
+    if (slideIdx >= slides.length) setSlideIdx(0);
+  }, [slideIdx, slides.length]);
+
+  return (
+    <Link
+      to={to}
+      onClick={onClick}
+      className="relative w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 shadow-sm block group"
+    >
+      {slides.map((src, idx) => (
+        <img
+          key={`${src}-${idx}`}
+          src={src}
+          alt={alt}
+          className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-105 ${
+            idx === slideIdx ? "opacity-100 z-10" : "opacity-0 z-0"
+          }`}
+          onError={(e) => {
+            const fb = fallbackImage[0] || "/images/15.jpg";
+            if (!e.currentTarget.src.endsWith(fb)) {
+              e.currentTarget.src = fb;
+            }
+          }}
+        />
+      ))}
+
+      {slides.length > 1 && (
+        <div
+          className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/35 backdrop-blur-[2px]"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }}
+        >
+          {slides.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              aria-label={`Slide ${idx + 1}`}
+              onClick={() => setSlideIdx(idx)}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                idx === slideIdx ? "w-5 bg-white" : "w-1.5 bg-white/55 hover:bg-white/80"
+              }`}
+            />
+          ))}
+        </div>
+      )}
+    </Link>
+  );
+}
+
 const ANNOUNCEMENT_MESSAGES = [
   { text: "DISCOVER THE LATEST MEN'S COLLECTION", to: "/shop-the-look" },
   { text: "UPGRADE YOUR STYLE WITH WEARAAH", to: "/mens" },
@@ -113,6 +199,15 @@ export default function Header() {
   const { subcategories } = useSelector((state) => state.subCategory);
   const { brands } = useSelector((state) => state.brands);
   const wishlistItems = useSelector(selectWishlistItems);
+  const heroBanners = useSelector(
+    (state) => state.banner?.banners?.["homepage-top"]
+  );
+  const hasHeroBanner =
+    Array.isArray(heroBanners) &&
+    heroBanners.some((s) => {
+      const img = String(s?.images || s?.image || "").trim();
+      return img && !/your-domain\.com/i.test(img);
+    });
   const prefersReducedMotion = useReducedMotion();
 
   const { loginOpen, setLoginOpen, user } = useAuth();
@@ -153,9 +248,9 @@ export default function Header() {
   const [hoveredMenu, setHoveredMenu] = useState(null);
   const [suppressedMenu, setSuppressedMenu] = useState(null);
   const [navbarBanners, setNavbarBanners] = useState({
-    mens: "",
-    newArrivals: "",
-    sale: "",
+    mens: [],
+    newArrivals: [],
+    sale: [],
   });
 
   useEffect(() => {
@@ -174,16 +269,25 @@ export default function Header() {
       .then(({ data }) => {
         if (cancelled) return;
         const list = Array.isArray(data?.banners) ? data.banners : [];
-        const next = { mens: "", newArrivals: "", sale: "" };
+        const next = { mens: [], newArrivals: [], sale: [] };
         for (const item of list) {
-          const img = Array.isArray(item.images) ? item.images[0] : item.images;
-          const url = resolveBannerUrl(img);
-          if (!url) continue;
-          if (item.position === "navbar-mens" && !next.mens) next.mens = url;
-          if (item.position === "navbar-new-arrivals" && !next.newArrivals) {
-            next.newArrivals = url;
+          const imgs = Array.isArray(item.images) ? item.images : [item.images];
+          for (const rawImg of imgs) {
+            const url = resolveBannerUrl(rawImg);
+            if (!url) continue;
+            if (item.position === "navbar-mens" && !next.mens.includes(url)) {
+              next.mens.push(url);
+            }
+            if (
+              item.position === "navbar-new-arrivals" &&
+              !next.newArrivals.includes(url)
+            ) {
+              next.newArrivals.push(url);
+            }
+            if (item.position === "navbar-sale" && !next.sale.includes(url)) {
+              next.sale.push(url);
+            }
           }
-          if (item.position === "navbar-sale" && !next.sale) next.sale = url;
         }
         setNavbarBanners(next);
       })
@@ -440,8 +544,22 @@ export default function Header() {
       </div>
 
       {/* ─── 2. MAIN HEADER ─── */}
+      {(() => {
+        const isHomePage = location.pathname === "/";
+        const isTransparent =
+          isHomePage &&
+          hasHeroBanner &&
+          !isSticky &&
+          !hoveredMenu &&
+          !desktopSearchOpen &&
+          !mobileDrawerOpen;
+        return (
       <header
-        className={`sticky top-0 left-0 right-0 w-full z-40 transition-transform duration-300 ease-out will-change-transform bg-white border-b border-neutral-200/70 ${
+        className={`sticky top-0 left-0 right-0 w-full z-40 transition-all duration-300 ease-out will-change-transform ${
+          isTransparent
+            ? "header-transparent border-b border-white/25"
+            : "bg-[#102A55] border-b border-white/10"
+        } ${
           isSticky ? "shadow-xs" : ""
         } ${isVisible || hoveredMenu || desktopSearchOpen || mobileDrawerOpen ? "translate-y-0" : "-translate-y-full"}`}
       >
@@ -601,23 +719,15 @@ export default function Header() {
                             </div>
                           </div>
 
-                          {/* Right Model Photo */}
-                          <Link
+                          {/* Right Model Photo Slider */}
+                          <MegaMenuPromoSlider
                             to="/mens"
+                            images={navbarBanners.mens}
+                            alt="Men's Fashion"
+                            fallbackImage={MEGA_MENU_FALLBACK_SLIDES.mens}
+                            isOpen={isMenuOpen}
                             onClick={handleSublinkClick}
-                            className="w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 shadow-sm block"
-                          >
-                            <img
-                              src={navbarBanners.mens || "/images/15.jpg"}
-                              alt="Men's Fashion"
-                              className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
-                              onError={(e) => {
-                                if (!e.currentTarget.src.endsWith("/images/15.jpg")) {
-                                  e.currentTarget.src = "/images/15.jpg";
-                                }
-                              }}
-                            />
-                          </Link>
+                          />
                         </div>
                       </div>
                     )}
@@ -739,23 +849,15 @@ export default function Header() {
                             </div>
                           </div>
 
-                          {/* Right Model Photo */}
-                          <Link
+                          {/* Right Model Photo Slider */}
+                          <MegaMenuPromoSlider
                             to="/new-arrivals"
+                            images={navbarBanners.newArrivals}
+                            alt="New Arrivals Collection"
+                            fallbackImage={MEGA_MENU_FALLBACK_SLIDES.newArrivals}
+                            isOpen={isMenuOpen}
                             onClick={handleSublinkClick}
-                            className="w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 shadow-sm block"
-                          >
-                            <img
-                              src={navbarBanners.newArrivals || "/images/1.jpg"}
-                              alt="New Arrivals Collection"
-                              className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
-                              onError={(e) => {
-                                if (!e.currentTarget.src.endsWith("/images/15.jpg")) {
-                                  e.currentTarget.src = "/images/15.jpg";
-                                }
-                              }}
-                            />
-                          </Link>
+                          />
                         </div>
                       </div>
                     )}
@@ -870,21 +972,21 @@ export default function Header() {
                             </div>
                           </div>
 
-                          {/* Right Model Photo */}
+                          {/* Right Sale Promo Video */}
                           <Link
                             to="/sale"
                             onClick={handleSublinkClick}
-                            className="w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 shadow-sm block"
+                            className="relative w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-900 shadow-sm block group"
                           >
-                            <img
-                              src={navbarBanners.sale || "/images/12.webp"}
-                              alt="Sale Collection"
-                              className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
-                              onError={(e) => {
-                                if (!e.currentTarget.src.endsWith("/images/10.webp")) {
-                                  e.currentTarget.src = "/images/10.webp";
-                                }
-                              }}
+                            <video
+                              src="/video/jeans-video.mp4.mp4"
+                              poster={navbarBanners.sale[0] || "/images/12.webp"}
+                              autoPlay
+                              muted
+                              loop
+                              playsInline
+                              preload="metadata"
+                              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                             />
                           </Link>
                         </div>
@@ -1100,6 +1202,8 @@ export default function Header() {
           )}
 
       </header>
+        );
+      })()}
 
       {/* ─── 3. MOBILE SLIDE-OVER NAVIGATION DRAWER ─── */}
       {mobileDrawerOpen && (

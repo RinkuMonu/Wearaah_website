@@ -60,7 +60,7 @@ export default function CategoryStories() {
   if (storyCategories.length === 0) return null;
 
   return (
-    <section className="bg-[#F7F6F2] border-b border-[#EAEAEA] py-4 sm:py-6 overflow-x-hidden">
+    <section className="bg-[#F7F6F2] border-b border-[#EAEAEA] py-3 sm:py-4 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-start lg:justify-center gap-4 sm:gap-6 lg:gap-8 overflow-x-auto no-scrollbar scroll-smooth py-1">
           {storyCategories.map((item) => (
@@ -69,8 +69,8 @@ export default function CategoryStories() {
               to={item.link}
               className="flex flex-col items-center group shrink-0 min-w-[56px] min-h-[44px]"
             >
-              <div className="relative p-[2.5px] rounded-full bg-gradient-to-tr from-[#EAEAEA] via-neutral-300 to-neutral-400 group-hover:from-[#102A55] group-hover:to-[#D62828] transition-all duration-300 shadow-xs group-hover:shadow-md">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden p-0.5 bg-white">
+              <div className="relative p-[1px] rounded-full bg-gradient-to-tr from-[#E2E0D8] via-[#D8D6CE] to-[#CFCBC2] group-hover:from-[#102A55] group-hover:via-[#102A55] group-hover:to-[#102A55] group-hover:ring-1 group-hover:ring-[#102A55] transition-all duration-300 group-hover:shadow-sm">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full overflow-hidden bg-white">
                   {item.image && (
                     <img
                       src={item.image}

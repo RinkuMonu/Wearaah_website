@@ -78,7 +78,7 @@ const HeroBanner = React.memo(function HeroBanner() {
   if (activeSlides.length === 0) return null;
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#102A55]">
+    <section className="relative -mt-16 sm:-mt-20 w-full overflow-hidden bg-[#102A55]">
       <Swiper
         modules={[Autoplay]}
         onSwiper={setSwiper}
@@ -173,7 +173,7 @@ const HeroBanner = React.memo(function HeroBanner() {
         })}
       </Swiper>
       <div
-        className="flex justify-center gap-2 bg-white py-3"
+        className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex justify-center gap-1.5"
         role="group"
         aria-label="Banner navigation"
       >
@@ -184,11 +184,11 @@ const HeroBanner = React.memo(function HeroBanner() {
             aria-label={`Go to banner ${idx + 1}`}
             aria-current={activeIndex === idx ? "true" : undefined}
             onClick={() => swiper?.slideToLoop(idx)}
-            className="flex h-8 w-8 items-center justify-center rounded-full focus-visible:outline"
+            className="flex h-7 w-7 items-center justify-center rounded-full focus-visible:outline cursor-pointer"
           >
             <span
               className={`h-2 rounded-full transition-all duration-300 ${
-                activeIndex === idx ? "w-7 bg-[#102A55]" : "w-2 bg-neutral-300"
+                activeIndex === idx ? "w-7 bg-white shadow-sm" : "w-2 bg-white/50 hover:bg-white/75"
               }`}
             />
           </button>

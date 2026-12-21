@@ -144,7 +144,7 @@ export default function ComboCard({ combo, addingId, onAddCombo }) {
                   {product.name}
                 </p>
 
-                <p className="text-xs font-semibold text-neutral-600 mt-1">
+                <p className="text-xs font-normal text-neutral-600 mt-1">
                   {price > 0 ? `₹${formatINR(price)}` : ""}
                 </p>
               </Link>
@@ -160,7 +160,7 @@ export default function ComboCard({ combo, addingId, onAddCombo }) {
             Combo Total
           </p>
           <div className="flex items-baseline gap-2 mt-0.5">
-            <span className="text-base sm:text-lg font-bold text-neutral-900">
+            <span className="text-base sm:text-lg font-normal text-neutral-900">
               {finalPrice > 0 ? `₹${formatINR(finalPrice)}` : "View Prices"}
             </span>
             {originalTotal > finalPrice && (
