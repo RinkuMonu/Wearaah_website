@@ -550,14 +550,15 @@ export default function Header() {
           isHomePage &&
           hasHeroBanner &&
           !isSticky &&
-          !hoveredMenu &&
           !desktopSearchOpen &&
           !mobileDrawerOpen;
         return (
       <header
         className={`sticky top-0 left-0 right-0 w-full z-40 transition-all duration-300 ease-out will-change-transform ${
           isTransparent
-            ? "header-transparent border-b border-white/25"
+            ? hoveredMenu
+              ? "header-transparent-open border-b border-white/15"
+              : "header-transparent border-b border-white/25"
             : "bg-[#102A55] border-b border-white/10"
         } ${
           isSticky ? "shadow-xs" : ""
@@ -605,7 +606,7 @@ export default function Header() {
                     {/* Mega Menu: MENS (Fade + Slide + Subtle Scale + Staggered Columns) */}
                     {isMens && (
                       <div
-                        className={`fixed top-[64px] sm:top-[80px] left-0 right-0 w-full bg-white shadow-xl border-t border-neutral-100 transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] origin-top z-50 ${
+                        className={`fixed top-[64px] sm:top-[80px] left-0 right-0 w-full mega-menu-glass shadow-xl transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] origin-top z-50 ${
                           isMenuOpen
                             ? "opacity-100 translate-y-0 scale-100 visible pointer-events-auto"
                             : "opacity-0 -translate-y-2 scale-[0.985] invisible pointer-events-none"
@@ -735,7 +736,7 @@ export default function Header() {
                     {/* Mega Menu: NEW ARRIVALS (Fade + Slide + Subtle Scale) */}
                     {isNewArrival && (
                       <div
-                        className={`fixed top-[64px] sm:top-[80px] left-0 right-0 w-full bg-white shadow-xl border-t border-neutral-100 transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] origin-top z-50 ${
+                        className={`fixed top-[64px] sm:top-[80px] left-0 right-0 w-full mega-menu-glass shadow-xl transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] origin-top z-50 ${
                           isMenuOpen
                             ? "opacity-100 translate-y-0 scale-100 visible pointer-events-auto"
                             : "opacity-0 -translate-y-2 scale-[0.985] invisible pointer-events-none"
@@ -865,7 +866,7 @@ export default function Header() {
                     {/* Mega Menu: SALE (Completely Separate, Independent Mega Menu for Sale) */}
                     {isSale && (
                       <div
-                        className={`fixed top-[64px] sm:top-[80px] left-0 right-0 w-full bg-white shadow-xl border-t border-neutral-100 transition-all duration-200 z-50 ${
+                        className={`fixed top-[64px] sm:top-[80px] left-0 right-0 w-full mega-menu-glass shadow-xl transition-all duration-200 z-50 ${
                           isMenuOpen
                             ? "opacity-100 visible pointer-events-auto"
                             : "opacity-0 invisible pointer-events-none"

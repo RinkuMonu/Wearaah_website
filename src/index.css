@@ -38,6 +38,14 @@
     color: #FFFFFF !important;
   }
 
+  header.header-transparent-open {
+    background-color: rgba(10, 25, 55, 0.48) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    color: #FFFFFF !important;
+  }
+
   header a,
   header button,
   header svg,
@@ -358,9 +366,27 @@ footer ul a:hover::after {
   transform: scaleX(1);
 }
 
-header .bg-white {
+header .bg-white:not(.mega-menu-glass) {
   background-color: #102A55 !important;
   color: #FFFFFF !important;
+}
+
+header .mega-menu-glass {
+  background-color: rgba(10, 25, 55, 0.48) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+header .mega-menu-glass h1,
+header .mega-menu-glass h2,
+header .mega-menu-glass h3,
+header .mega-menu-glass p,
+header .mega-menu-glass span,
+header .mega-menu-glass a {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
 header .bg-white h1,

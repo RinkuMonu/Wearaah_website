@@ -96,13 +96,13 @@ export default function FranchiseOpportunity() {
               <Link
                 to="/franchise-opportunity"
                 onClick={scrollToTop}
-                className="group relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs sm:text-sm font-bold uppercase tracking-[0.12em] shadow-sm transition-all duration-300 hover:-translate-y-0.5"
+                className="group relative overflow-hidden inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-bold uppercase tracking-[0.12em] whitespace-nowrap shadow-sm transition-all duration-300 hover:-translate-y-0.5"
               >
                 <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                <FiCompass size={16} />
-                <span>EXPLORE FRANCHISE OPPORTUNITY</span>
+                <FiCompass size={15} />
+                <span>EXPLORE FRANCHISE</span>
                 <FiArrowRight
-                  size={15}
+                  size={14}
                   className="transition-transform duration-300 group-hover:translate-x-1"
                 />
               </Link>
@@ -110,10 +110,10 @@ export default function FranchiseOpportunity() {
               <Link
                 to="/franchise"
                 onClick={scrollToTop}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#F7F6F2] hover:bg-[#EAEAEA] text-[#102A55] border border-[#EAEAEA] text-xs sm:text-sm font-bold uppercase tracking-[0.12em] transition-all duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F7F6F2] hover:bg-[#EAEAEA] text-[#102A55] border border-[#EAEAEA] text-xs font-bold uppercase tracking-[0.12em] whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5"
               >
-                <span>BECOME A FRANCHISE PARTNER</span>
-                <FiArrowRight size={15} />
+                <span>BECOME A PARTNER</span>
+                <FiArrowRight size={14} />
               </Link>
             </motion.div>
           </motion.div>
