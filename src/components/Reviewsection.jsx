@@ -450,7 +450,6 @@ const ReviewPage = () => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap');
         .tab-active   { color: #102A55; border-bottom: 2px solid #102A55; background-color: #f8fafc; }
         .tab-inactive { color: #9ca3af; border-bottom: 2px solid transparent; }
       `}</style>
