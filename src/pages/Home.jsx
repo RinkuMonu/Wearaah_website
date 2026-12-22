@@ -19,6 +19,9 @@ import api from "../components/service/axios";
 const HangingWardrobeSection = lazy(() =>
   import("../components/Home/HangingWardrobeSection")
 );
+const CampaignVideoSection = lazy(() =>
+  import("../components/Home/CampaignVideoSection")
+);
 
 export default function Home() {
   const [festivalOffer, setFestivalOffer] = useState(undefined);
@@ -58,6 +61,9 @@ export default function Home() {
       {renderFestivalOffer("after-top-products")}
       <CategoriesSection />
       {renderFestivalOffer("after-top-categories")}
+      <Suspense fallback={null}>
+        <CampaignVideoSection />
+      </Suspense>
       {renderFestivalOffer("after-trending")}
       {renderFestivalOffer("after-popular")}
       <CombosSection />

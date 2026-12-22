@@ -1,9 +1,16 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+}
+
 @layer base {
   :root {
-    --font-sans: 'Jost', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-display: 'Jost', 'Montserrat', -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
 
     --color-primary: #102A55;
     --color-primary-dark: #0A1D3D;
@@ -22,9 +29,19 @@
 
   html {
     font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
   }
 
   header:not(.header-transparent) {
@@ -35,6 +52,14 @@
   header.header-transparent {
     background-color: transparent !important;
     background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.06) 100%);
+    color: #FFFFFF !important;
+  }
+
+  header.header-transparent-open {
+    background-color: rgba(10, 25, 55, 0.48) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     color: #FFFFFF !important;
   }
 
@@ -76,14 +101,24 @@
   }
 }
 
-/* Killer Jeans Clean & Simple Premium Typography */
+/* Wearaah Refined Menswear Typography System */
 .font-display {
-  font-family: 'Jost', 'Montserrat', -apple-system, sans-serif;
-  letter-spacing: 0.04em;
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
 }
 
 .font-sans {
-  font-family: 'Jost', 'Inter', -apple-system, sans-serif;
+  font-family: var(--font-sans);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+/* Keep display/button weights refined and avoid overly heavy 900 rendering */
+.font-black {
+  font-weight: 600 !important;
 }
 
 /* Killer Red & Contrast Accents */
@@ -358,9 +393,27 @@ footer ul a:hover::after {
   transform: scaleX(1);
 }
 
-header .bg-white {
+header .bg-white:not(.mega-menu-glass) {
   background-color: #102A55 !important;
   color: #FFFFFF !important;
+}
+
+header .mega-menu-glass {
+  background-color: rgba(10, 25, 55, 0.48) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+header .mega-menu-glass h1,
+header .mega-menu-glass h2,
+header .mega-menu-glass h3,
+header .mega-menu-glass p,
+header .mega-menu-glass span,
+header .mega-menu-glass a {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
 header .bg-white h1,

@@ -270,9 +270,9 @@ function HangingShirtItem({
       }}
       animate={
         prefersReducedMotion
-          ? isHovered || isSelected
+          ? isHovered
             ? { rotateY: 0 }
-            : { rotateY: 62 }
+            : { rotateY: 75 }
           : isHovered
           ? {
               rotateY: 0,
@@ -282,7 +282,7 @@ function HangingShirtItem({
               zIndex: 45,
             }
           : {
-              rotateY: 62,
+              rotateY: 75,
               rotateZ: 0,
               y: 0,
               scale: 1,
@@ -543,7 +543,7 @@ export default function HangingWardrobeSection() {
                 onMouseUp={handleMouseUpOrLeave}
                 onMouseLeave={handleMouseUpOrLeave}
                 onWheel={handleWheel}
-                className="relative z-20 -mt-[6px] flex items-start justify-start sm:justify-center -space-x-14 sm:-space-x-16 overflow-x-auto no-scrollbar px-12 sm:px-20 pb-12 cursor-grab active:cursor-grabbing select-none"
+                className="relative z-20 -mt-[6px] flex items-start justify-start sm:justify-center -space-x-20 sm:-space-x-24 overflow-x-auto no-scrollbar px-12 sm:px-20 pb-12 cursor-grab active:cursor-grabbing select-none"
               >
                 {rackItems.map((item) => {
                   const isHovered = hoveredId === item.id;
