@@ -545,21 +545,12 @@ export default function Header() {
 
       {/* ─── 2. MAIN HEADER ─── */}
       {(() => {
-        const isHomePage = location.pathname === "/";
-        const isTransparent =
-          isHomePage &&
-          hasHeroBanner &&
-          !isSticky &&
-          !desktopSearchOpen &&
-          !mobileDrawerOpen;
         return (
       <header
         className={`sticky top-0 left-0 right-0 w-full z-40 transition-all duration-300 ease-out will-change-transform ${
-          isTransparent
-            ? hoveredMenu
-              ? "header-transparent-open border-b border-white/15"
-              : "header-transparent border-b border-white/25"
-            : "bg-[#102A55] border-b border-white/10"
+          hoveredMenu
+            ? "header-transparent-open border-b border-white/15"
+            : "header-transparent border-b border-white/25"
         } ${
           isSticky ? "shadow-xs" : ""
         } ${isVisible || hoveredMenu || desktopSearchOpen || mobileDrawerOpen ? "translate-y-0" : "-translate-y-full"}`}
