@@ -167,386 +167,395 @@ export default function TrackOrder() {
   }
 
   return (
-    <section className="min-h-screen bg-[#F7F6F2] px-3 py-6 sm:px-6 lg:px-8 font-sans text-[#102A55]">
-      <div className="max-w-7xl mx-auto flex flex-col gap-6 lg:flex-row lg:gap-8">
-        <AccountSidebar activeId="track-order" />
-
-        <div className="flex-1 min-w-0">
-          {/* Breadcrumb */}
+    <div className="w-full min-h-screen bg-[#F7F6F2] text-[#242424] font-sans">
+      {/* ─── EDITORIAL HEADER BAND ─── */}
+      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
           <nav
             aria-label="Breadcrumb"
-            className="text-xs text-[#475569] mb-3 flex items-center gap-1.5"
+            className="text-[11px] uppercase tracking-[0.18em] text-[#5A5A5A] mb-5 flex items-center gap-2"
           >
             <Link to="/" className="hover:text-[#102A55] transition-colors">
               Home
             </Link>
-            <span className="text-neutral-300">/</span>
-            <Link to="/userprofile" className="hover:text-[#102A55] transition-colors">
+            <span className="text-[#CBD5E1]">/</span>
+            <Link
+              to="/userprofile"
+              className="hover:text-[#102A55] transition-colors"
+            >
               My Account
             </Link>
-            <span className="text-neutral-300">/</span>
-            <span className="text-[#102A55] font-medium">Track Your Order</span>
+            <span className="text-[#CBD5E1]">/</span>
+            <span className="text-[#102A55] font-semibold">
+              Track Your Order
+            </span>
           </nav>
 
-          {/* Page Heading */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white border border-[#EAEAEA] flex items-center justify-center text-[#102A55] shrink-0 mt-0.5 shadow-xs">
-              <FiTruck size={18} />
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#102A55]">
-                Track Your Order
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-2.5 max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
+                Order Logistics
+              </p>
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1E1E1E] tracking-tight leading-[1.08]">
+                Track Your Order.
               </h1>
-              <p className="mt-1 text-xs sm:text-sm text-[#475569]">
-                View live order progress, delivery updates, and shipment details
+              <p className="text-sm sm:text-base text-[#5A5A5A] font-light leading-relaxed">
+                View live order progress, delivery updates, and shipment details.
               </p>
             </div>
-          </div>
 
-          {orders.length > 0 && (
-            <div className="relative w-full sm:w-72">
-              <FiSearch
-                size={15}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500"
-              />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by Order ID or product..."
-                className="w-full rounded-xl pl-10 pr-3.5 py-2.5 bg-white text-[#102A55] placeholder:text-neutral-500 border border-[#EAEAEA] text-xs focus:border-[#102A55] outline-none transition-colors shadow-xs"
-              />
-            </div>
-          )}
+            {orders.length > 0 && (
+              <div className="relative w-full lg:w-80">
+                <FiSearch
+                  size={15}
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5A5A5A]"
+                />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search by Order ID or product..."
+                  className="w-full pl-10 pr-3.5 py-2.5 min-h-[44px] bg-white text-[#1E1E1E] placeholder:text-[#8A8A8A] border border-neutral-300 text-xs focus:border-[#102A55] outline-none transition-colors"
+                />
+              </div>
+            )}
+          </div>
         </div>
+      </section>
 
-        {/* Loading / Error / Empty / Orders */}
-        {loading ? (
-          <div className="py-16 text-center">
-            <div className="h-10 w-10 border-4 border-[#102A55] border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="mt-4 text-xs uppercase tracking-wider text-[#475569]">
-              Loading your orders...
-            </p>
-          </div>
-        ) : error ? (
-          <div className="border border-red-200 bg-red-50 p-6 text-center">
-            <FiAlertCircle className="mx-auto text-red-600 mb-2" size={24} />
-            <p className="text-sm text-red-800">{error}</p>
-            <button
-              type="button"
-              onClick={loadOrders}
-              className="mt-4 px-5 py-2 bg-black text-white text-xs uppercase tracking-wider font-semibold hover:bg-[#102A55] transition-colors cursor-pointer"
-            >
-              Retry
-            </button>
-          </div>
-        ) : orders.length === 0 ? (
-          <div className="rounded-2xl border border-neutral-200 bg-white p-10 sm:p-14 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#102A55] flex items-center justify-center mx-auto mb-3">
-              <FiPackage size={22} />
-            </div>
-            <h2 className="text-base sm:text-lg font-semibold text-neutral-900">
-              No Orders Found
-            </h2>
-            <p className="mt-1.5 text-xs sm:text-sm text-neutral-500 max-w-md mx-auto">
-              You have not placed any orders yet. Once you place an order, live
-              delivery stages and tracking updates will appear here.
-            </p>
-            <Link
-              to="/mens"
-              className="mt-6 inline-block rounded-xl bg-[#102A55] text-white px-6 py-2.5 text-xs font-medium hover:bg-[#0A1D3D] transition-colors"
-            >
-              Start Shopping
-            </Link>
-          </div>
-        ) : filteredOrders.length === 0 ? (
-          <div className="rounded-2xl border border-[#EAEAEA] bg-white p-8 text-center text-sm text-[#475569]">
-            No orders match "{searchQuery}".
-          </div>
-        ) : (
-          <div className="space-y-5">
-            {filteredOrders.map((order) => {
-              const rawStatus = String(order.orderStatus || "pending").toLowerCase();
-              const isCancelled = rawStatus === "cancelled";
-              const isReturned = rawStatus === "returned";
-              const activeStageIdx = getStageIndex(rawStatus);
-              const totalAmount =
-                order.finalAmoutAfterCoinDeliverycharges ?? order.totalAmount ?? 0;
+      {/* ─── MAIN CONTENT ─── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
+          <AccountSidebar activeId="track-order" />
 
-              const hasCourierTracking = Boolean(
-                order.trackingUrl || order.trackingNumber || order.courierName
-              );
-              const isShippedOrLater = activeStageIdx >= 3;
-              const isExpanded = Boolean(expandedOrderIds[order._id]);
-
-              return (
-                <article
-                  key={order._id}
-                  className="rounded-2xl border border-neutral-200 bg-white overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#102A55]/30"
+          <div className="flex-1 min-w-0">
+            {/* Loading / Error / Empty / Orders */}
+            {loading ? (
+              <div className="border border-[#EAEAEA] bg-white py-16 text-center">
+                <div className="h-10 w-10 border-4 border-[#102A55] border-t-transparent rounded-full animate-spin mx-auto" />
+                <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-[#5A5A5A]">
+                  Loading your orders...
+                </p>
+              </div>
+            ) : error ? (
+              <div className="border border-red-200 bg-white p-8 text-center">
+                <FiAlertCircle className="mx-auto text-red-600 mb-3" size={24} />
+                <p className="text-sm text-red-800">{error}</p>
+                <button
+                  type="button"
+                  onClick={loadOrders}
+                  className="mt-5 px-6 py-3 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-[11px] uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer"
                 >
-                  {/* Order Summary Header */}
-                  <div className="bg-neutral-50/70 px-5 sm:px-6 py-4 border-b border-neutral-200/80 grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs items-center">
-                    <div>
-                      <span className="text-[11px] text-neutral-400 block">
-                        Order ID
-                      </span>
-                      <span className="font-semibold text-neutral-900">
-                        {order.orderNumber || order._id}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-[11px] text-neutral-400 block">
-                        Order Date
-                      </span>
-                      <span className="font-medium text-neutral-800">
-                        {formatDate(order.createdAt)}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-[11px] text-neutral-400 block">
-                        Order Amount
-                      </span>
-                      <span className="font-semibold text-neutral-900">
-                        ₹{CURRENCY_FORMATTER.format(Number(totalAmount))}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-[11px] text-neutral-400 block">
-                        {order.estimatedDeliveryDate
-                          ? "Estimated Delivery"
-                          : "Payment Status"}
-                      </span>
-                      <span className="font-medium text-neutral-800 capitalize">
-                        {order.estimatedDeliveryDate
-                          ? formatDate(order.estimatedDeliveryDate)
-                          : `${order.paymentStatus || "pending"} (${order.paymentMethod || "UPI"})`}
-                      </span>
-                    </div>
-                    <div className="sm:text-right">
-                      <span className="text-[11px] text-neutral-400 block mb-1">
-                        Order Status
-                      </span>
-                      <span
-                        className={`inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium capitalize ${
-                          isCancelled
-                            ? "bg-red-50 text-red-700 border border-red-200"
-                            : "bg-blue-50 text-[#102A55] border border-blue-200/70"
-                        }`}
-                      >
-                        {rawStatus.replace(/_/g, " ")}
-                      </span>
-                    </div>
-                  </div>
+                  Retry
+                </button>
+              </div>
+            ) : orders.length === 0 ? (
+              <div className="border border-[#EAEAEA] bg-white p-10 sm:p-14 text-center">
+                <div className="w-12 h-12 bg-[#F7F6F2] border border-[#EAEAEA] text-[#102A55] flex items-center justify-center mx-auto mb-4">
+                  <FiPackage size={20} />
+                </div>
+                <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#1E1E1E]">
+                  No Orders Found
+                </h2>
+                <p className="mt-2 text-xs sm:text-sm text-[#5A5A5A] font-light max-w-md mx-auto leading-relaxed">
+                  You have not placed any orders yet. Once you place an order,
+                  live delivery stages and tracking updates will appear here.
+                </p>
+                <Link
+                  to="/mens"
+                  className="mt-6 inline-block bg-[#102A55] hover:bg-[#0A1D3D] text-white px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors"
+                >
+                  Start Shopping
+                </Link>
+              </div>
+            ) : filteredOrders.length === 0 ? (
+              <div className="border border-[#EAEAEA] bg-white p-10 text-center text-sm text-[#5A5A5A] font-light">
+                No orders match &ldquo;{searchQuery}&rdquo;.
+              </div>
+            ) : (
+              <div className="space-y-6">
+                {filteredOrders.map((order) => {
+                  const rawStatus = String(order.orderStatus || "pending").toLowerCase();
+                  const isCancelled = rawStatus === "cancelled";
+                  const isReturned = rawStatus === "returned";
+                  const activeStageIdx = getStageIndex(rawStatus);
+                  const totalAmount =
+                    order.finalAmoutAfterCoinDeliverycharges ?? order.totalAmount ?? 0;
 
-                  {/* Product Details & TRACK ORDER Action */}
-                  <div className="divide-y divide-neutral-100">
-                    {(order.items || []).map((item, idx) => (
-                      <div
-                        key={`${order._id}-${item.variantId || idx}`}
-                        className="group p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-neutral-50/70 transition-colors duration-200"
-                      >
-                        <div className="flex items-start gap-4 sm:gap-5 min-w-0">
-                          <img
-                            src={getItemImage(item, reduxProductsState)}
-                            alt={item.productName}
-                            onError={(e) => {
-                              e.currentTarget.src = DEFAULT_PRODUCT_IMAGES[0];
-                            }}
-                            className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl object-cover object-top bg-neutral-100 border border-neutral-200 shrink-0 transition-transform duration-300 group-hover:scale-105"
-                          />
-                          <div className="min-w-0 flex-1">
-                            <h3 className="text-sm sm:text-base font-semibold text-neutral-900 leading-snug">
-                              {item.productName}
-                            </h3>
-                            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-neutral-600">
-                              {item.size && (
-                                <span className="px-2.5 py-0.5 rounded-lg bg-neutral-50 border border-neutral-200">
-                                  Size: <strong className="text-neutral-900">{item.size}</strong>
-                                </span>
-                              )}
-                              {item.color && (
-                                <span className="px-2.5 py-0.5 rounded-lg bg-neutral-50 border border-neutral-200">
-                                  Colour: <strong className="text-neutral-900">{item.color}</strong>
-                                </span>
-                              )}
-                              <span className="px-2.5 py-0.5 rounded-lg bg-neutral-50 border border-neutral-200">
-                                Qty: <strong className="text-neutral-900">{item.quantity}</strong>
-                              </span>
-                            </div>
-                            <p className="mt-2.5 text-sm font-semibold text-neutral-900">
-                              ₹
-                              {CURRENCY_FORMATTER.format(
-                                Number(item.totalAmountofqty ?? item.sellingPrice ?? 0)
-                              )}
-                            </p>
-                          </div>
-                        </div>
+                  const hasCourierTracking = Boolean(
+                    order.trackingUrl || order.trackingNumber || order.courierName
+                  );
+                  const isShippedOrLater = activeStageIdx >= 3;
+                  const isExpanded = Boolean(expandedOrderIds[order._id]);
 
-                        {idx === 0 && (
-                          <div className="shrink-0 sm:pl-4">
-                            <button
-                              type="button"
-                              onClick={() => toggleTrackingTimeline(order._id)}
-                              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 bg-[#102A55] hover:bg-black hover:-translate-y-0.5 hover:shadow-md text-white text-xs font-medium tracking-wide transition-all duration-200 cursor-pointer"
-                            >
-                              <FiTruck size={14} />
-                              <span>{isExpanded ? "Hide Tracking" : "Track Order"}</span>
-                              {isExpanded ? (
-                                <FiChevronUp size={14} />
-                              ) : (
-                                <FiChevronDown size={14} />
-                              )}
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Expanded Tracking Timeline & Courier Info */}
-                  {isExpanded && (
-                    <div className="border-t border-neutral-200/80 bg-neutral-50/50 px-5 sm:px-6 py-5 space-y-5">
-                      {!isCancelled ? (
+                  return (
+                    <article
+                      key={order._id}
+                      className="border border-[#EAEAEA] bg-white overflow-hidden transition-colors hover:border-[#102A55]/40"
+                    >
+                      {/* Order Summary Header */}
+                      <div className="bg-[#F7F6F2]/70 px-5 sm:px-6 py-4 border-b border-[#EAEAEA] grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs items-center">
                         <div>
-                          <div className="flex items-center justify-between mb-2">
-                            <p className="text-xs font-semibold text-neutral-700">
-                              Order Tracking Timeline
-                            </p>
-                            <span className="text-[11px] font-semibold text-[#102A55]">
-                              {Math.round(((activeStageIdx + 1) / TIMELINE_STAGES.length) * 100)}% Complete
-                            </span>
-                          </div>
-                          <div className="w-full h-1.5 bg-neutral-200/80 rounded-full overflow-hidden mb-4">
-                            <div
-                              className="h-full bg-[#102A55] rounded-full transition-all duration-500 ease-out"
-                              style={{
-                                width: `${Math.round(((activeStageIdx + 1) / TIMELINE_STAGES.length) * 100)}%`,
-                              }}
-                            />
-                          </div>
-                          <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
-                            {TIMELINE_STAGES.map((stage, idx) => {
-                              const isCompleted =
-                                idx < activeStageIdx ||
-                                (idx === 5 && activeStageIdx === 5);
-                              const isActive = idx === activeStageIdx && !isCompleted;
-                              return (
-                                <div
-                                  key={stage.id}
-                                  className="flex items-center gap-2.5 sm:flex-col sm:items-start rounded-xl bg-white border border-neutral-200/80 p-3"
-                                >
-                                  <div
-                                    className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 border ${
-                                      isCompleted
-                                        ? "bg-emerald-600 text-white border-emerald-600"
-                                        : isActive
-                                          ? "bg-[#102A55] text-white border-[#102A55] ring-4 ring-blue-100"
-                                          : "bg-neutral-50 text-neutral-400 border-neutral-200"
-                                    }`}
-                                  >
-                                    {isCompleted ? <FiCheck size={13} /> : idx + 1}
-                                  </div>
-                                  <div>
-                                    <p
-                                      className={`text-xs font-medium ${
-                                        isCompleted || isActive
-                                          ? "text-neutral-900"
-                                          : "text-neutral-400"
-                                      }`}
-                                    >
-                                      {stage.label}
-                                    </p>
-                                    <span
-                                      className={`text-[11px] ${
-                                        isCompleted
-                                          ? "text-emerald-600 font-medium"
-                                          : isActive
-                                            ? "text-[#102A55] font-medium"
-                                            : "text-neutral-400"
-                                      }`}
-                                    >
-                                      {isCompleted
-                                        ? "Completed"
-                                        : isActive
-                                          ? "Current"
-                                          : "Pending"}
-                                    </span>
-                                  </div>
-                                </div>
-                              );
-                            })}
-                          </div>
-                          {isReturned && (
-                            <p className="mt-3 text-xs font-medium text-[#102A55]">
-                              Status: Order Returned
-                            </p>
-                          )}
+                          <span className="text-[10px] uppercase tracking-[0.16em] text-[#5A5A5A] block mb-1">
+                            Order ID
+                          </span>
+                          <span className="font-semibold text-[#1E1E1E]">
+                            {order.orderNumber || order._id}
+                          </span>
                         </div>
-                      ) : (
-                        <p className="text-xs font-medium text-red-700">
-                          This order was cancelled.
-                        </p>
-                      )}
-
-                      <div className="pt-4 border-t border-neutral-200/80 flex flex-wrap items-center justify-between gap-4 text-xs">
-                        <div className="space-y-1">
-                          {order.estimatedDeliveryDate && (
-                            <p className="text-neutral-700">
-                              <span className="font-semibold">Estimated Delivery:</span>{" "}
-                              {formatDate(order.estimatedDeliveryDate)}
-                            </p>
-                          )}
-                          {hasCourierTracking ? (
-                            <p className="text-neutral-700">
-                              {order.courierName && (
-                                <span>
-                                  <span className="font-semibold">Courier:</span>{" "}
-                                  {order.courierName}{" "}
-                                </span>
-                              )}
-                              {order.trackingNumber && (
-                                <span>
-                                  · <span className="font-semibold">Tracking ID:</span>{" "}
-                                  <span className="font-mono">{order.trackingNumber}</span>
-                                </span>
-                              )}
-                            </p>
-                          ) : (
-                            !isCancelled && (
-                              <p className="text-neutral-500 flex items-center gap-1.5">
-                                <FiTruck size={14} className="shrink-0 text-[#102A55]" />
-                                <span>
-                                  {isShippedOrLater
-                                    ? "Courier tracking details are not yet available for this shipment."
-                                    : "Order has not shipped yet. Tracking details will appear once dispatched."}
-                                </span>
-                              </p>
-                            )
-                          )}
+                        <div>
+                          <span className="text-[10px] uppercase tracking-[0.16em] text-[#5A5A5A] block mb-1">
+                            Order Date
+                          </span>
+                          <span className="font-medium text-[#1E1E1E]">
+                            {formatDate(order.createdAt)}
+                          </span>
                         </div>
-
-                        {order.trackingUrl && (
-                          <a
-                            href={order.trackingUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-xl px-4 py-2 bg-[#102A55] hover:bg-black text-white text-xs font-medium transition-colors"
+                        <div>
+                          <span className="text-[10px] uppercase tracking-[0.16em] text-[#5A5A5A] block mb-1">
+                            Order Amount
+                          </span>
+                          <span className="font-semibold text-[#1E1E1E]">
+                            ₹{CURRENCY_FORMATTER.format(Number(totalAmount))}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-[10px] uppercase tracking-[0.16em] text-[#5A5A5A] block mb-1">
+                            {order.estimatedDeliveryDate
+                              ? "Estimated Delivery"
+                              : "Payment Status"}
+                          </span>
+                          <span className="font-medium text-[#1E1E1E] capitalize">
+                            {order.estimatedDeliveryDate
+                              ? formatDate(order.estimatedDeliveryDate)
+                              : `${order.paymentStatus || "pending"} (${order.paymentMethod || "UPI"})`}
+                          </span>
+                        </div>
+                        <div className="sm:text-right">
+                          <span className="text-[10px] uppercase tracking-[0.16em] text-[#5A5A5A] block mb-1">
+                            Order Status
+                          </span>
+                          <span
+                            className={`inline-flex items-center px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] border ${
+                              isCancelled
+                                ? "bg-red-50 text-red-700 border-red-200"
+                                : "bg-white text-[#102A55] border-[#EAEAEA]"
+                            }`}
                           >
-                            <span>Track With Courier</span>
-                            <FiExternalLink size={13} />
-                          </a>
-                        )}
+                            {rawStatus.replace(/_/g, " ")}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  )}
-                </article>
-              );
-            })}
+
+                      {/* Product Details & TRACK ORDER Action */}
+                      <div className="divide-y divide-[#EAEAEA]">
+                        {(order.items || []).map((item, idx) => (
+                          <div
+                            key={`${order._id}-${item.variantId || idx}`}
+                            className="group p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F6F2]/40 transition-colors duration-200"
+                          >
+                            <div className="flex items-start gap-4 sm:gap-5 min-w-0">
+                              <img
+                                src={getItemImage(item, reduxProductsState)}
+                                alt={item.productName}
+                                onError={(e) => {
+                                  e.currentTarget.src = DEFAULT_PRODUCT_IMAGES[0];
+                                }}
+                                className="w-20 h-24 sm:w-24 sm:h-28 object-cover object-top bg-[#F7F6F2] border border-[#EAEAEA] shrink-0"
+                              />
+                              <div className="min-w-0 flex-1">
+                                <h3 className="font-serif text-base sm:text-lg font-normal text-[#1E1E1E] leading-snug">
+                                  {item.productName}
+                                </h3>
+                                <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-[#5A5A5A]">
+                                  {item.size && (
+                                    <span className="px-2.5 py-0.5 bg-[#F7F6F2] border border-[#EAEAEA]">
+                                      Size: <strong className="text-[#1E1E1E] font-medium">{item.size}</strong>
+                                    </span>
+                                  )}
+                                  {item.color && (
+                                    <span className="px-2.5 py-0.5 bg-[#F7F6F2] border border-[#EAEAEA]">
+                                      Colour: <strong className="text-[#1E1E1E] font-medium">{item.color}</strong>
+                                    </span>
+                                  )}
+                                  <span className="px-2.5 py-0.5 bg-[#F7F6F2] border border-[#EAEAEA]">
+                                    Qty: <strong className="text-[#1E1E1E] font-medium">{item.quantity}</strong>
+                                  </span>
+                                </div>
+                                <p className="mt-3 text-sm font-semibold text-[#1E1E1E]">
+                                  ₹
+                                  {CURRENCY_FORMATTER.format(
+                                    Number(item.totalAmountofqty ?? item.sellingPrice ?? 0)
+                                  )}
+                                </p>
+                              </div>
+                            </div>
+
+                            {idx === 0 && (
+                              <div className="shrink-0 sm:pl-4">
+                                <button
+                                  type="button"
+                                  onClick={() => toggleTrackingTimeline(order._id)}
+                                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors cursor-pointer"
+                                >
+                                  <FiTruck size={14} />
+                                  <span>{isExpanded ? "Hide Tracking" : "Track Order"}</span>
+                                  {isExpanded ? (
+                                    <FiChevronUp size={14} />
+                                  ) : (
+                                    <FiChevronDown size={14} />
+                                  )}
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Expanded Tracking Timeline & Courier Info */}
+                      {isExpanded && (
+                        <div className="border-t border-[#EAEAEA] bg-[#F7F6F2]/50 px-5 sm:px-6 py-6 space-y-5">
+                          {!isCancelled ? (
+                            <div>
+                              <div className="flex items-center justify-between mb-3">
+                                <p className="font-serif text-base sm:text-lg font-normal text-[#1E1E1E]">
+                                  Order Tracking Timeline
+                                </p>
+                                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#102A55]">
+                                  {Math.round(((activeStageIdx + 1) / TIMELINE_STAGES.length) * 100)}% Complete
+                                </span>
+                              </div>
+                              <div className="w-full h-1 bg-[#EAEAEA] overflow-hidden mb-5">
+                                <div
+                                  className="h-full bg-[#102A55] transition-all duration-500 ease-out"
+                                  style={{
+                                    width: `${Math.round(((activeStageIdx + 1) / TIMELINE_STAGES.length) * 100)}%`,
+                                  }}
+                                />
+                              </div>
+                              <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
+                                {TIMELINE_STAGES.map((stage, idx) => {
+                                  const isCompleted =
+                                    idx < activeStageIdx ||
+                                    (idx === 5 && activeStageIdx === 5);
+                                  const isActive = idx === activeStageIdx && !isCompleted;
+                                  return (
+                                    <div
+                                      key={stage.id}
+                                      className="flex items-center gap-2.5 sm:flex-col sm:items-start bg-white border border-[#EAEAEA] p-3.5"
+                                    >
+                                      <div
+                                        className={`w-7 h-7 flex items-center justify-center text-xs font-semibold shrink-0 border ${
+                                          isCompleted
+                                            ? "bg-emerald-700 text-white border-emerald-700"
+                                            : isActive
+                                              ? "bg-[#102A55] text-white border-[#102A55]"
+                                              : "bg-[#F7F6F2] text-[#8A8A8A] border-[#EAEAEA]"
+                                        }`}
+                                      >
+                                        {isCompleted ? <FiCheck size={13} /> : idx + 1}
+                                      </div>
+                                      <div>
+                                        <p
+                                          className={`text-xs font-medium ${
+                                            isCompleted || isActive
+                                              ? "text-[#1E1E1E]"
+                                              : "text-[#8A8A8A]"
+                                          }`}
+                                        >
+                                          {stage.label}
+                                        </p>
+                                        <span
+                                          className={`text-[10px] uppercase tracking-[0.14em] ${
+                                            isCompleted
+                                              ? "text-emerald-700 font-semibold"
+                                              : isActive
+                                                ? "text-[#102A55] font-semibold"
+                                                : "text-[#8A8A8A]"
+                                          }`}
+                                        >
+                                          {isCompleted
+                                            ? "Completed"
+                                            : isActive
+                                              ? "Current"
+                                              : "Pending"}
+                                        </span>
+                                      </div>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                              {isReturned && (
+                                <p className="mt-3 text-xs font-medium text-[#102A55]">
+                                  Status: Order Returned
+                                </p>
+                              )}
+                            </div>
+                          ) : (
+                            <p className="text-xs font-medium text-red-700">
+                              This order was cancelled.
+                            </p>
+                          )}
+
+                          <div className="pt-4 border-t border-[#EAEAEA] flex flex-wrap items-center justify-between gap-4 text-xs">
+                            <div className="space-y-1">
+                              {order.estimatedDeliveryDate && (
+                                <p className="text-[#1E1E1E]">
+                                  <span className="font-semibold">Estimated Delivery:</span>{" "}
+                                  {formatDate(order.estimatedDeliveryDate)}
+                                </p>
+                              )}
+                              {hasCourierTracking ? (
+                                <p className="text-[#1E1E1E]">
+                                  {order.courierName && (
+                                    <span>
+                                      <span className="font-semibold">Courier:</span>{" "}
+                                      {order.courierName}{" "}
+                                    </span>
+                                  )}
+                                  {order.trackingNumber && (
+                                    <span>
+                                      · <span className="font-semibold">Tracking ID:</span>{" "}
+                                      <span className="font-mono">{order.trackingNumber}</span>
+                                    </span>
+                                  )}
+                                </p>
+                              ) : (
+                                !isCancelled && (
+                                  <p className="text-[#5A5A5A] font-light flex items-center gap-2">
+                                    <FiTruck size={14} className="shrink-0 text-[#102A55]" />
+                                    <span>
+                                      {isShippedOrLater
+                                        ? "Courier tracking details are not yet available for this shipment."
+                                        : "Order has not shipped yet. Tracking details will appear once dispatched."}
+                                    </span>
+                                  </p>
+                                )
+                              )}
+                            </div>
+
+                            {order.trackingUrl && (
+                              <a
+                                href={order.trackingUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors"
+                              >
+                                <span>Track With Courier</span>
+                                <FiExternalLink size={13} />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            )}
           </div>
-        )}
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

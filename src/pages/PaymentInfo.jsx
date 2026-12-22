@@ -131,76 +131,85 @@ export default function PaymentInfo() {
     SHOPPING_METHODS.find((m) => m.id === selectedId) || SHOPPING_METHODS[0];
 
   return (
-    <div className="min-h-screen bg-[#F0F5FC] text-neutral-900">
-      {/* ─── TOP HERO HEADER ─── */}
-      <section className="bg-[#102A55] text-white border-b border-white/15">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <Link
-              to="/mens"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-blue-100 hover:text-white transition-colors"
-            >
-              <FiArrowLeft size={15} />
-              <span>Back to Shopping</span>
+    <div className="w-full min-h-[75vh] bg-[#F7F6F2] text-[#242424] font-sans">
+      {/* ─── EDITORIAL HEADER ─── */}
+      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-14 sm:py-20 px-5 sm:px-8 lg:px-12">
+        <div className="max-w-6xl mx-auto">
+          <nav
+            aria-label="Breadcrumb"
+            className="text-[11px] uppercase tracking-[0.18em] text-[#5A5A5A] mb-6 flex items-center gap-2"
+          >
+            <Link to="/" className="hover:text-[#102A55] transition-colors">
+              Home
             </Link>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-bold tracking-wider uppercase shadow-xs">
-              <FiLock size={12} />
-              <span>Official Payment Guide</span>
+            <span className="text-[#CBD5E1]">/</span>
+            <span className="text-[#102A55] font-semibold">
+              Payment Information
             </span>
-          </div>
+          </nav>
 
-          <h1 className="text-2xl sm:text-4xl font-semibold tracking-[0.08em] uppercase text-white">
-            SECURE &amp; EASY PAYMENTS
-          </h1>
-          <p className="mt-2.5 text-sm sm:text-base text-blue-100/90 max-w-2xl leading-relaxed">
-            Everything you need to know about supported payment methods for online
-            Wearaah shopping orders and official Wearaah franchise enquiries.
-          </p>
-
-          {/* Section Quick-Jump Pills */}
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="#online-shopping-payments"
-              className="px-4 py-2 rounded-lg bg-white text-[#102A55] text-xs font-bold uppercase tracking-wider hover:bg-blue-50 transition-colors"
-            >
-              A. Online Shopping Payments
-            </a>
-            <a
-              href="#franchise-payments"
-              className="px-4 py-2 rounded-lg bg-white/10 border border-white/25 text-white text-xs font-bold uppercase tracking-wider hover:bg-white/20 transition-colors"
-            >
-              B. Franchise Payments
-            </a>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-7 space-y-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55] inline-flex items-center gap-2">
+                <FiLock size={12} />
+                <span>Official Payment Guide</span>
+              </p>
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-[#1E1E1E] tracking-tight leading-[1.06]">
+                Secure &amp; Easy Payments.
+              </h1>
+            </div>
+            <div className="lg:col-span-5 space-y-5">
+              <p className="text-sm sm:text-base text-[#5A5A5A] font-light leading-relaxed">
+                Everything you need to know about supported payment methods for
+                online Wearaah shopping orders and official Wearaah franchise
+                enquiries.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="#online-shopping-payments"
+                  className="px-5 py-2.5 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors"
+                >
+                  A. Online Shopping Payments
+                </a>
+                <a
+                  href="#franchise-payments"
+                  className="px-5 py-2.5 bg-white border border-[#EAEAEA] hover:border-[#102A55] text-[#1E1E1E] hover:text-[#102A55] text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors"
+                >
+                  B. Franchise Payments
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20 space-y-16">
         {/* ═══════════════════════════════════════════════════════════════ */}
         {/* SECTION A: ONLINE SHOPPING PAYMENTS                            */}
         {/* ═══════════════════════════════════════════════════════════════ */}
-        <section id="online-shopping-payments" className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#102A55]/15 pb-4">
+        <section id="online-shopping-payments" className="space-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#EAEAEA] pb-5">
             <div>
-              <span className="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-red-600">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
                 Section A &bull; Customer Orders
-              </span>
-              <h2 className="text-xl sm:text-2xl font-semibold text-[#102A55] mt-1">
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1E1E1E] mt-1.5">
                 Online Shopping Payments
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-600 mt-1">
-                Supported payment methods available during Wearaah product checkout.
+              <p className="text-xs sm:text-sm text-[#5A5A5A] font-light mt-1.5">
+                Supported payment methods available during Wearaah product
+                checkout.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-neutral-200 text-xs font-semibold text-[#102A55]">
+            <span className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-[#EAEAEA] text-[11px] font-semibold uppercase tracking-[0.16em] text-[#102A55]">
               <FiLock size={13} />
               <span>Powered by Zaakpay</span>
             </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left: Payment Method Cards */}
-            <div className="lg:col-span-5 space-y-2.5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left: Payment Method Selector */}
+            <div className="lg:col-span-5 space-y-3">
               {SHOPPING_METHODS.map((method) => {
                 const Icon = method.icon;
                 const isSelected = selectedId === method.id;
@@ -209,39 +218,39 @@ export default function PaymentInfo() {
                     key={method.id}
                     type="button"
                     onClick={() => setSelectedId(method.id)}
-                    className={`w-full text-left p-4 rounded-xl border transition-all duration-200 flex items-center gap-3.5 cursor-pointer ${
+                    className={`w-full text-left p-4 sm:p-5 border transition-colors duration-200 flex items-center gap-4 cursor-pointer ${
                       isSelected
-                        ? "bg-[#102A55] text-white border-[#102A55] shadow-md"
-                        : "bg-white text-neutral-900 border-neutral-200 hover:border-[#102A55]/50"
+                        ? "bg-[#102A55] text-white border-[#102A55]"
+                        : "bg-white text-[#1E1E1E] border-[#EAEAEA] hover:border-[#102A55]/50"
                     }`}
                   >
                     <div
-                      className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
+                      className={`w-10 h-10 border flex items-center justify-center shrink-0 ${
                         isSelected
-                          ? "bg-white/15 text-white"
-                          : "bg-[#F0F5FC] text-[#102A55]"
+                          ? "bg-white/10 border-white/20 text-white"
+                          : "bg-[#F7F6F2] border-[#EAEAEA] text-[#102A55]"
                       }`}
                     >
-                      <Icon size={20} />
+                      <Icon size={18} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-sm sm:text-base font-semibold">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className="text-sm font-semibold">
                           {method.title}
                         </span>
                         <span
-                          className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                          className={`text-[10px] font-semibold uppercase tracking-[0.14em] px-2 py-0.5 ${
                             isSelected
-                              ? "bg-red-600 text-white"
-                              : "bg-[#F0F5FC] text-[#102A55]"
+                              ? "bg-white/15 text-white"
+                              : "bg-[#F7F6F2] border border-[#EAEAEA] text-[#102A55]"
                           }`}
                         >
                           {method.badge}
                         </span>
                       </div>
                       <p
-                        className={`text-xs mt-0.5 ${
-                          isSelected ? "text-blue-100" : "text-neutral-500"
+                        className={`text-xs mt-1 font-light ${
+                          isSelected ? "text-white/80" : "text-[#5A5A5A]"
                         }`}
                       >
                         {method.subtitle}
@@ -253,23 +262,27 @@ export default function PaymentInfo() {
             </div>
 
             {/* Right: Selected Method Informational Panel */}
-            <div className="lg:col-span-7 bg-white rounded-2xl border border-neutral-200 shadow-xs p-6 sm:p-8 space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-neutral-100">
+            <div className="lg:col-span-7 bg-white border border-[#EAEAEA] p-7 sm:p-9 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#EAEAEA]">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#102A55]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
                     Payment Option Details
-                  </span>
-                  <h3 className="text-xl font-semibold text-neutral-900 mt-0.5">
+                  </p>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#1E1E1E] mt-1">
                     {activeMethod.title}
                   </h3>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0F5FC] text-[#102A55] text-xs font-semibold">
-                  <FiCheckCircle size={14} />
-                  <span>{activeMethod.id === "COD" ? "Doorstep Collection" : "Zaakpay Gateway"}</span>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#F7F6F2] border border-[#EAEAEA] text-[#102A55] text-[11px] font-semibold uppercase tracking-[0.14em]">
+                  <FiCheckCircle size={13} />
+                  <span>
+                    {activeMethod.id === "COD"
+                      ? "Doorstep Collection"
+                      : "Zaakpay Gateway"}
+                  </span>
                 </span>
               </div>
 
-              <p className="text-sm text-neutral-600 leading-relaxed">
+              <p className="text-sm text-[#5A5A5A] font-light leading-relaxed">
                 {activeMethod.details}
               </p>
 
@@ -277,44 +290,47 @@ export default function PaymentInfo() {
                 {activeMethod.highlights.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-neutral-200 text-xs font-semibold text-[#102A55]"
+                    className="px-3.5 py-1.5 bg-[#F7F6F2] border border-[#EAEAEA] text-xs font-medium text-[#102A55]"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
 
-              <div className="p-4 rounded-xl bg-[#F0F5FC] border border-[#102A55]/15 flex items-start gap-3 text-xs sm:text-sm text-[#102A55]">
-                <FiShield className="shrink-0 mt-0.5" size={16} />
+              <div className="p-4 sm:p-5 bg-[#F7F6F2] border-l-2 border-[#102A55] flex items-start gap-3 text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed">
+                <FiShield className="shrink-0 mt-0.5 text-[#102A55]" size={16} />
                 <span>
-                  This page is informational only. Online payments are initiated only when
-                  you place an order from Checkout, and confirmed only after Zaakpay
-                  backend/webhook verification.
+                  This page is informational only. Online payments are initiated
+                  only when you place an order from Checkout, and confirmed only
+                  after Zaakpay backend/webhook verification.
                 </span>
               </div>
             </div>
           </div>
 
           {/* Security Grid */}
-          <div className="bg-white rounded-2xl border border-neutral-200 shadow-xs p-6 sm:p-8">
-            <h3 className="text-base sm:text-lg font-semibold text-[#102A55] mb-5">
+          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-9">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
+              Payment Protection
+            </p>
+            <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#1E1E1E] mt-1 mb-6">
               Online Payment Security Standards
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {SECURITY_FEATURES.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.title}
-                    className="p-4 rounded-xl bg-[#F8FAFC] border border-neutral-200/80 space-y-2"
+                    className="p-5 bg-[#F7F6F2] border border-[#EAEAEA] space-y-3"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-[#102A55] text-white flex items-center justify-center">
+                    <div className="w-10 h-10 bg-white border border-[#EAEAEA] text-[#102A55] flex items-center justify-center">
                       <Icon size={17} />
                     </div>
-                    <h4 className="text-sm font-semibold text-neutral-900">
+                    <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1E1E1E]">
                       {item.title}
                     </h4>
-                    <p className="text-xs text-neutral-600 leading-relaxed">
+                    <p className="text-xs text-[#5A5A5A] font-light leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -329,148 +345,148 @@ export default function PaymentInfo() {
         {/* ═══════════════════════════════════════════════════════════════ */}
         <section
           id="franchise-payments"
-          className="bg-white rounded-2xl border border-[#102A55]/20 shadow-sm overflow-hidden"
+          className="bg-white border border-[#EAEAEA] p-7 sm:p-10 space-y-8"
         >
-          {/* Navy Header Strip */}
-          <div className="bg-[#102A55] text-white px-6 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                <FiBriefcase size={22} />
+          {/* Architectural Header Strip */}
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#EAEAEA] pb-6">
+            <div className="flex items-start gap-4">
+              <div className="w-11 h-11 bg-[#F7F6F2] border border-[#EAEAEA] text-[#102A55] flex items-center justify-center shrink-0">
+                <FiBriefcase size={20} />
               </div>
               <div>
-                <span className="inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-red-300">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
                   Section B &bull; Business &amp; Store Partnerships
-                </span>
-                <h2 className="text-xl sm:text-2xl font-semibold text-white">
+                </p>
+                <h2 className="font-serif text-2xl sm:text-4xl font-normal text-[#1E1E1E] mt-1">
                   Franchise Payments
                 </h2>
               </div>
             </div>
-            <span className="px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-bold uppercase tracking-wider">
+            <span className="px-4 py-1.5 bg-[#F7F6F2] border border-[#102A55]/25 text-[#102A55] text-[11px] font-semibold uppercase tracking-[0.16em]">
               No Immediate Online Payment
             </span>
           </div>
 
-          <div className="p-6 sm:p-8 space-y-8">
-            {/* Important Clarification Banner */}
-            <div className="p-4 sm:p-5 rounded-xl bg-[#F0F5FC] border-l-4 border-[#102A55] flex items-start gap-3">
-              <FiFileText className="text-[#102A55] shrink-0 mt-0.5" size={18} />
-              <div className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                <strong className="text-[#102A55]">
-                  Submitting a franchise enquiry is completely free:
-                </strong>{" "}
-                Franchise applicants are <strong>not</strong> required to make any online
-                payment when submitting an enquiry. All commercial terms and verified
-                payment instructions are shared only after official application review and
-                approval by the Wearaah franchise team.
-              </div>
+          {/* Important Clarification Banner */}
+          <div className="p-5 bg-[#F7F6F2] border-l-2 border-[#102A55] flex items-start gap-3.5">
+            <FiFileText className="text-[#102A55] shrink-0 mt-0.5" size={18} />
+            <div className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed">
+              <strong className="font-semibold text-[#1E1E1E]">
+                Submitting a franchise enquiry is completely free:
+              </strong>{" "}
+              Franchise applicants are{" "}
+              <strong className="font-semibold text-[#1E1E1E]">not</strong>{" "}
+              required to make any online payment when submitting an enquiry.
+              All commercial terms and verified payment instructions are shared
+              only after official application review and approval by the Wearaah
+              franchise team.
             </div>
+          </div>
 
-            {/* 3-Step Franchise Payment Process */}
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-[#102A55] mb-4">
-                Franchise Payment Process
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {FRANCHISE_STEPS.map((item) => (
-                  <div
-                    key={item.step}
-                    className="p-5 rounded-xl bg-[#F8FAFC] border border-neutral-200 space-y-2"
-                  >
-                    <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-md bg-[#102A55] text-white text-xs font-bold">
-                      Step {item.step}
-                    </span>
-                    <h4 className="text-sm sm:text-base font-semibold text-neutral-900">
-                      {item.title}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Available Payment Methods After Approval & Contact Assistance */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="p-5 sm:p-6 rounded-xl border border-neutral-200 bg-white space-y-3">
-                <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-[#102A55]">
-                  Payment Instructions After Approval
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                  Once your franchise application is approved and formal onboarding
-                  begins, our authorized team provides official settlement details and
-                  accepted payment modes (such as verified corporate bank transfers or
-                  officially authorized payment channels) directly with your agreement
-                  documentation.
-                </p>
-                <div className="pt-2 flex items-start gap-2 text-xs text-red-600 font-medium">
-                  <FiShield className="shrink-0 mt-0.5" size={14} />
-                  <span>
-                    Always verify payment instructions directly with our official support
-                    team before initiating any franchise-related transfer.
+          {/* 3-Step Franchise Payment Process */}
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55] mb-4">
+              Franchise Payment Process
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {FRANCHISE_STEPS.map((item) => (
+                <div
+                  key={item.step}
+                  className="p-6 bg-[#F7F6F2] border border-[#EAEAEA] space-y-3"
+                >
+                  <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#102A55]">
+                    Step {item.step}
                   </span>
+                  <h4 className="text-sm sm:text-base font-semibold text-[#1E1E1E]">
+                    {item.title}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
-              </div>
+              ))}
+            </div>
+          </div>
 
-              <div className="p-5 sm:p-6 rounded-xl border border-neutral-200 bg-[#F8FAFC] space-y-4">
-                <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-[#102A55]">
-                  Franchise Payment Assistance
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600">
-                  Have questions about franchise onboarding or payment verification?
-                  Reach out through our official channels:
-                </p>
-                <div className="space-y-2.5 text-xs sm:text-sm">
-                  <a
-                    href={`mailto:${SUPPORT_EMAIL}`}
-                    className="flex items-center gap-2.5 text-neutral-800 hover:text-[#102A55] font-medium transition-colors"
-                  >
-                    <FiMail className="text-[#102A55] shrink-0" size={16} />
-                    <span>{SUPPORT_EMAIL}</span>
-                  </a>
-                  <a
-                    href={`tel:${SUPPORT_PHONE.replace(/\s+/g, "")}`}
-                    className="flex items-center gap-2.5 text-neutral-800 hover:text-[#102A55] font-medium transition-colors"
-                  >
-                    <FiPhone className="text-[#102A55] shrink-0" size={16} />
-                    <span>{SUPPORT_PHONE}</span>
-                  </a>
-                </div>
-                <div className="pt-2 flex flex-wrap gap-3">
-                  <Link
-                    to="/franchise"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102A55] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#082054] transition-colors"
-                  >
-                    <span>Submit Franchise Enquiry</span>
-                    <FiArrowRight size={14} />
-                  </Link>
-                  <Link
-                    to="/contact-us"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-800 text-xs font-semibold uppercase tracking-wider hover:border-[#102A55] hover:text-[#102A55] transition-colors"
-                  >
-                    <span>Contact Support</span>
-                  </Link>
-                </div>
+          {/* Available Payment Methods After Approval & Contact Assistance */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="p-6 sm:p-7 border border-[#EAEAEA] bg-white space-y-3">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#102A55]">
+                Payment Instructions After Approval
+              </h3>
+              <p className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed">
+                Once your franchise application is approved and formal onboarding
+                begins, our authorized team provides official settlement details
+                and accepted payment modes (such as verified corporate bank
+                transfers or officially authorized payment channels) directly
+                with your agreement documentation.
+              </p>
+              <div className="pt-2 flex items-start gap-2 text-xs text-[#102A55] font-medium">
+                <FiShield className="shrink-0 mt-0.5" size={14} />
+                <span>
+                  Always verify payment instructions directly with our official
+                  support team before initiating any franchise-related transfer.
+                </span>
+              </div>
+            </div>
+
+            <div className="p-6 sm:p-7 border border-[#EAEAEA] bg-[#F7F6F2] space-y-4">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#102A55]">
+                Franchise Payment Assistance
+              </h3>
+              <p className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed">
+                Have questions about franchise onboarding or payment
+                verification? Reach out through our official channels:
+              </p>
+              <div className="space-y-2.5 text-xs sm:text-sm">
+                <a
+                  href={`mailto:${SUPPORT_EMAIL}`}
+                  className="flex items-center gap-2.5 text-[#1E1E1E] hover:text-[#102A55] font-medium transition-colors"
+                >
+                  <FiMail className="text-[#102A55] shrink-0" size={15} />
+                  <span>{SUPPORT_EMAIL}</span>
+                </a>
+                <a
+                  href={`tel:${SUPPORT_PHONE.replace(/\s+/g, "")}`}
+                  className="flex items-center gap-2.5 text-[#1E1E1E] hover:text-[#102A55] font-medium transition-colors"
+                >
+                  <FiPhone className="text-[#102A55] shrink-0" size={15} />
+                  <span>{SUPPORT_PHONE}</span>
+                </a>
+              </div>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <Link
+                  to="/franchise"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
+                >
+                  <span>Submit Franchise Enquiry</span>
+                  <FiArrowRight size={14} />
+                </Link>
+                <Link
+                  to="/contact-us"
+                  className="inline-flex items-center gap-2 px-6 py-3 border border-[#1E1E1E]/25 hover:border-[#102A55] bg-white text-[#1E1E1E] hover:text-[#102A55] text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
+                >
+                  <span>Contact Support</span>
+                </Link>
               </div>
             </div>
           </div>
         </section>
 
         {/* Bottom Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#EAEAEA]">
           <Link
             to="/mens"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#102A55] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider hover:bg-[#082054] transition-colors"
+            className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
           >
-            <FiArrowLeft size={15} />
+            <FiArrowLeft size={14} />
             <span>Back to Shopping</span>
           </Link>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-neutral-300 bg-white text-neutral-800 text-xs sm:text-sm font-semibold uppercase tracking-wider hover:border-[#102A55] hover:text-[#102A55] transition-colors"
+            className="inline-flex items-center gap-2 px-7 py-3.5 border border-[#1E1E1E]/25 hover:border-[#102A55] bg-white text-[#1E1E1E] hover:text-[#102A55] text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
           >
-            <FiGlobe size={15} />
+            <FiGlobe size={14} />
             <span>Return to Home</span>
           </Link>
         </div>

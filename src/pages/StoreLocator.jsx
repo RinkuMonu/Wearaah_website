@@ -7,7 +7,6 @@ import {
   FiMail,
   FiClock,
   FiShoppingBag,
-  FiCheck,
 } from "react-icons/fi";
 
 export default function StoreLocator() {
@@ -43,101 +42,135 @@ export default function StoreLocator() {
   };
 
   return (
-    <div className="w-full bg-white text-neutral-900 font-sans">
-      {/* ─── 1. PAGE HEADER ─── */}
-      <section className="bg-neutral-50 border-b border-neutral-200 py-12 sm:py-16 px-6 sm:px-8 text-center">
-        <div className="max-w-4xl mx-auto">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#102A55] bg-[#102A55]/5 px-3 py-1 rounded-full inline-block mb-3">
-            Physical Store
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 mt-2 mb-3">
-            Store Locator
-          </h1>
-          <p className="text-sm sm:text-base text-neutral-600 max-w-xl mx-auto font-normal">
-            Visit our retail destination in Jaipur, Rajasthan to explore the Wearaah collection in person.
-          </p>
+    <div className="w-full min-h-[75vh] bg-[#F7F6F2] text-[#242424] font-sans">
+      {/* ─── 1. EDITORIAL HEADER ─── */}
+      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-14 sm:py-20 px-5 sm:px-8 lg:px-12">
+        <div className="max-w-7xl mx-auto">
+          <nav
+            aria-label="Breadcrumb"
+            className="text-[11px] uppercase tracking-[0.18em] text-[#5A5A5A] mb-6 flex items-center gap-2"
+          >
+            <Link to="/" className="hover:text-[#102A55] transition-colors">
+              Home
+            </Link>
+            <span className="text-[#CBD5E1]">/</span>
+            <span className="text-[#102A55] font-semibold">Store Locator</span>
+          </nav>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div className="lg:col-span-7 space-y-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
+                Physical Store
+              </p>
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-[#1E1E1E] tracking-tight leading-[1.06]">
+                Store Locator.
+              </h1>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-sm sm:text-base text-[#5A5A5A] font-light leading-relaxed">
+                Visit our retail destination in Jaipur, Rajasthan to explore the
+                Wearaah collection in person.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ─── 2. STORE CARD & MAP SECTION ─── */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 sm:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Clean Store Information Card (5 cols) */}
-          <div className="lg:col-span-5 bg-white border border-neutral-200 shadow-sm p-6 sm:p-8 rounded-sm">
-            
+          <div className="lg:col-span-5 bg-white border border-[#EAEAEA] p-7 sm:p-9">
             {/* Business & Brand Header */}
-            <div className="border-b border-neutral-200 pb-5 mb-5">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#102A55] bg-[#102A55]/10 px-2 py-0.5 rounded-xs">
+            <div className="border-b border-[#EAEAEA] pb-5 mb-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
                 Business &amp; Store Information
-              </span>
-              <h2 className="text-2xl font-black uppercase tracking-tight text-neutral-900 mt-3">
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#1E1E1E] mt-1.5">
                 {BUSINESS_DETAILS.businessName}
               </h2>
-              <p className="text-xs text-neutral-500 font-medium uppercase tracking-wider mt-0.5">
-                Brand: {BUSINESS_DETAILS.brandName} • {BUSINESS_DETAILS.storeType}
+              <p className="text-xs text-[#5A5A5A] font-light uppercase tracking-[0.16em] mt-1">
+                Brand: {BUSINESS_DETAILS.brandName} · {BUSINESS_DETAILS.storeType}
               </p>
             </div>
 
-            {/* Address Breakdown Table / Grid */}
-            <div className="space-y-3 py-2 text-xs sm:text-sm">
-              <div className="flex items-start gap-2.5">
-                <FiMapPin className="text-[#102A55] shrink-0 mt-1" size={17} />
-                <div className="w-full">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
+            {/* Address Breakdown */}
+            <div className="space-y-4">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 bg-[#F7F6F2] border border-[#EAEAEA] flex items-center justify-center shrink-0 text-[#102A55]">
+                  <FiMapPin size={17} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#102A55] mb-1">
                     Store Address
                   </p>
-                  <p className="text-sm font-semibold text-neutral-900 mt-0.5 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#1E1E1E] font-normal leading-relaxed">
                     {BUSINESS_DETAILS.fullAddress}
                   </p>
                 </div>
               </div>
 
               {/* Detailed Structured Fields */}
-              <div className="bg-neutral-50 p-4 rounded-sm border border-neutral-100 space-y-1.5 text-xs text-neutral-700 mt-3">
-                <div className="flex justify-between py-0.5 border-b border-neutral-200/50">
-                  <span className="text-neutral-500">Building / Flat No:</span>
-                  <span className="font-semibold text-neutral-900">{BUSINESS_DETAILS.buildingNo}</span>
+              <div className="bg-[#F7F6F2] border border-[#EAEAEA] p-4 sm:p-5 space-y-2 text-xs">
+                <div className="flex justify-between gap-4 pb-2 border-b border-[#EAEAEA]">
+                  <span className="text-[#5A5A5A] font-light">Building / Flat No:</span>
+                  <span className="font-medium text-[#1E1E1E] text-right">
+                    {BUSINESS_DETAILS.buildingNo}
+                  </span>
                 </div>
-                <div className="flex justify-between py-0.5 border-b border-neutral-200/50">
-                  <span className="text-neutral-500">Building Name:</span>
-                  <span className="font-semibold text-neutral-900">{BUSINESS_DETAILS.buildingName}</span>
+                <div className="flex justify-between gap-4 pb-2 border-b border-[#EAEAEA]">
+                  <span className="text-[#5A5A5A] font-light">Building Name:</span>
+                  <span className="font-medium text-[#1E1E1E] text-right">
+                    {BUSINESS_DETAILS.buildingName}
+                  </span>
                 </div>
-                <div className="flex justify-between py-0.5 border-b border-neutral-200/50">
-                  <span className="text-neutral-500">Road / Street:</span>
-                  <span className="font-semibold text-neutral-900">{BUSINESS_DETAILS.roadStreet}</span>
+                <div className="flex justify-between gap-4 pb-2 border-b border-[#EAEAEA]">
+                  <span className="text-[#5A5A5A] font-light">Road / Street:</span>
+                  <span className="font-medium text-[#1E1E1E] text-right">
+                    {BUSINESS_DETAILS.roadStreet}
+                  </span>
                 </div>
-                <div className="flex justify-between py-0.5 border-b border-neutral-200/50">
-                  <span className="text-neutral-500">Nearby Landmark:</span>
-                  <span className="font-semibold text-neutral-900">{BUSINESS_DETAILS.landmark}</span>
+                <div className="flex justify-between gap-4 pb-2 border-b border-[#EAEAEA]">
+                  <span className="text-[#5A5A5A] font-light">Nearby Landmark:</span>
+                  <span className="font-medium text-[#1E1E1E] text-right">
+                    {BUSINESS_DETAILS.landmark}
+                  </span>
                 </div>
-                <div className="flex justify-between py-0.5 border-b border-neutral-200/50">
-                  <span className="text-neutral-500">Locality:</span>
-                  <span className="font-semibold text-neutral-900">{BUSINESS_DETAILS.locality}</span>
+                <div className="flex justify-between gap-4 pb-2 border-b border-[#EAEAEA]">
+                  <span className="text-[#5A5A5A] font-light">Locality:</span>
+                  <span className="font-medium text-[#1E1E1E] text-right">
+                    {BUSINESS_DETAILS.locality}
+                  </span>
                 </div>
-                <div className="flex justify-between py-0.5 border-b border-neutral-200/50">
-                  <span className="text-neutral-500">City &amp; District:</span>
-                  <span className="font-semibold text-neutral-900">{BUSINESS_DETAILS.city}, {BUSINESS_DETAILS.district}</span>
+                <div className="flex justify-between gap-4 pb-2 border-b border-[#EAEAEA]">
+                  <span className="text-[#5A5A5A] font-light">City &amp; District:</span>
+                  <span className="font-medium text-[#1E1E1E] text-right">
+                    {BUSINESS_DETAILS.city}, {BUSINESS_DETAILS.district}
+                  </span>
                 </div>
-                <div className="flex justify-between py-0.5">
-                  <span className="text-neutral-500">State &amp; PIN Code:</span>
-                  <span className="font-semibold text-neutral-900">{BUSINESS_DETAILS.state} - {BUSINESS_DETAILS.pincode}</span>
+                <div className="flex justify-between gap-4">
+                  <span className="text-[#5A5A5A] font-light">State &amp; PIN Code:</span>
+                  <span className="font-medium text-[#1E1E1E] text-right">
+                    {BUSINESS_DETAILS.state} - {BUSINESS_DETAILS.pincode}
+                  </span>
                 </div>
               </div>
             </div>
 
             {/* Operating Hours */}
-            <div className="py-4 border-t border-neutral-200 mt-4 flex items-start gap-2.5">
-              <FiClock className="text-[#102A55] shrink-0 mt-0.5" size={16} />
-              <div className="w-full">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-1">
+            <div className="py-5 border-t border-[#EAEAEA] mt-6 flex items-start gap-4">
+              <div className="w-10 h-10 bg-[#F7F6F2] border border-[#EAEAEA] flex items-center justify-center shrink-0 text-[#102A55]">
+                <FiClock size={17} />
+              </div>
+              <div className="w-full min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#102A55] mb-1.5">
                   Store Timings
                 </p>
-                <div className="space-y-0.5 text-xs text-neutral-700">
+                <div className="space-y-1 text-xs">
                   {BUSINESS_DETAILS.hours.map((h, i) => (
-                    <div key={i} className="flex justify-between py-0.5">
-                      <span className="font-medium text-neutral-800">{h.days}:</span>
-                      <span className="text-neutral-600">{h.time}</span>
+                    <div key={i} className="flex justify-between gap-4 py-0.5">
+                      <span className="font-medium text-[#1E1E1E]">{h.days}</span>
+                      <span className="text-[#5A5A5A] font-light">{h.time}</span>
                     </div>
                   ))}
                 </div>
@@ -145,53 +178,64 @@ export default function StoreLocator() {
             </div>
 
             {/* Contact details */}
-            <div className="py-3 border-t border-neutral-200 text-xs flex flex-wrap gap-4 text-neutral-600">
-              <p className="flex items-center gap-1.5">
-                <FiPhone className="text-[#102A55]" size={14} />
+            <div className="py-5 border-t border-[#EAEAEA] text-xs flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-6 text-[#1E1E1E]">
+              <a
+                href={`tel:${BUSINESS_DETAILS.phone.replace(/\s+/g, "")}`}
+                className="inline-flex items-center gap-2 hover:text-[#102A55] transition-colors font-medium"
+              >
+                <FiPhone className="text-[#102A55] shrink-0" size={14} />
                 <span>{BUSINESS_DETAILS.phone}</span>
-              </p>
-              <p className="flex items-center gap-1.5">
-                <FiMail className="text-[#102A55]" size={14} />
+              </a>
+              <a
+                href={`mailto:${BUSINESS_DETAILS.email}`}
+                className="inline-flex items-center gap-2 hover:text-[#102A55] transition-colors font-medium break-all"
+              >
+                <FiMail className="text-[#102A55] shrink-0" size={14} />
                 <span>{BUSINESS_DETAILS.email}</span>
-              </p>
+              </a>
             </div>
 
-            {/* Get Directions Button */}
-            <div className="pt-5 border-t border-neutral-200 mt-3 flex flex-col sm:flex-row gap-3">
+            {/* Get Directions & Browse Products */}
+            <div className="pt-5 border-t border-[#EAEAEA] flex flex-col sm:flex-row gap-3">
               <a
                 href={BUSINESS_DETAILS.directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 px-6 bg-[#102A55] hover:bg-black text-white text-xs font-bold uppercase tracking-[0.16em] text-center transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs rounded-xs"
+                className="w-full min-h-[44px] py-3.5 px-6 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.18em] text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
-                <FiNavigation size={16} />
+                <FiNavigation size={15} />
                 <span>Get Directions</span>
               </a>
               <Link
                 to="/mens"
-                className="w-full py-3.5 px-6 border border-neutral-300 hover:border-black text-neutral-900 text-xs font-bold uppercase tracking-[0.16em] text-center transition-colors flex items-center justify-center gap-2 cursor-pointer rounded-xs"
+                className="w-full min-h-[44px] py-3.5 px-6 border border-[#1E1E1E]/25 hover:border-[#102A55] bg-white text-[#1E1E1E] hover:text-[#102A55] text-xs font-semibold uppercase tracking-[0.18em] text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
-                <FiShoppingBag size={16} />
+                <FiShoppingBag size={15} />
                 <span>Browse Products</span>
               </Link>
             </div>
           </div>
 
           {/* Right Column: Embedded Google Map (7 cols) */}
-          <div className="lg:col-span-7 bg-neutral-100 border border-neutral-200 rounded-sm overflow-hidden shadow-xs h-[440px] sm:h-[500px] lg:h-[580px] relative">
-            <iframe
-              title="Rahul Enterprise Wearaah Store Location - Jaipur"
-              src={BUSINESS_DETAILS.mapEmbedUrl}
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen=""
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="w-full h-full"
-            />
+          <div className="lg:col-span-7 bg-white border border-[#EAEAEA] p-2 sm:p-3">
+            <div className="bg-[#F7F6F2] h-[440px] sm:h-[520px] lg:h-[600px] relative overflow-hidden">
+              <iframe
+                title="Rahul Enterprise Wearaah Store Location - Jaipur"
+                src={BUSINESS_DETAILS.mapEmbedUrl}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full"
+              />
+            </div>
+            <div className="flex items-center justify-between px-2 pt-3 pb-1 text-[11px] uppercase tracking-[0.18em] text-[#5A5A5A]">
+              <span>Jaipur Flagship · URS Tower</span>
+              <span className="text-[#102A55] font-medium">Sirsi Road, Khatipura</span>
+            </div>
           </div>
-
         </div>
       </section>
     </div>
