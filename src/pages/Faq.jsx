@@ -23,7 +23,6 @@ import { TiUserDelete } from "react-icons/ti";
 import { PiCursorClickFill } from "react-icons/pi";
 import { IoIosArrowDown } from "react-icons/io";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { HiOutlineSearch } from "react-icons/hi";
 
 const tabs = [
   { key: "All", label: "All Questions", icon: FaLayerGroup },
@@ -328,42 +327,32 @@ const faqData = {
 
 const Faq = () => {
   const [activeTab, setActiveTab] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
   const [openKey, setOpenKey] = useState("Shipping-1");
   const tabsScrollRef = useRef(null);
 
-  const filteredFaqs = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-    const list =
-      activeTab === "All"
-        ? Object.entries(faqData).flatMap(([category, items]) =>
-            items.map((item) => ({
-              ...item,
-              uniqueKey: `${category}-${item.id}`,
-            }))
-          )
-        : (faqData[activeTab] || []).map((item) => ({
+  const visibleFaqs = useMemo(() => {
+    return activeTab === "All"
+      ? Object.entries(faqData).flatMap(([category, items]) =>
+          items.map((item) => ({
             ...item,
-            uniqueKey: `${activeTab}-${item.id}`,
-          }));
-
-    if (!query) return list;
-    return list.filter(
-      (item) =>
-        item.question.toLowerCase().includes(query) ||
-        item.answer.toLowerCase().includes(query)
-    );
-  }, [activeTab, searchQuery]);
+            uniqueKey: `${category}-${item.id}`,
+          }))
+        )
+      : (faqData[activeTab] || []).map((item) => ({
+          ...item,
+          uniqueKey: `${activeTab}-${item.id}`,
+        }));
+  }, [activeTab]);
 
   const { leftColumn, rightColumn } = useMemo(() => {
     const left = [];
     const right = [];
-    filteredFaqs.forEach((item, index) => {
+    visibleFaqs.forEach((item, index) => {
       if (index % 2 === 0) left.push(item);
       else right.push(item);
     });
     return { leftColumn: left, rightColumn: right };
-  }, [filteredFaqs]);
+  }, [visibleFaqs]);
 
   const scrollTabs = (direction) => {
     const el = tabsScrollRef.current;
@@ -436,7 +425,7 @@ const Faq = () => {
         </div>
 
         {/* TOP HORIZONTAL CATEGORY PILLS BAR */}
-        <div className="relative flex items-center gap-2 mb-5">
+        <div className="relative flex items-center gap-2 mb-8">
           <button
             type="button"
             onClick={() => scrollTabs(-1)}
@@ -492,51 +481,11 @@ const Faq = () => {
           </button>
         </div>
 
-        {/* SEARCH + QUESTION COUNT */}
-        <div className="flex flex-col items-center gap-3 mb-7">
-          <div className="relative w-full max-w-md">
-            <HiOutlineSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#475569] w-4 h-4" />
-            <input
-              type="text"
-              placeholder="Search questions..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 rounded-full bg-white border border-[#EAEAEA] text-xs sm:text-sm text-[#102A55] placeholder:text-[#94A3B8] focus:border-[#102A55] focus:outline-none transition-colors"
-            />
-          </div>
-          <p className="text-xs sm:text-sm text-[#475569]">
-            Showing <span className="font-semibold text-[#102A55]">{filteredFaqs.length}</span>{" "}
-            {filteredFaqs.length === 1 ? "question" : "questions"}
-          </p>
-        </div>
-
         {/* TWO-COLUMN CARD ACCORDION GRID */}
-        {filteredFaqs.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-            <div className="space-y-4">{leftColumn.map(renderFaqCard)}</div>
-            <div className="space-y-4">{rightColumn.map(renderFaqCard)}</div>
-          </div>
-        ) : (
-          <div className="bg-white border border-[#EAEAEA] rounded-2xl text-center py-14 px-6">
-            <HiOutlineSearch className="w-10 h-10 text-neutral-300 mx-auto mb-3" />
-            <h3 className="text-sm font-medium text-[#102A55] mb-1">
-              No Results Found
-            </h3>
-            <p className="text-xs text-[#475569] mb-5">
-              Try searching with different keywords or browse other categories.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery("");
-                setActiveTab("All");
-              }}
-              className="px-6 py-2.5 rounded-full bg-[#102A55] text-white text-xs font-medium uppercase tracking-wider hover:bg-[#0A1D3D] transition-colors cursor-pointer"
-            >
-              Reset Search
-            </button>
-          </div>
-        )}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+          <div className="space-y-4">{leftColumn.map(renderFaqCard)}</div>
+          <div className="space-y-4">{rightColumn.map(renderFaqCard)}</div>
+        </div>
 
         {/* SUPPORT BAR */}
         <div className="mt-10 bg-white border border-[#EAEAEA] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
