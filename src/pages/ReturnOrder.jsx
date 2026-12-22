@@ -14,7 +14,12 @@ import api from "../components/service/axios";
 import { useAuth } from "../components/service/AuthContext";
 import { useSelector } from "react-redux";
 import { getProductByIdOrSlug } from "../data/allProducts";
-import { resolveImageUrl, DEFAULT_PRODUCT_IMAGES } from "../utils/resolveImage";
+import {
+  resolveImageUrl,
+  handleImageFallback,
+  DEFAULT_PLACEHOLDER_LOGO,
+  isPlaceholderLogo,
+} from "../utils/resolveImage";
 import AccountSidebar from "../components/Account/AccountSidebar";
 
 const RETURN_REASONS = [
@@ -91,12 +96,21 @@ function getReturnEligibility(order) {
 }
 
 function getItemImage(item, reduxProductsState) {
+  const cvImg = item?.productId?.colorVariants?.[0]?.images?.[0];
   const raw =
     item?.image ||
+    (Array.isArray(item?.images) && item.images[0]) ||
+    item?.variantImages?.[0] ||
     item?.productImage?.[0] ||
     item?.variant?.variantImages?.[0] ||
-    item?.productId?.productImage?.[0];
-  if (raw) return resolveImageUrl(raw, DEFAULT_PRODUCT_IMAGES[0]);
+    item?.productId?.productImage?.[0] ||
+    (typeof cvImg === "string" ? cvImg : cvImg?.url);
+  if (raw) {
+    return resolveImageUrl(
+      typeof raw === "string" ? raw : raw?.url || "",
+      DEFAULT_PLACEHOLDER_LOGO
+    );
+  }
 
   const pid =
     typeof item?.productId === "object" ? item?.productId?._id : item?.productId;
@@ -106,9 +120,9 @@ function getItemImage(item, reduxProductsState) {
     reduxProductsState
   );
   if (catalogMatch?.front) {
-    return resolveImageUrl(catalogMatch.front, DEFAULT_PRODUCT_IMAGES[0]);
+    return resolveImageUrl(catalogMatch.front, DEFAULT_PLACEHOLDER_LOGO);
   }
-  return DEFAULT_PRODUCT_IMAGES[0];
+  return DEFAULT_PLACEHOLDER_LOGO;
 }
 
 export default function ReturnOrder() {
@@ -548,14 +562,22 @@ export default function ReturnOrder() {
                           className="group p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-neutral-50/70 transition-colors duration-200"
                         >
                           <div className="flex items-start gap-4 sm:gap-5 min-w-0">
-                            <img
-                              src={getItemImage(item, reduxProductsState)}
-                              alt={item.productName}
-                              onError={(e) => {
-                                e.currentTarget.src = DEFAULT_PRODUCT_IMAGES[0];
-                              }}
-                              className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl object-cover object-top bg-neutral-100 border border-neutral-200 shrink-0 transition-transform duration-300 group-hover:scale-105"
-                            />
+                            {(() => {
+                              const itemImg = getItemImage(item, reduxProductsState);
+                              const isLogo = isPlaceholderLogo(itemImg);
+                              return (
+                                <img
+                                  src={itemImg}
+                                  alt={item.productName}
+                                  onError={(e) => handleImageFallback(e, DEFAULT_PLACEHOLDER_LOGO)}
+                                  className={
+                                    isLogo
+                                      ? "w-20 h-24 sm:w-24 sm:h-28 rounded-xl object-contain p-3 opacity-35 bg-neutral-100 border border-neutral-200 shrink-0"
+                                      : "w-20 h-24 sm:w-24 sm:h-28 rounded-xl object-cover object-top bg-neutral-100 border border-neutral-200 shrink-0 transition-transform duration-300 group-hover:scale-105"
+                                  }
+                                />
+                              );
+                            })()}
                             <div className="min-w-0 flex-1">
                               <h3 className="text-sm sm:text-base font-semibold text-neutral-900 leading-snug">
                                 {item.productName}
@@ -646,11 +668,22 @@ export default function ReturnOrder() {
 
               <form onSubmit={handleSubmitReturn} className="mt-4 space-y-4">
                 <div className="flex items-center gap-3 bg-neutral-50 p-3 border border-neutral-200">
-                  <img
-                    src={getItemImage(selectedTarget.item, reduxProductsState)}
-                    alt={selectedTarget.item.productName}
-                    className="w-12 h-16 object-cover bg-white border border-neutral-200 shrink-0"
-                  />
+                  {(() => {
+                    const modalImg = getItemImage(selectedTarget.item, reduxProductsState);
+                    const isLogo = isPlaceholderLogo(modalImg);
+                    return (
+                      <img
+                        src={modalImg}
+                        alt={selectedTarget.item.productName}
+                        onError={(e) => handleImageFallback(e, DEFAULT_PLACEHOLDER_LOGO)}
+                        className={
+                          isLogo
+                            ? "w-12 h-16 object-contain p-1.5 opacity-35 bg-white border border-neutral-200 shrink-0"
+                            : "w-12 h-16 object-cover bg-white border border-neutral-200 shrink-0"
+                        }
+                      />
+                    );
+                  })()}
                   <div className="min-w-0 text-xs">
                     <p className="font-semibold text-neutral-900 truncate">
                       {selectedTarget.item.productName}

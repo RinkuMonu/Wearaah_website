@@ -3,11 +3,13 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import api from "../service/axios";
 import { fetchProducts } from "../../features/Productlist/ProductSlice";
 import {
   getAllReduxProducts,
   normalizeBackendProduct,
 } from "../../utils/normalizeProduct";
+import { resolveImageUrl } from "../../utils/resolveImage";
 
 const EMPTY_OBJECT = {};
 
@@ -155,6 +157,7 @@ function useTrimmedTransparentPng(src) {
     setTrimmedSrc(src);
 
     const img = new Image();
+    img.crossOrigin = "anonymous";
     img.onload = () => {
       if (cancelled) return;
       try {
@@ -322,6 +325,7 @@ export default function HangingWardrobeSection() {
   const [activeTab, setActiveTab] = useState("shirts");
   const [hoveredId, setHoveredId] = useState(null);
   const [selectedId, setSelectedId] = useState(RACK_DENIM_SHIRTS[0].id);
+  const [backendRackItems, setBackendRackItems] = useState([]);
 
   const dragState = useRef({
     isDown: false,
@@ -337,6 +341,23 @@ export default function HangingWardrobeSection() {
   useEffect(() => {
     dispatch(fetchProducts({}));
   }, [dispatch]);
+
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .get("/rack-products")
+      .then((res) => {
+        if (!cancelled && Array.isArray(res?.data?.items)) {
+          setBackendRackItems(res.data.items);
+        }
+      })
+      .catch(() => {
+        // Keep built-in rack assets if API fails
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const currentTabConfig =
     RACK_TABS.find((t) => t.id === activeTab) || RACK_TABS[0];
@@ -357,8 +378,36 @@ export default function HangingWardrobeSection() {
     }
   };
 
-  // Match each uploaded garment with live API products where available
+  // Prefer dynamic rack products from backend; fall back to built-in assets if none added yet
   const rackItems = useMemo(() => {
+    const remoteForTab = backendRackItems.filter(
+      (item) => String(item.rackCategory || "").toLowerCase() === activeTab
+    );
+
+    if (remoteForTab.length > 0) {
+      return remoteForTab.map((item) => {
+        const linked =
+          item.productId && typeof item.productId === "object"
+            ? item.productId
+            : null;
+        return {
+          id: String(item._id),
+          label: item.title,
+          title: item.title || linked?.name || "Wearaah Essential",
+          src: resolveImageUrl(item.rackImage, "/images/1.jpg"),
+          price: Number(item.price || linked?.startingPrice || 0),
+          originalPrice: Number(
+            item.originalPrice || linked?.mrp || item.price || 0
+          ),
+          productId: linked?._id
+            ? String(linked._id)
+            : typeof item.productId === "string"
+            ? item.productId
+            : null,
+        };
+      });
+    }
+
     if (activeTab === "jeans") return [];
 
     const assets = activeTab === "tshirts" ? RACK_TSHIRTS : RACK_DENIM_SHIRTS;
@@ -390,7 +439,7 @@ export default function HangingWardrobeSection() {
         productId: matched ? String(matched.id || matched._id) : null,
       };
     });
-  }, [activeTab, reduxProductsState]);
+  }, [activeTab, backendRackItems, reduxProductsState]);
 
   const activeItem =
     rackItems.find((i) => i.id === (hoveredId || selectedId)) ||

@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowRight } from "react-icons/fi";
-import { OUTFIT_LOOKS } from "../data/outfitLooks";
 import {
   TrendingVideoCard,
-  normalizeVideoLook,
+  fetchPublicLooks,
 } from "../components/Home/TrendingCategorie";
-import api from "../components/service/axios";
 
 export default function ShopTheLookPage() {
   const [looks, setLooks] = useState([]);
@@ -15,17 +13,9 @@ export default function ShopTheLookPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
     let cancelled = false;
-    api
-      .get("/videos")
-      .then((res) => {
-        if (cancelled) return;
-        const list = Array.isArray(res?.data?.videos)
-          ? res.data.videos.map(normalizeVideoLook).filter(Boolean)
-          : [];
-        setLooks(list.length > 0 ? list : OUTFIT_LOOKS.map(normalizeVideoLook));
-      })
-      .catch(() => {
-        if (!cancelled) setLooks(OUTFIT_LOOKS.map(normalizeVideoLook));
+    fetchPublicLooks()
+      .then((list) => {
+        if (!cancelled) setLooks(list);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
