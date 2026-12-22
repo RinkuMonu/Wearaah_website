@@ -60,7 +60,7 @@ export default function CategoryStories() {
   if (storyCategories.length === 0) return null;
 
   return (
-    <section className="bg-[#F7F6F2] border-b border-[#EAEAEA] py-3 sm:py-4 overflow-x-hidden">
+    <section className="bg-[#F7F6F2] border-b border-[#EAEAEA] pt-5 pb-4 sm:pt-7 sm:pb-5 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-start lg:justify-center gap-4 sm:gap-6 lg:gap-8 overflow-x-auto no-scrollbar scroll-smooth py-1">
           {storyCategories.map((item) => (

@@ -26,7 +26,6 @@ import {
 } from "../utils/normalizeProduct";
 import ProductCard from "../components/common/ProductCard";
 import { handleImageFallback } from "../utils/resolveImage";
-import FranchiseHandshakeHero from "../components/FranchiseHandshakeHero";
 
 const EMPTY_OBJECT = {};
 
@@ -376,95 +375,101 @@ export default function FranchiseOpportunityPage() {
   };
 
   return (
-    <div className="w-full bg-white text-neutral-900 overflow-x-hidden">
-      {/* ─── 1. HERO SECTION ─── */}
-      <section className="relative bg-[#102A55] text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              animate="visible"
-              className="lg:col-span-6 space-y-5"
+    <div className="w-full bg-[#F7F6F2] text-[#242424] font-sans overflow-x-hidden">
+      {/* ─── 1. EDITORIAL CAMPAIGN HERO ─── */}
+      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            animate="visible"
+            className="lg:col-span-6 px-6 sm:px-10 lg:px-16 py-14 sm:py-20 lg:py-24 space-y-6"
+          >
+            <motion.p
+              variants={fadeUp}
+              className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]"
             >
-              <motion.span
-                variants={fadeUp}
-                className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-600 text-white text-[11px] font-bold uppercase tracking-[0.18em]"
-              >
-                <FiAward size={12} />
-                <span>Wearaah Franchise Program</span>
-              </motion.span>
+              Wearaah Retail Partnership
+            </motion.p>
 
-              <motion.h1
-                variants={fadeUp}
-                className="text-3xl sm:text-5xl lg:text-[52px] font-semibold uppercase tracking-[0.04em] leading-[1.1] text-white"
-              >
-                BUILD YOUR BUSINESS WITH WEARAAH
-              </motion.h1>
+            <motion.h1
+              variants={fadeUp}
+              className="font-serif text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-tight leading-[1.06] text-[#1E1E1E]"
+            >
+              Build Your Business With Wearaah.
+            </motion.h1>
 
-              <motion.p
-                variants={fadeUp}
-                className="text-lg sm:text-xl font-medium text-blue-100"
-              >
-                Bring a Modern Men&apos;s Fashion Destination to Your City.
-              </motion.p>
+            <motion.p
+              variants={fadeUp}
+              className="text-base sm:text-lg font-medium text-[#102A55]"
+            >
+              Bring a Modern Men&apos;s Fashion Destination to Your City.
+            </motion.p>
 
-              <motion.p
-                variants={fadeUp}
-                className="text-sm sm:text-base text-blue-100/85 leading-relaxed max-w-xl"
-              >
-                Partner with Wearaah and become part of a growing men&apos;s fashion
-                brand. Explore an opportunity to build your own fashion retail business
-                with a brand focused on contemporary men&apos;s style.
-              </motion.p>
+            <motion.p
+              variants={fadeUp}
+              className="text-sm sm:text-base text-[#5A5A5A] leading-relaxed max-w-xl font-light"
+            >
+              Partner with Wearaah and become part of a growing men&apos;s fashion
+              brand. Explore an opportunity to build your own fashion retail business
+              with a brand focused on contemporary men&apos;s style.
+            </motion.p>
 
-              <motion.div
-                variants={fadeUp}
-                className="pt-2 flex flex-col sm:flex-row gap-3.5"
+            <motion.div
+              variants={fadeUp}
+              className="pt-2 flex flex-col sm:flex-row gap-3.5"
+            >
+              <button
+                type="button"
+                onClick={() => scrollToSection("why-wearaah")}
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer"
               >
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("why-wearaah")}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.12em] shadow-lg transition-all cursor-pointer"
-                >
-                  <span>EXPLORE THE OPPORTUNITY</span>
-                  <FiArrowDown size={15} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("franchise-enquiry-form")}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-blue-50 text-[#102A55] text-xs sm:text-sm font-bold uppercase tracking-[0.12em] shadow-md transition-all cursor-pointer"
-                >
-                  <span>BECOME A FRANCHISE PARTNER</span>
-                  <FiArrowRight size={15} />
-                </button>
-              </motion.div>
+                <span>EXPLORE THE OPPORTUNITY</span>
+                <FiArrowDown size={14} />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection("franchise-enquiry-form")}
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-transparent hover:bg-[#F7F6F2] text-[#1E1E1E] border border-[#1E1E1E]/30 text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer"
+              >
+                <span>BECOME A FRANCHISE PARTNER</span>
+                <FiArrowRight size={14} />
+              </button>
             </motion.div>
+          </motion.div>
 
-            <div className="lg:col-span-6">
-              <FranchiseHandshakeHero />
+          <div className="lg:col-span-6">
+            <div className="aspect-[4/3.6] sm:aspect-[16/11] lg:aspect-[4/4.2] w-full overflow-hidden bg-neutral-200">
+              <img
+                src="/assets/wearaah-boutique-partnership.jpg"
+                alt="Wearaah Flagship Menswear Boutique"
+                loading="eager"
+                decoding="async"
+                onError={(e) => handleImageFallback(e, "/images/15.jpg")}
+                className="w-full h-full object-cover object-center"
+              />
             </div>
           </div>
         </div>
       </section>
 
       {/* ─── 2. WHY PARTNER WITH WEARAAH? ─── */}
-      <section id="why-wearaah" className="py-14 sm:py-20 bg-[#F0F5FC]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="why-wearaah" className="py-16 sm:py-24 bg-[#F7F6F2] border-b border-[#EAEAEA]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             variants={fadeUp}
-            className="text-center max-w-2xl mx-auto mb-12"
+            className="text-center max-w-2xl mx-auto mb-14"
           >
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
               Proposed Franchise Benefits
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.06em] text-[#102A55] mt-2">
-              WHY CHOOSE WEARAAH?
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1E1E1E] mt-2 tracking-tight">
+              Why Choose Wearaah?
             </h2>
-            <p className="text-sm sm:text-base text-neutral-600 mt-3">
+            <p className="text-sm sm:text-base text-[#5A5A5A] mt-3 font-light">
               Key pillars designed to support partners looking to establish a modern
               menswear destination.
             </p>
@@ -477,23 +482,24 @@ export default function FranchiseOpportunityPage() {
             viewport={{ once: true, amount: 0.15 }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {BENEFITS.map((item) => {
+            {BENEFITS.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <motion.div
                   key={item.title}
                   variants={fadeUp}
-                  whileHover={{ y: -5 }}
-                  transition={{ duration: 0.25 }}
-                  className="group bg-white rounded-2xl border border-neutral-200 p-6 sm:p-7 shadow-2xs hover:shadow-xl hover:border-[#102A55]/40 transition-all duration-300"
+                  className="group bg-white border border-[#EAEAEA] hover:border-[#102A55]/40 p-7 sm:p-8 transition-colors duration-300"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#102A55] text-white flex items-center justify-center mb-5 group-hover:bg-red-600 group-hover:scale-110 transition-all duration-300">
-                    <Icon size={22} className="transition-transform duration-300 group-hover:rotate-3" />
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="text-[11px] font-semibold tracking-[0.2em] text-[#102A55]">
+                      0{idx + 1}
+                    </span>
+                    <Icon size={18} className="text-[#102A55]/75 group-hover:text-[#102A55] transition-colors" />
                   </div>
-                  <h3 className="text-base sm:text-lg font-semibold text-neutral-900">
+                  <h3 className="text-base sm:text-lg font-medium text-[#1E1E1E]">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 mt-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#5A5A5A] mt-2.5 leading-relaxed font-light">
                     {item.desc}
                   </p>
                 </motion.div>
@@ -504,9 +510,9 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 3. ABOUT WEARAAH ─── */}
-      <section className="py-14 sm:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="py-16 sm:py-24 bg-[#FFFFFF]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <motion.div
               variants={fadeUp}
               initial="hidden"
@@ -514,32 +520,31 @@ export default function FranchiseOpportunityPage() {
               viewport={{ once: true, amount: 0.2 }}
               className="lg:col-span-5 space-y-5"
             >
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
                 The Brand
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-[#102A55] leading-tight">
-                MORE THAN FASHION. A BRAND BUILT FOR MEN.
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#1E1E1E] leading-[1.12] tracking-tight">
+                More Than Fashion. A Brand Built for Men.
               </h2>
-              <div className="w-14 h-1 bg-red-600 rounded-full" />
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#5A5A5A] leading-relaxed font-light">
                 Wearaah is a contemporary men&apos;s fashion brand focused on refined
                 everyday silhouettes, quality presentation, and an evolving wardrobe
                 across casual, denim, and tailored essentials.
               </p>
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="p-4 rounded-xl bg-[#F0F5FC] border border-[#102A55]/10">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#102A55]">
+              <div className="grid grid-cols-2 gap-4 pt-3 border-t border-[#EAEAEA]">
+                <div className="pt-2">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#102A55]">
                     Contemporary Style
                   </p>
-                  <p className="text-xs text-neutral-600 mt-1">
+                  <p className="text-xs text-[#5A5A5A] mt-1 font-light">
                     Curated fits for modern Indian men
                   </p>
                 </div>
-                <div className="p-4 rounded-xl bg-[#F0F5FC] border border-[#102A55]/10">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#102A55]">
+                <div className="pt-2">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#102A55]">
                     Evolving Catalog
                   </p>
-                  <p className="text-xs text-neutral-600 mt-1">
+                  <p className="text-xs text-[#5A5A5A] mt-1 font-light">
                     Seasonal drops &amp; core staples
                   </p>
                 </div>
@@ -574,7 +579,7 @@ export default function FranchiseOpportunityPage() {
                 <motion.div
                   key={img.src}
                   variants={fadeUp}
-                  className={`overflow-hidden rounded-2xl border border-neutral-200 shadow-xs aspect-[4/3] ${
+                  className={`overflow-hidden border border-[#EAEAEA] aspect-[4/3] ${
                     i % 2 === 1 ? "sm:translate-y-4" : ""
                   }`}
                 >
@@ -596,22 +601,22 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 4. WHAT MAKES THIS OPPORTUNITY INTERESTING? ─── */}
-      <section className="py-14 sm:py-20 bg-[#102A55] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <section className="py-16 sm:py-24 bg-[#14161A] text-white">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7">
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-400">
+              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-white/65">
                 Retail Concept &amp; Categories
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-white mt-2">
-                WHAT MAKES THIS OPPORTUNITY INTERESTING?
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white mt-2 tracking-tight">
+                What Makes This Opportunity Interesting?
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <ul className="space-y-2 text-xs sm:text-sm text-blue-100">
+              <ul className="space-y-2.5 text-xs sm:text-sm text-white/80 font-light">
                 {INTERESTING_POINTS.map((point) => (
                   <li key={point} className="flex items-center gap-2.5">
-                    <FiCheckCircle className="text-red-400 shrink-0" size={15} />
+                    <FiCheckCircle className="text-white/70 shrink-0" size={14} />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -625,7 +630,7 @@ export default function FranchiseOpportunityPage() {
                 key={cat.name}
                 to={cat.to}
                 onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
-                className="group relative overflow-hidden rounded-2xl bg-white/10 border border-white/15 hover:border-white/50 aspect-[3/4] transition-all duration-300 hover:-translate-y-1 shadow-md hover:shadow-xl"
+                className="group relative overflow-hidden bg-white/5 border border-white/10 hover:border-white/40 aspect-[3/4] transition-all duration-300"
               >
                 <img
                   src={cat.image}
@@ -637,14 +642,14 @@ export default function FranchiseOpportunityPage() {
                   }
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#102A55]/90 via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
-                  <span className="text-sm sm:text-base font-semibold uppercase tracking-wider text-white">
+                  <span className="text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-white">
                     {cat.name}
                   </span>
                   <FiArrowRight
-                    size={16}
-                    className="text-red-400 transition-transform duration-300 group-hover:translate-x-1"
+                    size={15}
+                    className="text-white/80 transition-transform duration-300 group-hover:translate-x-1"
                   />
                 </div>
               </Link>
@@ -654,17 +659,17 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 4B. DYNAMIC WEARAAH PRODUCT SHOWCASE ─── */}
-      <section id="wearaah-collection-showcase" className="py-14 sm:py-20 bg-[#F0F5FC] border-b border-[#102A55]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section id="wearaah-collection-showcase" className="py-16 sm:py-24 bg-[#F7F6F2] border-b border-[#EAEAEA]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
                 Live Brand Catalogue
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-[#102A55] mt-1.5">
-                EXPLORE THE WEARAAH COLLECTION
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1E1E1E] mt-1.5 tracking-tight">
+                Explore the Wearaah Collection
               </h2>
-              <p className="text-sm sm:text-base text-neutral-600 mt-1.5">
+              <p className="text-sm sm:text-base text-[#5A5A5A] mt-1.5 font-light">
                 Discover the styles that define our brand.
               </p>
             </div>
@@ -672,7 +677,7 @@ export default function FranchiseOpportunityPage() {
             <Link
               to={activeCategoryMeta ? activeCategoryMeta.to : "/mens"}
               onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102A55] hover:bg-[#082054] text-white text-xs font-bold uppercase tracking-wider transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.16em] transition-colors"
             >
               <span>
                 {activeCategoryMeta
@@ -688,10 +693,10 @@ export default function FranchiseOpportunityPage() {
             <button
               type="button"
               onClick={() => setSelectedShowcaseCat("all")}
-              className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+              className={`shrink-0 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] border transition-all cursor-pointer ${
                 selectedShowcaseCat === "all"
-                  ? "bg-[#102A55] text-white border-[#102A55] shadow-xs"
-                  : "bg-white text-neutral-700 border-neutral-200 hover:border-[#102A55]"
+                  ? "bg-[#102A55] text-white border-[#102A55]"
+                  : "bg-white text-[#1E1E1E] border-[#EAEAEA] hover:border-[#102A55]"
               }`}
             >
               All
@@ -701,10 +706,10 @@ export default function FranchiseOpportunityPage() {
                 key={cat.slug}
                 type="button"
                 onClick={() => setSelectedShowcaseCat(cat.slug)}
-                className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+                className={`shrink-0 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] border transition-all cursor-pointer ${
                   selectedShowcaseCat === cat.slug
-                    ? "bg-[#102A55] text-white border-[#102A55] shadow-xs"
-                    : "bg-white text-neutral-700 border-neutral-200 hover:border-[#102A55]"
+                    ? "bg-[#102A55] text-white border-[#102A55]"
+                    : "bg-white text-[#1E1E1E] border-[#EAEAEA] hover:border-[#102A55]"
                 }`}
               >
                 {cat.name}
@@ -718,7 +723,7 @@ export default function FranchiseOpportunityPage() {
               {[0, 1, 2, 3].map((idx) => (
                 <div
                   key={idx}
-                  className="bg-white rounded-xl border border-neutral-200 overflow-hidden animate-pulse"
+                  className="bg-white border border-[#EAEAEA] overflow-hidden animate-pulse"
                 >
                   <div className="aspect-[3/4] bg-neutral-200" />
                   <div className="p-4 space-y-2">
@@ -737,22 +742,20 @@ export default function FranchiseOpportunityPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.45 }}
-                  whileHover={{ y: -4 }}
-                  className="transition-shadow duration-300"
                 >
                   <ProductCard product={product} />
                 </motion.div>
               ))}
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-neutral-200 p-8 text-center space-y-3">
-              <p className="text-sm text-neutral-600">
+            <div className="bg-white border border-[#EAEAEA] p-8 text-center space-y-3">
+              <p className="text-sm text-[#5A5A5A] font-light">
                 Live products are currently syncing with the Wearaah catalog.
               </p>
               <Link
                 to="/mens"
                 onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102A55] text-white text-xs font-bold uppercase tracking-wider"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#102A55] text-white text-xs font-semibold uppercase tracking-[0.16em]"
               >
                 <span>Browse Men&apos;s Collection</span>
                 <FiArrowRight size={14} />
@@ -763,14 +766,14 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 5. FRANCHISE PARTNERSHIP PROCESS ─── */}
-      <section className="py-14 sm:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">
+      <section className="py-16 sm:py-24 bg-[#FFFFFF]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
               Step-by-Step Process
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-[#102A55] mt-2">
-              YOUR JOURNEY WITH WEARAAH
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1E1E1E] mt-2 tracking-tight">
+              Your Journey With Wearaah
             </h2>
           </div>
 
@@ -785,18 +788,18 @@ export default function FranchiseOpportunityPage() {
               <motion.div
                 key={step.num}
                 variants={fadeUp}
-                className="relative p-6 rounded-2xl bg-[#F0F5FC] border border-[#102A55]/15 space-y-3"
+                className="p-6 sm:p-7 bg-[#F7F6F2] border border-[#EAEAEA] space-y-3"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-[#102A55]">
+                  <span className="font-serif text-2xl text-[#102A55]">
                     {step.num}
                   </span>
-                  <span className="w-8 h-1 rounded-full bg-red-600" />
+                  <span className="w-8 h-[1px] bg-[#102A55]/35" />
                 </div>
-                <h3 className="text-base sm:text-lg font-semibold text-neutral-900">
+                <h3 className="text-base sm:text-lg font-medium text-[#1E1E1E]">
                   {step.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#5A5A5A] leading-relaxed font-light">
                   {step.desc}
                 </p>
               </motion.div>
@@ -806,30 +809,30 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 6. WHO CAN BECOME A PARTNER? ─── */}
-      <section className="py-14 sm:py-18 bg-[#F0F5FC] border-y border-[#102A55]/10">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl border border-neutral-200 p-6 sm:p-10 shadow-xs">
+      <section className="py-16 sm:py-20 bg-[#F7F6F2] border-y border-[#EAEAEA]">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-12">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div className="md:col-span-5 space-y-3">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
                   Partner Profile
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-semibold uppercase tracking-[0.04em] text-[#102A55]">
-                  WHO CAN BECOME A PARTNER?
+                </p>
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#1E1E1E] tracking-tight">
+                  Who Can Become a Partner?
                 </h2>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#5A5A5A] leading-relaxed font-light">
                   We welcome enquiries from motivated individuals and business
                   owners who share a commitment to customer-first retail.
                 </p>
               </div>
-              <div className="md:col-span-7 space-y-3">
+              <div className="md:col-span-7 divide-y divide-[#EAEAEA] border-y border-[#EAEAEA]">
                 {IDEAL_PARTNERS.map((item) => (
                   <div
                     key={item}
-                    className="flex items-center gap-3 p-3.5 rounded-xl bg-[#F8FAFC] border border-neutral-200/80"
+                    className="flex items-center gap-3 py-3.5"
                   >
-                    <FiCheckCircle className="text-[#102A55] shrink-0" size={18} />
-                    <span className="text-xs sm:text-sm font-medium text-neutral-800">
+                    <FiCheckCircle className="text-[#102A55] shrink-0" size={16} />
+                    <span className="text-xs sm:text-sm font-normal text-[#242424]">
                       {item}
                     </span>
                   </div>
@@ -841,22 +844,22 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 7. FRANCHISE ENQUIRY CTA ─── */}
-      <section className="py-12 sm:py-16 bg-[#102A55] text-white text-center">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-          <h2 className="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.06em] text-white">
-            LET&apos;S BUILD SOMETHING GREAT TOGETHER.
+      <section className="py-16 sm:py-20 bg-[#14161A] text-white text-center">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 space-y-5">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white tracking-tight">
+            Let&apos;s Build Something Great Together.
           </h2>
-          <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed">
+          <p className="text-sm sm:text-base text-white/75 font-light leading-relaxed">
             Interested in bringing Wearaah to your city? Tell us a little about
             yourself and our team will connect with you.
           </p>
           <button
             type="button"
             onClick={() => scrollToSection("franchise-enquiry-form")}
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.14em] shadow-lg transition-all cursor-pointer"
+            className="inline-flex items-center gap-2.5 px-8 py-4 bg-white hover:bg-[#F7F6F2] text-[#102A55] text-xs font-semibold uppercase tracking-[0.18em] transition-colors cursor-pointer"
           >
             <span>APPLY FOR FRANCHISE</span>
-            <FiArrowDown size={15} />
+            <FiArrowDown size={14} />
           </button>
         </div>
       </section>
@@ -864,20 +867,20 @@ export default function FranchiseOpportunityPage() {
       {/* ─── 8. FRANCHISE ENQUIRY FORM ─── */}
       <section
         id="franchise-enquiry-form"
-        className="py-14 sm:py-20 bg-[#F0F5FC]"
+        className="py-16 sm:py-24 bg-[#F7F6F2]"
       >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm p-6 sm:p-10">
-            <div className="border-b border-neutral-200 pb-5 mb-7 flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="bg-white border border-[#EAEAEA] p-6 sm:p-10">
+            <div className="border-b border-[#EAEAEA] pb-5 mb-7 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-red-600">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
                   Official Application
-                </span>
-                <h2 className="text-xl sm:text-2xl font-semibold uppercase tracking-wide text-[#102A55] mt-1">
+                </p>
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#1E1E1E] mt-1">
                   Franchise Enquiry Form
                 </h2>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5A5A5A]">
                 <FiShield className="text-[#102A55]" size={14} />
                 <span>Direct Team Review</span>
               </span>
@@ -1108,18 +1111,18 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 9. FRANCHISE FAQ ─── */}
-      <section className="py-14 sm:py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">
+      <section className="py-16 sm:py-24 bg-[#FFFFFF]">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="text-center mb-12">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
               Frequently Asked Questions
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-semibold uppercase tracking-[0.05em] text-[#102A55] mt-2">
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#1E1E1E] mt-2 tracking-tight">
               Franchise FAQs
             </h2>
           </div>
 
-          <div className="divide-y divide-neutral-200 border border-neutral-200 rounded-2xl overflow-hidden">
+          <div className="divide-y divide-[#EAEAEA] border-y border-[#EAEAEA]">
             {FRANCHISE_FAQS.map((faq, idx) => {
               const isOpen = openFaqIdx === idx;
               return (
@@ -1127,9 +1130,9 @@ export default function FranchiseOpportunityPage() {
                   <button
                     type="button"
                     onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
-                    className="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#F8FAFC] transition-colors cursor-pointer"
+                    className="w-full py-5 text-left flex items-center justify-between gap-4 hover:opacity-80 transition-opacity cursor-pointer"
                   >
-                    <span className="text-sm sm:text-base font-semibold text-neutral-900">
+                    <span className="text-sm sm:text-base font-medium text-[#1E1E1E]">
                       {faq.q}
                     </span>
                     <FiChevronDown
@@ -1140,7 +1143,7 @@ export default function FranchiseOpportunityPage() {
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                    <div className="pb-5 text-xs sm:text-sm text-[#5A5A5A] leading-relaxed font-light">
                       {faq.a}
                     </div>
                   )}
@@ -1152,19 +1155,19 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 10. FINAL CTA ─── */}
-      <section className="py-14 sm:py-18 bg-[#102A55] text-white text-center border-t border-white/15">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-          <h2 className="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.06em] text-white">
-            YOUR CITY. YOUR BUSINESS. THE WEARAAH EXPERIENCE.
+      <section className="py-16 sm:py-24 bg-[#14161A] text-white text-center">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 space-y-6">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white tracking-tight">
+            Your City. Your Business. The Wearaah Experience.
           </h2>
           <div>
             <button
               type="button"
               onClick={() => scrollToSection("franchise-enquiry-form")}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.14em] shadow-lg transition-all cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-8 py-4 bg-white hover:bg-[#F7F6F2] text-[#102A55] text-xs font-semibold uppercase tracking-[0.18em] transition-colors cursor-pointer"
             >
               <span>START YOUR FRANCHISE ENQUIRY</span>
-              <FiArrowRight size={15} />
+              <FiArrowRight size={14} />
             </button>
           </div>
         </div>

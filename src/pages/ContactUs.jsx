@@ -180,93 +180,92 @@ export default function ContactUs() {
   };
 
   return (
-    <div className="w-full min-h-[75vh] bg-white text-neutral-900 font-sans">
-      {/* PAGE HEADER */}
-      <section className="bg-neutral-50 border-b border-neutral-200 py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <div className="w-full min-h-[75vh] bg-[#F7F6F2] text-[#242424] font-sans">
+      {/* ─── EDITORIAL HEADER ─── */}
+      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-14 sm:py-20 px-5 sm:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto">
           <nav
             aria-label="Breadcrumb"
-            className="text-xs text-neutral-500 mb-5 flex items-center gap-1.5"
+            className="text-[11px] uppercase tracking-[0.18em] text-[#5A5A5A] mb-6 flex items-center gap-2"
           >
-            <Link to="/" className="hover:text-black transition-colors">
+            <Link to="/" className="hover:text-[#102A55] transition-colors">
               Home
             </Link>
-
-            <span className="text-neutral-300">/</span>
-
-            <span className="text-neutral-800 font-medium">
-              Contact Us
-            </span>
+            <span className="text-[#CBD5E1]">/</span>
+            <span className="text-[#102A55] font-semibold">Contact Us</span>
           </nav>
 
-          <div className="max-w-2xl">
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-neutral-900 mb-3">
-              Contact Us
-            </h1>
-
-            <p className="text-sm sm:text-base text-neutral-600 font-normal leading-relaxed">
-              Have a question or need assistance? We&apos;re here to help.
-              Get in touch with the Wearaah team.
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div className="lg:col-span-7 space-y-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
+                Client Concierge
+              </p>
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-[#1E1E1E] tracking-tight leading-[1.06]">
+                We&apos;re Here to Help.
+              </h1>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-sm sm:text-base text-[#5A5A5A] font-light leading-relaxed">
+                Questions about sizing, styling, an existing order, or retail
+                partnerships? Connect with the Wearaah client care team and
+                we&apos;ll respond promptly.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CONTACT INFO & FORM */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      {/* ─── CONCIERGE DETAILS & ENQUIRY FORM ─── */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-          {/* CONTACT INFORMATION */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="border border-neutral-200 bg-neutral-50/60 p-6 sm:p-8 space-y-6">
+          {/* LEFT COLUMN: DIRECT CHANNELS & QUICK LINKS */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="border border-[#EAEAEA] bg-white p-7 sm:p-9 space-y-6">
               <div>
-                <h2 className="text-sm sm:text-base font-bold uppercase tracking-[0.14em] text-neutral-900 mb-1">
-                  Get In Touch
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
+                  Direct Channels
+                </p>
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#1E1E1E] mt-1">
+                  Get in Touch
                 </h2>
-
-                <p className="text-xs text-neutral-500 leading-relaxed">
-                  Reach out directly through any of the official Wearaah
-                  support channels below.
+                <p className="text-xs sm:text-sm text-[#5A5A5A] font-light mt-1.5 leading-relaxed">
+                  Reach our dedicated menswear support specialists during
+                  concierge hours.
                 </p>
               </div>
 
-              <div className="divide-y divide-neutral-200">
-
+              <div className="divide-y divide-[#EAEAEA]">
                 {/* CUSTOMER SUPPORT */}
-                <div className="pb-5 flex items-start gap-3.5">
-                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#102A55]">
-                    <FiClock size={18} />
+                <div className="pb-5 flex items-start gap-4">
+                  <div className="w-10 h-10 bg-[#F7F6F2] border border-[#EAEAEA] flex items-center justify-center shrink-0 text-[#102A55]">
+                    <FiClock size={17} />
                   </div>
-
                   <div className="min-w-0">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-1">
+                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#102A55] mb-1">
                       {CONTACT_DETAILS.supportTitle}
                     </h3>
-
-                    <p className="text-xs sm:text-sm text-neutral-700">
+                    <p className="text-xs sm:text-sm text-[#1E1E1E]">
                       {CONTACT_DETAILS.supportHours}
                     </p>
-
-                    <p className="text-xs text-neutral-500 mt-0.5">
+                    <p className="text-xs text-[#5A5A5A] mt-0.5 font-light">
                       {CONTACT_DETAILS.sundayHours}
                     </p>
                   </div>
                 </div>
 
                 {/* EMAIL */}
-                <div className="py-5 flex items-start gap-3.5">
-                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#102A55]">
-                    <FiMail size={18} />
+                <div className="py-5 flex items-start gap-4">
+                  <div className="w-10 h-10 bg-[#F7F6F2] border border-[#EAEAEA] flex items-center justify-center shrink-0 text-[#102A55]">
+                    <FiMail size={17} />
                   </div>
-
                   <div className="min-w-0">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-1">
+                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#102A55] mb-1">
                       Email Address
                     </h3>
-
                     <a
                       href={`mailto:${CONTACT_DETAILS.email}`}
-                      className="text-xs sm:text-sm text-neutral-800 hover:text-[#102A55] font-medium transition-colors break-all"
+                      className="text-xs sm:text-sm text-[#1E1E1E] hover:text-[#102A55] font-medium transition-colors break-all"
                     >
                       {CONTACT_DETAILS.email}
                     </a>
@@ -274,19 +273,17 @@ export default function ContactUs() {
                 </div>
 
                 {/* PHONE */}
-                <div className="py-5 flex items-start gap-3.5">
-                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#102A55]">
-                    <FiPhone size={18} />
+                <div className="py-5 flex items-start gap-4">
+                  <div className="w-10 h-10 bg-[#F7F6F2] border border-[#EAEAEA] flex items-center justify-center shrink-0 text-[#102A55]">
+                    <FiPhone size={17} />
                   </div>
-
                   <div className="min-w-0">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-1">
+                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#102A55] mb-1">
                       Contact Number
                     </h3>
-
                     <a
                       href={`tel:${CONTACT_DETAILS.phone.replace(/\s+/g, "")}`}
-                      className="text-xs sm:text-sm text-neutral-800 hover:text-[#102A55] font-medium transition-colors"
+                      className="text-xs sm:text-sm text-[#1E1E1E] hover:text-[#102A55] font-medium transition-colors"
                     >
                       {CONTACT_DETAILS.phone}
                     </a>
@@ -294,40 +291,59 @@ export default function ContactUs() {
                 </div>
 
                 {/* BUSINESS ADDRESS */}
-                <div className="pt-5 flex items-start gap-3.5">
-                  <div className="w-10 h-10 bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-[#102A55]">
-                    <FiMapPin size={18} />
+                <div className="pt-5 flex items-start gap-4">
+                  <div className="w-10 h-10 bg-[#F7F6F2] border border-[#EAEAEA] flex items-center justify-center shrink-0 text-[#102A55]">
+                    <FiMapPin size={17} />
                   </div>
-
                   <div className="min-w-0">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-1">
-                      Business Address
+                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#102A55] mb-1">
+                      Headquarters
                     </h3>
-
-                    <p className="text-xs font-semibold text-neutral-800 mb-0.5">
+                    <p className="text-xs font-semibold text-[#1E1E1E] mb-0.5">
                       {CONTACT_DETAILS.businessName}
                     </p>
-
-                    <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#5A5A5A] font-light leading-relaxed">
                       {CONTACT_DETAILS.address}
                     </p>
                   </div>
                 </div>
+              </div>
+            </div>
 
+            {/* QUICK SELF-SERVICE LINKS */}
+            <div className="border border-[#EAEAEA] bg-white p-6 sm:p-7 space-y-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#102A55]">
+                Quick Assistance
+              </p>
+              <div className="grid grid-cols-2 gap-3 text-xs font-medium text-[#1E1E1E]">
+                <Link to="/track-order" className="py-2 border-b border-[#EAEAEA] hover:text-[#102A55] hover:border-[#102A55] transition-colors">
+                  Track Your Order →
+                </Link>
+                <Link to="/return-order" className="py-2 border-b border-[#EAEAEA] hover:text-[#102A55] hover:border-[#102A55] transition-colors">
+                  Returns &amp; Exchanges →
+                </Link>
+                <Link to="/faq" className="py-2 border-b border-[#EAEAEA] hover:text-[#102A55] hover:border-[#102A55] transition-colors">
+                  Browse FAQs →
+                </Link>
+                <Link to="/store-locator" className="py-2 border-b border-[#EAEAEA] hover:text-[#102A55] hover:border-[#102A55] transition-colors">
+                  Store Locator →
+                </Link>
               </div>
             </div>
           </div>
 
-          {/* CONTACT FORM */}
+          {/* RIGHT COLUMN: CONTACT FORM */}
           <div className="lg:col-span-7">
-            <div className="border border-neutral-200 bg-white p-6 sm:p-8 lg:p-10">
-              <h2 className="text-base sm:text-lg font-bold uppercase tracking-[0.12em] text-neutral-900 mb-1">
+            <div className="border border-[#EAEAEA] bg-white p-7 sm:p-10 lg:p-12">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
+                Direct Enquiry
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#1E1E1E] mt-1">
                 Send Us a Message
               </h2>
-
-              <p className="text-xs sm:text-sm text-neutral-500 mb-6">
-                Fill out the form below and our customer care team will
-                respond to your enquiry.
+              <p className="text-xs sm:text-sm text-[#5A5A5A] font-light mt-1.5 mb-7">
+                Share your details below and a Wearaah client care specialist
+                will get back to you within one business day.
               </p>
 
               {/* SUCCESS / ERROR MESSAGE */}
@@ -527,7 +543,7 @@ export default function ContactUs() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full sm:w-auto min-h-[44px] px-8 py-3.5 bg-black hover:bg-[#102A55] text-white text-xs sm:text-sm font-bold uppercase tracking-[0.16em] transition-colors inline-flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-full sm:w-auto min-h-[44px] px-9 py-3.5 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors inline-flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <FiSend size={15} />
 

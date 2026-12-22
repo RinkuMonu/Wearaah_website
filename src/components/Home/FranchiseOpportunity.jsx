@@ -1,123 +1,94 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { FiArrowRight, FiAward, FiCompass } from "react-icons/fi";
-import FranchiseHandshakeHero from "../FranchiseHandshakeHero";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.08,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+import { motion, useReducedMotion } from "framer-motion";
+import { FiArrowRight } from "react-icons/fi";
+import { handleImageFallback } from "../../utils/resolveImage";
 
 export default function FranchiseOpportunity() {
+  const prefersReducedMotion = useReducedMotion();
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
+  const reveal = (delay = 0) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 20 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.2 },
+          transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] },
+        };
+
   return (
     <section
       id="franchise-opportunity"
-      className="relative py-14 sm:py-20 bg-white border-t border-[#EAEAEA] overflow-hidden"
+      className="bg-[#FFFFFF] border-t border-[#EAEAEA] overflow-hidden"
     >
-      {/* Subtle Decorative Background Accents */}
-      <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#102A55]/5 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#D62828]/5 blur-3xl" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Store Visual */}
-          <div className="lg:col-span-6">
-            <FranchiseHandshakeHero
-              badgeText="Retail Expansion Across India"
-              rightTag="Official Partner"
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
+        {/* Left: Large Editorial Menswear Lifestyle Photograph */}
+        <motion.div {...reveal(0)} className="lg:col-span-6">
+          <div className="aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/4.3] w-full overflow-hidden bg-neutral-200">
+            <img
+              src="/assets/wearaah-boutique-partnership.jpg"
+              alt="Partner with Wearaah — Contemporary Menswear Retail"
+              loading="lazy"
+              decoding="async"
+              onError={(e) => handleImageFallback(e, "/images/15.jpg")}
+              className="w-full h-full object-cover object-center hover:scale-[1.02] transition-transform duration-700 ease-out"
             />
           </div>
+        </motion.div>
 
-          {/* Right Column: Promotional Content */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.25 }}
-            className="lg:col-span-6 text-[#102A55] space-y-5"
-          >
-            <motion.div variants={itemVariants} className="flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#102A55] text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em]">
-                <FiAward size={12} />
-                <span>Wearaah Franchise Opportunity</span>
-              </span>
-            </motion.div>
+        {/* Right: Minimal Editorial Partnership Copy */}
+        <motion.div
+          {...reveal(0.08)}
+          className="lg:col-span-6 px-6 sm:px-12 lg:px-16 py-14 sm:py-20 space-y-6"
+        >
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
+            Retail Partnership
+          </p>
 
-            <motion.div variants={itemVariants} className="space-y-2">
-              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold uppercase tracking-[0.05em] text-[#102A55] leading-[1.15]">
-                OWN YOUR WEARAAH{" "}
-                <span className="block text-[#D62828]">FRANCHISE</span>
-              </h2>
-              <p className="text-base sm:text-xl font-medium text-[#102A55] tracking-wide">
-                Be Part of a Growing Men&apos;s Fashion Brand
-              </p>
-            </motion.div>
+          <div className="space-y-3">
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium uppercase tracking-[0.1em] text-[#1E1E1E] leading-[1.12]">
+              PARTNER WITH WEARAAH
+            </h2>
+            <p className="font-serif text-xl sm:text-2xl font-normal text-[#102A55] tracking-tight">
+              Build the Future of Menswear With Us.
+            </p>
+          </div>
 
-            <motion.div
-              variants={itemVariants}
-              className="w-16 h-1 bg-[#D62828] rounded-full"
-            />
+          <p className="text-sm sm:text-base text-[#5A5A5A] leading-relaxed max-w-xl font-light">
+            Join Wearaah&apos;s growing journey and explore an opportunity to
+            bring contemporary menswear and modern retail experiences to your
+            market. Partner with us to build a brand experience focused on
+            quality, style and ambition.
+          </p>
 
-            <motion.p
-              variants={itemVariants}
-              className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-xl"
+          <div className="pt-2 flex flex-wrap items-center gap-6">
+            <Link
+              to="/franchise-opportunity"
+              onClick={scrollToTop}
+              className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-300"
             >
-              Bring Wearaah&apos;s curated menswear experience to your city. Partner
-              with our brand to launch an official retail destination featuring our
-              signature shirts, denim, formal wear, and contemporary collections,
-              backed by direct team guidance from enquiry to store launch.
-            </motion.p>
+              <span>EXPLORE FRANCHISE OPPORTUNITY</span>
+              <FiArrowRight
+                size={15}
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </Link>
 
-            {/* CTA Buttons */}
-            <motion.div
-              variants={itemVariants}
-              className="pt-2 flex flex-col sm:flex-row gap-3.5"
+            <Link
+              to="/franchise"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#1E1E1E] hover:text-[#102A55] pb-0.5 border-b border-[#1E1E1E]/35 hover:border-[#102A55] transition-colors"
             >
-              <Link
-                to="/franchise-opportunity"
-                onClick={scrollToTop}
-                className="group relative overflow-hidden inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-bold uppercase tracking-[0.12em] whitespace-nowrap shadow-sm transition-all duration-300 hover:-translate-y-0.5"
-              >
-                <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                <FiCompass size={15} />
-                <span>EXPLORE FRANCHISE</span>
-                <FiArrowRight
-                  size={14}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </Link>
-
-              <Link
-                to="/franchise"
-                onClick={scrollToTop}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F7F6F2] hover:bg-[#EAEAEA] text-[#102A55] border border-[#EAEAEA] text-xs font-bold uppercase tracking-[0.12em] whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5"
-              >
-                <span>BECOME A PARTNER</span>
-                <FiArrowRight size={14} />
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
+              <span>Enquire Directly</span>
+              <FiArrowRight size={13} />
+            </Link>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
