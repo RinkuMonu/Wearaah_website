@@ -1,41 +1,21 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowRight } from "react-icons/fi";
-import { fetchShopTheLookVideos } from "../utils/shopTheLookService";
-import { OUTFIT_LOOKS } from "../data/outfitLooks";
 import {
   TrendingVideoCard,
-  normalizeVideoLook,
+  fetchPublicLooks,
 } from "../components/Home/TrendingCategorie";
-import api from "../components/service/axios";
 
 export default function ShopTheLookPage() {
-  const [looks, setLooks] = useState(OUTFIT_LOOKS.map(normalizeVideoLook));
+  const [looks, setLooks] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     window.scrollTo(0, 0);
     let cancelled = false;
-    fetchShopTheLookVideos()
-      .then((res) => {
-        if (cancelled) return;
-        if (Array.isArray(res.videos) && res.videos.length > 0) {
-          setLooks(res.videos.map(normalizeVideoLook).filter(Boolean));
-          setLoading(false);
-          return;
-        }
-        return api
-          .get("/videos")
-          .then((fallbackRes) => {
-            if (cancelled) return;
-            const list = Array.isArray(fallbackRes?.data?.videos)
-              ? fallbackRes.data.videos.map(normalizeVideoLook).filter(Boolean)
-              : [];
-            setLooks(list.length > 0 ? list : OUTFIT_LOOKS.map(normalizeVideoLook));
-          })
-          .catch(() => {
-            if (!cancelled) setLooks(OUTFIT_LOOKS.map(normalizeVideoLook));
-          });
+    fetchPublicLooks()
+      .then((list) => {
+        if (!cancelled) setLooks(list);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);

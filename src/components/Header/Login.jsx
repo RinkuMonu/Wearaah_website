@@ -18,10 +18,27 @@ const envGoogleClientId = (
 ).trim();
 
 export default function LoginModal(props) {
+  const [googleConfigured, setGoogleConfigured] = useState(Boolean(envGoogleClientId));
+
+  useEffect(() => {
+    let active = true;
+    api
+      .get("/auth/google/config")
+      .then((res) => {
+        if (active && res?.data?.configured && res?.data?.clientId) {
+          setGoogleConfigured(true);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <LoginModalContent
       {...props}
-      googleUnavailable={!envGoogleClientId}
+      googleUnavailable={!googleConfigured}
     />
   );
 }

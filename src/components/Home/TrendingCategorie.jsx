@@ -13,7 +13,6 @@ import {
   FiPause,
   FiPlay,
 } from "react-icons/fi";
-import { fetchShopTheLookVideos } from "../../utils/shopTheLookService";
 import { OUTFIT_LOOKS } from "../../data/outfitLooks";
 import api from "../service/axios";
 import {
@@ -46,6 +45,55 @@ export function normalizeVideoLook(item) {
     productId,
     targetUrl,
   };
+}
+
+export async function fetchPublicLooks() {
+  try {
+    const res = await api.get("/videos");
+    const list = Array.isArray(res?.data?.videos)
+      ? res.data.videos.map(normalizeVideoLook).filter(Boolean)
+      : [];
+    if (list.length > 0) return list;
+  } catch {
+    // Fallback to /product/web scan when /videos is unavailable
+  }
+
+  try {
+    const [p1, p2] = await Promise.all([
+      api.get("/product/web", { params: { page: 1, limit: 50 } }),
+      api.get("/product/web", { params: { page: 2, limit: 50 } }),
+    ]);
+    const all = [
+      ...(p1?.data?.products || []),
+      ...(p2?.data?.products || []),
+    ];
+    const fromProducts = all
+      .filter((p) => p?.productVideo?.url)
+      .map((p) => {
+        const cvImg = p.colorVariants?.[0]?.images?.[0];
+        const poster =
+          (typeof cvImg === "string" ? cvImg : cvImg?.url) ||
+          (Array.isArray(p.productImage) ? p.productImage[0] : p.productImage) ||
+          "";
+        return normalizeVideoLook({
+          _id: p._id,
+          id: p._id,
+          productId: p._id,
+          title: p.name,
+          name: p.name,
+          description: p.description || "",
+          videoUrl: p.productVideo.url,
+          poster,
+          targetUrl: `/product/${p._id}`,
+        });
+      })
+      .filter(Boolean);
+    if (fromProducts.length > 0) return fromProducts;
+  } catch {
+    // Ignore and use static fallback
+  }
+
+  return OUTFIT_LOOKS.map(normalizeVideoLook);
 }
 
 export function TrendingVideoCard({ item }) {
@@ -203,7 +251,7 @@ export function TrendingVideoCard({ item }) {
       </div>
 
       <Link
-        to={item.targetUrl || `/outfit/${item.id}`}
+        to={targetUrl}
         state={{ look: item }}
         aria-label={`Shop ${item.title}`}
         className="absolute inset-0 z-10"
@@ -220,10 +268,9 @@ export default function TrendingCategorie() {
 
   useEffect(() => {
     let cancelled = false;
-    fetchShopTheLookVideos().then((res) => {
-      if (cancelled) return;
-      if (Array.isArray(res.videos) && res.videos.length > 0) {
-        setLooks(res.videos.map(normalizeVideoLook).filter(Boolean));
+    fetchPublicLooks().then((list) => {
+      if (!cancelled && Array.isArray(list) && list.length > 0) {
+        setLooks(list);
       }
     });
     return () => {

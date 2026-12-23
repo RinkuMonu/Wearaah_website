@@ -6,6 +6,12 @@ import { PiMapPinSimpleArea, PiArrowLeft } from 'react-icons/pi';
 import api from './service/axios';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import {
+  resolveImageUrl,
+  handleImageFallback,
+  DEFAULT_PLACEHOLDER_LOGO,
+  isPlaceholderLogo,
+} from '../utils/resolveImage';
 
 // API service function
 const fetchMyOrders = async ({ page = 1, limit = 10 }) => {
@@ -60,14 +66,21 @@ const transformOrderData = (apiOrder) => {
   };
 };
 
-// Helper function to get product image - you can enhance this based on your data structure
+// Helper function to get product image from order item
 const getProductImage = (item) => {
-  // If you have images in your API response, use them
-  if (item.images && item.images.length > 0) {
-    return item.images[0];
-  }
-  // Default placeholder image
-  return '../images/plain.webp';
+  const cvImg = item?.productId?.colorVariants?.[0]?.images?.[0];
+  const raw =
+    item?.image ||
+    (Array.isArray(item?.images) && item.images[0]) ||
+    (Array.isArray(item?.variantImages) && item.variantImages[0]) ||
+    (Array.isArray(item?.variantId?.variantImages) && item.variantId.variantImages[0]) ||
+    (Array.isArray(item?.productImage) && item.productImage[0]) ||
+    (Array.isArray(item?.productId?.productImage) && item.productId.productImage[0]) ||
+    (typeof cvImg === 'string' ? cvImg : cvImg?.url) ||
+    '';
+
+  const resolved = raw ? resolveImageUrl(typeof raw === 'string' ? raw : raw?.url || '', DEFAULT_PLACEHOLDER_LOGO) : DEFAULT_PLACEHOLDER_LOGO;
+  return resolved;
 };
 
 const OrdersList = () => {
@@ -493,10 +506,12 @@ const OrderDetailsPage = ({ order, onBack }) => {
                       <img 
                         src={item.image} 
                         alt={item.name} 
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          e.target.src = '../images/plain.webp';
-                        }}
+                        className={
+                          isPlaceholderLogo(item.image)
+                            ? "w-full h-full object-contain p-2 opacity-35"
+                            : "w-full h-full object-cover"
+                        }
+                        onError={(e) => handleImageFallback(e, DEFAULT_PLACEHOLDER_LOGO)}
                       />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -788,12 +803,14 @@ const OrderCard = memo(({ order, onClick }) => (
       <div className="flex items-center gap-3">
         <div className="w-14 h-14 bg-linear-to-br from-gray-100 to-gray-200 rounded-xl flex items-center justify-center text-xl shrink-0 overflow-hidden">
           <img 
-            src={order.items[0]?.image || '../images/plain.webp'} 
+            src={order.items[0]?.image || DEFAULT_PLACEHOLDER_LOGO} 
             alt={order.product} 
-            className="w-full h-full object-cover"
-            onError={(e) => {
-              e.target.src = '../images/plain.webp';
-            }}
+            className={
+              isPlaceholderLogo(order.items[0]?.image || DEFAULT_PLACEHOLDER_LOGO)
+                ? "w-full h-full object-contain p-2 opacity-35"
+                : "w-full h-full object-cover"
+            }
+            onError={(e) => handleImageFallback(e, DEFAULT_PLACEHOLDER_LOGO)}
           />
         </div>
         <div className="flex-1 min-w-0">
