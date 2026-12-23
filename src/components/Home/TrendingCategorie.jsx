@@ -22,10 +22,26 @@ import {
 
 export function normalizeVideoLook(item) {
   if (!item) return null;
-  const resolvedVideo = item.videoUrl ? resolveImageUrl(item.videoUrl, "") : "";
-  const resolvedPoster = item.poster ? resolveImageUrl(item.poster, "") : "";
+  const rawVideoUrl =
+    item.videoUrl || item.productVideo?.url || item.video?.url || "";
+  const cvImg = item.colorVariants?.[0]?.images?.[0];
+  const fallbackImg =
+    (typeof cvImg === "string" ? cvImg : cvImg?.url) ||
+    (Array.isArray(item.productImage)
+      ? item.productImage[0]
+      : item.productImage) ||
+    "";
+  const rawPoster =
+    item.poster ||
+    item.productVideo?.thumbnail ||
+    item.thumbnail ||
+    fallbackImg ||
+    "";
+  const resolvedVideo = rawVideoUrl ? resolveImageUrl(rawVideoUrl, "") : "";
+  const resolvedPoster = rawPoster ? resolveImageUrl(rawPoster, "") : "";
   const comboId = item.comboId || null;
-  const productId = item.productId || null;
+  const productId =
+    item.productId || (item.productVideo ? item._id || item.id : null) || null;
   const targetUrl =
     item.targetUrl ||
     (comboId
@@ -51,7 +67,9 @@ export async function fetchPublicLooks() {
   try {
     const res = await api.get("/videos");
     const list = Array.isArray(res?.data?.videos)
-      ? res.data.videos.map(normalizeVideoLook).filter(Boolean)
+      ? res.data.videos
+          .map(normalizeVideoLook)
+          .filter((v) => v && v.videoUrl)
       : [];
     if (list.length > 0) return list;
   } catch {

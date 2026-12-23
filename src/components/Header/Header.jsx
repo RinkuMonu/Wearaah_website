@@ -15,6 +15,7 @@ import { LuLogIn, LuUser } from "react-icons/lu";
 import { X } from "lucide-react";
 import CartTrigger from "./CartTrigger";
 import LoginModal from "./Login";
+import NavbarMenuBannerMedia from "./NavbarMenuBannerMedia";
 import { useAuth } from "../service/AuthContext";
 import { MdKeyboardArrowDown } from "react-icons/md";
 import { useDispatch, useSelector } from "react-redux";
@@ -143,22 +144,40 @@ function MegaMenuPromoSlider({
       onClick={onClick}
       className="relative w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-100 shadow-sm block group"
     >
-      {slides.map((src, idx) => (
-        <img
-          key={`${src}-${idx}`}
-          src={src}
-          alt={alt}
-          className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-105 ${
-            idx === slideIdx ? "opacity-100 z-10" : "opacity-0 z-0"
-          }`}
-          onError={(e) => {
-            const fb = fallbackImage[0] || "/images/15.jpg";
-            if (!e.currentTarget.src.endsWith(fb)) {
-              e.currentTarget.src = fb;
-            }
-          }}
-        />
-      ))}
+      {slides.map((src, idx) => {
+        const isVideo =
+          /\.(mp4|mov|webm|m4v|ogv|ogg)(\?|#|$)/i.test(src) ||
+          src.startsWith("data:video/");
+        const mediaClass = `absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-105 ${
+          idx === slideIdx ? "opacity-100 z-10" : "opacity-0 z-0"
+        }`;
+
+        return isVideo ? (
+          <video
+            key={`${src}-${idx}`}
+            src={src}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className={mediaClass}
+          />
+        ) : (
+          <img
+            key={`${src}-${idx}`}
+            src={src}
+            alt={alt}
+            className={mediaClass}
+            onError={(e) => {
+              const fb = fallbackImage[0] || "/images/15.jpg";
+              if (!e.currentTarget.src.endsWith(fb)) {
+                e.currentTarget.src = fb;
+              }
+            }}
+          />
+        );
+      })}
 
       {slides.length > 1 && (
         <div
@@ -253,15 +272,108 @@ export default function Header() {
     newArrivals: [],
     sale: [],
   });
+  const [navbarMenuBanners, setNavbarMenuBanners] = useState({
+    mens: null,
+    new_arrivals: null,
+    sale: null,
+    combos: null,
+  });
 
   useEffect(() => {
     let cancelled = false;
     const resolveBannerUrl = (raw) => {
       if (!raw || typeof raw !== "string") return "";
-      if (/^https?:\/\//i.test(raw) || raw.startsWith("data:")) return raw;
+      const trimmed = raw.trim();
+      if (!trimmed) return "";
+      if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith("data:")) return trimmed;
       const origin = getApiOrigin();
-      return `${origin}${raw.startsWith("/") ? "" : "/"}${raw}`;
+      return `${origin}${trimmed.startsWith("/") ? "" : "/"}${trimmed}`;
     };
+
+    const normalizeMenuSlot = (rawKey) => {
+      const normalized = String(rawKey || "")
+        .trim()
+        .toLowerCase()
+        .replace(/-/g, "_");
+      if (normalized === "mens" || normalized === "men" || normalized === "navbar_mens") {
+        return "mens";
+      }
+      if (
+        normalized === "new_arrivals" ||
+        normalized === "newarrivals" ||
+        normalized === "navbar_new_arrivals"
+      ) {
+        return "new_arrivals";
+      }
+      if (normalized === "sale" || normalized === "navbar_sale") {
+        return "sale";
+      }
+      if (normalized === "combos" || normalized === "combo" || normalized === "navbar_combos") {
+        return "combos";
+      }
+      return null;
+    };
+
+    api
+      .get("/navbar-menu-banners")
+      .then(({ data }) => {
+        if (cancelled) return;
+        const list = Array.isArray(data?.banners)
+          ? data.banners
+          : Array.isArray(data?.data)
+            ? data.data
+            : Array.isArray(data)
+              ? data
+              : [];
+        const next = {
+          mens: null,
+          new_arrivals: null,
+          sale: null,
+          combos: null,
+        };
+        for (const item of list) {
+          if (!item || item.isActive === false) continue;
+          const slot = normalizeMenuSlot(
+            item.menuType ||
+              item.menuKey ||
+              item.slot ||
+              item.menu ||
+              item.position ||
+              item.key ||
+              item.section
+          );
+          if (!slot || next[slot]) continue;
+
+          const rawMedia =
+            item.mediaUrl ||
+            item.url ||
+            item.videoUrl ||
+            item.imageUrl ||
+            item.image ||
+            item.video ||
+            (Array.isArray(item.images) ? item.images[0] : "");
+          const mediaUrl = resolveBannerUrl(rawMedia);
+          if (!mediaUrl) continue;
+
+          const rawType = String(item.mediaType || "").trim().toLowerCase();
+          const isVideo =
+            rawType === "video" ||
+            (rawType !== "image" &&
+              (/\.(mp4|mov|webm|m4v|ogv|ogg)(\?|#|$)/i.test(mediaUrl) ||
+                mediaUrl.startsWith("data:video/")));
+
+          next[slot] = {
+            mediaType: isVideo ? "video" : "image",
+            mediaUrl,
+            title: String(item.title || "").trim(),
+            link: String(item.link || item.ctaLink || "").trim(),
+          };
+        }
+        setNavbarMenuBanners(next);
+      })
+      .catch(() => {
+        // Gracefully preserve existing dropdown design if fetch fails
+      });
 
     api
       .get("/banner/active", {
@@ -572,6 +684,7 @@ export default function Header() {
               {MENU_LINKS.map(({ to, label, id }) => {
                 const isMens = id === "mens";
                 const isNewArrival = id === "new-arrivals";
+                const isCombos = id === "combos";
                 const isSale = id === "sale";
                 const isMenuOpen = hoveredMenu === id;
                 const isActive =
@@ -712,14 +825,22 @@ export default function Header() {
                             </div>
                           </div>
 
-                          {/* Right Model Photo Slider */}
-                          <MegaMenuPromoSlider
-                            to="/mens"
-                            images={navbarBanners.mens}
+                          {/* Right Model Photo Slider / Dynamic Admin Banner Media */}
+                          <NavbarMenuBannerMedia
+                            banner={navbarMenuBanners.mens}
+                            defaultTo="/mens"
                             alt="Men's Fashion"
-                            fallbackImage={MEGA_MENU_FALLBACK_SLIDES.mens}
-                            isOpen={isMenuOpen}
                             onClick={handleSublinkClick}
+                            fallback={
+                              <MegaMenuPromoSlider
+                                to="/mens"
+                                images={navbarBanners.mens}
+                                alt="Men's Fashion"
+                                fallbackImage={MEGA_MENU_FALLBACK_SLIDES.mens}
+                                isOpen={isMenuOpen}
+                                onClick={handleSublinkClick}
+                              />
+                            }
                           />
                         </div>
                       </div>
@@ -843,12 +964,71 @@ export default function Header() {
                           </div>
 
                           {/* Right Model Photo Slider */}
-                          <MegaMenuPromoSlider
-                            to="/new-arrivals"
-                            images={navbarBanners.newArrivals}
+                          {/* Right New Arrivals Promo Slider / Dynamic Admin Banner Media */}
+                          <NavbarMenuBannerMedia
+                            banner={navbarMenuBanners.new_arrivals}
+                            defaultTo="/new-arrivals"
                             alt="New Arrivals Collection"
-                            fallbackImage={MEGA_MENU_FALLBACK_SLIDES.newArrivals}
-                            isOpen={isMenuOpen}
+                            onClick={handleSublinkClick}
+                            fallback={
+                              <MegaMenuPromoSlider
+                                to="/new-arrivals"
+                                images={navbarBanners.newArrivals}
+                                alt="New Arrivals Collection"
+                                fallbackImage={MEGA_MENU_FALLBACK_SLIDES.newArrivals}
+                                isOpen={isMenuOpen}
+                                onClick={handleSublinkClick}
+                              />
+                            }
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Mega Menu: COMBOS */}
+                    {isCombos && (
+                      <div
+                        className={`fixed top-[64px] sm:top-[80px] left-0 right-0 w-full mega-menu-glass shadow-xl transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] origin-top z-50 ${
+                          isMenuOpen
+                            ? "opacity-100 translate-y-0 scale-100 visible pointer-events-auto"
+                            : "opacity-0 -translate-y-2 scale-[0.985] invisible pointer-events-none"
+                        }`}
+                        onMouseEnter={() => handleMouseEnter(id)}
+                        onMouseLeave={() => handleMouseLeave(id)}
+                      >
+                        <div className="w-full max-w-[1440px] mx-auto px-8 sm:px-12 lg:px-16 py-8 flex items-start gap-12 lg:gap-16">
+                          {/* Left Heading */}
+                          <div className="w-36 sm:w-44 shrink-0 pt-1">
+                            <h3 className="text-sm uppercase tracking-[0.16em] font-semibold text-neutral-900">
+                              COMBOS
+                            </h3>
+                          </div>
+
+                          {/* Combo Navigation Links */}
+                          <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-x-10 lg:gap-x-14 pt-1">
+                            <div className="space-y-5">
+                              <Link
+                                to="/combos"
+                                onClick={handleSublinkClick}
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-semibold transition-colors"
+                              >
+                                View All Combos
+                              </Link>
+                              <Link
+                                to="/shop-the-look"
+                                onClick={handleSublinkClick}
+                                className="block text-[13px] sm:text-sm text-neutral-800 hover:text-[#102A55] font-normal transition-colors"
+                              >
+                                Shop The Look
+                              </Link>
+                            </div>
+                          </div>
+
+                          {/* Right Combos Dynamic Admin Banner Media */}
+                          <NavbarMenuBannerMedia
+                            banner={navbarMenuBanners.combos}
+                            defaultTo="/combos"
+                            alt="Curated Combos"
                             onClick={handleSublinkClick}
                           />
                         </div>
@@ -965,23 +1145,31 @@ export default function Header() {
                             </div>
                           </div>
 
-                          {/* Right Sale Promo Video */}
-                          <Link
-                            to="/sale"
+                          {/* Right Sale Promo Video / Dynamic Admin Banner Media */}
+                          <NavbarMenuBannerMedia
+                            banner={navbarMenuBanners.sale}
+                            defaultTo="/sale"
+                            alt="Sale Collection"
                             onClick={handleSublinkClick}
-                            className="relative w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-900 shadow-sm block group"
-                          >
-                            <video
-                              src="/video/jeans-video.mp4.mp4"
-                              poster={navbarBanners.sale[0] || "/images/12.webp"}
-                              autoPlay
-                              muted
-                              loop
-                              playsInline
-                              preload="metadata"
-                              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                            />
-                          </Link>
+                            fallback={
+                              <Link
+                                to="/sale"
+                                onClick={handleSublinkClick}
+                                className="relative w-64 sm:w-72 shrink-0 aspect-[3/4] overflow-hidden bg-neutral-900 shadow-sm block group"
+                              >
+                                <video
+                                  src="/video/jeans-video.mp4.mp4"
+                                  poster={navbarBanners.sale[0] || "/images/12.webp"}
+                                  autoPlay
+                                  muted
+                                  loop
+                                  playsInline
+                                  preload="metadata"
+                                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                />
+                              </Link>
+                            }
+                          />
                         </div>
                       </div>
                     )}
@@ -1353,6 +1541,13 @@ export default function Header() {
                     >
                       Shorts
                     </Link>
+                    <NavbarMenuBannerMedia
+                      banner={navbarMenuBanners.mens}
+                      defaultTo="/mens"
+                      alt="Men's Fashion"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="w-full mt-2"
+                    />
                   </div>
                 )}
               </div>
@@ -1435,6 +1630,13 @@ export default function Header() {
                     >
                       New In Jackets
                     </Link>
+                    <NavbarMenuBannerMedia
+                      banner={navbarMenuBanners.new_arrivals}
+                      defaultTo="/new-arrivals"
+                      alt="New Arrivals Collection"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="w-full mt-2"
+                    />
                   </div>
                 )}
               </div>
@@ -1475,19 +1677,69 @@ export default function Header() {
                         {cat.label} {cat.isPrimary && "→"}
                       </Link>
                     ))}
+                    <NavbarMenuBannerMedia
+                      banner={navbarMenuBanners.sale}
+                      defaultTo="/sale"
+                      alt="Sale Collection"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="w-full mt-2"
+                    />
                   </div>
                 )}
               </div>
 
-              <button
-                onClick={() => {
-                  setMobileDrawerOpen(false);
-                  navigate("/combos");
-                }}
-                className="block w-full p-3 text-sm font-bold text-neutral-900 hover:bg-neutral-50 rounded-lg uppercase tracking-wider text-left font-display"
-              >
-                COMBOS
-              </button>
+              <div>
+                <div className="w-full flex items-center justify-between rounded-lg hover:bg-neutral-50">
+                  <button
+                    onClick={() => {
+                      setMobileDrawerOpen(false);
+                      navigate("/combos");
+                    }}
+                    className="flex-1 p-3 text-sm font-bold text-neutral-900 uppercase tracking-wider text-left font-display"
+                  >
+                    COMBOS
+                  </button>
+                  {navbarMenuBanners.combos && (
+                    <button
+                      type="button"
+                      aria-label="Toggle COMBOS banner"
+                      onClick={() =>
+                        setMobileExpandedSection(
+                          mobileExpandedSection === "combos" ? null : "combos"
+                        )
+                      }
+                      className="p-3 text-neutral-500 hover:text-[#102A55] cursor-pointer"
+                    >
+                      <MdKeyboardArrowDown
+                        className={`transition-transform duration-200 ${
+                          mobileExpandedSection === "combos"
+                            ? "rotate-180 text-[#102A55]"
+                            : "text-neutral-400"
+                        }`}
+                        size={20}
+                      />
+                    </button>
+                  )}
+                </div>
+                {mobileExpandedSection === "combos" && navbarMenuBanners.combos && (
+                  <div className="ml-3 pl-3 border-l-2 border-[#102A55] space-y-1 py-1">
+                    <Link
+                      to="/combos"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="block p-2 text-xs font-bold text-[#102A55] uppercase tracking-wider"
+                    >
+                      View All Combos →
+                    </Link>
+                    <NavbarMenuBannerMedia
+                      banner={navbarMenuBanners.combos}
+                      defaultTo="/combos"
+                      alt="Curated Combos"
+                      onClick={() => setMobileDrawerOpen(false)}
+                      className="w-full mt-2"
+                    />
+                  </div>
+                )}
+              </div>
 
               <div className="pt-4 border-t border-neutral-100 mt-4 space-y-1">
                 <Link
