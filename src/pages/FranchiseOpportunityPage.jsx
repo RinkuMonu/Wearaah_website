@@ -14,6 +14,7 @@ import {
   FiLayers,
   FiLoader,
   FiMapPin,
+  FiRotateCw,
   FiShield,
   FiTrendingUp,
   FiUsers,
@@ -26,7 +27,6 @@ import {
 } from "../utils/normalizeProduct";
 import ProductCard from "../components/common/ProductCard";
 import { handleImageFallback } from "../utils/resolveImage";
-import FranchiseHandshakeHero from "../components/FranchiseHandshakeHero";
 
 const EMPTY_OBJECT = {};
 
@@ -72,31 +72,43 @@ const BENEFITS = [
     icon: FiTrendingUp,
     title: "Growing Men's Fashion Market",
     desc: "Be part of the men's fashion retail segment with a brand focused on contemporary style.",
+    image: "/assets/wearaah-three-models.png",
+    imageAlt: "Wearaah contemporary menswear collection",
   },
   {
     icon: FiAward,
     title: "Exclusive Brand Identity",
     desc: "Operate under Wearaah's established brand identity and signature visual presentation.",
+    image: "/images/15.jpg",
+    imageAlt: "Wearaah menswear editorial",
   },
   {
     icon: FiLayers,
     title: "Curated Product Collection",
     desc: "Offer customers a thoughtfully curated collection of contemporary men's fashion.",
+    image: "/images/category-blazers-wearaah-collection.jpeg",
+    imageAlt: "Wearaah curated blazer collection",
   },
   {
     icon: FiCompass,
     title: "Marketing Support",
     desc: "Explore brand marketing and promotional support aligned with Wearaah campaigns.",
+    image: "/assets/wearaah-denim-collage.png",
+    imageAlt: "Wearaah denim campaign and product details",
   },
   {
     icon: FiBriefcase,
     title: "Business Guidance",
     desc: "Get guidance from our team throughout the franchise evaluation and setup process.",
+    image: "/images/category-new-in-sporty-tee.png",
+    imageAlt: "Wearaah model wearing a contemporary sporty tee",
   },
   {
     icon: FiUsers,
     title: "Long-Term Partnership",
     desc: "Build a collaborative, long-term business relationship with the Wearaah team.",
+    image: "/images/shirt-main.jpg",
+    imageAlt: "Wearaah model wearing a men's shirt",
   },
 ];
 
@@ -211,6 +223,7 @@ export default function FranchiseOpportunityPage() {
 
   const [selectedShowcaseCat, setSelectedShowcaseCat] = useState("all");
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
+  const [flippedBenefits, setFlippedBenefits] = useState({});
 
   const liveProducts = useMemo(
     () => getAllReduxProducts(reduxProductsState),
@@ -375,17 +388,71 @@ export default function FranchiseOpportunityPage() {
     }
   };
 
+
+
+
+
+
+  const TimelineCard = ({ step, index }) => (
+  <motion.div
+    whileHover={{ y: -6 }}
+    transition={{ duration: 0.35 }}
+    className="relative group w-full p-5 sm:p-7 bg-white rounded-2xl border border-[#102A55]/10 shadow-[0_5px_25px_rgba(16,42,85,0.04)] hover:border-red-500/40 hover:shadow-[0_15px_40px_rgba(16,42,85,0.10)] transition-all duration-500 overflow-hidden"
+  >
+    {/* Hover Accent */}
+    <div className="absolute top-0 left-0 w-0 h-[3px] bg-gradient-to-r from-red-500 to-orange-400 group-hover:w-full transition-all duration-700" />
+
+    <div className="flex justify-between items-center mb-5">
+      <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-red-600">
+        Step {step.num}
+      </span>
+
+      <span className="text-[11px] font-medium text-neutral-300 tracking-widest">
+        0{index + 1}
+      </span>
+    </div>
+
+    <h3 className="text-base sm:text-xl font-semibold uppercase tracking-wide text-[#102A55] group-hover:text-red-600 transition-colors duration-300">
+      {step.title}
+    </h3>
+
+    <div className="w-9 h-[2px] bg-red-500 my-4 group-hover:w-16 transition-all duration-500" />
+
+    <p className="text-xs sm:text-sm text-neutral-500 leading-[1.9]">
+      {step.desc}
+    </p>
+
+    <div className="flex items-center gap-2 mt-6">
+      <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+      <span className="text-[9px] uppercase tracking-[0.2em] text-neutral-400">
+        Wearaah Journey
+      </span>
+    </div>
+  </motion.div>
+  );
+
+
+
   return (
     <div className="w-full bg-white text-neutral-900 overflow-x-hidden">
       {/* ─── 1. HERO SECTION ─── */}
-      <section className="relative bg-[#102A55] text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <section className="relative isolate bg-[#102A55] text-white overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url('/assets/wearaah-three-models.png')" }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#102A55]/75 via-[#102A55]/65 to-red-600/30"
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+          <div className="max-w-3xl">
             <motion.div
               variants={stagger}
               initial="hidden"
               animate="visible"
-              className="lg:col-span-6 space-y-5"
+              className="space-y-5"
             >
               <motion.span
                 variants={fadeUp}
@@ -440,13 +507,225 @@ export default function FranchiseOpportunityPage() {
                 </button>
               </motion.div>
             </motion.div>
-
-            <div className="lg:col-span-6">
-              <FranchiseHandshakeHero />
-            </div>
           </div>
         </div>
       </section>
+
+
+
+
+<section className="relative overflow-hidden bg-[#F8F8F6] py-20 sm:py-28">
+  {/* Background Decoration */}
+  <div className="absolute top-0 right-0 w-[450px] h-[450px] rounded-full bg-[#102A55]/[0.025] blur-3xl pointer-events-none" />
+
+  <div className="relative max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-14">
+
+    {/* Section Header */}
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      className="flex items-center justify-between mb-12 sm:mb-16"
+    >
+      <div className="flex items-center gap-3">
+        <span className="w-8 h-[1px] bg-red-600" />
+        <span className="text-[10px] sm:text-xs tracking-[0.35em] uppercase font-bold text-[#102A55]">
+          Discover Wearaah
+        </span>
+      </div>
+
+      <span className="hidden sm:block text-[10px] tracking-[0.25em] text-neutral-400 uppercase">
+        Est. In Style — Everyday
+      </span>
+    </motion.div>
+
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+      {/* LEFT CONTENT */}
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        className="lg:col-span-5 relative z-10"
+      >
+        <span className="inline-block text-[10px] font-semibold tracking-[0.3em] uppercase text-red-600 mb-6">
+          The Art of Dressing Well
+        </span>
+
+        <h2 className="text-[38px] sm:text-5xl xl:text-[64px] font-medium uppercase leading-[1.12] tracking-[-0.045em] text-[#102A55]">
+          MORE THAN
+          <br />
+          FASHION.
+          <br />
+          <span className="font-serif italic font-normal text-red-600 normal-case tracking-normal">
+            A way of life.
+          </span>
+        </h2>
+
+        <div className="flex items-center gap-4 my-8">
+          <div className="w-12 h-[2px] bg-red-600" />
+          <span className="text-[10px] tracking-[0.25em] uppercase text-neutral-400">
+            Designed for Him
+          </span>
+        </div>
+
+        <p className="text-sm sm:text-base leading-[1.9] text-neutral-600 max-w-lg">
+          Wearaah is a contemporary menswear brand built around the
+          art of effortless dressing. From refined everyday essentials
+          to statement-making styles, every collection brings together
+          modern silhouettes, timeless appeal and a distinctive sense
+          of confidence.
+        </p>
+
+        {/* Feature Cards */}
+        <div className="grid grid-cols-2 gap-3 mt-10">
+          <motion.div
+            whileHover={{ y: -5 }}
+            transition={{ duration: 0.3 }}
+            className="group p-5 bg-white border border-neutral-200/80 hover:border-[#102A55]/30 transition-all duration-300"
+          >
+            <span className="text-[10px] tracking-[0.2em] text-red-600 uppercase font-semibold">
+              01 / STYLE
+            </span>
+            <h3 className="text-sm font-semibold text-[#102A55] mt-3 uppercase tracking-wide">
+              Contemporary Fits
+            </h3>
+            <p className="text-xs leading-relaxed text-neutral-500 mt-2">
+              Modern silhouettes for the everyday man.
+            </p>
+          </motion.div>
+
+          <motion.div
+            whileHover={{ y: -5 }}
+            transition={{ duration: 0.3 }}
+            className="group p-5 bg-white border border-neutral-200/80 hover:border-[#102A55]/30 transition-all duration-300"
+          >
+            <span className="text-[10px] tracking-[0.2em] text-red-600 uppercase font-semibold">
+              02 / COLLECTION
+            </span>
+            <h3 className="text-sm font-semibold text-[#102A55] mt-3 uppercase tracking-wide">
+              Curated Essentials
+            </h3>
+            <p className="text-xs leading-relaxed text-neutral-500 mt-2">
+              From timeless classics to fresh arrivals.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Bottom Brand Signature */}
+        <div className="flex items-center gap-4 mt-10">
+          <div className="w-10 h-10 rounded-full border border-[#102A55]/20 flex items-center justify-center">
+            <span className="font-serif italic text-lg text-[#102A55]">W.</span>
+          </div>
+          <div>
+            <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#102A55]">
+              WEARAAH
+            </p>
+            <p className="text-[9px] tracking-[0.2em] uppercase text-neutral-400 mt-1">
+              Redefining Everyday Menswear
+            </p>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* RIGHT IMAGE COLLAGE */}
+      <motion.div
+        variants={stagger}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        className="lg:col-span-7 relative"
+      >
+        <div className="grid grid-cols-2 gap-3 sm:gap-5">
+
+          {/* Main Image */}
+          <motion.div
+            variants={fadeUp}
+            className="relative col-span-2 overflow-hidden group h-[250px] sm:h-[360px] lg:h-[390px]"
+          >
+            <img
+              src="/images/category-blazers-wearaah-collection.jpeg"
+              alt="Wearaah premium menswear collection"
+              loading="lazy"
+              decoding="async"
+              onError={(e) =>
+                handleImageFallback(e, "/images/placeholder.png")
+              }
+              className="w-full h-full object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+            />
+
+            <div className="absolute inset-0 bg-gradient-to-t from-[#08172E]/60 via-transparent to-transparent" />
+
+            <div className="absolute bottom-6 left-6 sm:bottom-8 sm:left-8">
+              <span className="text-[9px] tracking-[0.3em] uppercase text-white/70">
+                The Collection
+              </span>
+              <h3 className="font-serif italic text-2xl sm:text-4xl text-white mt-2">
+                Made to Stand Out.
+              </h3>
+            </div>
+
+            <div className="absolute top-5 right-5 border border-white/50 px-4 py-2 backdrop-blur-sm">
+              <span className="text-[9px] tracking-[0.25em] uppercase text-white">
+                WEARAAH / 001
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Secondary Image 1 */}
+          <motion.div
+            variants={fadeUp}
+            className="relative overflow-hidden group h-[180px] sm:h-[240px]"
+          >
+            <img
+              src="/images/shirt-main.jpg"
+              alt="Wearaah contemporary shirts"
+              loading="lazy"
+              decoding="async"
+              onError={(e) =>
+                handleImageFallback(e, "/images/placeholder.png")
+              }
+              className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-all duration-500" />
+            <span className="absolute bottom-4 left-4 text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-white font-semibold drop-shadow-lg">
+              Modern Classics
+            </span>
+          </motion.div>
+
+          {/* Secondary Image 2 */}
+          <motion.div
+            variants={fadeUp}
+            className="relative overflow-hidden group h-[180px] sm:h-[240px]"
+          >
+            <img
+              src="/images/jacket.webp"
+              alt="Wearaah jackets and outerwear"
+              loading="lazy"
+              decoding="async"
+              onError={(e) =>
+                handleImageFallback(e, "/images/placeholder.png")
+              }
+              className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-all duration-500" />
+            <span className="absolute bottom-4 left-4 text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-white font-semibold drop-shadow-lg">
+              Elevated Layers
+            </span>
+          </motion.div>
+
+        </div>
+
+        {/* Decorative Corner */}
+        <div className="absolute -bottom-5 -right-3 sm:-right-6 w-20 h-20 border-b border-r border-red-600/50 pointer-events-none" />
+      </motion.div>
+
+    </div>
+  </div>
+</section>
+
 
       {/* ─── 2. WHY PARTNER WITH WEARAAH? ─── */}
       <section id="why-wearaah" className="py-14 sm:py-20 bg-[#F0F5FC]">
@@ -468,6 +747,9 @@ export default function FranchiseOpportunityPage() {
               Key pillars designed to support partners looking to establish a modern
               menswear destination.
             </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#102A55]/60 mt-4">
+              Hover, tap, or focus a card to explore
+            </p>
           </motion.div>
 
           <motion.div
@@ -477,25 +759,83 @@ export default function FranchiseOpportunityPage() {
             viewport={{ once: true, amount: 0.15 }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {BENEFITS.map((item) => {
+            {BENEFITS.map((item, index) => {
               const Icon = item.icon;
+              const isFlipped = Boolean(flippedBenefits[item.title]);
               return (
                 <motion.div
                   key={item.title}
                   variants={fadeUp}
                   whileHover={{ y: -5 }}
                   transition={{ duration: 0.25 }}
-                  className="group bg-white rounded-2xl border border-neutral-200 p-6 sm:p-7 shadow-2xs hover:shadow-xl hover:border-[#102A55]/40 transition-all duration-300"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${isFlipped ? "Show front of" : "Explore"} ${item.title}`}
+                  onClick={() =>
+                    setFlippedBenefits((current) => ({
+                      ...current,
+                      [item.title]: !current[item.title],
+                    }))
+                  }
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      setFlippedBenefits((current) => ({
+                        ...current,
+                        [item.title]: !current[item.title],
+                      }));
+                    }
+                  }}
+                  className={`benefit-flip-card cursor-pointer rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#102A55] ${
+                    isFlipped ? "is-flipped" : ""
+                  }`}
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#102A55] text-white flex items-center justify-center mb-5 group-hover:bg-red-600 group-hover:scale-110 transition-all duration-300">
-                    <Icon size={22} className="transition-transform duration-300 group-hover:rotate-3" />
+                  <div className="benefit-flip-card-inner">
+                    <div className="benefit-flip-card-face rounded-2xl border border-neutral-200 bg-white p-6 sm:p-7 shadow-sm transition-shadow duration-300 hover:shadow-xl">
+                      <div className="flex items-center justify-between mb-9">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-400">
+                          Benefit {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <div className="w-12 h-12 rounded-xl bg-[#102A55] text-white flex items-center justify-center">
+                          <Icon size={22} />
+                        </div>
+                      </div>
+                      <h3 className="text-base sm:text-lg font-semibold text-neutral-900">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-neutral-600 mt-2 leading-relaxed">
+                        {item.desc}
+                      </p>
+                      <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#102A55] mt-6">
+                        <FiRotateCw size={13} />
+                        Discover more
+                      </span>
+                    </div>
+                    <div className="benefit-flip-card-face benefit-flip-card-back rounded-2xl overflow-hidden shadow-xl">
+                      <img
+                        src={item.image}
+                        alt={item.imageAlt}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#071A35]/95 via-[#102A55]/55 to-[#102A55]/10" />
+                      <div className="relative z-10 h-full min-h-[300px] flex flex-col justify-end p-6 sm:p-7 text-white">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-100">
+                          Wearaah Franchise Advantage
+                        </span>
+                        <h3 className="text-lg sm:text-xl font-semibold mt-2">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-white/85 mt-2 leading-relaxed">
+                          {item.desc}
+                        </p>
+                        <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-white mt-5">
+                          <FiRotateCw size={13} />
+                          Flip back
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="text-base sm:text-lg font-semibold text-neutral-900">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 mt-2 leading-relaxed">
-                    {item.desc}
-                  </p>
                 </motion.div>
               );
             })}
@@ -504,154 +844,225 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 3. ABOUT WEARAAH ─── */}
-      <section className="py-14 sm:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              className="lg:col-span-5 space-y-5"
-            >
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">
-                The Brand
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-[#102A55] leading-tight">
-                MORE THAN FASHION. A BRAND BUILT FOR MEN.
-              </h2>
-              <div className="w-14 h-1 bg-red-600 rounded-full" />
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                Wearaah is a contemporary men&apos;s fashion brand focused on refined
-                everyday silhouettes, quality presentation, and an evolving wardrobe
-                across casual, denim, and tailored essentials.
-              </p>
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="p-4 rounded-xl bg-[#F0F5FC] border border-[#102A55]/10">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#102A55]">
-                    Contemporary Style
-                  </p>
-                  <p className="text-xs text-neutral-600 mt-1">
-                    Curated fits for modern Indian men
-                  </p>
-                </div>
-                <div className="p-4 rounded-xl bg-[#F0F5FC] border border-[#102A55]/10">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#102A55]">
-                    Evolving Catalog
-                  </p>
-                  <p className="text-xs text-neutral-600 mt-1">
-                    Seasonal drops &amp; core staples
-                  </p>
-                </div>
-              </div>
-            </motion.div>
+ 
 
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              className="lg:col-span-7 grid grid-cols-2 gap-4"
-            >
-              {[
-                {
-                  src: "/images/category-blazers-wearaah-collection.jpeg",
-                  alt: "Wearaah Tailored Blazers",
-                },
-                {
-                  src: "/images/shirt-main.jpg",
-                  alt: "Wearaah Contemporary Shirts",
-                },
-                {
-                  src: "/images/jacket.webp",
-                  alt: "Wearaah Outerwear & Jackets",
-                },
-                {
-                  src: "/images/jeans.jpg",
-                  alt: "Wearaah Denim Collection",
-                },
-              ].map((img, i) => (
-                <motion.div
-                  key={img.src}
-                  variants={fadeUp}
-                  className={`overflow-hidden rounded-2xl border border-neutral-200 shadow-xs aspect-[4/3] ${
-                    i % 2 === 1 ? "sm:translate-y-4" : ""
-                  }`}
-                >
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    loading="lazy"
-                    decoding="async"
-                    onError={(e) =>
-                      handleImageFallback(e, "/images/placeholder.png")
-                    }
-                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </section>
+
+
 
       {/* ─── 4. WHAT MAKES THIS OPPORTUNITY INTERESTING? ─── */}
-      <section className="py-14 sm:py-20 bg-[#102A55] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-7">
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-400">
-                Retail Concept &amp; Categories
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-white mt-2">
-                WHAT MAKES THIS OPPORTUNITY INTERESTING?
-              </h2>
-            </div>
-            <div className="lg:col-span-5">
-              <ul className="space-y-2 text-xs sm:text-sm text-blue-100">
-                {INTERESTING_POINTS.map((point) => (
-                  <li key={point} className="flex items-center gap-2.5">
-                    <FiCheckCircle className="text-red-400 shrink-0" size={15} />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
-            {MENS_CATEGORIES.map((cat) => (
-              <Link
-                key={cat.name}
-                to={cat.to}
-                onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
-                className="group relative overflow-hidden rounded-2xl bg-white/10 border border-white/15 hover:border-white/50 aspect-[3/4] transition-all duration-300 hover:-translate-y-1 shadow-md hover:shadow-xl"
-              >
-                <img
-                  src={cat.image}
-                  alt={`Wearaah ${cat.name}`}
-                  loading="lazy"
-                  decoding="async"
-                  onError={(e) =>
-                    handleImageFallback(e, "/images/placeholder.png")
-                  }
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#102A55]/90 via-black/20 to-transparent" />
-                <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
-                  <span className="text-sm sm:text-base font-semibold uppercase tracking-wider text-white">
-                    {cat.name}
-                  </span>
+<section className="relative overflow-hidden bg-[#102A55] text-white py-20 sm:py-28">
+
+  {/* Background Effects */}
+  <div className="absolute inset-0 pointer-events-none overflow-hidden">
+    <div className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-blue-400/[0.06] blur-[120px]" />
+    <div className="absolute -bottom-40 -left-40 w-[450px] h-[450px] rounded-full bg-red-500/[0.05] blur-[120px]" />
+    <div className="absolute inset-0 opacity-[0.035]"
+      style={{
+        backgroundImage: "radial-gradient(#fff 0.7px, transparent 0.7px)",
+        backgroundSize: "22px 22px",
+      }}
+    />
+  </div>
+
+  <div className="relative max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-14">
+
+    {/* SECTION HEADER */}
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-14 sm:mb-20"
+    >
+
+      {/* Heading */}
+      <div className="lg:col-span-7">
+
+        <div className="flex items-center gap-3 mb-7">
+          <span className="w-10 h-[1px] bg-red-400" />
+          <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.35em] text-red-300">
+            The Wearaah Experience
+          </span>
+        </div>
+
+        <h2 className="text-[36px] sm:text-5xl lg:text-[65px] font-medium uppercase leading-[1.12] tracking-[-0.035em]">
+          MORE THAN
+          <br />
+          JUST A
+          <span className="font-serif italic font-normal text-red-300 normal-case tracking-normal ml-3">
+            Collection.
+          </span>
+        </h2>
+
+        <div className="flex items-center gap-4 mt-7">
+          <div className="w-14 h-[2px] bg-red-400" />
+          <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] text-blue-200/60">
+            Retail Concept & Categories
+          </span>
+        </div>
+
+      </div>
+
+      {/* Right Description */}
+      <div className="lg:col-span-5 lg:pl-8">
+
+        <p className="text-sm sm:text-base text-blue-100/80 leading-[1.9] mb-7 max-w-lg">
+          A thoughtfully curated world of menswear, bringing together
+          contemporary style, timeless essentials and versatile
+          wardrobe choices for the modern man.
+        </p>
+
+        <div className="space-y-3 border-t border-white/15 pt-5">
+          {INTERESTING_POINTS.map((point, index) => (
+            <motion.div
+              key={point}
+              initial={{ opacity: 0, x: 15 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.12, duration: 0.5 }}
+              className="flex items-center gap-3 group"
+            >
+              <FiCheckCircle
+                className="text-red-300 shrink-0 group-hover:scale-125 transition-transform duration-300"
+                size={16}
+              />
+              <span className="text-xs sm:text-sm text-blue-100/90 group-hover:text-white transition-colors duration-300">
+                {point}
+              </span>
+            </motion.div>
+          ))}
+        </div>
+
+      </div>
+    </motion.div>
+
+
+    {/* CATEGORY COLLECTION */}
+    <motion.div
+      variants={stagger}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.15 }}
+      className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"
+    >
+
+      {MENS_CATEGORIES.map((cat, index) => (
+        <motion.div
+          key={cat.name}
+          variants={fadeUp}
+          className="h-full"
+        >
+          <Link
+            to={cat.to}
+            onClick={() =>
+              window.scrollTo({ top: 0, behavior: "instant" })
+            }
+            className="group relative block overflow-hidden rounded-xl sm:rounded-2xl bg-white/5 border border-white/15 hover:border-red-300/70 aspect-[3/4] shadow-lg hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-all duration-500 hover:-translate-y-2"
+          >
+
+            {/* Category Image */}
+            <img
+              src={cat.image}
+              alt={`Wearaah ${cat.name}`}
+              loading="lazy"
+              decoding="async"
+              onError={(e) =>
+                handleImageFallback(e, "/images/placeholder.png")
+              }
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+            />
+
+            {/* Image Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#07162F] via-[#102A55]/15 to-black/10 opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
+            {/* Animated Red-Orange Hover Glow */}
+<div
+  className="absolute bottom-0 left-0 right-0 h-1/2
+  bg-gradient-to-t from-[#FF3D00]/80 via-[#F4511E]/35 to-transparent
+  opacity-0 translate-y-8
+  group-hover:opacity-100 group-hover:translate-y-0
+  transition-all duration-700 ease-out
+  pointer-events-none"
+/>
+
+            {/* Top Number & Line */}
+            <div className="absolute top-4 left-4 sm:top-6 sm:left-6 flex items-center gap-2">
+              <span className="text-[10px] sm:text-xs font-medium tracking-[0.2em] text-white/80">
+                0{index + 1}
+              </span>
+              <span className="w-6 sm:w-9 h-[1px] bg-red-300/80 group-hover:w-14 transition-all duration-500" />
+            </div>
+
+            {/* Hover Corner Decoration */}
+            <div className="absolute top-4 right-4 w-7 h-7 border-t border-r border-white/0 group-hover:border-white/70 transition-all duration-500" />
+
+            {/* Bottom Content */}
+            <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
+
+              <span className="block text-[8px] sm:text-[9px] uppercase tracking-[0.3em] text-red-300 mb-2 opacity-80 group-hover:opacity-100 transition-opacity">
+                Explore Collection
+              </span>
+
+              <div className="flex items-center justify-between gap-2">
+
+                <h3 className="text-sm sm:text-lg lg:text-xl font-semibold uppercase tracking-[0.08em] text-white leading-tight group-hover:translate-x-1 transition-transform duration-500">
+                  {cat.name}
+                </h3>
+
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-white/40 flex items-center justify-center shrink-0 bg-white/5 backdrop-blur-sm group-hover:bg-red-400 group-hover:border-red-400 transition-all duration-500">
                   <FiArrowRight
                     size={16}
-                    className="text-red-400 transition-transform duration-300 group-hover:translate-x-1"
+                    className="text-white transition-transform duration-500 group-hover:rotate-[-45deg]"
                   />
                 </div>
-              </Link>
-            ))}
-          </div>
+
+              </div>
+
+              <div className="w-0 h-[1px] bg-red-300 mt-4 group-hover:w-full transition-all duration-700" />
+
+            </div>
+
+            {/* Hover Light Effect */}
+            <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+          </Link>
+        </motion.div>
+      ))}
+
+    </motion.div>
+
+
+    {/* BOTTOM SIGNATURE */}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.7 }}
+      className="flex flex-col sm:flex-row items-center justify-between gap-5 mt-12 sm:mt-16 pt-7 border-t border-white/15"
+    >
+
+      <div className="flex items-center gap-3">
+        <span className="font-serif italic text-3xl text-red-300">W.</span>
+        <div className="w-[1px] h-8 bg-white/20" />
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-white">
+            WEARAAH
+          </p>
+          <p className="text-[8px] uppercase tracking-[0.2em] text-blue-200/50 mt-1">
+            The Modern Man's Wardrobe
+          </p>
         </div>
-      </section>
+      </div>
+
+      <p className="text-[9px] uppercase tracking-[0.3em] text-blue-200/50">
+        Style is an attitude. Wear it well.
+      </p>
+
+    </motion.div>
+
+  </div>
+</section>
+
 
       {/* ─── 4B. DYNAMIC WEARAAH PRODUCT SHOWCASE ─── */}
       <section id="wearaah-collection-showcase" className="py-14 sm:py-20 bg-[#F0F5FC] border-b border-[#102A55]/10">
@@ -763,101 +1174,274 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 5. FRANCHISE PARTNERSHIP PROCESS ─── */}
-      <section className="py-14 sm:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">
-              Step-by-Step Process
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-[#102A55] mt-2">
-              YOUR JOURNEY WITH WEARAAH
-            </h2>
-          </div>
+     <section className="relative overflow-hidden bg-[#F8F9FC] py-20 sm:py-28">
 
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-          >
-            {PROCESS_STEPS.map((step) => (
-              <motion.div
-                key={step.num}
-                variants={fadeUp}
-                className="relative p-6 rounded-2xl bg-[#F0F5FC] border border-[#102A55]/15 space-y-3"
+  {/* Background Decoration */}
+  <div className="absolute top-0 right-0 w-96 h-96 bg-[#102A55]/[0.025] blur-3xl rounded-full pointer-events-none" />
+  <div className="absolute bottom-0 left-0 w-96 h-96 bg-red-500/[0.025] blur-3xl rounded-full pointer-events-none" />
+
+  <div className="relative max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+
+    {/* HEADER */}
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      className="text-center max-w-2xl mx-auto mb-20"
+    >
+      <div className="flex items-center justify-center gap-3 mb-5">
+        <span className="w-9 h-[1px] bg-red-600" />
+        <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.35em] text-red-600">
+          The Wearaah Experience
+        </span>
+        <span className="w-9 h-[1px] bg-red-600" />
+      </div>
+
+      <h2 className="text-3xl sm:text-5xl font-medium uppercase tracking-tight text-[#102A55]">
+        YOUR JOURNEY WITH
+        <span className="block font-serif italic font-normal text-red-600 normal-case mt-2">
+          Wearaah.
+        </span>
+      </h2>
+
+      <p className="text-sm text-neutral-500 leading-relaxed mt-5">
+        Every great experience begins with a simple step.
+        Here's how your journey with Wearaah unfolds.
+      </p>
+    </motion.div>
+
+
+    {/* VERTICAL TIMELINE */}
+    <div className="relative">
+
+      {/* CENTRAL TIMELINE LINE - DESKTOP */}
+      <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-[#102A55]/10 overflow-hidden">
+        <motion.div
+          initial={{ scaleY: 0 }}
+          whileInView={{ scaleY: 1 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 2.5, ease: "easeInOut" }}
+          className="w-full h-full origin-top bg-gradient-to-b from-[#102A55] via-red-500 to-[#102A55]"
+        />
+      </div>
+
+      {/* MOBILE TIMELINE LINE */}
+      <div className="md:hidden absolute left-[19px] top-0 bottom-0 w-[2px] bg-[#102A55]/10 overflow-hidden">
+        <motion.div
+          initial={{ scaleY: 0 }}
+          whileInView={{ scaleY: 1 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 2.5, ease: "easeInOut" }}
+          className="w-full h-full origin-top bg-gradient-to-b from-[#102A55] via-red-500 to-[#102A55]"
+        />
+      </div>
+
+
+      {/* TIMELINE STEPS */}
+      <div className="space-y-12 md:space-y-0">
+
+        {PROCESS_STEPS.map((step, index) => {
+          const isLeft = index % 2 === 0;
+
+          return (
+            <div
+              key={step.num}
+              className="relative grid grid-cols-[40px_1fr] md:grid-cols-[1fr_80px_1fr] items-center md:min-h-[230px]"
+            >
+
+              {/* LEFT CONTENT */}
+              <div
+                className={`hidden md:flex ${
+                  isLeft
+                    ? "justify-end pr-12"
+                    : "justify-end pr-12"
+                }`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-[#102A55]">
+                {isLeft && (
+                  <motion.div
+                    initial={{ opacity: 0, x: -80 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{
+                      duration: 0.8,
+                      ease: [0.22, 1, 0.36, 1],
+                      delay: 0.1,
+                    }}
+                    className="w-full max-w-md"
+                  >
+                    <TimelineCard step={step} index={index} />
+                  </motion.div>
+                )}
+              </div>
+
+
+              {/* CENTRAL TIMELINE NODE */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.5 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="relative z-10 flex justify-center items-center"
+              >
+                <div className="relative w-10 h-10 rounded-full bg-white border-2 border-[#102A55] flex items-center justify-center shadow-[0_4px_20px_rgba(16,42,85,0.12)] group/node hover:border-red-500 hover:shadow-[0_0_25px_rgba(239,68,68,0.3)] transition-all duration-500">
+                  <span className="text-xs font-bold text-[#102A55]">
                     {step.num}
                   </span>
-                  <span className="w-8 h-1 rounded-full bg-red-600" />
+
+                  <span className="absolute inset-[-5px] rounded-full border border-red-500/30 animate-pulse" />
+
+                  <span className="absolute w-2.5 h-2.5 bg-red-500 rounded-full -top-1 -right-1 border-2 border-white" />
                 </div>
-                <h3 className="text-base sm:text-lg font-semibold text-neutral-900">
-                  {step.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                  {step.desc}
-                </p>
               </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+
+
+              {/* RIGHT CONTENT */}
+              <div className="hidden md:flex pl-12">
+                {!isLeft && (
+                  <motion.div
+                    initial={{ opacity: 0, x: 80 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{
+                      duration: 0.8,
+                      ease: [0.22, 1, 0.36, 1],
+                      delay: 0.1,
+                    }}
+                    className="w-full max-w-md"
+                  >
+                    <TimelineCard step={step} index={index} />
+                  </motion.div>
+                )}
+              </div>
+
+
+              {/* MOBILE CONTENT */}
+              <motion.div
+                initial={{
+                  opacity: 0,
+                  x: isLeft ? -45 : 45,
+                }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.7,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="md:hidden pl-4"
+              >
+                <TimelineCard step={step} index={index} />
+              </motion.div>
+
+            </div>
+          );
+        })}
+
+      </div>
+    </div>
+
+  </div>
+</section>
 
       {/* ─── 6. WHO CAN BECOME A PARTNER? ─── */}
-      <section className="py-14 sm:py-18 bg-[#F0F5FC] border-y border-[#102A55]/10">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl border border-neutral-200 p-6 sm:p-10 shadow-xs">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-              <div className="md:col-span-5 space-y-3">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">
-                  Partner Profile
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-semibold uppercase tracking-[0.04em] text-[#102A55]">
-                  WHO CAN BECOME A PARTNER?
-                </h2>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                  We welcome enquiries from motivated individuals and business
-                  owners who share a commitment to customer-first retail.
-                </p>
-              </div>
-              <div className="md:col-span-7 space-y-3">
-                {IDEAL_PARTNERS.map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-center gap-3 p-3.5 rounded-xl bg-[#F8FAFC] border border-neutral-200/80"
-                  >
-                    <FiCheckCircle className="text-[#102A55] shrink-0" size={18} />
-                    <span className="text-xs sm:text-sm font-medium text-neutral-800">
-                      {item}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+    
+<section className="py-14 sm:py-18 bg-[#F0F5FC] border-y border-[#102A55]/10">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="relative bg-white rounded-2xl border border-[#102A55]/10 p-6 sm:p-10 shadow-sm overflow-hidden">
+
+      {/* Subtle decorative accent */}
+      <div className="absolute top-0 left-0 w-1 h-full bg-[#102A55]" />
+      <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#F0F5FC] blur-2xl pointer-events-none" />
+
+      <div className="relative grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+
+        {/* Left Content */}
+        <div className="md:col-span-5 space-y-4">
+          <div className="flex items-center gap-3">
+            <span className="w-8 h-[2px] bg-red-600" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">
+              Partner Profile
+            </span>
+          </div>
+
+          <h2 className="text-2xl sm:text-3xl font-semibold uppercase tracking-[0.04em] leading-tight text-[#102A55]">
+            WHO CAN BECOME A <span className="text-red-600">PARTNER?</span>
+          </h2>
+
+          <p className="text-xs sm:text-sm text-neutral-600 leading-7 max-w-sm">
+            We welcome enquiries from motivated individuals and business
+            owners who share a commitment to customer-first retail.
+          </p>
+
+          <div className="pt-2 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-green-600" />
+            <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-neutral-500">
+              Become a part of Wearaah
+            </span>
           </div>
         </div>
-      </section>
+
+        {/* Right Partner Points */}
+        <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {IDEAL_PARTNERS.map((item, index) => (
+            <div
+              key={item}
+              className="group flex items-start gap-3 p-4 rounded-xl bg-[#F8FAFC] border border-neutral-200/80 hover:border-[#102A55]/30 hover:bg-[#F0F5FC] hover:shadow-sm transition-all duration-300"
+            >
+              <div className="w-8 h-8 shrink-0 rounded-lg bg-[#102A55]/[0.07] flex items-center justify-center group-hover:bg-[#102A55] transition-colors duration-300">
+                <FiCheckCircle
+                  className="text-[#102A55] group-hover:text-white transition-colors duration-300"
+                  size={17}
+                />
+              </div>
+
+              <div className="space-y-1">
+                <span className="block text-[10px] font-bold tracking-widest text-red-600">
+                  0{index + 1}
+                </span>
+                <span className="text-xs sm:text-sm font-medium text-neutral-800 leading-relaxed">
+                  {item}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
 
       {/* ─── 7. FRANCHISE ENQUIRY CTA ─── */}
-      <section className="py-12 sm:py-16 bg-[#102A55] text-white text-center">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-          <h2 className="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.06em] text-white">
-            LET&apos;S BUILD SOMETHING GREAT TOGETHER.
-          </h2>
-          <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed">
-            Interested in bringing Wearaah to your city? Tell us a little about
-            yourself and our team will connect with you.
-          </p>
-          <button
-            type="button"
-            onClick={() => scrollToSection("franchise-enquiry-form")}
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.14em] shadow-lg transition-all cursor-pointer"
-          >
-            <span>APPLY FOR FRANCHISE</span>
-            <FiArrowDown size={15} />
-          </button>
+      <section className="relative isolate overflow-hidden py-14 sm:py-20 bg-[#102A55] text-white">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url('/assets/wearaah-denim-details.png')" }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#102A55]/95 via-[#102A55]/80 to-[#D62828]/65"
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl space-y-5 text-left">
+            <h2 className="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.06em] text-white">
+              LET&apos;S BUILD SOMETHING GREAT TOGETHER.
+            </h2>
+            <p className="max-w-xl text-sm sm:text-base text-blue-100/90 leading-relaxed">
+              Interested in bringing Wearaah to your city? Tell us a little about
+              yourself and our team will connect with you.
+            </p>
+            <button
+              type="button"
+              onClick={() => scrollToSection("franchise-enquiry-form")}
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold uppercase tracking-[0.14em] shadow-lg transition-all cursor-pointer"
+            >
+              <span>APPLY FOR FRANCHISE</span>
+              <FiArrowDown size={15} />
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1108,48 +1692,88 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 9. FRANCHISE FAQ ─── */}
-      <section className="py-14 sm:py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">
-              Frequently Asked Questions
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-semibold uppercase tracking-[0.05em] text-[#102A55] mt-2">
-              Franchise FAQs
-            </h2>
-          </div>
+     
 
-          <div className="divide-y divide-neutral-200 border border-neutral-200 rounded-2xl overflow-hidden">
-            {FRANCHISE_FAQS.map((faq, idx) => {
-              const isOpen = openFaqIdx === idx;
-              return (
-                <div key={faq.q} className="bg-white">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
-                    className="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#F8FAFC] transition-colors cursor-pointer"
-                  >
-                    <span className="text-sm sm:text-base font-semibold text-neutral-900">
-                      {faq.q}
-                    </span>
-                    <FiChevronDown
-                      size={18}
-                      className={`text-[#102A55] shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+
+<section className="py-14 sm:py-20 bg-[#F7F9FC]">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div className="grid grid-cols-1 md:grid-cols-10 gap-8 md:gap-12">
+
+      {/* Left Side - 30% */}
+      <div className="md:col-span-3 md:sticky md:top-24 md:self-start">
+        <div className="flex items-center gap-3 mb-4">
+          <span className="w-8 h-[2px] bg-red-600" />
+          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-600">
+            Need Help?
+          </span>
         </div>
-      </section>
+
+        <h2 className="text-2xl sm:text-3xl font-semibold uppercase tracking-[0.04em] leading-tight text-[#102A55]">
+          Frequently Asked Questions
+        </h2>
+
+        <p className="text-xs sm:text-sm text-neutral-500 mt-4 leading-7">
+          Everything you need to know about becoming a Wearaah franchise
+          partner. Explore our frequently asked questions to learn more.
+        </p>
+
+        <div className="mt-6 pt-5 border-t border-[#102A55]/10">
+          <p className="text-xs font-semibold text-[#102A55]">
+            Still have questions?
+          </p>
+          <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
+            Our team is happy to help you.
+          </p>
+        </div>
+      </div>
+
+      {/* Right Side - 70% */}
+      <div className="md:col-span-7 space-y-3">
+        {FRANCHISE_FAQS.map((faq, idx) => (
+          <div
+            key={faq.q}
+            className="group bg-white rounded-xl border border-neutral-200 hover:border-[#102A55]/30 hover:shadow-md hover:shadow-[#102A55]/5 overflow-hidden transition-all duration-300"
+          >
+            <div className="px-4 sm:px-6 py-5 flex items-center gap-4 cursor-pointer">
+              <span className="text-xs font-bold tracking-wider text-neutral-400 group-hover:text-red-600 transition-colors">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+
+              <span className="flex-1 text-sm sm:text-base font-semibold text-neutral-800 group-hover:text-[#102A55] transition-colors">
+                {faq.q}
+              </span>
+
+              <span className="w-8 h-8 rounded-full bg-[#F0F5FC] text-[#102A55] flex items-center justify-center shrink-0 group-hover:bg-[#102A55] group-hover:text-white transition-all duration-300">
+                <FiChevronDown
+                  size={17}
+                  className="transition-transform duration-300 group-hover:rotate-180"
+                />
+              </span>
+            </div>
+
+            {/* Answer on Hover */}
+            <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-in-out">
+              <div className="overflow-hidden">
+                <div className="pl-11 sm:pl-14 pr-5 sm:pr-8 pb-5">
+                  <div className="border-l-2 border-red-500/50 pl-4">
+                    <p className="text-xs sm:text-sm text-neutral-600 leading-7">
+                      {faq.a}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
 
       {/* ─── 10. FINAL CTA ─── */}
       <section className="py-14 sm:py-18 bg-[#102A55] text-white text-center border-t border-white/15">
