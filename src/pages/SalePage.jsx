@@ -25,6 +25,7 @@ import { useAuth } from "../components/service/AuthContext";
 import { addProductToCart } from "../utils/cartActions";
 import { getAllReduxProducts } from "../utils/normalizeProduct";
 import CategorySubNav, { matchesSubcategory } from "../components/common/CategorySubNav";
+import CategoryBannerVideo from "../components/common/CategoryBannerVideo";
 import { normalizeCategory, isCategoryMatch } from "./MensPage";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
@@ -388,6 +389,8 @@ export default function SalePage() {
             <FiTag size={12} /> Up To 50% Off
           </span>
         </div>
+
+        <CategoryBannerVideo category={selectedCategory} />
 
         <CategorySubNav
           selectedCategory={selectedCategory}

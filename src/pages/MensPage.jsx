@@ -24,6 +24,7 @@ import { useAuth } from "../components/service/AuthContext";
 import { addProductToCart } from "../utils/cartActions";
 import { getAllReduxProducts, resolveCanonicalCategory } from "../utils/normalizeProduct";
 import CategorySubNav, { matchesSubcategory } from "../components/common/CategorySubNav";
+import CategoryBannerVideo from "../components/common/CategoryBannerVideo";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
@@ -530,6 +531,8 @@ export default function MensPage() {
             ? "Men"
             : CATEGORIES.find((c) => c.id === selectedCategory)?.label || "Men's Collection"}
         </h1>
+
+        <CategoryBannerVideo category={selectedCategory} />
 
         <CategorySubNav
           selectedCategory={selectedCategory}

@@ -19,6 +19,7 @@ import {
 } from "../features/subCategory/subCategorySlice";
 import { fatchBrands } from "../features/Brands/brandSlice";
 import ProductCard from "./common/ProductCard";
+import CategoryBannerVideo from "./common/CategoryBannerVideo";
 import { toast } from "react-toastify";
 import {
   addToWishlist,
@@ -1400,6 +1401,10 @@ const ProductListingPage = () => {
               </p>
             </div>
           </div>
+        </div>
+
+        <div className="px-4 sm:px-6 lg:px-10 mt-5">
+          <CategoryBannerVideo category={category} className="mb-0" />
         </div>
 
         <div className="flex flex-col px-10 lg:flex-row justify-between mt-5 items-start lg:items-center gap-4 mb-6 pb-4 border-b border-gray-200">

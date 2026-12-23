@@ -30,6 +30,7 @@ const MENU_LINKS = [
   { to: "/", label: "HOME", id: "home" },
   { to: "/mens", label: "MENS", id: "mens" },
   { to: "/new-arrivals", label: "NEW ARRIVALS", id: "new-arrivals" },
+  { to: "/combos", label: "COMBOS", id: "combos" },
   { to: "/sale", label: "SALE", id: "sale" },
 ];
 
@@ -567,7 +568,7 @@ export default function Header() {
               <FiMenu size={22} strokeWidth={1.5} />
             </button>
 
-            <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8 text-[12px] xl:text-[13px] tracking-[0.14em] font-semibold uppercase text-neutral-900">
+            <nav className="hidden lg:flex items-center space-x-5 xl:space-x-7 text-[12px] xl:text-[13px] tracking-[0.14em] font-semibold uppercase text-neutral-900">
               {MENU_LINKS.map(({ to, label, id }) => {
                 const isMens = id === "mens";
                 const isNewArrival = id === "new-arrivals";
@@ -1477,6 +1478,16 @@ export default function Header() {
                   </div>
                 )}
               </div>
+
+              <button
+                onClick={() => {
+                  setMobileDrawerOpen(false);
+                  navigate("/combos");
+                }}
+                className="block w-full p-3 text-sm font-bold text-neutral-900 hover:bg-neutral-50 rounded-lg uppercase tracking-wider text-left font-display"
+              >
+                COMBOS
+              </button>
 
               <div className="pt-4 border-t border-neutral-100 mt-4 space-y-1">
                 <Link

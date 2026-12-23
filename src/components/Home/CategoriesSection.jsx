@@ -1,7 +1,8 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import api, { getApiOrigin } from "../service/axios";
 import { fetchCategories } from "../../features/Category/categorySlice";
 import { fetchBanner } from "../../features/Banner/bannerSlice";
 import { fetchProducts } from "../../features/Productlist/ProductSlice";
@@ -15,6 +16,22 @@ import {
 const EMPTY_ARRAY = [];
 const EMPTY_OBJECT = {};
 
+const normalizeClothingKey = (value) =>
+  String(value || "")
+    .toLowerCase()
+    .replace(/&/g, " ")
+    .replace(/[^a-z0-9]+/g, "")
+    .replace(/(shirt|pant|blazer|jacket)s$/, "$1");
+
+const resolveVideoUrl = (rawUrl) => {
+  if (!rawUrl || typeof rawUrl !== "string") return "";
+  const cleaned = rawUrl.trim().replace(/\\/g, "/");
+  if (!cleaned) return "";
+  if (/^https?:\/\//i.test(cleaned) || cleaned.startsWith("data:")) return cleaned;
+  const origin = getApiOrigin();
+  return `${origin}${cleaned.startsWith("/") ? "" : "/"}${cleaned}`;
+};
+
 export default function CategoriesSection() {
   const dispatch = useDispatch();
   const prefersReducedMotion = useReducedMotion();
@@ -23,6 +40,8 @@ export default function CategoriesSection() {
   const banners = useSelector(
     (state) => state.banner?.banners?.["delivery"] ?? EMPTY_ARRAY
   );
+  const [categoryVideoMap, setCategoryVideoMap] = useState({});
+  const [failedVideos, setFailedVideos] = useState({});
 
   useEffect(() => {
     dispatch(fetchCategories());
@@ -34,6 +53,32 @@ export default function CategoriesSection() {
       })
     );
   }, [dispatch]);
+
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .get("/banner-videos/category/active")
+      .then(({ data }) => {
+        if (cancelled) return;
+        const list = Array.isArray(data?.banners) ? data.banners : [];
+        const nextMap = {};
+        for (const item of list) {
+          const key = normalizeClothingKey(item?.clothingItem);
+          const url = resolveVideoUrl(item?.videoUrl || item?.url);
+          if (key && url && !nextMap[key]) {
+            nextMap[key] = url;
+          }
+        }
+        setCategoryVideoMap(nextMap);
+        setFailedVideos({});
+      })
+      .catch(() => {
+        // Keep category image fallback if category video fetch fails
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const categoriesToRender = React.useMemo(() => {
     const rawList = Array.isArray(categories)
@@ -60,17 +105,21 @@ export default function CategoriesSection() {
           Number(a.displayOrder ?? 999) - Number(b.displayOrder ?? 999)
       )
       .slice(0, 8)
-      .map((cat) => ({
-        _id: cat._id,
-        name: cat.name,
-        slug: cat.slug || cat.name?.toLowerCase().replace(/\s+/g, "-"),
-        image: resolveImageUrl(
-          cat.smallimage || cat.bannerimage || cat.image,
-          "/images/placeholder.png"
-        ),
-        itemCount: "Shop Now",
-      }));
-  }, [categories, reduxProductsState]);
+      .map((cat) => {
+        const videoUrl = categoryVideoMap[normalizeClothingKey(cat.name)] || "";
+        return {
+          _id: cat._id,
+          name: cat.name,
+          slug: cat.slug || cat.name?.toLowerCase().replace(/\s+/g, "-"),
+          videoUrl,
+          image: resolveImageUrl(
+            cat.smallimage || cat.bannerimage || cat.image,
+            "/images/placeholder.png"
+          ),
+          itemCount: "Shop Now",
+        };
+      });
+  }, [categories, reduxProductsState, categoryVideoMap]);
 
   if (categoriesToRender.length === 0 && (!banners || banners.length === 0)) {
     return null;
@@ -122,14 +171,29 @@ export default function CategoriesSection() {
                 to={`/productlist?category=${encodeURIComponent(category.slug)}&ctd=${category._id}`}
                 className="group relative block aspect-[3/4] overflow-hidden bg-neutral-900 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-400 border border-neutral-200"
               >
-                <img
-                  src={category.image}
-                  alt={category.name}
-                  className="w-full h-full object-cover transition-[transform,opacity] duration-600 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
-                  loading="lazy"
-                  decoding="async"
-                  onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
-                />
+                {category.videoUrl && !failedVideos[category._id] ? (
+                  <video
+                    src={category.videoUrl}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover transition-[transform,opacity] duration-600 ease-out group-hover:scale-105 opacity-95 group-hover:opacity-100"
+                    onError={() =>
+                      setFailedVideos((prev) => ({ ...prev, [category._id]: true }))
+                    }
+                  />
+                ) : (
+                  <img
+                    src={category.image}
+                    alt={category.name}
+                    className="w-full h-full object-cover transition-[transform,opacity] duration-600 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                    loading="lazy"
+                    decoding="async"
+                    onError={(e) => handleImageFallback(e, "/images/placeholder.png")}
+                  />
+                )}
 
                 {/* Gradient Vignette */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
