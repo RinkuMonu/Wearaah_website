@@ -1,30 +1,42 @@
 import { useState } from 'react';
 import { FaHeadset, FaChevronDown } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 const SupportAccordion = ({ isOpenGrid = false }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const toggleAccordion = () => setIsOpen(!isOpen);
-
-  const supportConditions = [
-    "Free shipping on orders over ₹999",
-    "30-day easy returns & exchanges",
-    "24/7 customer support via chat/phone",
-    "Secure payments with Razorpay/UPI",
-    "Premium members get priority support"
+  const supportTopics = [
+    {
+      title: 'Orders and delivery',
+      description: 'Ask about order status, tracking updates, or delivery concerns.',
+    },
+    {
+      title: 'Returns and refunds',
+      description: 'Get help with return or exchange requests and refund updates.',
+    },
+    {
+      title: 'Product or order issue',
+      description: 'Report an incorrect, damaged, missing, or quality-related item.',
+    },
+    {
+      title: 'Payments and account',
+      description: 'Get help with payment issues, account access, or checkout questions.',
+    },
   ];
 
   return (
     <div className={`relative ${isOpenGrid ? 'md:col-span-1' : ''}`}>
       <button
         type="button"
-        onClick={toggleAccordion}
+        onClick={() => setIsOpen((open) => !open)}
+        aria-expanded={isOpen}
+        aria-controls="support-complaint-content"
         className="group flex items-center py-4 rounded-2xl justify-between px-5 w-full bg-white border border-gray-200 shadow-sm hover:border-blue-200 hover:shadow-md transition-all duration-300 cursor-pointer"
       >
         <div className="flex items-center gap-2.5">
           <FaHeadset className="text-xl text-[#102A55] transition-colors" />
           <span className="font-semibold text-sm text-neutral-900">
-            Support
+            Help / Complaint
           </span>
         </div>
         <FaChevronDown 
@@ -35,29 +47,58 @@ const SupportAccordion = ({ isOpenGrid = false }) => {
       </button>
 
       <div 
+        id="support-complaint-content"
         className={`overflow-hidden transition-all duration-500 ease-in-out bg-white rounded-2xl shadow-sm ${
           isOpen 
-            ? 'max-h-96 opacity-100 mt-4 border border-gray-200' 
+          ? 'max-h-[900px] opacity-100 mt-4 border border-gray-200' 
             : 'max-h-0 opacity-0 border-0'
         }`}
       >
-        <div className="p-6 space-y-4">
-          <h4 className="font-bold text-lg text-neutral-900 border-b border-gray-200 pb-2">
-            Support Conditions
+        <div className="p-5 sm:p-6 space-y-5">
+          <div>
+          <h4 className="font-bold text-lg text-neutral-900">
+            How can we help?
           </h4>
-          <ul className="space-y-2 text-sm text-neutral-700">
-            {supportConditions.map((condition, index) => (
-              <li key={index} className="flex items-start gap-3 p-3 pl-0 bg-white/60 rounded-xl hover:bg-white transition-colors">
-                <div className="w-6 h-6 bg-[#102A55] rounded-full flex items-center justify-center text-white text-xs font-bold mt-0.5 shrink-0">
-                  ✓
-                </div>
-                <span className='text-black'>{condition}</span>
-              </li>
-            ))}
+          <p className="text-sm text-neutral-600 mt-1 leading-relaxed">
+            Choose a topic below, or contact our team to report a problem or
+            share feedback.
+          </p>
+          </div>
+
+          <ul className="grid gap-3 sm:grid-cols-2">
+          {supportTopics.map((topic) => (
+            <li
+              key={topic.title}
+              className="rounded-xl border border-gray-200 bg-[#F8FAFC] p-4"
+            >
+              <h5 className="text-sm font-semibold text-[#102A55]">
+                {topic.title}
+              </h5>
+              <p className="mt-1 text-xs leading-relaxed text-neutral-600">
+                {topic.description}
+              </p>
+            </li>
+          ))}
           </ul>
-          <button className="w-full mt-4 bg-[#102A55] hover:bg-[#0A1D3D] text-white py-2.5 px-4 rounded-xl font-semibold text-sm transition-all duration-300 shadow-md hover:shadow-lg">
-            Contact Support
-          </button>
+
+          <div className="rounded-xl border border-[#102A55]/10 bg-[#F0F5FC] p-4">
+          <h5 className="text-sm font-semibold text-[#102A55]">
+            Raising a complaint?
+          </h5>
+          <p className="mt-1 text-xs leading-relaxed text-neutral-700">
+            Include your order ID (if applicable), the email or phone number
+            on your account, and a short description of the issue. Please
+            never share your password, OTP, or full card details.
+          </p>
+          </div>
+
+          <Link
+          to="/contact-us"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#102A55] px-4 py-3 text-sm font-semibold text-white shadow-md transition-colors hover:bg-[#0A1D3D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102A55]"
+          >
+          <FaHeadset aria-hidden="true" />
+          Contact Customer Care
+          </Link>
         </div>
       </div>
     </div>
