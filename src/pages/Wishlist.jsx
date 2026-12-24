@@ -154,8 +154,11 @@ const Wishlist = () => {
 
   // Calculate discount if available
   const calculateDiscount = (mrp, price) => {
-    if (!mrp || !price || mrp === price) return null;
-    return Math.round(((mrp - price) / mrp) * 100);
+    const mrpNum = Number(mrp);
+    const priceNum = Number(price);
+    if (!mrpNum || !priceNum || mrpNum <= priceNum) return null;
+    const pct = Math.round(((mrpNum - priceNum) / mrpNum) * 100);
+    return pct > 0 ? pct : null;
   };
 
   return (
@@ -196,7 +199,6 @@ const Wishlist = () => {
               const variantData = item.variant;
               const productData = item.product;
               const isOutOfStock = item.isOutOfStock;
-              const discount = calculateDiscount(variantData?.mrp, variantData?.price);
               
               const cvFirstImg =
                 productData?.colorVariants?.[0]?.images?.[0]?.url ||
@@ -210,8 +212,9 @@ const Wishlist = () => {
                 cvFirstImg;
               const productImage = resolveImageUrl(rawImage, DEFAULT_PRODUCT_IMAGES[0]);
               const productName = variantData?.title || productData?.name || 'Wearaah Product';
-              const productPrice = variantData?.price || productData?.price || 0;
-              const productMrp = variantData?.mrp || productData?.mrp || productPrice;
+              const productPrice = Number(variantData?.price || productData?.price || 0);
+              const productMrp = Number(variantData?.mrp || productData?.mrp || productPrice);
+              const discount = calculateDiscount(productMrp, productPrice);
               
               return (
                 <div
@@ -248,7 +251,7 @@ const Wishlist = () => {
                         <span className="px-2 py-0.5 bg-black text-white text-[10px] font-normal tracking-widest uppercase">
                           OUT OF STOCK
                         </span>
-                      ) : discount ? (
+                      ) : discount > 0 ? (
                         <span className="px-2 py-0.5 bg-black text-white text-[10px] font-normal tracking-widest uppercase">
                           {discount}% OFF
                         </span>

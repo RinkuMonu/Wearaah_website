@@ -68,7 +68,7 @@ function LoginModalContent({
 
   const resolvedBannerImage = bannerImage
     ? resolveImageUrl(bannerImage)
-    : "/images/9.webp";
+    : "/assets/wearaah-boutique-partnership.jpg";
 
   const [step, setStep] = useState("phone");
   const [phone, setPhone] = useState("");
@@ -462,31 +462,31 @@ function LoginModalContent({
 
       {/* Modal */}
       <div className="fixed inset-0 z-999 flex items-center justify-center p-4">
-        <div className="w-full max-w-3xl bg-white shadow-2xl border border-neutral-100 overflow-hidden animate-in zoom-in-95 duration-200">
-          <div className="grid grid-cols-1 md:grid-cols-2 min-h-[460px]">
+        <div className="w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-[#EAEAEA] overflow-hidden animate-in zoom-in-95 duration-200">
+          <div className="grid grid-cols-1 md:grid-cols-12 min-h-[490px]">
 
             {/* Dynamic Login Banner */}
-            <div className="relative hidden md:block overflow-hidden bg-neutral-900">
+            <div className="relative hidden md:block md:col-span-5 overflow-hidden bg-[#0A1D3D]">
               <img
                 src={resolvedBannerImage}
                 alt={bannerHeading}
-                className="absolute inset-0 w-full h-full object-cover opacity-85 transition-transform duration-700 hover:scale-105"
+                className="absolute inset-0 w-full h-full object-cover object-center opacity-90 transition-transform duration-700 hover:scale-105"
                 onError={(e) => {
-                  if (!e.currentTarget.src.endsWith("/images/9.webp")) {
-                    e.currentTarget.src = "/images/9.webp";
+                  if (!e.currentTarget.src.endsWith("/images/15.jpg")) {
+                    e.currentTarget.src = "/images/15.jpg";
                   }
                 }}
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#07162E]/95 via-[#07162E]/35 to-black/10" />
 
               {!hideBannerContent && (
-                <div className="absolute inset-x-6 bottom-8 text-white">
-                  <span className="text-[10px] font-bold tracking-[0.25em] text-[#102A55] uppercase block mb-1">
+                <div className="absolute inset-x-6 bottom-7 text-white">
+                  <span className="inline-block text-[10px] font-semibold tracking-[0.22em] text-blue-200 uppercase mb-2">
                     {bannerHeading}
                   </span>
 
-                  <h4 className="text-xl font-serif font-light leading-snug">
+                  <h4 className="text-lg font-serif font-normal leading-snug text-white">
                     {bannerSubheading}
                   </h4>
                 </div>
@@ -494,30 +494,30 @@ function LoginModalContent({
             </div>
 
             {/* Form Column */}
-            <div className="p-8 sm:p-10 flex flex-col justify-center relative bg-white">
+            <div className="md:col-span-7 p-7 sm:p-10 flex flex-col justify-center relative bg-white">
               <button
                 onClick={onClose}
-                className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center text-neutral-400 hover:text-black hover:bg-neutral-100 transition-colors"
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#F7F6F2] flex items-center justify-center text-neutral-500 hover:text-[#102A55] hover:bg-[#EAEAEA] transition-colors cursor-pointer"
                 aria-label="Close"
               >
-                <X size={18} />
+                <X size={17} />
               </button>
 
               <div className="mb-6">
                 <img
-                  src="/logo/WEARAAH_Logo_4K_Transparent.png"
+                  src="/logo/wearaahpnglogo.png"
                   alt="Wearaah"
-                  className="h-8 w-auto object-contain mb-3"
+                  className="h-8 w-auto object-contain mb-4"
                   onError={(e) => {
-                    e.currentTarget.src = "/logo/wearaah-transparent.png";
+                    e.currentTarget.src = "/logo/wearaah-logo.png";
                   }}
                 />
 
-                <div className="text-[10px] font-bold tracking-[0.25em] text-[#102A55] uppercase mb-1">
+                <div className="text-[10px] font-semibold tracking-[0.22em] text-[#102A55] uppercase mb-1">
                   Client Portal
                 </div>
 
-                <h3 className="text-2xl font-serif font-normal text-neutral-900">
+                <h3 className="text-2xl font-serif font-normal text-[#1E1E1E] tracking-tight">
                   {step === "profile"
                     ? "Complete Your Account"
                     : step === "otp"
@@ -525,12 +525,12 @@ function LoginModalContent({
                       : "Welcome to Wearaah"}
                 </h3>
 
-                <p className="text-xs text-neutral-500 mt-1 font-light">
+                <p className="text-xs text-neutral-500 mt-1.5 leading-relaxed">
                   {step === "phone"
-                    ? "Enter your mobile number or continue with Google"
+                    ? "Sign in with your mobile number or continue with Google."
                     : step === "profile"
-                      ? "Tell us your name and email to finish creating your account"
-                      : `Enter the 6-digit code sent to +91 ${phone}`}
+                      ? "Add your name and email to finish creating your account."
+                      : `Enter the 6-digit verification code sent to +91 ${phone}`}
                 </p>
               </div>
 
@@ -538,12 +538,12 @@ function LoginModalContent({
               {step === "phone" && (
                 <div className="space-y-4">
                   <div>
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
+                    <label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#102A55] block mb-2">
                       Mobile Number
                     </label>
 
-                    <div className="flex items-center border border-neutral-300 focus-within:border-[#102A55] transition-colors rounded-xs overflow-hidden">
-                      <span className="px-3 py-3 text-xs font-semibold text-neutral-500 bg-neutral-50 border-r border-neutral-200">
+                    <div className="flex items-center border border-neutral-200 bg-[#F7F6F2]/60 focus-within:bg-white focus-within:border-[#102A55] focus-within:ring-2 focus-within:ring-[#102A55]/10 transition-all rounded-xl overflow-hidden">
+                      <span className="px-3.5 py-3 text-xs font-semibold text-[#102A55] bg-[#F7F6F2] border-r border-neutral-200">
                         +91
                       </span>
 
@@ -553,19 +553,19 @@ function LoginModalContent({
                         value={phone}
                         onChange={handlePhoneChange}
                         maxLength={10}
-                        className="w-full px-3 py-3 text-sm text-neutral-900 outline-none"
+                        className="w-full px-3.5 py-3 text-sm text-neutral-900 bg-transparent outline-none placeholder:text-neutral-400"
                       />
                     </div>
 
                     {phone.length > 0 && !isValidPhone && (
-                      <p className="text-[11px] text-red-500 mt-1">
+                      <p className="text-[11px] text-red-600 mt-1.5">
                         Please enter a valid 10-digit mobile number starting with 6–9.
                       </p>
                     )}
                   </div>
 
                   {error && (
-                    <p className="text-xs text-red-600 p-2.5 bg-red-50 border border-red-200 rounded-xs break-words">
+                    <p className="text-xs text-red-600 p-3 bg-red-50 border border-red-200 rounded-xl break-words">
                       {error}
                     </p>
                   )}
@@ -574,17 +574,17 @@ function LoginModalContent({
                     type="button"
                     disabled={!isValidPhone || loading}
                     onClick={sendOtp}
-                    className="w-full py-3.5 px-4 bg-[#102A55] hover:bg-[#0A1D3D] text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
+                    className="w-full py-3.5 px-4 rounded-xl bg-[#102A55] hover:bg-[#0A1D3D] text-white font-semibold text-xs uppercase tracking-[0.18em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm cursor-pointer"
                   >
                     {loading ? "Sending Passcode..." : "Send Verification Code"}
                   </button>
 
-                  <div className="flex items-center gap-3 pt-1" aria-hidden="true">
-                    <span className="h-px flex-1 bg-neutral-200" />
+                  <div className="flex items-center gap-3 py-1" aria-hidden="true">
+                    <span className="h-px flex-1 bg-[#EAEAEA]" />
                     <span className="text-[10px] font-semibold tracking-[0.2em] text-neutral-400">
                       OR
                     </span>
-                    <span className="h-px flex-1 bg-neutral-200" />
+                    <span className="h-px flex-1 bg-[#EAEAEA]" />
                   </div>
 
                   {googleUnavailable ? (
@@ -595,7 +595,7 @@ function LoginModalContent({
                           "Google sign-in is not configured. Please check VITE_GOOGLE_CLIENT_ID and backend GOOGLE_CLIENT_ID."
                         )
                       }
-                      className="w-full min-h-12 flex items-center justify-center gap-3 border border-neutral-300 bg-white text-sm font-medium text-neutral-700 hover:bg-neutral-50 transition-colors"
+                      className="w-full min-h-12 flex items-center justify-center gap-3 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-700 hover:bg-[#F7F6F2] transition-colors cursor-pointer"
                     >
                       <FcGoogle size={20} />
                       Continue with Google
@@ -633,7 +633,7 @@ function LoginModalContent({
                   className="space-y-4"
                 >
                   <div>
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
+                    <label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#102A55] block mb-1.5">
                       Full Name
                     </label>
 
@@ -643,13 +643,13 @@ function LoginModalContent({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       maxLength={50}
-                      className="w-full px-3.5 py-3 text-sm border border-neutral-300 focus:border-[#c5a059] transition-colors outline-none rounded-xs"
+                      className="w-full px-3.5 py-3 text-sm border border-neutral-200 bg-[#F7F6F2]/60 focus:bg-white focus:border-[#102A55] focus:ring-2 focus:ring-[#102A55]/10 transition-all outline-none rounded-xl"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
+                    <label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#102A55] block mb-1.5">
                       Email Address
                     </label>
 
@@ -658,18 +658,18 @@ function LoginModalContent({
                       placeholder="you@example.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-3.5 py-3 text-sm border border-neutral-300 focus:border-[#c5a059] transition-colors outline-none rounded-xs"
+                      className="w-full px-3.5 py-3 text-sm border border-neutral-200 bg-[#F7F6F2]/60 focus:bg-white focus:border-[#102A55] focus:ring-2 focus:ring-[#102A55]/10 transition-all outline-none rounded-xl"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
+                    <label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#102A55] block mb-1.5">
                       Verified Mobile Number
                     </label>
 
-                    <div className="flex border border-neutral-200 bg-neutral-50 rounded-xs">
-                      <span className="inline-flex items-center px-3.5 text-sm font-medium text-neutral-600 border-r border-neutral-200">
+                    <div className="flex border border-neutral-200 bg-[#F7F6F2] rounded-xl overflow-hidden">
+                      <span className="inline-flex items-center px-3.5 text-sm font-semibold text-[#102A55] border-r border-neutral-200">
                         +91
                       </span>
 
@@ -684,7 +684,7 @@ function LoginModalContent({
                   </div>
 
                   {error && (
-                    <p className="text-xs text-red-600 p-2.5 bg-red-50 border border-red-200 rounded-xs">
+                    <p className="text-xs text-red-600 p-3 bg-red-50 border border-red-200 rounded-xl">
                       {error}
                     </p>
                   )}
@@ -692,7 +692,7 @@ function LoginModalContent({
                   <button
                     type="submit"
                     disabled={loading || !fullName.trim() || !email.trim()}
-                    className="w-full py-3.5 px-4 bg-neutral-950 hover:bg-[#c5a059] hover:text-black text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
+                    className="w-full py-3.5 px-4 rounded-xl bg-[#102A55] hover:bg-[#0A1D3D] text-white font-semibold text-xs uppercase tracking-[0.18em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm cursor-pointer"
                   >
                     {loading ? "Saving..." : "Complete Signup"}
                   </button>
@@ -703,7 +703,7 @@ function LoginModalContent({
               {step === "otp" && (
                 <div className="space-y-4">
                   <div>
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-neutral-700 block mb-1.5">
+                    <label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#102A55] block mb-2">
                       6-Digit Passcode
                     </label>
 
@@ -715,13 +715,13 @@ function LoginModalContent({
                         setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
                       }
                       maxLength={6}
-                      className="w-full px-4 py-3 text-center text-xl tracking-[0.4em] font-mono border border-neutral-300 focus:border-[#102A55] transition-colors outline-none rounded-xs"
+                      className="w-full px-4 py-3 text-center text-xl tracking-[0.4em] font-mono border border-neutral-200 bg-[#F7F6F2]/60 focus:bg-white focus:border-[#102A55] focus:ring-2 focus:ring-[#102A55]/10 transition-all outline-none rounded-xl"
                       autoFocus
                     />
                   </div>
 
                   {error && (
-                    <p className="text-xs text-red-600 p-2.5 bg-red-50 border border-red-200 rounded-xs break-words">
+                    <p className="text-xs text-red-600 p-3 bg-red-50 border border-red-200 rounded-xl break-words">
                       {error}
                     </p>
                   )}
@@ -730,7 +730,7 @@ function LoginModalContent({
                     type="button"
                     onClick={verifyOtp}
                     disabled={otp.length !== 6 || loading}
-                    className="w-full py-3.5 px-4 bg-neutral-950 hover:bg-[#102A55] hover:text-white text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-md"
+                    className="w-full py-3.5 px-4 rounded-xl bg-[#102A55] hover:bg-[#0A1D3D] text-white font-semibold text-xs uppercase tracking-[0.18em] transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm cursor-pointer"
                   >
                     {loading ? "Verifying..." : "Verify & Access Bag"}
                   </button>
@@ -743,7 +743,7 @@ function LoginModalContent({
                         setOtp("");
                         setError("");
                       }}
-                      className="text-xs text-neutral-500 hover:text-neutral-900 transition-colors underline"
+                      className="text-xs text-neutral-500 hover:text-[#102A55] transition-colors underline cursor-pointer"
                     >
                       Change Number
                     </button>
@@ -752,13 +752,17 @@ function LoginModalContent({
                       type="button"
                       onClick={sendOtp}
                       disabled={loading}
-                      className="text-xs text-[#102A55] hover:underline disabled:opacity-50"
+                      className="text-xs font-medium text-[#102A55] hover:underline disabled:opacity-50 cursor-pointer"
                     >
                       Resend Code
                     </button>
                   </div>
                 </div>
               )}
+
+              <p className="mt-6 pt-4 border-t border-[#EAEAEA] text-[10px] tracking-[0.14em] uppercase text-neutral-400 text-center">
+                Secure OTP &amp; Google Sign-In · Instant Access to Orders &amp; Wishlist
+              </p>
             </div>
           </div>
         </div>

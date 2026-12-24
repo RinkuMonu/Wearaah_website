@@ -112,7 +112,9 @@ export default function CountdownBanner({ offer: propOffer }) {
   if (hidden) return null;
 
   const accent = offer.accentColor || "#ED1C24";
-  const bg = offer.backgroundColor || "#000000";
+  const rawBg = offer.backgroundColor || "#000000";
+  const isNoBgColor = rawBg === "none" || rawBg === "transparent";
+  const bg = isNoBgColor ? "transparent" : rawBg;
   const bgImg = offer.backgroundImage
     ? resolveImageUrl(offer.backgroundImage, "")
     : "";
@@ -122,21 +124,27 @@ export default function CountdownBanner({ offer: propOffer }) {
       className="relative w-full overflow-hidden text-white border-y border-white/15"
       style={{ backgroundColor: bg, borderColor: accent }}
     >
-      {/* Background with mood overlay */}
+      {/* Background image (clean when Background = None, tinted otherwise) */}
       {bgImg && (
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity scale-105 transition-transform duration-1000"
+          className={
+            isNoBgColor
+              ? "absolute inset-0 bg-cover bg-center"
+              : "absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity scale-105 transition-transform duration-1000"
+          }
           style={{
             backgroundImage: `url("${bgImg}")`,
           }}
         />
       )}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: `linear-gradient(to right, ${bg}, ${bg}D9, ${bg}E6)`,
-        }}
-      />
+      {!isNoBgColor && (
+        <div
+          className="absolute inset-0"
+          style={{
+            background: `linear-gradient(to right, ${bg}, ${bg}D9, ${bg}E6)`,
+          }}
+        />
+      )}
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8">
         {/* Left: Brand Announcement */}
