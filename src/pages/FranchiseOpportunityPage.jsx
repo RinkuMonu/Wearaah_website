@@ -375,83 +375,245 @@ export default function FranchiseOpportunityPage() {
   };
 
   return (
-    <div className="w-full bg-[#F7F6F2] text-[#242424] font-sans overflow-x-hidden">
-      {/* ─── 1. EDITORIAL CAMPAIGN HERO ─── */}
-      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            animate="visible"
-            className="lg:col-span-6 px-6 sm:px-10 lg:px-16 py-14 sm:py-20 lg:py-24 space-y-6"
-          >
-            <motion.p
-              variants={fadeUp}
-              className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]"
-            >
-              Wearaah Retail Partnership
-            </motion.p>
+    <div className="w-full bg-white text-neutral-900 overflow-x-hidden">
+      {/* ─── 1. HERO SECTION ─── */}
+    
+<section className="relative isolate min-h-[580px] sm:min-h-[650px] lg:min-h-[700px] bg-[#081B38] text-white overflow-hidden">
 
-            <motion.h1
-              variants={fadeUp}
-              className="font-serif text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-tight leading-[1.06] text-[#1E1E1E]"
-            >
-              Build Your Business With Wearaah.
-            </motion.h1>
+  {/* Background Image */}
+  <motion.div
+    initial={{ scale: 1.12 }}
+    animate={{ scale: 1 }}
+    transition={{ duration: 2, ease: "easeOut" }}
+    aria-hidden="true"
+    className="absolute inset-0 bg-cover bg-center lg:bg-[center_35%]"
+    style={{
+      backgroundImage: "url('/assets/wearaah-three-models.png')",
+    }}
+  />
 
-            <motion.p
-              variants={fadeUp}
-              className="text-base sm:text-lg font-medium text-[#102A55]"
-            >
-              Bring a Modern Men&apos;s Fashion Destination to Your City.
-            </motion.p>
+  {/* Cinematic Blue Overlay */}
+  <div className="absolute inset-0 bg-gradient-to-r from-[#07172F]/95 via-[#102A55]/90 via-55% to-[#102A55]/45" />
 
-            <motion.p
-              variants={fadeUp}
-              className="text-sm sm:text-base text-[#5A5A5A] leading-relaxed max-w-xl font-light"
-            >
-              Partner with Wearaah and become part of a growing men&apos;s fashion
-              brand. Explore an opportunity to build your own fashion retail business
-              with a brand focused on contemporary men&apos;s style.
-            </motion.p>
+  <div className="absolute inset-0 bg-gradient-to-t from-[#07172F]/70 via-transparent to-[#07172F]/20" />
 
-            <motion.div
-              variants={fadeUp}
-              className="pt-2 flex flex-col sm:flex-row gap-3.5"
-            >
-              <button
-                type="button"
-                onClick={() => scrollToSection("why-wearaah")}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer"
-              >
-                <span>EXPLORE THE OPPORTUNITY</span>
-                <FiArrowDown size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection("franchise-enquiry-form")}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-transparent hover:bg-[#F7F6F2] text-[#1E1E1E] border border-[#1E1E1E]/30 text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer"
-              >
-                <span>BECOME A FRANCHISE PARTNER</span>
-                <FiArrowRight size={14} />
-              </button>
-            </motion.div>
+  {/* Subtle Red Glow */}
+  <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-red-600/10 blur-[140px] rounded-full pointer-events-none" />
+
+  {/* Decorative Lines */}
+  <div className="absolute top-0 left-[8%] w-px h-full bg-white/[0.07] hidden lg:block" />
+  <div className="absolute top-0 left-[38%] w-px h-full bg-white/[0.05] hidden lg:block" />
+
+  {/* Main Content */}
+  <div className="relative z-10 max-w-7xl mx-auto min-h-[580px] sm:min-h-[650px] lg:min-h-[700px] px-4 sm:px-6 lg:px-8 flex items-center py-14 sm:py-16">
+
+    <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-5 w-full">
+
+      {/* LEFT SIDE - TEXT CONTENT */}
+      <div className="lg:col-span-7 relative z-20">
+
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          animate="visible"
+          className="space-y-6 sm:space-y-7"
+        >
+
+          {/* Brand Badge */}
+          <motion.div variants={fadeUp}>
+            <span className="inline-flex items-center gap-3 border border-white/20 bg-white/[0.08] backdrop-blur-md px-4 py-2 rounded-full">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-70 animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
+              </span>
+
+              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
+                Wearaah Franchise Program
+              </span>
+            </span>
           </motion.div>
 
-          <div className="lg:col-span-6">
-            <div className="aspect-[4/3.6] sm:aspect-[16/11] lg:aspect-[4/4.2] w-full overflow-hidden bg-neutral-200">
-              <img
-                src="/assets/wearaah-boutique-partnership.jpg"
-                alt="Wearaah Flagship Menswear Boutique"
-                loading="eager"
-                decoding="async"
-                onError={(e) => handleImageFallback(e, "/images/15.jpg")}
-                className="w-full h-full object-cover object-center"
+          {/* Main Heading */}
+          <motion.div variants={fadeUp} className="space-y-3">
+
+            <p className="text-[11px] sm:text-xs font-medium tracking-[0.3em] uppercase text-red-400">
+              Fashion. Vision. Entrepreneurship.
+            </p>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-[58px] xl:text-[66px] font-semibold uppercase tracking-[0.035em] leading-[1.08] text-white">
+              BUILD YOUR
+              <br />
+              BUSINESS WITH
+              <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-white/65">
+                WEARAAH.
+              </span>
+            </h1>
+
+            <div className="w-20 h-[3px] bg-red-600 mt-5" />
+          </motion.div>
+
+          {/* Supporting Heading */}
+          <motion.p
+            variants={fadeUp}
+            className="text-lg sm:text-xl lg:text-[22px] font-medium text-blue-100 tracking-wide leading-relaxed"
+          >
+            Bring a Modern Men&apos;s Fashion Destination to Your City.
+          </motion.p>
+
+          {/* Description */}
+          <motion.p
+            variants={fadeUp}
+            className="text-sm sm:text-base text-white/75 leading-7 max-w-xl"
+          >
+            Partner with Wearaah and become part of a growing men&apos;s
+            fashion brand. Explore an opportunity to build your own fashion
+            retail business with a brand focused on contemporary men&apos;s style.
+          </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div
+            variants={fadeUp}
+            className="pt-2 flex flex-col sm:flex-row gap-3.5"
+          >
+
+            <button
+              type="button"
+              onClick={() => scrollToSection("why-wearaah")}
+              className="group/btn relative inline-flex items-center justify-center gap-3 px-6 sm:px-7 py-4 bg-red-600 hover:bg-red-700 text-white text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] rounded-sm overflow-hidden transition-all duration-300 shadow-xl shadow-red-950/30 cursor-pointer"
+            >
+              <span className="absolute inset-0 bg-white/10 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300" />
+
+              <span className="relative">
+                Explore the Opportunity
+              </span>
+
+              <FiArrowDown
+                className="relative transition-transform duration-300 group-hover/btn:translate-y-1"
+                size={15}
               />
-            </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection("franchise-enquiry-form")}
+              className="group/btn inline-flex items-center justify-center gap-3 px-6 sm:px-7 py-4 border border-white/50 hover:border-white bg-white/5 hover:bg-white text-white hover:text-[#102A55] text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] rounded-sm backdrop-blur-sm transition-all duration-300 cursor-pointer"
+            >
+              <span>Become a Franchise Partner</span>
+
+              <FiArrowRight
+                className="transition-transform duration-300 group-hover/btn:translate-x-1"
+                size={15}
+              />
+            </button>
+
+          </motion.div>
+
+          {/* Brand Signature */}
+          <motion.div
+            variants={fadeUp}
+            className="pt-3 flex items-center gap-4"
+          >
+            <span className="w-10 h-px bg-red-500" />
+
+            <span className="text-[10px] uppercase tracking-[0.25em] text-white/55 font-medium">
+              Redefining Modern Men&apos;s Fashion
+            </span>
+          </motion.div>
+
+        </motion.div>
+      </div>
+
+      {/* RIGHT SIDE - ANIMATED FASHION VISUAL */}
+      <motion.div
+        initial={{ opacity: 0, x: 70, scale: 0.9 }}
+        animate={{ opacity: 1, x: 0, scale: 1 }}
+        transition={{
+          duration: 1.3,
+          delay: 0.5,
+          ease: "easeOut",
+        }}
+        className="lg:col-span-5 relative flex items-center justify-center mt-5 lg:mt-0"
+      >
+
+        {/* Ambient Glow */}
+        <div className="absolute w-64 h-64 sm:w-80 sm:h-80 bg-red-600/20 rounded-full blur-[90px]" />
+
+        {/* Decorative Circle */}
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{
+            duration: 35,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+          className="absolute w-[85%] aspect-square rounded-full border border-dashed border-white/15"
+        />
+
+        {/* Animated GIF Frame */}
+        <motion.div
+          animate={{ y: [0, -12, 0] }}
+          transition={{
+            duration: 5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="relative z-10 w-full max-w-[420px] aspect-[4/5] rounded-2xl overflow-hidden border border-white/20 shadow-2xl shadow-black/40 bg-[#102A55]/60"
+        >
+
+          <img
+            src="/assets/wearaah-fashion-motion.gif"
+            alt="Wearaah men's fashion campaign"
+            className="w-full h-full object-cover"
+          />
+
+          {/* Image Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#07172F]/85 via-transparent to-[#07172F]/10 pointer-events-none" />
+
+          {/* Top Label */}
+          <div className="absolute top-5 left-5">
+            <span className="text-[9px] uppercase tracking-[0.25em] text-white/80 border border-white/30 bg-black/10 backdrop-blur-md px-3 py-2">
+              The Fashion Collection
+            </span>
           </div>
-        </div>
-      </section>
+
+          {/* Bottom Label */}
+          <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+
+            <div>
+              <p className="text-[9px] uppercase tracking-[0.25em] text-white/70">
+                The Wearaah Edit
+              </p>
+
+              <p className="text-xl sm:text-2xl font-semibold tracking-[0.12em] text-white mt-1">
+                OWN YOUR STYLE.
+              </p>
+            </div>
+
+
+          </div>
+        </motion.div>
+
+        {/* Decorative Corner Accents */}
+        <div className="absolute -top-4 right-0 sm:right-2 w-16 h-16 border-t-2 border-r-2 border-red-500/70 rounded-tr-2xl pointer-events-none" />
+
+        <div className="absolute -bottom-4 left-0 sm:left-2 w-16 h-16 border-b-2 border-l-2 border-white/30 rounded-bl-2xl pointer-events-none" />
+
+      </motion.div>
+
+    </div>
+  </div>
+
+  {/* Bottom Right Editorial Label */}
+  <div className="absolute bottom-6 right-8 hidden xl:flex items-center gap-3 text-white/50">
+    <span className="text-[9px] uppercase tracking-[0.25em]">
+      Wearaah / Established Style
+    </span>
+    <span className="w-8 h-px bg-red-500" />
+  </div>
+
+</section>
+
 
       {/* ─── 2. WHY PARTNER WITH WEARAAH? ─── */}
       <section id="why-wearaah" className="py-16 sm:py-24 bg-[#F7F6F2] border-b border-[#EAEAEA]">
