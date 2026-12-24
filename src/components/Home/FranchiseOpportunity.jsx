@@ -2,7 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
-import { handleImageFallback } from "../../utils/resolveImage";
 
 export default function FranchiseOpportunity() {
   const prefersReducedMotion = useReducedMotion();
@@ -27,15 +26,18 @@ export default function FranchiseOpportunity() {
       className="bg-[#FFFFFF] border-t border-[#EAEAEA] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
-        {/* Left: Large Editorial Menswear Lifestyle Photograph */}
+        {/* Left: Large Editorial Menswear Lifestyle Video */}
         <motion.div {...reveal(0)} className="lg:col-span-6">
           <div className="aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/4.3] w-full overflow-hidden bg-neutral-200">
-            <img
-              src="/assets/wearaah-boutique-partnership.jpg"
-              alt="Partner with Wearaah — Contemporary Menswear Retail"
-              loading="lazy"
-              decoding="async"
-              onError={(e) => handleImageFallback(e, "/images/15.jpg")}
+            <video
+              src="/video/formal-video.mp4"
+              poster="/assets/wearaah-boutique-partnership.jpg"
+              autoPlay={!prefersReducedMotion}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="Partner with Wearaah — Contemporary Menswear Retail"
               className="w-full h-full object-cover object-center hover:scale-[1.02] transition-transform duration-700 ease-out"
             />
           </div>
