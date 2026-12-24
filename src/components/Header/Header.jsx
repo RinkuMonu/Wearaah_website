@@ -204,12 +204,6 @@ function MegaMenuPromoSlider({
   );
 }
 
-const ANNOUNCEMENT_MESSAGES = [
-  { text: "DISCOVER THE LATEST MEN'S COLLECTION", to: "/shop-the-look" },
-  { text: "UPGRADE YOUR STYLE WITH WEARAAH", to: "/mens" },
-  { text: "BUY JEANS ONLY ₹2599", to: "/mens?category=jeans" },
-];
-
 const EMPTY_OBJECT = {};
 
 export default function Header() {
@@ -272,6 +266,9 @@ export default function Header() {
     newArrivals: [],
     sale: [],
   });
+  const [announcements, setAnnouncements] = useState([]);
+  const [showAnnouncementBar, setShowAnnouncementBar] = useState(false);
+  const lastAnnouncementFetchRef = useRef(0);
   const [navbarMenuBanners, setNavbarMenuBanners] = useState({
     mens: null,
     new_arrivals: null,
@@ -313,6 +310,64 @@ export default function Header() {
       }
       return null;
     };
+
+    const fetchAnnouncements = async (force = false) => {
+      const now = Date.now();
+      if (!force && now - lastAnnouncementFetchRef.current < 15000) {
+        return;
+      }
+      lastAnnouncementFetchRef.current = now;
+
+      try {
+        const { data } = await api.get("/announcement-bar");
+        if (cancelled) return;
+
+        if (data?.success === false || data?.isVisible === false) {
+          setShowAnnouncementBar(false);
+          setAnnouncements([]);
+          return;
+        }
+
+        const rawMessages = Array.isArray(data?.messages) ? data.messages : [];
+        const activeMessages = rawMessages
+          .filter(
+            (item) =>
+              item &&
+              item.isActive !== false &&
+              String(item.text || "").trim().length > 0
+          )
+          .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0))
+          .map((item, idx) => ({
+            id: String(item._id || item.id || idx),
+            text: String(item.text).trim(),
+            link: String(item.link || item.to || "").trim(),
+          }));
+
+        if (activeMessages.length === 0) {
+          setShowAnnouncementBar(false);
+          setAnnouncements([]);
+          return;
+        }
+
+        setAnnouncements(activeMessages);
+        setShowAnnouncementBar(true);
+      } catch {
+        if (!cancelled) {
+          setShowAnnouncementBar(false);
+          setAnnouncements([]);
+        }
+      }
+    };
+
+    fetchAnnouncements(true);
+
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === "visible") {
+        fetchAnnouncements(false);
+      }
+    };
+    window.addEventListener("focus", handleVisibilityOrFocus);
+    document.addEventListener("visibilitychange", handleVisibilityOrFocus);
 
     api
       .get("/navbar-menu-banners")
@@ -410,6 +465,8 @@ export default function Header() {
 
     return () => {
       cancelled = true;
+      window.removeEventListener("focus", handleVisibilityOrFocus);
+      document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
     };
   }, []);
 
@@ -630,31 +687,100 @@ export default function Header() {
   return (
     <>
       {/* ─── 1. TOP ANNOUNCEMENT BAR ─── */}
-      <div className="bg-black text-white text-[11px] sm:text-[12px] font-medium tracking-[0.16em] uppercase py-2.5 relative z-40 overflow-hidden">
-        <div className="animate-ticker will-change-transform">
-          {[0, 1].map((copyIdx) => (
-            <div
-              key={copyIdx}
-              aria-hidden={copyIdx === 1}
-              className="flex shrink-0 items-center gap-10 sm:gap-14 pr-10 sm:pr-14"
+      {showAnnouncementBar && announcements.length > 0 && (() => {
+        const renderAnnouncementItem = (message, key, isDuplicate = false) => {
+          const content = (
+            <>
+              <span className="text-[#102A55] font-black text-xs sm:text-sm">&gt;</span>
+              <span className="text-white/95">{message.text}</span>
+              <span className="text-[#102A55] font-black text-xs sm:text-sm">&lt;</span>
+            </>
+          );
+          const itemClass =
+            "flex shrink-0 items-center gap-2 whitespace-nowrap transition-opacity duration-200 hover:opacity-80";
+          const link = message.link;
+
+          if (!link) {
+            return (
+              <div key={key} className={itemClass}>
+                {content}
+              </div>
+            );
+          }
+
+          if (/^https?:\/\//i.test(link)) {
+            return (
+              <a
+                key={key}
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={message.text}
+                tabIndex={isDuplicate ? -1 : undefined}
+                className={`${itemClass} cursor-pointer`}
+              >
+                {content}
+              </a>
+            );
+          }
+
+          const internalTo = link.startsWith("/") ? link : `/${link}`;
+          return (
+            <Link
+              key={key}
+              to={internalTo}
+              aria-label={message.text}
+              tabIndex={isDuplicate ? -1 : undefined}
+              className={`${itemClass} cursor-pointer`}
             >
-              {[...ANNOUNCEMENT_MESSAGES, ...ANNOUNCEMENT_MESSAGES].map((message, msgIdx) => (
-                <Link
-                  to={message.to}
-                  key={`${copyIdx}-${msgIdx}`}
-                  aria-label={message.text}
-                  tabIndex={copyIdx === 1 ? -1 : undefined}
-                  className="flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap transition-opacity duration-200 hover:opacity-80"
+              {content}
+            </Link>
+          );
+        };
+
+        if (prefersReducedMotion) {
+          return (
+            <div className="bg-black text-white text-[11px] sm:text-[12px] font-medium tracking-[0.16em] uppercase py-2.5 relative z-40 overflow-hidden">
+              <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-2 px-4">
+                {announcements.map((message, idx) =>
+                  renderAnnouncementItem(message, message.id || idx, false)
+                )}
+              </div>
+            </div>
+          );
+        }
+
+        const isSingle = announcements.length === 1;
+        const groupItems = isSingle
+          ? announcements
+          : [...announcements, ...announcements];
+
+        return (
+          <div className="bg-black text-white text-[11px] sm:text-[12px] font-medium tracking-[0.16em] uppercase py-2.5 relative z-40 overflow-hidden">
+            <div className="animate-ticker will-change-transform">
+              {[0, 1].map((copyIdx) => (
+                <div
+                  key={copyIdx}
+                  aria-hidden={copyIdx === 1}
+                  className={
+                    isSingle
+                      ? "flex min-w-[100vw] shrink-0 items-center justify-center px-6"
+                      : "flex shrink-0 items-center gap-10 sm:gap-14 pr-10 sm:pr-14"
+                  }
                 >
-                  <span className="text-[#102A55] font-black text-xs sm:text-sm">&gt;</span>
-                  <span className="text-white/95">{message.text}</span>
-                  <span className="text-[#102A55] font-black text-xs sm:text-sm">&lt;</span>
-                </Link>
+                  {groupItems.map((message, msgIdx) =>
+                    renderAnnouncementItem(
+                      message,
+                      `${copyIdx}-${message.id || msgIdx}-${msgIdx}`,
+                      copyIdx === 1
+                    )
+                  )}
+                </div>
               ))}
             </div>
-          ))}
-        </div>
-      </div>
+          </div>
+        );
+      })()}
 
       {/* ─── 2. MAIN HEADER ─── */}
       {(() => {

@@ -225,7 +225,7 @@ export default function Footer() {
             <ul className="space-y-2.5 sm:space-y-3 text-[13px] sm:text-[14px] text-neutral-800 font-normal">
               <li>
                 <Link
-                  to="/productlist?search=Shirt"
+                  to="/mens?category=topwear"
                   onClick={scrollToTop}
                   className="hover:text-[#102A55] transition-colors block"
                 >
