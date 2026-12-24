@@ -406,12 +406,15 @@ footer .bg-white span {
   color: #102A55 !important;
 }
 
-footer ul a {
+footer ul a,
+footer ul button {
   position: relative;
   display: inline-block !important;
+  color: inherit;
 }
 
-footer ul a::after {
+footer ul a::after,
+footer ul button::after {
   content: "";
   position: absolute;
   left: 0;
@@ -424,7 +427,8 @@ footer ul a::after {
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-footer ul a:hover::after {
+footer ul a:hover::after,
+footer ul button:hover::after {
   transform: scaleX(1);
 }
 

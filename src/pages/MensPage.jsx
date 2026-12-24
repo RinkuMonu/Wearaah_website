@@ -24,7 +24,6 @@ import { useAuth } from "../components/service/AuthContext";
 import { addProductToCart } from "../utils/cartActions";
 import { getAllReduxProducts, resolveCanonicalCategory } from "../utils/normalizeProduct";
 import CategorySubNav, { matchesSubcategory } from "../components/common/CategorySubNav";
-import CategoryBannerVideo from "../components/common/CategoryBannerVideo";
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
@@ -46,9 +45,24 @@ export const CATEGORIES = [
   { id: "cargo", label: "Cargo" },
 ];
 
+export const TOPWEAR_CATEGORIES = [
+  "shirts",
+  "t-shirts",
+  "hoodies-sweatshirts",
+  "sweaters",
+  "jackets",
+  "blazers",
+];
+
+export const getCategoryDisplayLabel = (catId) => {
+  if (catId === "topwear") return "Topwear";
+  return CATEGORIES.find((c) => c.id === catId)?.label || catId;
+};
+
 export const normalizeCategory = (cat) => {
   if (!cat) return "all";
   const lower = cat.toLowerCase().trim();
+  if (lower === "topwear" || lower === "top-wear" || lower === "top wear") return "topwear";
   if (lower === "t-shirt" || lower === "tshirt" || lower === "tshirts") return "t-shirts";
   if (
     lower === "shirt" ||
@@ -79,6 +93,9 @@ export const isCategoryMatch = (p, selectedCategory) => {
     p.canonicalCategory ||
     resolveCanonicalCategory(p.category, p.subCategory, p.name);
 
+  if (selectedCategory === "topwear") {
+    return TOPWEAR_CATEGORIES.includes(canonical);
+  }
   if (selectedCategory === "formal-wear") {
     return canonical === "formal-wear" || canonical === "trousers";
   }
@@ -517,7 +534,7 @@ export default function MensPage() {
               </Link>
               <span className="mx-2 text-neutral-300">/</span>
               <span className="text-[#102A55] font-semibold">
-                {CATEGORIES.find((c) => c.id === selectedCategory)?.label || selectedCategory}
+                {getCategoryDisplayLabel(selectedCategory)}
               </span>
             </>
           ) : (
@@ -529,10 +546,8 @@ export default function MensPage() {
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#102A55] mb-5">
           {selectedCategory === "all"
             ? "Men"
-            : CATEGORIES.find((c) => c.id === selectedCategory)?.label || "Men's Collection"}
+            : getCategoryDisplayLabel(selectedCategory) || "Men's Collection"}
         </h1>
-
-        <CategoryBannerVideo category={selectedCategory} />
 
         <CategorySubNav
           selectedCategory={selectedCategory}
@@ -633,7 +648,7 @@ export default function MensPage() {
                 }}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-full transition-colors"
               >
-                <span>Category: {CATEGORIES.find((c) => c.id === selectedCategory)?.label || selectedCategory}</span>
+                <span>Category: {getCategoryDisplayLabel(selectedCategory)}</span>
                 <FiX size={12} />
               </button>
             )}

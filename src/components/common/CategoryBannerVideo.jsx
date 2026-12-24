@@ -17,38 +17,6 @@ export const CATEGORY_TO_CLOTHING_ITEM = {
   "artisan-shirts": "Shirt",
   "egyptian-cotton-shirts": "Shirt",
 
-  "t-shirts": "T-Shirt",
-  "t-shirt": "T-Shirt",
-  tshirts: "T-Shirt",
-  tshirt: "T-Shirt",
-
-  "formal-wear": "Formal Pant",
-  "formal-pant": "Formal Pant",
-  "formal pant": "Formal Pant",
-  "formal-pants": "Formal Pant",
-  formal: "Formal Pant",
-  formals: "Formal Pant",
-  trousers: "Formal Pant",
-  trouser: "Formal Pant",
-  chinos: "Formal Pant",
-
-  blazers: "Blazer",
-  blazer: "Blazer",
-  suits: "Blazer",
-  suit: "Blazer",
-
-  jackets: "Jacket",
-  jacket: "Jacket",
-
-  joggers: "Track Pant & Joggers",
-  jogger: "Track Pant & Joggers",
-  "track-pants": "Track Pant & Joggers",
-  trackpants: "Track Pant & Joggers",
-  "track-pant-and-joggers": "Track Pant & Joggers",
-  "track pant & joggers": "Track Pant & Joggers",
-  "track-pants-and-joggers": "Track Pant & Joggers",
-  lowers: "Track Pant & Joggers",
-
   cargo: "Cargo Pant",
   cargos: "Cargo Pant",
   "cargo-pant": "Cargo Pant",
