@@ -22,7 +22,7 @@ import {
 import { TiUserDelete } from "react-icons/ti";
 import { PiCursorClickFill } from "react-icons/pi";
 import { IoIosArrowDown } from "react-icons/io";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { FiChevronLeft, FiChevronRight, FiSearch, FiX } from "react-icons/fi";
 
 const tabs = [
   { key: "All", label: "All Questions", icon: FaLayerGroup },
@@ -328,21 +328,30 @@ const faqData = {
 const Faq = () => {
   const [activeTab, setActiveTab] = useState("All");
   const [openKey, setOpenKey] = useState("Shipping-1");
+  const [searchQuery, setSearchQuery] = useState("");
   const tabsScrollRef = useRef(null);
 
   const visibleFaqs = useMemo(() => {
-    return activeTab === "All"
-      ? Object.entries(faqData).flatMap(([category, items]) =>
-          items.map((item) => ({
-            ...item,
-            uniqueKey: `${category}-${item.id}`,
-          }))
-        )
-      : (faqData[activeTab] || []).map((item) => ({
+    const categories =
+      activeTab === "All"
+        ? Object.entries(faqData)
+        : [[activeTab, faqData[activeTab] || []]];
+    const searchTerms = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+    return categories
+      .flatMap(([category, items]) => {
+        const categoryLabel = tabs.find((tab) => tab.key === category)?.label || category;
+        return items.map((item) => ({
           ...item,
-          uniqueKey: `${activeTab}-${item.id}`,
+          uniqueKey: `${category}-${item.id}`,
+          searchText:
+            `${category} ${categoryLabel} ${item.question} ${item.answer}`.toLowerCase(),
         }));
-  }, [activeTab]);
+      })
+      .filter((item) =>
+        searchTerms.every((term) => item.searchText.includes(term))
+      );
+  }, [activeTab, searchQuery]);
 
   const { leftColumn, rightColumn } = useMemo(() => {
     const left = [];
@@ -424,6 +433,31 @@ const Faq = () => {
           </p>
         </div>
 
+        <div className="relative max-w-xl mx-auto mb-6">
+          <FiSearch
+            aria-hidden="true"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#64748B]"
+          />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="Search questions and answers..."
+            aria-label="Search frequently asked questions"
+            className="w-full rounded-full border border-[#D7DCE4] bg-white py-3 pl-11 pr-11 text-sm text-[#102A55] placeholder:text-[#64748B] outline-none transition focus:border-[#102A55] focus:ring-2 focus:ring-[#102A55]/10"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              aria-label="Clear search"
+              className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-[#64748B] transition hover:bg-[#F0F4FA] hover:text-[#102A55]"
+            >
+              <FiX aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
         {/* TOP HORIZONTAL CATEGORY PILLS BAR */}
         <div className="relative flex items-center gap-2 mb-8">
           <button
@@ -483,8 +517,19 @@ const Faq = () => {
 
         {/* TWO-COLUMN CARD ACCORDION GRID */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-          <div className="space-y-4">{leftColumn.map(renderFaqCard)}</div>
-          <div className="space-y-4">{rightColumn.map(renderFaqCard)}</div>
+          {visibleFaqs.length ? (
+            <>
+              <div className="space-y-4">{leftColumn.map(renderFaqCard)}</div>
+              <div className="space-y-4">{rightColumn.map(renderFaqCard)}</div>
+            </>
+          ) : (
+            <p
+              role="status"
+              className="md:col-span-2 rounded-2xl border border-[#EAEAEA] bg-white px-5 py-8 text-center text-sm text-[#475569]"
+            >
+              No questions match “{searchQuery}”. Try different keywords or choose another category.
+            </p>
+          )}
         </div>
 
         {/* SUPPORT BAR */}
