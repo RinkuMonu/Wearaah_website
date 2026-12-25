@@ -29,17 +29,17 @@ export default function FranchiseOpportunity() {
         {/* Left: Large Editorial Menswear Lifestyle Video */}
         <motion.div {...reveal(0)} className="lg:col-span-6">
           <div className="aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/4.3] w-full overflow-hidden bg-neutral-200">
-            <video
-              src="/video/formal-video.mp4"
-              poster="/assets/wearaah-boutique-partnership.jpg"
-              autoPlay={!prefersReducedMotion}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-label="Partner with Wearaah — Contemporary Menswear Retail"
-              className="w-full h-full object-cover object-center hover:scale-[1.02] transition-transform duration-700 ease-out"
-            />
+         <video
+  src="/video/v2.mp4"
+  poster="/assets/wearaah-boutique-partnership.jpg"
+  autoPlay={!prefersReducedMotion}
+  muted
+  loop
+  playsInline
+  preload="metadata"
+  aria-label="Wearaah franchise business partnership"
+  className="w-full h-full object-cover object-center hover:scale-[1.02] transition-transform duration-700 ease-out"
+/>
           </div>
         </motion.div>
 
