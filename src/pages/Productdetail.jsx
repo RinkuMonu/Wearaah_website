@@ -1131,7 +1131,7 @@ export default function ProductDetailPage() {
                           handleColorSelect(colorName)
                         }
                         title={colorName}
-                        className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full transition-all cursor-pointer border ${isSelected
+                        className={`w-8 h-8 sm:w-7 sm:h-7 rounded-full transition-all cursor-pointer border ${isSelected
                             ? "ring-2 ring-offset-2 ring-neutral-900 scale-110"
                             : "border-neutral-300 hover:scale-105"
                           }`}
@@ -1169,7 +1169,7 @@ export default function ProductDetailPage() {
                         key={sz}
                         type="button"
                         onClick={() => handleSizeSelect(sz)}
-                        className={`min-w-[44px] sm:min-w-[48px] h-10 px-3 flex items-center justify-center text-xs sm:text-sm font-semibold uppercase border transition-all cursor-pointer ${isSelected
+                        className={`min-w-[44px] sm:min-w-[48px] h-11 sm:h-10 px-3 flex items-center justify-center text-xs sm:text-sm font-semibold uppercase border transition-all cursor-pointer ${isSelected
                             ? "bg-neutral-900 text-white border-neutral-900 shadow-xs"
                             : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
                           }`}
@@ -1199,7 +1199,7 @@ export default function ProductDetailPage() {
                   type="button"
                   onClick={() => handleQuantityChange(-1)}
                   disabled={quantity <= 1}
-                  className="w-9 h-9 flex items-center justify-center text-neutral-600 hover:text-black hover:bg-neutral-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  className="w-11 h-11 sm:w-9 sm:h-9 flex items-center justify-center text-neutral-600 hover:text-black hover:bg-neutral-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   aria-label="Decrease quantity"
                 >
                   <FiMinus size={13} />
@@ -1217,7 +1217,7 @@ export default function ProductDetailPage() {
                     (availableStock !== null &&
                       quantity >= availableStock)
                   }
-                  className="w-9 h-9 flex items-center justify-center text-neutral-600 hover:text-black hover:bg-neutral-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  className="w-11 h-11 sm:w-9 sm:h-9 flex items-center justify-center text-neutral-600 hover:text-black hover:bg-neutral-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   aria-label="Increase quantity"
                 >
                   <FiPlus size={13} />
@@ -1487,7 +1487,7 @@ export default function ProductDetailPage() {
             onClick={() => setIsSizeGuideOpen(false)}
           />
 
-          <div className="relative bg-white w-full max-w-lg rounded-none shadow-2xl p-6 z-10">
+          <div className="relative bg-white w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-none shadow-2xl p-4 sm:p-6 z-10">
             <div className="flex items-center justify-between pb-4 border-b border-neutral-200">
               <h3 className="text-base font-bold uppercase tracking-wider text-neutral-900">
                 Men's Size Guide
@@ -1496,7 +1496,7 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => setIsSizeGuideOpen(false)}
-                className="p-1 text-neutral-500 hover:text-black cursor-pointer"
+                className="p-2 text-neutral-500 hover:text-black cursor-pointer"
                 aria-label="Close size guide"
               >
                 <FiX size={20} />
@@ -1611,7 +1611,7 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => setIsSizeGuideOpen(false)}
-                className="px-5 py-2 bg-neutral-900 text-white text-xs font-semibold uppercase tracking-wider hover:bg-neutral-800 transition-colors cursor-pointer"
+                className="px-5 py-2.5 min-h-[44px] bg-neutral-900 text-white text-xs font-semibold uppercase tracking-wider hover:bg-neutral-800 transition-colors cursor-pointer"
               >
                 Close
               </button>

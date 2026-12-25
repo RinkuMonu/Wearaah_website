@@ -162,7 +162,7 @@ const KidsProducts = React.memo(function KidsProducts() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-4 sm:gap-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6">
         {formattedProducts.map((product, idx) => (
           <article
             key={product._id}

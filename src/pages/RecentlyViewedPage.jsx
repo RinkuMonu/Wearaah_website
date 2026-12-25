@@ -100,7 +100,7 @@ export default function RecentlyViewedPage() {
       {/* Product Grid or Empty State */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         {displayProducts.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-neutral-200 p-12 text-center max-w-xl mx-auto space-y-4">
+          <div className="bg-white rounded-2xl border border-neutral-200 p-6 sm:p-12 text-center max-w-xl mx-auto space-y-4">
             <div className="w-14 h-14 mx-auto rounded-full bg-[#F0F5FC] text-[#102A55] flex items-center justify-center">
               <FiShoppingBag size={24} />
             </div>

@@ -379,7 +379,7 @@ const Faq = () => {
           type="button"
           onClick={() => toggleAccordion(item.uniqueKey)}
           aria-expanded={isOpen}
-          className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer focus:outline-none"
+          className="w-full flex items-center justify-between gap-4 px-4 sm:px-5 py-4 text-left cursor-pointer focus:outline-none"
         >
           <h3 className="text-sm font-medium text-[#102A55] leading-snug">
             {item.question}
@@ -400,7 +400,7 @@ const Faq = () => {
         </button>
 
         {isOpen && (
-          <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#475569] leading-relaxed">
+          <div className="px-4 sm:px-5 pb-5 pt-1 text-xs sm:text-sm text-[#475569] leading-relaxed">
             <p>{item.answer}</p>
           </div>
         )}
@@ -488,7 +488,7 @@ const Faq = () => {
         </div>
 
         {/* SUPPORT BAR */}
-        <div className="mt-10 bg-white border border-[#EAEAEA] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-10 bg-white border border-[#EAEAEA] rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#102A55] flex items-center gap-2">
               <FaHeadset className="w-4 h-4 text-[#102A55]" />
@@ -508,7 +508,7 @@ const Faq = () => {
             </a>
             <a
               href="mailto:wearaahsupport@gmail.com"
-              className="inline-flex items-center gap-2 hover:text-[#0A1D3D]"
+              className="inline-flex items-center gap-2 hover:text-[#0A1D3D] break-all"
             >
               <RiCustomerService2Fill className="w-4 h-4" />
               wearaahsupport@gmail.com

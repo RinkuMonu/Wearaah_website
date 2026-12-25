@@ -40,7 +40,7 @@ export default function KidsBanner() {
   const activeBanners = banners && banners.length > 0 ? banners : FALLBACK_KIDS_BANNERS;
 
   return (
-    <section className="relative w-full h-[60vh] sm:h-[80vh]">
+    <section className="relative w-full min-h-[340px] h-[55vh] sm:h-[80vh]">
       <Swiper
         modules={[Autoplay, EffectFade]}
         slidesPerView={1}
@@ -69,9 +69,9 @@ export default function KidsBanner() {
 
               {/* Centered content */}
               <div className="absolute inset-0 flex items-center">
-                <div className="max-w-6xl mx-auto px-6 md:px-10">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
                   <div className="max-w-xl">
-                    <p className="text-sm md:text-base tracking-[0.3em] uppercase text-orange-200 mb-3">
+                    <p className="text-xs sm:text-sm md:text-base tracking-[0.22em] sm:tracking-[0.3em] uppercase text-orange-200 mb-3">
                       Kids • Summer 2026
                     </p>
                    

@@ -16,9 +16,6 @@ import FranchiseOpportunity from "../components/Home/FranchiseOpportunity";
 import RecentlyViewedSection from "../components/Home/RecentlyViewedSection";
 import api from "../components/service/axios";
 
-const HangingWardrobeSection = lazy(() =>
-  import("../components/Home/HangingWardrobeSection")
-);
 const CampaignVideoSection = lazy(() =>
   import("../components/Home/CampaignVideoSection")
 );
@@ -53,9 +50,6 @@ export default function Home() {
       {renderFestivalOffer("after-hero")}
       <CategoryStories />
       {renderFestivalOffer("after-categories-strip")}
-      <Suspense fallback={null}>
-        <HangingWardrobeSection />
-      </Suspense>
       <TopProducts />
       <RecentlyViewedSection />
       {renderFestivalOffer("after-top-products")}

@@ -11,7 +11,7 @@ export default function RefundPolicy() {
   return (
     <div className="w-full bg-[#F7F6F2] text-[#242424] font-sans">
       {/* ─── HEADER ─── */}
-      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-14 sm:py-20 px-5 sm:px-8 lg:px-12">
+      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-10 sm:py-20 px-4 sm:px-6 lg:px-12">
         <div className="max-w-6xl mx-auto">
           <nav
             aria-label="Breadcrumb"
@@ -52,9 +52,9 @@ export default function RefundPolicy() {
       </section>
 
       {/* ─── HIGHLIGHT BANNER ─── */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 pt-12 sm:pt-16">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 pt-10 sm:pt-16">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div className="border border-[#EAEAEA] bg-white p-7">
+          <div className="border border-[#EAEAEA] bg-white p-5 sm:p-7">
             <div className="flex items-center justify-between mb-5">
               <span className="text-[11px] font-semibold tracking-[0.2em] text-[#102A55]">
                 01
@@ -69,7 +69,7 @@ export default function RefundPolicy() {
             </p>
           </div>
 
-          <div className="border border-[#EAEAEA] bg-white p-7">
+          <div className="border border-[#EAEAEA] bg-white p-5 sm:p-7">
             <div className="flex items-center justify-between mb-5">
               <span className="text-[11px] font-semibold tracking-[0.2em] text-[#102A55]">
                 02
@@ -84,7 +84,7 @@ export default function RefundPolicy() {
             </p>
           </div>
 
-          <div className="border border-[#EAEAEA] bg-white p-7">
+          <div className="border border-[#EAEAEA] bg-white p-5 sm:p-7">
             <div className="flex items-center justify-between mb-5">
               <span className="text-[11px] font-semibold tracking-[0.2em] text-[#102A55]">
                 03
@@ -102,16 +102,16 @@ export default function RefundPolicy() {
       </section>
 
       {/* ─── CONTENT ─── */}
-      <section className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-16">
         <div className="space-y-6 text-[#5A5A5A]">
-          <div className="bg-white border border-[#EAEAEA] border-l-2 border-l-[#102A55] p-6 sm:p-8 text-sm sm:text-[15px] font-light leading-relaxed">
+          <div className="bg-white border border-[#EAEAEA] border-l-2 border-l-[#102A55] p-5 sm:p-8 text-sm sm:text-[15px] font-light leading-relaxed">
             <p>
               At <strong className="font-medium text-[#1E1E1E]">Wearaah</strong>, we stand behind the quality, craftsmanship, and fit of every menswear piece we create. If you are not completely satisfied with your purchase, we provide a smooth, transparent return and exchange experience.
             </p>
           </div>
 
           {/* Section 1 */}
-          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#1E1E1E] tracking-tight mb-4 flex items-baseline gap-2.5">
               <span className="text-sm font-sans font-semibold tracking-[0.18em] text-[#102A55]">
                 1.
@@ -130,7 +130,7 @@ export default function RefundPolicy() {
           </div>
 
           {/* Section 2 */}
-          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#1E1E1E] tracking-tight mb-4 flex items-baseline gap-2.5">
               <span className="text-sm font-sans font-semibold tracking-[0.18em] text-[#102A55]">
                 2.
@@ -148,7 +148,7 @@ export default function RefundPolicy() {
           </div>
 
           {/* Section 3 */}
-          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#1E1E1E] tracking-tight mb-4 flex items-baseline gap-2.5">
               <span className="text-sm font-sans font-semibold tracking-[0.18em] text-[#102A55]">
                 3.
@@ -181,7 +181,7 @@ export default function RefundPolicy() {
           </div>
 
           {/* Section 4 */}
-          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#1E1E1E] tracking-tight mb-4 flex items-baseline gap-2.5">
               <span className="text-sm font-sans font-semibold tracking-[0.18em] text-[#102A55]">
                 4.
@@ -201,7 +201,7 @@ export default function RefundPolicy() {
           </div>
 
           {/* Section 5 */}
-          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#1E1E1E] tracking-tight mb-4 flex items-baseline gap-2.5">
               <span className="text-sm font-sans font-semibold tracking-[0.18em] text-[#102A55]">
                 5.
@@ -221,7 +221,7 @@ export default function RefundPolicy() {
           </div>
 
           {/* Section 6 */}
-          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#1E1E1E] tracking-tight mb-4 flex items-baseline gap-2.5">
               <span className="text-sm font-sans font-semibold tracking-[0.18em] text-[#102A55]">
                 6.

@@ -233,7 +233,7 @@ export default function FranchisePage() {
 
       {/* ─── 3. MAIN FORM CONTAINER ─── */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-        <div className="bg-white border border-neutral-200 rounded-sm shadow-sm p-6 sm:p-10 lg:p-12">
+        <div className="bg-white border border-neutral-200 rounded-sm shadow-sm p-4 sm:p-10 lg:p-12">
           
           <div className="border-b border-neutral-200 pb-5 mb-8">
             <h2 className="text-lg sm:text-xl font-bold uppercase tracking-wider text-neutral-900">

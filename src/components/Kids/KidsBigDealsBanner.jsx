@@ -7,7 +7,7 @@ export default function KidsBigDealsBanner() {
   return (
     <section className="relative w-full bg-[#3d3d3d] overflow-hidden">
       {/* ─── Hero Visual & Typography (Exact Screenshot 3 & 4) ─── */}
-      <div className="relative w-full min-h-[500px] sm:min-h-[620px] lg:min-h-[720px] flex items-end">
+      <div className="relative w-full min-h-[420px] sm:min-h-[580px] lg:min-h-[720px] flex items-end">
         
         {/* Background Image: Boy in Red Hooded Windbreaker Jacket */}
         <div className="absolute inset-0 z-0">
@@ -24,15 +24,15 @@ export default function KidsBigDealsBanner() {
         </div>
 
         {/* Top-Left Pill Tag: JUNIOR WEARAAH COLLECTION (Exact Screenshot 3) */}
-        <div className="absolute top-8 sm:top-12 left-6 sm:left-12 lg:left-16 z-10">
-          <span className="px-3 py-1.5 bg-[#102A55] text-white text-[11px] font-bold uppercase tracking-wider shadow-md inline-block">
+        <div className="absolute top-6 sm:top-12 left-4 sm:left-12 lg:left-16 z-10">
+          <span className="px-3 py-1.5 bg-[#102A55] text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shadow-md inline-block">
             JUNIOR WEARAAH COLLECTION
           </span>
         </div>
 
         {/* Bottom Headline & CTA (Exact Screenshot 4) */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 w-full pb-14 sm:pb-16 text-left">
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white leading-[1.05] drop-shadow-xl font-display max-w-2xl">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 w-full pb-10 sm:pb-16 text-left">
+          <h2 className="text-2xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white leading-[1.05] drop-shadow-xl font-display max-w-2xl">
             BIG DEALS FOR LITTLE STARS,<br />
             STYLED JUST RIGHT.
           </h2>

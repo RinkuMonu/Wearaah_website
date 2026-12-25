@@ -46,17 +46,17 @@ export default function FranchiseOpportunity() {
         {/* Right: Minimal Editorial Partnership Copy */}
         <motion.div
           {...reveal(0.08)}
-          className="lg:col-span-6 px-6 sm:px-12 lg:px-16 py-14 sm:py-20 space-y-6"
+          className="lg:col-span-6 px-4 sm:px-8 lg:px-16 py-10 sm:py-16 lg:py-20 space-y-5 sm:space-y-6"
         >
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
             Retail Partnership
           </p>
 
           <div className="space-y-3">
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium uppercase tracking-[0.1em] text-[#1E1E1E] leading-[1.12]">
+            <h2 className="text-2xl sm:text-4xl lg:text-[44px] font-medium uppercase tracking-[0.08em] sm:tracking-[0.1em] text-[#1E1E1E] leading-[1.12]">
               PARTNER WITH WEARAAH
             </h2>
-            <p className="font-serif text-xl sm:text-2xl font-normal text-[#102A55] tracking-tight">
+            <p className="font-serif text-lg sm:text-2xl font-normal text-[#102A55] tracking-tight">
               Build the Future of Menswear With Us.
             </p>
           </div>
@@ -68,11 +68,11 @@ export default function FranchiseOpportunity() {
             quality, style and ambition.
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-6">
+          <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-6">
             <Link
               to="/franchise-opportunity"
               onClick={scrollToTop}
-              className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-300"
+              className="group inline-flex items-center justify-center gap-2.5 sm:gap-3 w-full sm:w-auto px-5 sm:px-8 py-3.5 sm:py-4 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] transition-colors duration-300"
             >
               <span>EXPLORE FRANCHISE OPPORTUNITY</span>
               <FiArrowRight

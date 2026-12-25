@@ -342,7 +342,7 @@ export default function NewArrivalsPage() {
         </nav>
 
         {/* ─── 2. PAGE HEADING ─── */}
-        <div className="flex items-center gap-3 mb-5">
+        <div className="flex flex-wrap items-center gap-3 mb-5">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#102A55]">
             {selectedCategory === "all"
               ? "New Arrivals"
@@ -679,7 +679,7 @@ export default function NewArrivalsPage() {
           />
 
           <div className="fixed inset-y-0 left-0 max-w-full flex">
-            <div className="w-screen max-w-xs sm:max-w-sm bg-white shadow-2xl flex flex-col">
+            <div className="w-[90vw] max-w-xs sm:max-w-sm bg-white shadow-2xl flex flex-col">
               {/* Drawer Header */}
               <div className="px-6 py-4 border-b border-neutral-200 flex items-center justify-between">
                 <div className="flex items-center gap-2">

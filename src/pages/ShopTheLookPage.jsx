@@ -59,7 +59,7 @@ export default function ShopTheLookPage() {
 
         {/* All Shop the Look Videos */}
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {Array.from({ length: 8 }).map((_, idx) => (
               <div key={idx} className="animate-pulse">
                 <div className="aspect-[9/16] w-full rounded-2xl bg-neutral-200" />
@@ -69,7 +69,7 @@ export default function ShopTheLookPage() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {looks.map((look) => (
               <article key={look.id} className="flex flex-col">
                 <TrendingVideoCard item={look} />

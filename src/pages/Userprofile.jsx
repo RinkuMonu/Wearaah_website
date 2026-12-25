@@ -811,12 +811,12 @@ export default function UserProfilePage() {
                       />
                     </div>
 
-                    <div className="flex w-full flex-col justify-between gap-3 sm:flex-row sm:gap-4">
-                      <div>
+                    <div className="flex w-full min-w-0 flex-col justify-between gap-3 sm:flex-row sm:gap-4">
+                      <div className="min-w-0">
                         <h1 className="mb-2 truncate text-2xl font-bold text-gray-900 sm:text-3xl">
                           {user?.user?.name || "Wearaah User"}
                         </h1>
-                        <p className="mb-0 text-md text-gray-600">
+                        <p className="mb-0 text-sm sm:text-base text-gray-600 break-all">
                           {user?.user?.email || "user@example.com"}
                         </p>
                         <p className="text-sm text-gray-500">
@@ -824,14 +824,14 @@ export default function UserProfilePage() {
                         </p>
                       </div>
 
-                      <div className="flex flex-col items-start gap-2 sm:items-end">
+                      <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
                         <div className="flex items-center gap-2 rounded-full bg-green-100 px-3 py-2">
                           <div className="h-3 w-3 animate-pulse rounded-full bg-green-400" />
                           <span className="text-[10px] font-medium text-green-600">
                             Active Account
                           </span>
                         </div>
-                        <span className="ml-4 text-sm text-gray-500">
+                        <span className="sm:ml-4 text-sm text-gray-500">
                           Member since{" "}
                           {user?.user?.createdAt
                             ? new Date(user.user.createdAt).toLocaleDateString(

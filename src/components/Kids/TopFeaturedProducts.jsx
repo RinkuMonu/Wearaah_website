@@ -124,7 +124,7 @@ export default function TopFeaturedProducts() {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6">
           {displayProducts.map((item, idx) => (
             <Link
               to={`/product/${item._id}`}

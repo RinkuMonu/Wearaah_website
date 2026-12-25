@@ -260,7 +260,7 @@ const Wishlist = () => {
                   </div>
 
                   {/* Details */}
-                  <div className="p-3.5 flex flex-col flex-1">
+                  <div className="p-2.5 sm:p-3.5 flex flex-col flex-1">
                     <h3 className="text-[12px] sm:text-[13px] uppercase tracking-wide font-normal text-neutral-800 line-clamp-1 mb-1">
                       {productName}
                     </h3>
@@ -279,7 +279,7 @@ const Wishlist = () => {
                     <button
                       onClick={() => handleMoveToCart(variantId, 1, wishlistId)}
                       disabled={movingItems[wishlistId] || isOutOfStock}
-                      className={`w-full py-2.5 text-xs font-medium uppercase tracking-[0.14em] flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                      className={`w-full py-2.5 px-2 text-[11px] sm:text-xs font-medium uppercase tracking-[0.08em] sm:tracking-[0.14em] flex items-center justify-center gap-1.5 sm:gap-2 transition-colors cursor-pointer ${
                         isOutOfStock 
                           ? 'bg-neutral-100 text-neutral-400 cursor-not-allowed' 
                           : 'bg-[#102A55] hover:bg-[#0A1D3D] text-white'

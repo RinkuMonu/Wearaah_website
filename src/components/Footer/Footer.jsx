@@ -59,7 +59,7 @@ export default function Footer() {
 
   return (
     <footer className="w-full bg-[#F8F9FA] text-neutral-800 font-sans border-t border-neutral-200 select-none overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-12 sm:pt-16 pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-12 sm:pt-16 pb-10">
         
         {/* ─── 1. MAIN FOUR COLUMNS (Staggered Reveal) ─── */}
         <motion.div
@@ -70,7 +70,7 @@ export default function Footer() {
             hidden: {},
             visible: { transition: { staggerChildren: 0.08 } },
           }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 lg:gap-14 pb-12 sm:pb-14"
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-10 lg:gap-14 pb-12 sm:pb-14"
         >
           
           {/* Column 1: DISCOVER WEARAAH */}
@@ -276,7 +276,7 @@ export default function Footer() {
           </div>
           <form
             onSubmit={handleNewsletterSubmit}
-            className="w-full md:w-auto flex items-center gap-2"
+            className="w-full md:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-2"
           >
             <input
               type="email"
@@ -290,7 +290,7 @@ export default function Footer() {
             <button
               type="submit"
               disabled={newsletterStatus === "loading"}
-              className="shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-white hover:bg-blue-50 text-[#102A55] text-xs font-bold uppercase tracking-[0.14em] transition-all duration-250 hover:-translate-y-0.5 active:scale-95 disabled:opacity-70 cursor-pointer min-w-[118px]"
+              className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-white hover:bg-blue-50 text-[#102A55] text-xs font-bold uppercase tracking-[0.14em] transition-all duration-250 hover:-translate-y-0.5 active:scale-95 disabled:opacity-70 cursor-pointer min-w-[118px]"
             >
               {newsletterStatus === "loading" ? (
                 <>
@@ -359,7 +359,7 @@ export default function Footer() {
             <p className="text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.14em] text-neutral-600 mb-3">
               SECURE PAYMENT
             </p>
-            <div className="flex items-center gap-2.5 sm:justify-end">
+            <div className="flex flex-wrap items-center gap-2.5 sm:justify-end">
               {/* Google Pay */}
               <Link
                 to="/payment-info"

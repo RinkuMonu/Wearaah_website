@@ -1172,7 +1172,7 @@ const ProductListingPage = () => {
     return (
       <section className="min-h-screen bg-white pb-16 font-sans">
         <div className="relative w-full bg-[#f6f5f3] overflow-hidden min-h-[360px] sm:min-h-[460px] md:min-h-[520px] flex items-center border-b border-neutral-200">
-          <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 py-10 flex flex-col md:flex-row items-center justify-between relative z-10">
+          <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10 flex flex-col md:flex-row items-center justify-between relative z-10">
             <div className="max-w-xl text-neutral-900 mb-8 md:mb-0">
               <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-[1.08] font-display">
                 LIGHT,<br />
@@ -1206,7 +1206,7 @@ const ProductListingPage = () => {
         </div>
 
         <div className="border-b border-neutral-200 bg-white sticky top-[64px] sm:top-[80px] z-30 shadow-xs">
-          <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="text-[11px] uppercase tracking-widest text-neutral-400 font-medium mb-0.5">
                 <Link to="/" className="hover:text-black">
@@ -1225,7 +1225,7 @@ const ProductListingPage = () => {
               </span>
             </div>
 
-            <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto py-1">
+            <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto py-1 max-w-full">
               {[
                 { id: "all", label: "ALL PRODUCTS" },
                 { id: "jeans", label: "JEANS (7)" },
@@ -1271,7 +1271,7 @@ const ProductListingPage = () => {
           </div>
         </div>
 
-        <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-12">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12">
           {isLoading && displayedNewArrivals.length === 0 ? (
             <p className="text-center py-12 text-gray-500">
               Loading products...
@@ -1286,7 +1286,7 @@ const ProductListingPage = () => {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
               {displayedNewArrivals.map((prod) => {
                 const normalized =
                   normalizeBackendProduct(prod) || {};
@@ -1368,7 +1368,7 @@ const ProductListingPage = () => {
   return (
     <section className="min-h-screen bg-white pb-8">
       <div>
-        <div className="border-b border-gray-200 my-6 py-6 sm:px-6 lg:px-14">
+        <div className="border-b border-gray-200 my-4 sm:my-6 py-4 sm:py-6 px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-0 items-start lg:items-center">
             <nav className="text-sm text-gray-500 flex items-center gap-1 lg:gap-2 flex-wrap">
               <Link
@@ -1391,7 +1391,7 @@ const ProductListingPage = () => {
               </span>
             </nav>
 
-            <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 justify-end sm:items-center text-right sm:text-left">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 justify-end sm:items-center text-left">
               <h1 className="text-xl sm:text-2xl font-normal text-gray-900 uppercase tracking-widest leading-tight">
                 {formatCategory(category)}
               </h1>
@@ -1407,9 +1407,9 @@ const ProductListingPage = () => {
           <CategoryBannerVideo category={category} className="mb-0" />
         </div>
 
-        <div className="flex flex-col px-10 lg:flex-row justify-between mt-5 items-start lg:items-center gap-4 mb-6 pb-4 border-b border-gray-200">
-          <div className="overflow-x-auto mb-6 -mx-4 sm:-mx-6 lg:mx-0 lg:pb-0 lg:overflow-visible">
-            <div className="flex gap-4 px-4 sm:px-6 lg:px-0 min-w-max">
+        <div className="flex flex-col px-4 sm:px-6 lg:px-10 lg:flex-row justify-between mt-5 items-start lg:items-center gap-4 mb-6 pb-4 border-b border-gray-200">
+          <div className="w-full lg:w-auto overflow-x-auto mb-2 lg:mb-0 pb-1 lg:pb-0 lg:overflow-visible">
+            <div className="flex gap-4 min-w-max">
               {!isSubCategoryOnlyPage &&
                 SubCategory?.map((tile, tileIdx) => {
                   const tileSubId = String(tile?._id || "");
@@ -1557,7 +1557,7 @@ const ProductListingPage = () => {
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-8 lg:px-5 px-6">
+        <div className="flex flex-col lg:flex-row gap-8 px-4 sm:px-6 lg:px-10">
           <aside className="hidden">
             <div className="bg-white p-6 border-r border-gray-200 lg:sticky lg:top-4">
               <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
@@ -1883,7 +1883,7 @@ const ProductListingPage = () => {
               </p>
 
               <div className="mt-5 flex gap-3">
-                <button className="w-full py-2.5 bg-black hover:bg-[#ED1C24] text-white text-xs uppercase tracking-wider font-medium transition-colors">
+                <button className="w-full py-2.5 min-h-[44px] bg-black hover:bg-[#ED1C24] text-white text-xs uppercase tracking-wider font-medium transition-colors">
                   Login
                 </button>
 
@@ -1891,7 +1891,7 @@ const ProductListingPage = () => {
                   onClick={() =>
                     setShowLoginModal(false)
                   }
-                  className="w-full py-2 rounded-lg border"
+                  className="w-full py-2.5 min-h-[44px] rounded-lg border"
                 >
                   Cancel
                 </button>

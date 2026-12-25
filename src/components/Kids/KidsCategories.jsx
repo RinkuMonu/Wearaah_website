@@ -47,14 +47,14 @@ const categories = [
 
 export default function KidsCategories() {
   return (
-    <section className="py-16 sm:py-24 bg-[#F0F5FC] border-t border-neutral-200">
+    <section className="py-12 sm:py-24 bg-[#F0F5FC] border-t border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="mb-12">
+        <div className="mb-8 sm:mb-12">
           <div className="text-[11px] font-bold tracking-[0.25em] text-[#102A55] uppercase mb-1">
             Wearaah Junior Atelier
           </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-normal text-neutral-900 mb-2">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-normal text-neutral-900 mb-2">
             Kids Luxury Collections
           </h2>
           <p className="text-xs sm:text-sm text-neutral-600">
@@ -63,12 +63,12 @@ export default function KidsCategories() {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {categories.map((cat) => (
             <Link
               key={cat.id}
               to={`/productlist?category=kids`}
-              className={`relative bg-white p-6 sm:p-8 hover:shadow-xl border border-neutral-200/80 rounded-xs transition-all duration-300 group overflow-hidden ${cat.col}`}
+              className={`relative bg-white p-4 sm:p-6 md:p-8 hover:shadow-xl border border-neutral-200/80 rounded-xs transition-all duration-300 group overflow-hidden ${cat.col}`}
             >
               {/* Text */}
               <div className="max-w-[62%] relative z-10">

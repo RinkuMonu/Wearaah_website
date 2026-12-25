@@ -64,7 +64,7 @@ export default function Home_FAQ() {
   return (
     <section className="py-12 sm:py-16 bg-[#F7F6F2] border-t border-[#EAEAEA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-8 lg:gap-16 items-start">
           {/* Left Sticky Info Column */}
           <div className="lg:sticky lg:top-28">
             <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-[#102A55] uppercase mb-2">
@@ -74,11 +74,11 @@ export default function Home_FAQ() {
             <h2 className="text-2xl sm:text-3xl font-medium text-[#102A55] leading-snug mb-3 uppercase tracking-[0.1em]">
               Got questions?<br />We've got answers.
             </h2>
-            <p className="text-xs sm:text-sm text-[#475569] font-normal leading-relaxed mb-8">
+            <p className="text-xs sm:text-sm text-[#475569] font-normal leading-relaxed mb-6 sm:mb-8">
               Everything you need to know about shopping with us. Can't find what you're looking for? Reach out to our team.
             </p>
 
-            <div className="p-6 bg-white border border-[#EAEAEA] rounded-xl">
+            <div className="p-4 sm:p-6 bg-white border border-[#EAEAEA] rounded-xl">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[#102A55] mb-1.5">
                 Need Help with Sizing or Orders?
               </h4>
@@ -87,16 +87,16 @@ export default function Home_FAQ() {
               </p>
               <a
                 href="mailto:wearaahsupport@gmail.com"
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#102A55] hover:underline transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#102A55] hover:underline transition-colors break-all"
               >
-                <FiMail size={14} />
+                <FiMail size={14} className="shrink-0" />
                 <span>wearaahsupport@gmail.com</span>
               </a>
             </div>
           </div>
 
           {/* Right Accordion */}
-          <div className="divide-y divide-[#EAEAEA] border border-[#EAEAEA] bg-white rounded-xl p-6 sm:p-8">
+          <div className="divide-y divide-[#EAEAEA] border border-[#EAEAEA] bg-white rounded-xl p-4 sm:p-6 md:p-8">
             {faqs.map((faq) => {
               const isOpen = openId === faq._id;
               return (

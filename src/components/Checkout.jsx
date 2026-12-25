@@ -842,7 +842,7 @@ const CheckoutPage = () => {
     <>
       {toast && (
         <div
-          className={`fixed top-5 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full text-sm shadow-2xl flex items-center gap-2 ${toast.type === "error"
+          className={`fixed top-5 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] w-max px-4 sm:px-6 py-3 rounded-full text-xs sm:text-sm shadow-2xl flex items-center gap-2 ${toast.type === "error"
               ? "bg-red-600 text-white"
               : "bg-gray-900 text-white"
             }`}
@@ -860,23 +860,23 @@ const CheckoutPage = () => {
         </div>
       )}
 
-      <div className="min-h-screen bg-gray-50 py-12">
-        <div className="mx-auto px-4 sm:px-6 lg:px-20">
+      <div className="min-h-screen bg-gray-50 py-6 sm:py-12">
+        <div className="mx-auto px-3 sm:px-6 lg:px-20">
           {/* Progress steps */}
-          <div className="flex items-center justify-center gap-8 mb-12 text-sm font-medium">
-            <span className="text-gray-400">
+          <div className="flex items-center justify-center gap-2 sm:gap-8 mb-8 sm:mb-12 text-xs sm:text-sm font-medium">
+            <span className="text-gray-400 whitespace-nowrap">
               {isBuyNow ? "1. Product" : "1. Bag"}
             </span>
 
-            <div className="w-16 h-px bg-gray-200" />
+            <div className="w-6 sm:w-16 h-px bg-gray-200 shrink-0" />
 
-            <span className="text-[#102A55] font-semibold">
+            <span className="text-[#102A55] font-semibold whitespace-nowrap">
               2. Address
             </span>
 
-            <div className="w-16 h-px bg-gray-200" />
+            <div className="w-6 sm:w-16 h-px bg-gray-200 shrink-0" />
 
-            <span className="text-gray-400">
+            <span className="text-gray-400 whitespace-nowrap">
               3. Payment
             </span>
           </div>
@@ -889,25 +889,25 @@ const CheckoutPage = () => {
             </div>
           )}
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
             {/* Main section */}
-            <div className="lg:col-span-2 space-y-6">
-              <div className="bg-white p-6 lg:p-8 border border-gray-200">
+            <div className="lg:col-span-2 space-y-6 min-w-0">
+              <div className="bg-white p-4 sm:p-6 lg:p-8 border border-gray-200">
                 <Address onAddressChange={setAddressData} />
               </div>
 
-              <div className="bg-white p-6 lg:p-8 border border-gray-200">
+              <div className="bg-white p-4 sm:p-6 lg:p-8 border border-gray-200">
                 <Delivery onDeliveryChange={setDeliveryData} />
               </div>
 
-              <div className="bg-white p-6 lg:p-8 border border-gray-200">
+              <div className="bg-white p-4 sm:p-6 lg:p-8 border border-gray-200">
                 <Payment onPaymentChange={setPaymentData} />
               </div>
             </div>
 
             {/* Cart summary */}
-            <div className="lg:col-span-1 lg:sticky lg:top-24">
-              <div className="bg-white border border-gray-200 p-6 lg:p-8">
+            <div className="lg:col-span-1 lg:sticky lg:top-24 min-w-0">
+              <div className="bg-white border border-gray-200 p-4 sm:p-6 lg:p-8">
                 <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
                   <h3 className="text-lg font-semibold text-gray-900">
                     {isBuyNow
@@ -1037,13 +1037,13 @@ const CheckoutPage = () => {
                         }
                       }}
                       placeholder="Enter promo code"
-                      className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:border-[#102A55] disabled:bg-gray-50 uppercase"
+                      className="flex-1 min-w-0 px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:border-[#102A55] disabled:bg-gray-50 uppercase"
                     />
                     {couponApplied ? (
                       <button
                         type="button"
                         onClick={removeCheckoutCoupon}
-                        className="px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-md border border-red-500 text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                        className="shrink-0 px-3 sm:px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-md border border-red-500 text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                       >
                         Remove
                       </button>
@@ -1052,7 +1052,7 @@ const CheckoutPage = () => {
                         type="button"
                         onClick={applyCheckoutCoupon}
                         disabled={couponLoading}
-                        className="px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-md bg-[#102A55] hover:bg-[#082054] text-white disabled:opacity-60 transition-colors cursor-pointer"
+                        className="shrink-0 px-3 sm:px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-md bg-[#102A55] hover:bg-[#082054] text-white disabled:opacity-60 transition-colors cursor-pointer"
                       >
                         {couponLoading ? "..." : "Apply"}
                       </button>

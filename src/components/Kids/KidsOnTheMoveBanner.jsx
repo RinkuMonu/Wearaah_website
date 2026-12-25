@@ -6,7 +6,7 @@ export default function KidsOnTheMoveBanner() {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
-    <section className="relative w-full min-h-[500px] sm:min-h-[620px] lg:min-h-[700px] bg-[#2d2e30] overflow-hidden flex items-center">
+    <section className="relative w-full min-h-[420px] sm:min-h-[580px] lg:min-h-[700px] bg-[#2d2e30] overflow-hidden flex items-center">
       {/* Background: Boys in Blue & Red Button-Down Shirts (Exact Screenshot 2) */}
       <div className="absolute inset-0 z-0">
         <img
@@ -21,7 +21,7 @@ export default function KidsOnTheMoveBanner() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/20 to-black/60 pointer-events-none" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 w-full py-16 flex flex-col items-center justify-center text-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 w-full py-12 sm:py-16 flex flex-col items-center justify-center text-center">
         
         {/* Interactive Video Play Button (Exact Screenshot 2) */}
         <div className="mb-6 sm:mb-8">
@@ -36,11 +36,11 @@ export default function KidsOnTheMoveBanner() {
 
         {/* Big Dual Typography: Uppercase + Stylized Lowercase (Exact Screenshot 2) */}
         <div className="select-none max-w-3xl">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-normal uppercase tracking-[0.2em] text-white/90 drop-shadow-md">
+          <h2 className="text-base sm:text-2xl md:text-3xl font-normal uppercase tracking-[0.16em] sm:tracking-[0.2em] text-white/90 drop-shadow-md">
             BUILT FOR KIDS ON THE MOVE.
           </h2>
 
-          <h3 className="mt-2 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black lowercase tracking-tight text-white leading-[0.95] drop-shadow-xl font-display">
+          <h3 className="mt-2 text-3xl sm:text-6xl md:text-7xl lg:text-8xl font-black lowercase tracking-tight text-white leading-[0.95] drop-shadow-xl font-display">
             built for kids on the <span className="text-[#102A55] drop-shadow-md">move.</span>
           </h3>
 

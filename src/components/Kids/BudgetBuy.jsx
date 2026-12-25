@@ -42,13 +42,13 @@ const budgetCategories = [
 
 export default function BudgetBuy() {
   return (
-    <section className="py-16 bg-white">
-      <div className="px-6">
+    <section className="py-10 sm:py-16 bg-white">
+      <div className="px-4 sm:px-6 lg:px-8">
 
-        <h2 className="text-4xl tracking-[8px] font-semibold text-[#34495e] mb-12">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl tracking-[4px] sm:tracking-[8px] font-semibold text-[#34495e] mb-8 sm:mb-12">
           BUDGET BUY
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
 
           {budgetCategories.map((item) => (
             <Link

@@ -385,7 +385,7 @@ export default function ComboDetailPage() {
   if (!combo || loadError) {
     return (
       <section className="min-h-[60vh] bg-[#faf9f6] px-4 py-20">
-        <div className="mx-auto max-w-xl border border-neutral-200 bg-white p-10 text-center">
+        <div className="mx-auto max-w-xl border border-neutral-200 bg-white p-6 sm:p-10 text-center">
           <p className="text-xs uppercase tracking-[0.25em] text-[#b18a48]">
             Wearaah Private Collection
           </p>
