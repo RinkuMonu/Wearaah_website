@@ -552,7 +552,7 @@ export default function ProductDetailPage() {
         seenIds.add(itemId);
         return true;
       })
-      .slice(0, 4);
+      .slice(0, 12);
   }, [product, reduxProductsState]);
 
   // Wishlist

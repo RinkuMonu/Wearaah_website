@@ -112,6 +112,22 @@ export default function CountdownBanner({ offer: propOffer }) {
   if (hidden) return null;
 
   const accent = offer.accentColor || "#ED1C24";
+  const isLightHex = (color) => {
+    const clean = String(color || "").trim().replace("#", "");
+    const full =
+      clean.length === 3
+        ? clean
+            .split("")
+            .map((c) => c + c)
+            .join("")
+        : clean;
+    if (!/^[0-9a-fA-F]{6}$/.test(full)) return false;
+    const r = parseInt(full.slice(0, 2), 16);
+    const g = parseInt(full.slice(2, 4), 16);
+    const b = parseInt(full.slice(4, 6), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.65;
+  };
+  const accentTextColor = isLightHex(accent) ? "#102A55" : "#FFFFFF";
   const rawBg = offer.backgroundColor || "#000000";
   const isNoBgColor = rawBg === "none" || rawBg === "transparent";
   const bg = isNoBgColor ? "transparent" : rawBg;
@@ -137,7 +153,9 @@ export default function CountdownBanner({ offer: propOffer }) {
           }}
         />
       )}
-      {!isNoBgColor && (
+      {isNoBgColor ? (
+        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-black/20" />
+      ) : (
         <div
           className="absolute inset-0"
           style={{
@@ -151,8 +169,8 @@ export default function CountdownBanner({ offer: propOffer }) {
         <div className="flex flex-col items-center lg:items-start text-center lg:text-left w-full lg:w-auto lg:max-w-lg">
           {offer.badgeText && (
             <div
-              className="inline-flex items-center gap-2 px-3 py-0.5 text-white text-[11px] font-normal uppercase tracking-[0.2em] mb-3"
-              style={{ backgroundColor: accent }}
+              className="inline-flex items-center gap-2 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.2em] mb-3 shadow-xs"
+              style={{ backgroundColor: accent, color: accentTextColor }}
             >
               <FiClock size={12} />
               <span>{offer.badgeText}</span>
@@ -199,8 +217,8 @@ export default function CountdownBanner({ offer: propOffer }) {
         <div className="w-full sm:w-auto">
           <Link
             to={offer.ctaLink || "/productlist?category=sale"}
-            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 text-white font-medium text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em] transition-all text-center hover:opacity-90"
-            style={{ backgroundColor: accent }}
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 font-semibold text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em] transition-all text-center hover:opacity-90 shadow-sm"
+            style={{ backgroundColor: accent, color: accentTextColor }}
           >
             <span>{offer.ctaText || "Shop Now"} &rarr;</span>
           </Link>
