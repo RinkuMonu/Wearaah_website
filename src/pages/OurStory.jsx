@@ -38,7 +38,7 @@ export default function OurStory() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 pb-12 sm:pb-16 lg:pb-20 pt-24">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 pb-12 sm:pb-16 lg:pb-20 pt-24">
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
@@ -60,7 +60,7 @@ export default function OurStory() {
       </section>
 
       {/* ─── 2. BRAND INTRODUCTION ─── */}
-      <section className="bg-[#FFFFFF] py-20 sm:py-28 lg:py-32 px-6 sm:px-10">
+      <section className="bg-[#FFFFFF] py-14 sm:py-28 lg:py-32 px-4 sm:px-6 lg:px-10">
         <motion.div
           {...reveal(0)}
           className="max-w-4xl mx-auto text-center space-y-6"
@@ -98,7 +98,7 @@ export default function OurStory() {
 
           <motion.div
             {...reveal(0.08)}
-            className="lg:col-span-6 px-6 sm:px-12 lg:px-16 py-16 sm:py-20 space-y-5"
+            className="lg:col-span-6 px-4 sm:px-6 lg:px-16 py-12 sm:py-20 space-y-5"
           >
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
               Our Mission
@@ -119,7 +119,7 @@ export default function OurStory() {
       </section>
 
       {/* ─── 4. OUR VISION (High-Contrast Dark Editorial Statement) ─── */}
-      <section className="bg-[#14161A] text-white py-24 sm:py-32 px-6 sm:px-10">
+      <section className="bg-[#14161A] text-white py-16 sm:py-32 px-4 sm:px-6 lg:px-10">
         <motion.div
           {...reveal(0)}
           className="max-w-4xl mx-auto text-center space-y-6"
@@ -143,7 +143,7 @@ export default function OurStory() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
           <motion.div
             {...reveal(0)}
-            className="lg:col-span-6 order-2 lg:order-1 px-6 sm:px-12 lg:px-16 py-16 sm:py-20 space-y-5"
+            className="lg:col-span-6 order-2 lg:order-1 px-4 sm:px-6 lg:px-16 py-12 sm:py-20 space-y-5"
           >
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
               Our Inspiration
@@ -178,7 +178,7 @@ export default function OurStory() {
       </section>
 
       {/* ─── 6. VISUAL STORYTELLING (Clean Editorial Duo) ─── */}
-      <section className="bg-[#F7F6F2] py-16 sm:py-24 px-6 sm:px-10 lg:px-16 border-t border-[#EAEAEA]">
+      <section className="bg-[#F7F6F2] py-12 sm:py-24 px-4 sm:px-6 lg:px-16 border-t border-[#EAEAEA]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
           <motion.div {...reveal(0)} className="space-y-3">
             <div className="aspect-[4/5] w-full overflow-hidden bg-neutral-200">
@@ -215,7 +215,7 @@ export default function OurStory() {
       </section>
 
       {/* ─── 7. CLOSING BRAND STATEMENT & CTA ─── */}
-      <section className="bg-[#FFFFFF] py-20 sm:py-28 px-6 sm:px-10 text-center border-t border-[#EAEAEA]">
+      <section className="bg-[#FFFFFF] py-14 sm:py-28 px-4 sm:px-6 lg:px-10 text-center border-t border-[#EAEAEA]">
         <motion.div {...reveal(0)} className="max-w-3xl mx-auto space-y-6">
           <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#102A55]">
             Wearaah Menswear

@@ -54,7 +54,7 @@ export default function MyTransactions() {
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
-      <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
+      <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-5 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
           <div>
             <h2 className="text-xl font-bold text-gray-900">Payment Transactions</h2>
@@ -93,37 +93,37 @@ export default function MyTransactions() {
             animation: txnFadeUp 0.55s ease-out 0.1s both;
           }
         `}</style>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 txn-fade-up">
-          <div className="p-4 rounded-xl border border-blue-100 bg-blue-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 txn-fade-up">
+          <div className="p-3 sm:p-4 rounded-xl border border-blue-100 bg-blue-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
             <div className="flex items-center justify-between text-xs text-blue-700 font-medium">
               <span>Products Bought</span>
-              <FiShoppingBag />
+              <FiShoppingBag className="shrink-0" />
             </div>
-            <p className="mt-1 text-2xl font-bold text-gray-900">{summary.totalProductsBought}</p>
+            <p className="mt-1 text-xl sm:text-2xl font-bold text-gray-900">{summary.totalProductsBought}</p>
           </div>
 
-          <div className="p-4 rounded-xl border border-emerald-100 bg-emerald-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+          <div className="p-3 sm:p-4 rounded-xl border border-emerald-100 bg-emerald-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
             <div className="flex items-center justify-between text-xs text-emerald-700 font-medium">
               <span>Successful Payments</span>
-              <FiCheckCircle />
+              <FiCheckCircle className="shrink-0" />
             </div>
-            <p className="mt-1 text-2xl font-bold text-gray-900">{summary.successfulPayments}</p>
+            <p className="mt-1 text-xl sm:text-2xl font-bold text-gray-900">{summary.successfulPayments}</p>
           </div>
 
-          <div className="p-4 rounded-xl border border-rose-100 bg-rose-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+          <div className="p-3 sm:p-4 rounded-xl border border-rose-100 bg-rose-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
             <div className="flex items-center justify-between text-xs text-rose-700 font-medium">
               <span>Failed Payments</span>
-              <FiXCircle />
+              <FiXCircle className="shrink-0" />
             </div>
-            <p className="mt-1 text-2xl font-bold text-gray-900">{summary.failedPayments}</p>
+            <p className="mt-1 text-xl sm:text-2xl font-bold text-gray-900">{summary.failedPayments}</p>
           </div>
 
-          <div className="p-4 rounded-xl border border-blue-100 bg-blue-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+          <div className="p-3 sm:p-4 rounded-xl border border-blue-100 bg-blue-50/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
             <div className="flex items-center justify-between text-xs text-[#102A55] font-medium">
               <span>Total Spent</span>
-              <FiCreditCard />
+              <FiCreditCard className="shrink-0" />
             </div>
-            <p className="mt-1 text-2xl font-bold text-gray-900">
+            <p className="mt-1 text-xl sm:text-2xl font-bold text-gray-900">
               ₹{Number(summary.totalSpent || 0).toLocaleString()}
             </p>
           </div>
@@ -160,7 +160,7 @@ export default function MyTransactions() {
                   <span className="font-mono text-xs font-semibold bg-gray-100 text-gray-800 px-2.5 py-1 rounded-md">
                     {txn.orderNumber}
                   </span>
-                  <span className="font-mono text-xs text-gray-500">
+                  <span className="font-mono text-xs text-gray-500 break-all">
                     TXN: {txn.transactionId}
                   </span>
                 </div>

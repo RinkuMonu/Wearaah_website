@@ -308,12 +308,12 @@ export default function TrackOrder() {
                       className="border border-[#EAEAEA] bg-white overflow-hidden transition-colors hover:border-[#102A55]/40"
                     >
                       {/* Order Summary Header */}
-                      <div className="bg-[#F7F6F2]/70 px-5 sm:px-6 py-4 border-b border-[#EAEAEA] grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs items-center">
-                        <div>
+                      <div className="bg-[#F7F6F2]/70 px-4 sm:px-6 py-4 border-b border-[#EAEAEA] grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs items-center">
+                        <div className="min-w-0">
                           <span className="text-[10px] uppercase tracking-[0.16em] text-[#5A5A5A] block mb-1">
                             Order ID
                           </span>
-                          <span className="font-semibold text-[#1E1E1E]">
+                          <span className="font-semibold text-[#1E1E1E] break-all">
                             {order.orderNumber || order._id}
                           </span>
                         </div>
@@ -366,7 +366,7 @@ export default function TrackOrder() {
                         {(order.items || []).map((item, idx) => (
                           <div
                             key={`${order._id}-${item.variantId || idx}`}
-                            className="group p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F6F2]/40 transition-colors duration-200"
+                            className="group p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F6F2]/40 transition-colors duration-200"
                           >
                             <div className="flex items-start gap-4 sm:gap-5 min-w-0">
                               {(() => {
@@ -436,7 +436,7 @@ export default function TrackOrder() {
 
                       {/* Expanded Tracking Timeline & Courier Info */}
                       {isExpanded && (
-                        <div className="border-t border-[#EAEAEA] bg-[#F7F6F2]/50 px-5 sm:px-6 py-6 space-y-5">
+                        <div className="border-t border-[#EAEAEA] bg-[#F7F6F2]/50 px-4 sm:px-6 py-5 sm:py-6 space-y-5">
                           {!isCancelled ? (
                             <div>
                               <div className="flex items-center justify-between mb-3">
@@ -455,7 +455,7 @@ export default function TrackOrder() {
                                   }}
                                 />
                               </div>
-                              <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
+                              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
                                 {TIMELINE_STAGES.map((stage, idx) => {
                                   const isCompleted =
                                     idx < activeStageIdx ||

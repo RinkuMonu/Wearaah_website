@@ -140,19 +140,19 @@ const UserOffer = () => {
     };
 
     return (
-        <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto py-6 sm:py-12 px-3 sm:px-6 lg:px-8">
             {/* Header & Tabs */}
-            <div className="flex flex-col lg:flex-row justify-between mb-8 gap-3 items-start lg:items-center bg-white border border-gray-200 rounded-2xl p-4">
+            <div className="flex flex-col lg:flex-row justify-between mb-6 sm:mb-8 gap-3 items-start lg:items-center bg-white border border-gray-200 rounded-2xl p-4">
                 <div>
                     <h1 className="text-2xl md:text-3xl font-bold text-gray-900">User Offers</h1>
                     <p className="text-sm text-gray-500 mt-1">Filter by trending, discount level, or expiry window.</p>
                 </div>
-                <div className="flex flex-wrap gap-2 bg-white border border-gray-200 rounded-lg shadow-sm">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2 p-1 bg-white border border-gray-200 rounded-lg shadow-sm w-full lg:w-auto">
                     {TABS.map((tab) => (
                         <button
                             key={tab}
                             onClick={() => setActiveTab(tab)}
-                            className={`px-4 py-2 text-sm font-medium rounded-md transition-all ${
+                            className={`px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium rounded-md transition-all ${
                                 activeTab === tab
                                     ? 'bg-blue-600 text-white shadow-sm'
                                     : 'text-gray-700 hover:text-gray-900 hover:bg-gray-50'
@@ -170,7 +170,7 @@ const UserOffer = () => {
                 {filteredOffers.map((offer) => {
                     const daysLeft = getDaysUntilExpiry(offer.expiryDate, today);
                     return (
-                    <div key={offer.id} className="group relative bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 overflow-hidden">
+                    <div key={offer.id} className="group relative bg-white border border-gray-200 rounded-2xl p-4 sm:p-6 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 overflow-hidden">
                         {/* Image */}
                         <div className="relative mb-4">
                             <img 

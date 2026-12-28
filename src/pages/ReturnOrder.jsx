@@ -512,12 +512,12 @@ export default function ReturnOrder() {
                       className="border border-[#EAEAEA] bg-white overflow-hidden transition-colors hover:border-[#102A55]/40"
                     >
                       {/* Order Header */}
-                      <div className="bg-[#F7F6F2]/70 px-5 sm:px-6 py-4 border-b border-[#EAEAEA] grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs items-center">
-                        <div>
+                      <div className="bg-[#F7F6F2]/70 px-4 sm:px-6 py-4 border-b border-[#EAEAEA] grid grid-cols-2 sm:grid-cols-5 gap-4 text-xs items-center">
+                        <div className="min-w-0">
                           <span className="text-[10px] uppercase tracking-[0.16em] text-[#5A5A5A] block mb-1">
                             Order ID
                           </span>
-                          <span className="font-semibold text-[#1E1E1E]">
+                          <span className="font-semibold text-[#1E1E1E] break-all">
                             {order.orderNumber || order._id}
                           </span>
                         </div>
@@ -577,7 +577,7 @@ export default function ReturnOrder() {
                           return (
                             <div
                               key={`${order._id}-${vid || pid}-${idx}`}
-                              className="group p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F6F2]/40 transition-colors duration-200"
+                              className="group p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F7F6F2]/40 transition-colors duration-200"
                             >
                               <div className="flex items-start gap-4 sm:gap-5 min-w-0">
                                 {(() => {
@@ -664,7 +664,7 @@ export default function ReturnOrder() {
                 aria-label="Return Request Form"
                 className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 overflow-y-auto"
               >
-                <div className="w-full max-w-lg bg-white border border-[#EAEAEA] shadow-2xl p-6 sm:p-8 my-8">
+                <div className="w-full max-w-lg bg-white border border-[#EAEAEA] shadow-2xl p-4 sm:p-8 my-8">
                   <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#EAEAEA]">
                     <div>
                       <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
@@ -794,18 +794,18 @@ export default function ReturnOrder() {
                       </div>
                     )}
 
-                    <div className="pt-2 flex items-center justify-end gap-3">
+                    <div className="pt-2 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3">
                       <button
                         type="button"
                         onClick={closeReturnForm}
-                        className="px-5 py-3 border border-[#EAEAEA] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5A5A5A] hover:border-[#102A55] hover:text-[#102A55] transition-colors cursor-pointer"
+                        className="w-full sm:w-auto px-5 py-3 border border-[#EAEAEA] text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5A5A5A] hover:border-[#102A55] hover:text-[#102A55] transition-colors cursor-pointer"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="px-6 py-3 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors disabled:opacity-50 cursor-pointer"
+                        className="w-full sm:w-auto px-6 py-3 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors disabled:opacity-50 cursor-pointer"
                       >
                         {submitting ? "Submitting..." : "Submit Return Request"}
                       </button>

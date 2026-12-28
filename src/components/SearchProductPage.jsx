@@ -98,7 +98,7 @@ export default function SearchProductPage() {
   return (
     <div className="min-h-screen bg-white pb-16 font-sans">
       {/* HEADER BANNER */}
-      <div className="border-b border-neutral-200 py-8 px-4 sm:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+      <div className="border-b border-neutral-200 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
         <div>
           <span className="text-[11px] uppercase tracking-[0.2em] text-neutral-400 font-medium">
             SEARCH RESULTS
@@ -112,7 +112,7 @@ export default function SearchProductPage() {
         </p>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 mt-8 flex flex-col lg:flex-row gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 sm:mt-8 flex flex-col lg:flex-row gap-6 lg:gap-10">
         {/* FILTERS */}
         <aside className="w-full lg:w-60 shrink-0">
           <div className="border border-neutral-200 p-5">
@@ -165,7 +165,7 @@ export default function SearchProductPage() {
           )}
 
           {currentStatus !== "loading" && products.length === 0 ? (
-            <div className="text-center py-20 border border-dashed border-neutral-200">
+            <div className="text-center py-12 sm:py-20 px-4 border border-dashed border-neutral-200">
               <FiSearch className="mx-auto w-10 h-10 text-neutral-300" strokeWidth={1.5} />
               <h3 className="mt-4 text-sm font-normal uppercase tracking-wider text-neutral-800">
                 No products found for "{searchQuery}"

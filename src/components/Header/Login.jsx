@@ -461,9 +461,9 @@ function LoginModalContent({
       />
 
       {/* Modal */}
-      <div className="fixed inset-0 z-999 flex items-center justify-center p-4">
-        <div className="w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-[#EAEAEA] overflow-hidden animate-in zoom-in-95 duration-200">
-          <div className="grid grid-cols-1 md:grid-cols-12 min-h-[490px]">
+      <div className="fixed inset-0 z-999 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div className="w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-[#EAEAEA] overflow-hidden animate-in zoom-in-95 duration-200 my-auto">
+          <div className="grid grid-cols-1 md:grid-cols-12 min-h-0 md:min-h-[490px]">
 
             {/* Dynamic Login Banner */}
             <div className="relative hidden md:block md:col-span-5 overflow-hidden bg-[#0A1D3D]">
@@ -494,7 +494,7 @@ function LoginModalContent({
             </div>
 
             {/* Form Column */}
-            <div className="md:col-span-7 p-7 sm:p-10 flex flex-col justify-center relative bg-white">
+            <div className="md:col-span-7 p-5 sm:p-10 flex flex-col justify-center relative bg-white">
               <button
                 onClick={onClose}
                 className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#F7F6F2] flex items-center justify-center text-neutral-500 hover:text-[#102A55] hover:bg-[#EAEAEA] transition-colors cursor-pointer"
@@ -715,7 +715,7 @@ function LoginModalContent({
                         setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
                       }
                       maxLength={6}
-                      className="w-full px-4 py-3 text-center text-xl tracking-[0.4em] font-mono border border-neutral-200 bg-[#F7F6F2]/60 focus:bg-white focus:border-[#102A55] focus:ring-2 focus:ring-[#102A55]/10 transition-all outline-none rounded-xl"
+                      className="w-full px-4 py-3 text-center text-lg sm:text-xl tracking-[0.3em] sm:tracking-[0.4em] font-mono border border-neutral-200 bg-[#F7F6F2]/60 focus:bg-white focus:border-[#102A55] focus:ring-2 focus:ring-[#102A55]/10 transition-all outline-none rounded-xl"
                       autoFocus
                     />
                   </div>

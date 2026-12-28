@@ -519,25 +519,25 @@ export default function FranchiseOpportunityPage() {
         initial={{ opacity: 0, x: 50 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 1, delay: 0.35, ease: "easeOut" }}
-        className="hidden lg:block lg:col-span-5 relative h-[510px]"
+        className="lg:col-span-5 relative grid grid-cols-1 sm:grid-cols-2 gap-4 lg:block lg:h-[510px] mt-4 lg:mt-0"
         aria-label="Wearaah franchise partner benefits"
       >
         <motion.div
           animate={{ y: [0, -8, 0] }}
           transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -left-8 top-10 w-[280px] h-[490px] rounded-xl overflow-hidden border border-white/20 shadow-2xl shadow-black/40 bg-[#102A55]"
+          className="relative h-[260px] sm:h-[290px] w-full lg:absolute lg:-left-8 lg:top-10 lg:w-[280px] lg:h-[490px] rounded-xl overflow-hidden border border-white/20 shadow-2xl shadow-black/40 bg-[#102A55]"
         >
           <img
             src="/images/p3.png"
             alt="Wearaah contemporary menswear collection"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-top lg:object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07172F]/75 via-transparent to-transparent" />
-          <div className="absolute bottom-5 left-5 right-5">
+          <div className="absolute bottom-4 left-4 right-4 lg:bottom-5 lg:left-5 lg:right-5">
             <p className="text-[9px] uppercase tracking-[0.28em] text-white/70">
               Wearaah Retail
             </p>
-            <p className="text-lg font-semibold tracking-[0.08em] text-white mt-1">
+            <p className="text-base sm:text-lg font-semibold tracking-[0.08em] text-white mt-1">
               MODERN MEN&apos;S FASHION
             </p>
           </div>
@@ -546,7 +546,7 @@ export default function FranchiseOpportunityPage() {
         <motion.div
           animate={{ y: [0, 7, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
-          className="absolute right-0 top-4 w-[235px] rounded-xl border border-white/60 bg-white px-5 py-4 text-[#1E1E1E] shadow-2xl shadow-black/30"
+          className="relative w-full lg:absolute lg:right-0 lg:top-4 lg:w-[235px] rounded-xl border border-white/60 bg-white px-5 py-4 text-[#1E1E1E] shadow-2xl shadow-black/30 flex flex-col justify-between"
         >
           <div className="flex items-center justify-between pb-3 border-b border-[#EAEAEA]">
             <div>
@@ -578,9 +578,9 @@ export default function FranchiseOpportunityPage() {
         <motion.div
           animate={{ y: [0, -6, 0] }}
           transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
-          className="absolute right-[-12px] bottom-1 w-[285px] rounded-xl overflow-hidden border border-white/30 bg-[#102A55] shadow-2xl shadow-black/40"
+          className="relative sm:col-span-2 w-full lg:absolute lg:right-[-12px] lg:bottom-1 lg:w-[285px] rounded-xl overflow-hidden border border-white/30 bg-[#102A55] shadow-2xl shadow-black/40"
         >
-          <div className="h-[145px] overflow-hidden">
+          <div className="h-[150px] lg:h-[145px] overflow-hidden">
             <img
               src="/assets/wearaah-boutique-partnership.jpg"
               alt="Wearaah premium retail store experience"
@@ -596,7 +596,7 @@ export default function FranchiseOpportunityPage() {
                 Premium. Contemporary. Wearaah.
               </p>
             </div>
-            <FiArrowRight size={16} className="text-white/80" />
+            <FiArrowRight size={16} className="text-white/80 shrink-0" />
           </div>
         </motion.div>
 
@@ -618,8 +618,8 @@ export default function FranchiseOpportunityPage() {
 
 
       {/* ─── 2. WHY PARTNER WITH WEARAAH? ─── */}
-      <section id="why-wearaah" className="py-16 sm:py-24 bg-[#F7F6F2] border-b border-[#EAEAEA]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <section id="why-wearaah" className="py-12 sm:py-24 bg-[#F7F6F2] border-b border-[#EAEAEA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -652,7 +652,7 @@ export default function FranchiseOpportunityPage() {
                 <motion.div
                   key={item.title}
                   variants={fadeUp}
-                  className="group bg-white border border-[#EAEAEA] hover:border-[#102A55]/40 p-7 sm:p-8 transition-colors duration-300"
+                  className="group bg-white border border-[#EAEAEA] hover:border-[#102A55]/40 p-5 sm:p-8 transition-colors duration-300"
                 >
                   <div className="flex items-center justify-between mb-6">
                     <span className="text-[11px] font-semibold tracking-[0.2em] text-[#102A55]">
@@ -674,8 +674,8 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 3. ABOUT WEARAAH ─── */}
-      <section className="py-16 sm:py-24 bg-[#FFFFFF]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <section className="py-12 sm:py-24 bg-[#FFFFFF]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <motion.div
               variants={fadeUp}
@@ -765,8 +765,8 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 4. WHAT MAKES THIS OPPORTUNITY INTERESTING? ─── */}
-      <section className="py-16 sm:py-24 bg-[#14161A] text-white">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+      <section className="py-12 sm:py-24 bg-[#14161A] text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-10 sm:space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7">
               <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-white/65">
@@ -823,8 +823,8 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 4B. DYNAMIC WEARAAH PRODUCT SHOWCASE ─── */}
-      <section id="wearaah-collection-showcase" className="py-16 sm:py-24 bg-[#F7F6F2] border-b border-[#EAEAEA]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 space-y-8">
+      <section id="wearaah-collection-showcase" className="py-12 sm:py-24 bg-[#F7F6F2] border-b border-[#EAEAEA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
@@ -930,8 +930,8 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 5. FRANCHISE PARTNERSHIP PROCESS ─── */}
-      <section className="py-16 sm:py-24 bg-[#FFFFFF]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <section className="py-12 sm:py-24 bg-[#FFFFFF]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
               Step-by-Step Process
@@ -973,9 +973,9 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 6. WHO CAN BECOME A PARTNER? ─── */}
-      <section className="py-16 sm:py-20 bg-[#F7F6F2] border-y border-[#EAEAEA]">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-12">
+      <section className="py-12 sm:py-20 bg-[#F7F6F2] border-y border-[#EAEAEA]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="bg-white border border-[#EAEAEA] p-5 sm:p-12">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div className="md:col-span-5 space-y-3">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
@@ -1008,8 +1008,8 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 7. FRANCHISE ENQUIRY CTA ─── */}
-      <section className="py-16 sm:py-20 bg-[#14161A] text-white text-center">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 space-y-5">
+      <section className="py-12 sm:py-20 bg-[#14161A] text-white text-center">
+        <div className="max-w-3xl mx-auto px-4 sm:px-8 space-y-5">
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white tracking-tight">
             Let&apos;s Build Something Great Together.
           </h2>
@@ -1031,10 +1031,10 @@ export default function FranchiseOpportunityPage() {
       {/* ─── 8. FRANCHISE ENQUIRY FORM ─── */}
       <section
         id="franchise-enquiry-form"
-        className="py-16 sm:py-24 bg-[#F7F6F2]"
+        className="py-12 sm:py-24 bg-[#F7F6F2]"
       >
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="bg-white border border-[#EAEAEA] p-6 sm:p-10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="bg-white border border-[#EAEAEA] p-4 sm:p-10">
             <div className="border-b border-[#EAEAEA] pb-5 mb-7 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
@@ -1275,8 +1275,8 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 9. FRANCHISE FAQ ─── */}
-      <section className="py-16 sm:py-24 bg-[#FFFFFF]">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12">
+      <section className="py-12 sm:py-24 bg-[#FFFFFF]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="text-center mb-12">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#102A55]">
               Frequently Asked Questions
@@ -1319,8 +1319,8 @@ export default function FranchiseOpportunityPage() {
       </section>
 
       {/* ─── 10. FINAL CTA ─── */}
-      <section className="py-16 sm:py-24 bg-[#14161A] text-white text-center">
-        <div className="max-w-3xl mx-auto px-5 sm:px-8 space-y-6">
+      <section className="py-12 sm:py-24 bg-[#14161A] text-white text-center">
+        <div className="max-w-3xl mx-auto px-4 sm:px-8 space-y-6">
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white tracking-tight">
             Your City. Your Business. The Wearaah Experience.
           </h2>

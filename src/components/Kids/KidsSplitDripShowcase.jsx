@@ -100,12 +100,12 @@ export default function KidsSplitDripShowcase() {
   };
 
   return (
-    <section className="w-full py-12 sm:py-16 bg-white border-b border-neutral-200">
-      <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+    <section className="w-full py-10 sm:py-16 bg-white border-b border-neutral-200 overflow-hidden">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           {/* ─── LEFT: Editorial Visual: FIND YOUR NEXT DRIP. (Exact Screenshot 5 ~60%) ─── */}
-          <div className="lg:col-span-7 relative min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] bg-neutral-900 overflow-hidden group shadow-lg">
+          <div className="lg:col-span-7 relative min-h-[360px] sm:min-h-[540px] lg:min-h-[600px] bg-neutral-900 overflow-hidden group shadow-lg">
             <img
               src="/images/Kids/kid1.jpg"
               alt="Find Your Next Drip"
@@ -119,8 +119,8 @@ export default function KidsSplitDripShowcase() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
 
             {/* Headline & CTA */}
-            <div className="absolute bottom-8 sm:bottom-12 left-6 sm:left-12 right-6 sm:right-12 text-center select-none z-10">
-              <h3 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-wider text-white drop-shadow-xl font-display">
+            <div className="absolute bottom-6 sm:bottom-12 left-4 sm:left-12 right-4 sm:right-12 text-center select-none z-10">
+              <h3 className="text-2xl sm:text-5xl lg:text-6xl font-black uppercase tracking-wider text-white drop-shadow-xl font-display">
                 FIND YOUR NEXT DRIP.
               </h3>
               <div className="mt-4 inline-block">
@@ -140,7 +140,7 @@ export default function KidsSplitDripShowcase() {
             {/* Outer Left Arrow */}
             <button
               onClick={handlePrev}
-              className="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white shadow-md border border-neutral-200 text-neutral-800 hover:text-[#102A55] flex items-center justify-center transition-all cursor-pointer hover:scale-110"
+              className="absolute left-2 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white shadow-md border border-neutral-200 text-neutral-800 hover:text-[#102A55] flex items-center justify-center transition-all cursor-pointer hover:scale-110"
               aria-label="Previous product"
             >
               <FiChevronLeft size={18} />
@@ -212,7 +212,7 @@ export default function KidsSplitDripShowcase() {
             {/* Outer Right Arrow */}
             <button
               onClick={handleNext}
-              className="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white shadow-md border border-neutral-200 text-neutral-800 hover:text-[#102A55] flex items-center justify-center transition-all cursor-pointer hover:scale-110"
+              className="absolute right-2 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white shadow-md border border-neutral-200 text-neutral-800 hover:text-[#102A55] flex items-center justify-center transition-all cursor-pointer hover:scale-110"
               aria-label="Next product"
             >
               <FiChevronRight size={18} />

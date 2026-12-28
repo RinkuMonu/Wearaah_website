@@ -52,46 +52,46 @@ const SimilerProduct = () => {
     };
 
     return (
-        <section className="py-16 bg-[#102A55]">
+        <section className="py-12 sm:py-16 bg-[#102A55]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between mb-8">
+                <div className="flex items-center justify-between gap-3 mb-8">
                     <div>
-                        <h2 className="text-2xl md:text-3xl font-bold text-white">Similer Product</h2>
-                        <span className="text-sm text-white/80">Trending Pieces You'll Want</span>
+                        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white">Similer Product</h2>
+                        <span className="text-xs sm:text-sm text-white/80">Trending Pieces You'll Want</span>
                     </div>
-                    <Link to="/productlist" className="text-white font-semibold text-sm hover:text-white/80 transition">
+                    <Link to="/productlist" className="shrink-0 text-white font-semibold text-xs sm:text-sm hover:text-white/80 transition">
                         View All
                     </Link>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
                     {products.map((product) => (
                         <div key={product.id} className="group relative cursor-pointer bg-white overflow-hidden">
-                            <div className="relative h-80 lg:h-96 overflow-hidden">
+                            <div className="relative h-60 sm:h-80 lg:h-96 overflow-hidden">
                                 <img
                                     src={product.image}
                                     alt={product.title}
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 />
 
-                                <span className="absolute top-4 left-4 bg-green-500 text-white text-xs font-bold px-3 py-1 shadow-lg">
+                                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-green-500 text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 sm:px-3 sm:py-1 shadow-lg">
                                     New
                                 </span>
 
                                 <Link
                                     to={`/product/${product.id}`}
-                                    className="absolute text-center bottom-6 w-[90%] left-1/2 right-10 -translate-x-1/2 bg-black text-white px-8 py-3 rounded-sm font-semibold shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all cursor-pointer duration-300 transform -translate-y-4 group-hover:translate-y-0"
+                                    className="absolute text-center bottom-4 sm:bottom-6 w-[90%] left-1/2 -translate-x-1/2 bg-black text-white px-4 sm:px-8 py-2.5 sm:py-3 rounded-sm text-xs sm:text-sm font-semibold shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all cursor-pointer duration-300 transform -translate-y-4 group-hover:translate-y-0"
                                 >
                                     Select
                                 </Link>
                             </div>
 
-                            <div className="py-2">
-                                <h3 className="text-lg md:text-md font-semibold text-gray-900 line-clamp-2">{product.title}</h3>
+                            <div className="p-2.5 sm:p-3">
+                                <h3 className="text-sm sm:text-base font-semibold text-gray-900 line-clamp-2">{product.title}</h3>
 
-                                <div className="flex items-baseline gap-2">
-                                    <span className="text-md font-bold text-gray-900">{product.price}</span>
-                                    <span className="text-sm text-gray-500 line-through">{product.originalPrice}</span>
+                                <div className="flex items-baseline gap-2 mt-1">
+                                    <span className="text-sm sm:text-base font-bold text-gray-900">{product.price}</span>
+                                    <span className="text-xs sm:text-sm text-gray-500 line-through">{product.originalPrice}</span>
                                 </div>
                             </div>
                         </div>

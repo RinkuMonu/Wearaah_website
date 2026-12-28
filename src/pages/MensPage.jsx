@@ -520,7 +520,7 @@ export default function MensPage() {
   return (
     <div className="w-full min-h-screen bg-[#F7F6F2] font-sans text-[#102A55]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-4 sm:py-6">
-        
+
         {/* ─── 1. BREADCRUMBS (Matching: Home / Men / [Category]) ─── */}
         <nav aria-label="Breadcrumb" className="flex items-center text-xs text-[#475569] mb-2">
           <Link to="/" className="hover:text-[#102A55] transition-colors">
@@ -607,11 +607,10 @@ export default function MensPage() {
                 onClick={() => setViewMode("grid")}
                 aria-label="Grid view"
                 title="Grid View"
-                className={`p-1.5 rounded-xs transition-colors cursor-pointer ${
-                  viewMode === "grid"
+                className={`p-1.5 rounded-xs transition-colors cursor-pointer ${viewMode === "grid"
                     ? "bg-white text-[#102A55]"
                     : "text-white/80 hover:text-white"
-                }`}
+                  }`}
               >
                 <FiGrid size={14} />
               </button>
@@ -620,11 +619,10 @@ export default function MensPage() {
                 onClick={() => setViewMode("list")}
                 aria-label="List view"
                 title="List View"
-                className={`p-1.5 rounded-xs transition-colors cursor-pointer ${
-                  viewMode === "list"
+                className={`p-1.5 rounded-xs transition-colors cursor-pointer ${viewMode === "list"
                     ? "bg-white text-[#102A55]"
                     : "text-white/80 hover:text-white"
-                }`}
+                  }`}
               >
                 <FiList size={14} />
               </button>
@@ -804,9 +802,8 @@ export default function MensPage() {
                       <img
                         src={product.front}
                         alt={product.name}
-                        className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${
-                          product.back ? "group-hover:opacity-0" : ""
-                        }`}
+                        className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${product.back ? "group-hover:opacity-0" : ""
+                          }`}
                         onError={(e) => {
                           e.currentTarget.src = "/logo/wearaah-transparent-tight.png";
                           e.currentTarget.style.objectFit = "contain";
@@ -933,8 +930,8 @@ export default function MensPage() {
 
           {/* Drawer Container */}
           <div className="fixed inset-y-0 left-0 max-w-full flex">
-            <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col animate-drawer-in">
-              
+            <div className="w-[90vw] max-w-md bg-white shadow-2xl flex flex-col animate-drawer-in">
+
               {/* Drawer Header */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200">
                 <div className="flex items-center gap-2">
@@ -966,7 +963,7 @@ export default function MensPage() {
 
               {/* Drawer Scrollable Content */}
               <div className="flex-1 overflow-y-auto px-6 py-5 divide-y divide-neutral-100">
-                
+
                 {/* 1. Category Filter */}
                 <div className="pb-6">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 mb-3">
@@ -1014,11 +1011,10 @@ export default function MensPage() {
                           key={sz}
                           type="button"
                           onClick={() => toggleSize(sz)}
-                          className={`py-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer ${
-                            isSelected
+                          className={`py-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer ${isSelected
                               ? "bg-[#102A55] text-white border-[#102A55]"
                               : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
-                          }`}
+                            }`}
                         >
                           {sz}
                         </button>
@@ -1040,11 +1036,10 @@ export default function MensPage() {
                           key={col.name}
                           type="button"
                           onClick={() => toggleColor(col.name)}
-                          className={`flex items-center gap-2.5 px-3 py-2 rounded-xs border text-xs font-medium transition-all text-left cursor-pointer ${
-                            isSelected
+                          className={`flex items-center gap-2.5 px-3 py-2 rounded-xs border text-xs font-medium transition-all text-left cursor-pointer ${isSelected
                               ? "border-[#102A55] bg-neutral-50 font-bold"
                               : "border-neutral-200 hover:border-neutral-400"
-                          }`}
+                            }`}
                         >
                           <span
                             className="w-3.5 h-3.5 rounded-full border border-neutral-300 shrink-0"
@@ -1117,11 +1112,10 @@ export default function MensPage() {
                               key={fit}
                               type="button"
                               onClick={() => toggleTshirtFit(fit)}
-                              className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
-                                isSelected
+                              className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${isSelected
                                   ? "bg-[#102A55] text-white border-[#102A55]"
                                   : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
-                              }`}
+                                }`}
                             >
                               {fit}
                             </button>
@@ -1142,11 +1136,10 @@ export default function MensPage() {
                               key={st}
                               type="button"
                               onClick={() => toggleTshirtStyle(st)}
-                              className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
-                                isSelected
+                              className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${isSelected
                                   ? "bg-[#102A55] text-white border-[#102A55]"
                                   : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
-                              }`}
+                                }`}
                             >
                               {st}
                             </button>
@@ -1171,11 +1164,10 @@ export default function MensPage() {
                               key={st}
                               type="button"
                               onClick={() => toggleShirtType(st)}
-                              className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
-                                isSelected
+                              className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${isSelected
                                   ? "bg-[#102A55] text-white border-[#102A55]"
                                   : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
-                              }`}
+                                }`}
                             >
                               {st}
                             </button>
@@ -1196,11 +1188,10 @@ export default function MensPage() {
                               key={pt}
                               type="button"
                               onClick={() => toggleShirtPattern(pt)}
-                              className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
-                                isSelected
+                              className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${isSelected
                                   ? "bg-[#102A55] text-white border-[#102A55]"
                                   : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
-                              }`}
+                                }`}
                             >
                               {pt}
                             </button>
@@ -1224,11 +1215,10 @@ export default function MensPage() {
                             key={fit}
                             type="button"
                             onClick={() => toggleJeansFit(fit)}
-                            className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${
-                              isSelected
+                            className={`py-2 px-2 text-xs font-semibold rounded-xs border transition-all cursor-pointer text-center truncate ${isSelected
                                 ? "bg-[#102A55] text-white border-[#102A55]"
                                 : "bg-white text-neutral-800 border-neutral-300 hover:border-black"
-                            }`}
+                              }`}
                           >
                             {fit}
                           </button>

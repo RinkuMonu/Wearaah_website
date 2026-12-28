@@ -209,18 +209,18 @@ const OrdersList = () => {
           />
         ))}
       </div>
-         {/* Pagination Controls */}
+      {/* Pagination Controls */}
       {totalPages > 1 && (
-        <div className="flex justify-center items-center gap-2 mt-8">
+        <div className="flex flex-wrap justify-center items-center gap-1.5 sm:gap-2 mt-8">
           <button
             onClick={() => handlePageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="px-4 py-2 border rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition"
+            className="px-2.5 sm:px-4 py-2 border rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition"
           >
             <FaChevronLeft className="text-sm" />
           </button>
           
-          <div className="flex gap-2">
+          <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
             {[...Array(totalPages)].map((_, idx) => {
               const pageNum = idx + 1;
               // Show first page, last page, and pages around current page
@@ -233,7 +233,7 @@ const OrdersList = () => {
                   <button
                     key={pageNum}
                     onClick={() => handlePageChange(pageNum)}
-                    className={`w-10 h-10 rounded-lg transition ${
+                    className={`w-8 h-8 sm:w-10 sm:h-10 text-sm rounded-lg transition ${
                       currentPage === pageNum
                         ? 'bg-blue-500 text-white'
                         : 'border hover:bg-gray-50'
@@ -246,7 +246,7 @@ const OrdersList = () => {
                 (pageNum === currentPage - 2 && currentPage > 3) ||
                 (pageNum === currentPage + 2 && currentPage < totalPages - 2)
               ) {
-                return <span key={pageNum} className="w-10 h-10 flex items-center justify-center">...</span>;
+                return <span key={pageNum} className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">...</span>;
               }
               return null;
             })}
@@ -255,7 +255,7 @@ const OrdersList = () => {
           <button
             onClick={() => handlePageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="px-4 py-2 border rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition"
+            className="px-2.5 sm:px-4 py-2 border rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition"
           >
             <FaChevronRight className="text-sm" />
           </button>
@@ -266,7 +266,7 @@ const OrdersList = () => {
         <div className="text-center py-12">
           <div className="flex items-center justify-center mx-auto mb-4">
             <iframe
-              className="lg:w-[400px] h-[300px]"
+              className="w-full max-w-[400px] h-[240px] sm:h-[300px]"
               src="https://lottie.host/embed/424c2a72-0548-4d23-a52b-e36d79336d43/QHunyzsZme.lottie"
               title="No orders animation"
             />
@@ -473,7 +473,7 @@ const OrderDetailsPage = ({ order, onBack }) => {
   };
 
   return (
-    <div className="min-h-screen py-6 px-4">
+    <div className="min-h-screen py-4 sm:py-6 px-0 sm:px-4">
       <div className="mx-auto max-w-4xl">
         <button
           onClick={onBack}
@@ -483,10 +483,10 @@ const OrderDetailsPage = ({ order, onBack }) => {
           Back
         </button>
 
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 space-y-6">
+        <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 space-y-6">
           {/* Order Header */}
           <div className="flex items-center justify-between flex-wrap gap-3">
-            <div className="font-mono text-lg bg-blue-500 text-white px-4 py-2 rounded-xl font-semibold">
+            <div className="font-mono text-sm sm:text-lg bg-blue-500 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-semibold break-all">
               {order.id}
             </div>
             <StatusBadge status={order.status} />
@@ -533,12 +533,12 @@ const OrderDetailsPage = ({ order, onBack }) => {
           </div>
 
           {/* Order Summary */}
-          <div className="grid grid-cols-2 gap-4 text-sm">
-            <div className="p-4 bg-blue-50 rounded-xl">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 text-sm">
+            <div className="p-3 sm:p-4 bg-blue-50 rounded-xl">
               <div className="text-gray-600 mb-1">Total Amount</div>
-              <div className="font-bold text-xl text-blue-900">₹{order.price.toLocaleString()}</div>
+              <div className="font-bold text-lg sm:text-xl text-blue-900">₹{order.price.toLocaleString()}</div>
             </div>
-            <div className="p-4 bg-green-50 rounded-xl">
+            <div className="p-3 sm:p-4 bg-green-50 rounded-xl">
               <div className="text-gray-600 mb-1">Items Count</div>
               <div className="text-sm font-semibold">{totalItems} items</div>
               <div className="text-xs text-gray-500 mt-1">{order.date}</div>
@@ -624,7 +624,7 @@ const OrderDetailsPage = ({ order, onBack }) => {
                 {displayReview.rating} stars
               </span>
             </div>
-            <div className="text-xs absolute right-0 top-0 text-gray-500 bg-white/50 px-3 py-1 rounded-full inline-block">
+            <div className="text-xs sm:absolute sm:right-0 sm:top-0 text-gray-500 bg-white/50 px-2.5 sm:px-3 py-1 rounded-full inline-block mt-1 sm:mt-0">
               Submitted {displayReview.timestamp}
             </div>
           </div>
@@ -632,14 +632,14 @@ const OrderDetailsPage = ({ order, onBack }) => {
 
         {/* ✅ Title display */}
         {displayReview.title && (
-          <p className="text-gray-800 font-semibold text-sm pl-16 mb-1">
+          <p className="text-gray-800 font-semibold text-sm pl-0 sm:pl-16 mb-1">
             {displayReview.title}
           </p>
         )}
 
         {/* ✅ Comment display */}
         {displayReview.text && (
-          <p className="text-gray-700 leading-relaxed text-base pl-16">
+          <p className="text-gray-700 leading-relaxed text-base pl-0 sm:pl-16">
             {displayReview.text}
           </p>
         )}
@@ -718,7 +718,7 @@ const OrderDetailsPage = ({ order, onBack }) => {
           )}
         </div>
 
-        <div className="flex gap-4 pt-2">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2">
           <button
             type="button"
             onClick={() => {
@@ -755,7 +755,7 @@ const OrderDetailsPage = ({ order, onBack }) => {
   </div>
 )}
           {/* Action Buttons */}
-          <div className="flex gap-3 pt-6 border-t">
+          <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t">
             <button 
               onClick={handleDownloadInvoice}
               className="flex-1 flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-xl font-semibold transition-all text-sm shadow-lg"

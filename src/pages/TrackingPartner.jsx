@@ -44,7 +44,7 @@ export default function TrackingPartner() {
   return (
     <div className="w-full bg-[#F7F6F2] text-[#242424] font-sans">
       {/* ─── EDITORIAL HEADER & RIDER SHOWCASE ─── */}
-      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-14 sm:py-20 px-5 sm:px-8 lg:px-12">
+      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-10 sm:py-20 px-4 sm:px-6 lg:px-12">
         <div className="max-w-6xl mx-auto">
           <nav
             aria-label="Breadcrumb"
@@ -100,9 +100,9 @@ export default function TrackingPartner() {
       </section>
 
       {/* ─── THREE PILLARS ─── */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16">
-          <div className="border border-[#EAEAEA] bg-white p-7">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-20">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12 sm:mb-16">
+          <div className="border border-[#EAEAEA] bg-white p-5 sm:p-7">
             <div className="flex items-center justify-between mb-5">
               <span className="text-[11px] font-semibold tracking-[0.2em] text-[#102A55]">
                 01
@@ -118,7 +118,7 @@ export default function TrackingPartner() {
             </p>
           </div>
 
-          <div className="border border-[#EAEAEA] bg-white p-7">
+          <div className="border border-[#EAEAEA] bg-white p-5 sm:p-7">
             <div className="flex items-center justify-between mb-5">
               <span className="text-[11px] font-semibold tracking-[0.2em] text-[#102A55]">
                 02
@@ -134,7 +134,7 @@ export default function TrackingPartner() {
             </p>
           </div>
 
-          <div className="border border-[#EAEAEA] bg-white p-7">
+          <div className="border border-[#EAEAEA] bg-white p-5 sm:p-7">
             <div className="flex items-center justify-between mb-5">
               <span className="text-[11px] font-semibold tracking-[0.2em] text-[#102A55]">
                 03
@@ -152,8 +152,8 @@ export default function TrackingPartner() {
         </div>
 
         {/* ─── CARRIERS & SHIPMENT JOURNEY ─── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div className="lg:col-span-5 bg-white border border-[#EAEAEA] p-7 sm:p-9">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+          <div className="lg:col-span-5 bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55] mb-2">
               Our Delivery Network
             </p>
@@ -165,11 +165,11 @@ export default function TrackingPartner() {
               may be shipped with one of our national logistics partners:
             </p>
 
-            <ul className="grid grid-cols-2 gap-3 mt-6">
+            <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-6">
               {deliveryPartners.map((partner) => (
                 <li
                   key={partner}
-                  className="border border-[#EAEAEA] bg-[#F7F6F2] px-4 py-3 text-xs sm:text-sm font-medium text-[#1E1E1E] flex items-center gap-2.5"
+                  className="border border-[#EAEAEA] bg-[#F7F6F2] px-3 sm:px-4 py-3 text-xs sm:text-sm font-medium text-[#1E1E1E] flex items-center gap-2 sm:gap-2.5"
                 >
                   <FiCheckCircle
                     className="text-[#102A55] shrink-0"
@@ -186,7 +186,7 @@ export default function TrackingPartner() {
             </p>
           </div>
 
-          <div className="lg:col-span-7 bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="lg:col-span-7 bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55] mb-2">
               Shipment Journey
             </p>
@@ -222,7 +222,7 @@ export default function TrackingPartner() {
 
       {/* ─── ASSISTANCE STRIP ─── */}
       <section className="bg-[#FFFFFF] border-t border-[#EAEAEA]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-16 grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-16 grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
           <div className="space-y-3">
             <div className="flex items-center gap-2.5 text-[#102A55]">
               <FiClock size={17} />

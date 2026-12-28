@@ -32,7 +32,7 @@ export default function MensFeatureSpotlight() {
   const [activeCallout, setActiveCallout] = useState(null);
 
   return (
-    <section className="relative w-full min-h-[560px] sm:min-h-[660px] lg:min-h-[740px] bg-[#d3d3d5] overflow-hidden flex items-center">
+    <section className="relative w-full min-h-[420px] sm:min-h-[620px] lg:min-h-[740px] bg-[#d3d3d5] overflow-hidden flex items-center">
       {/* Background: Model Leaning in Dark Sweatshirt & Jeans against Concrete Wall (Exact Screenshot 2) */}
       <div className="absolute inset-0 z-0">
         <img
@@ -46,11 +46,11 @@ export default function MensFeatureSpotlight() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-black/10 pointer-events-none" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 w-full py-16 flex items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 w-full py-12 sm:py-16 flex items-center">
         
         {/* Left Massive Block Typography (Matching Screenshot 2) */}
         <div className="max-w-md sm:max-w-lg select-none">
-          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-white/95 leading-[0.95] drop-shadow-lg font-display">
+          <h2 className="text-3xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-white/95 leading-[0.95] drop-shadow-lg font-display">
             STYLE<br />
             IN YOUR<br />
             OWN WAY
@@ -73,7 +73,7 @@ export default function MensFeatureSpotlight() {
           <div
             key={c.id}
             style={{ top: c.top, left: c.left }}
-            className="absolute hidden sm:flex items-center gap-2 group cursor-pointer z-20 -translate-x-1/2 -translate-y-1/2"
+            className="absolute hidden lg:flex items-center gap-2 group cursor-pointer z-20 -translate-x-1/2 -translate-y-1/2"
             onMouseEnter={() => setActiveCallout(c.id)}
             onMouseLeave={() => setActiveCallout(null)}
           >

@@ -182,7 +182,7 @@ export default function ContactUs() {
   return (
     <div className="w-full min-h-[75vh] bg-[#F7F6F2] text-[#242424] font-sans">
       {/* ─── EDITORIAL HEADER ─── */}
-      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-14 sm:py-20 px-5 sm:px-8 lg:px-12">
+      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-10 sm:py-20 px-4 sm:px-6 lg:px-12">
         <div className="max-w-7xl mx-auto">
           <nav
             aria-label="Breadcrumb"
@@ -216,12 +216,12 @@ export default function ContactUs() {
       </section>
 
       {/* ─── CONCIERGE DETAILS & ENQUIRY FORM ─── */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
 
           {/* LEFT COLUMN: DIRECT CHANNELS & QUICK LINKS */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="border border-[#EAEAEA] bg-white p-7 sm:p-9 space-y-6">
+            <div className="border border-[#EAEAEA] bg-white p-5 sm:p-9 space-y-6">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
                   Direct Channels
@@ -311,11 +311,11 @@ export default function ContactUs() {
             </div>
 
             {/* QUICK SELF-SERVICE LINKS */}
-            <div className="border border-[#EAEAEA] bg-white p-6 sm:p-7 space-y-3">
+            <div className="border border-[#EAEAEA] bg-white p-5 sm:p-7 space-y-3">
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#102A55]">
                 Quick Assistance
               </p>
-              <div className="grid grid-cols-2 gap-3 text-xs font-medium text-[#1E1E1E]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-medium text-[#1E1E1E]">
                 <Link to="/track-order" className="py-2 border-b border-[#EAEAEA] hover:text-[#102A55] hover:border-[#102A55] transition-colors">
                   Track Your Order →
                 </Link>
@@ -334,7 +334,7 @@ export default function ContactUs() {
 
           {/* RIGHT COLUMN: CONTACT FORM */}
           <div className="lg:col-span-7">
-            <div className="border border-[#EAEAEA] bg-white p-7 sm:p-10 lg:p-12">
+            <div className="border border-[#EAEAEA] bg-white p-5 sm:p-10 lg:p-12">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
                 Direct Enquiry
               </p>

@@ -43,13 +43,13 @@ export default function PopularProducts() {
     <section className="py-12 sm:py-16 bg-white border-b border-[#EAEAEA] cv-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex items-baseline justify-between mb-8 pb-3 border-b border-[#EAEAEA]">
-          <div>
-            <div className="flex items-center gap-3">
-              <h2 className="text-xl sm:text-2xl font-medium text-[#102A55] uppercase tracking-[0.14em]">
+        <div className="flex items-baseline justify-between gap-3 mb-8 pb-3 border-b border-[#EAEAEA]">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <h2 className="text-lg sm:text-2xl font-medium text-[#102A55] uppercase tracking-[0.12em] sm:tracking-[0.14em]">
                 50% Discount
               </h2>
-              <span className="bg-[#D62828] text-white text-[10px] font-semibold uppercase px-2 py-0.5 tracking-wider">
+              <span className="shrink-0 bg-[#D62828] text-white text-[10px] font-semibold uppercase px-2 py-0.5 tracking-wider">
                 FLAT 50% OFF
               </span>
             </div>
@@ -59,7 +59,7 @@ export default function PopularProducts() {
           </div>
           <Link
             to="/sale"
-            className="text-xs font-medium uppercase tracking-[0.15em] text-[#102A55] hover:text-[#0A1D3D] pb-0.5 border-b border-[#102A55]/40 hover:border-[#102A55] transition-all inline-flex items-center gap-1.5"
+            className="shrink-0 whitespace-nowrap text-xs font-medium uppercase tracking-[0.15em] text-[#102A55] hover:text-[#0A1D3D] pb-0.5 border-b border-[#102A55]/40 hover:border-[#102A55] transition-all inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />

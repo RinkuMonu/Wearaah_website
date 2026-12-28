@@ -379,7 +379,7 @@ export default function SalePage() {
         </nav>
 
         {/* ─── 2. PAGE HEADING WITH SALE BADGE ─── */}
-        <div className="flex items-center gap-3 mb-5">
+        <div className="flex flex-wrap items-center gap-3 mb-5">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#102A55]">
             {selectedCategory === "all"
               ? "Sale"
@@ -733,7 +733,7 @@ export default function SalePage() {
 
           {/* Drawer Container */}
           <div className="fixed inset-y-0 left-0 max-w-full flex">
-            <div className="w-screen max-w-md bg-white shadow-2xl flex flex-col animate-drawer-in">
+            <div className="w-[90vw] max-w-md bg-white shadow-2xl flex flex-col animate-drawer-in">
               
               {/* Drawer Header */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200">

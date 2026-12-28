@@ -44,7 +44,7 @@ export default function StoreLocator() {
   return (
     <div className="w-full min-h-[75vh] bg-[#F7F6F2] text-[#242424] font-sans">
       {/* ─── 1. EDITORIAL HEADER ─── */}
-      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-14 sm:py-20 px-5 sm:px-8 lg:px-12">
+      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-10 sm:py-20 px-4 sm:px-6 lg:px-12">
         <div className="max-w-7xl mx-auto">
           <nav
             aria-label="Breadcrumb"
@@ -77,10 +77,10 @@ export default function StoreLocator() {
       </section>
 
       {/* ─── 2. STORE CARD & MAP SECTION ─── */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Clean Store Information Card (5 cols) */}
-          <div className="lg:col-span-5 bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="lg:col-span-5 bg-white border border-[#EAEAEA] p-5 sm:p-9">
             {/* Business & Brand Header */}
             <div className="border-b border-[#EAEAEA] pb-5 mb-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
@@ -218,7 +218,7 @@ export default function StoreLocator() {
 
           {/* Right Column: Embedded Google Map (7 cols) */}
           <div className="lg:col-span-7 bg-white border border-[#EAEAEA] p-2 sm:p-3">
-            <div className="bg-[#F7F6F2] h-[440px] sm:h-[520px] lg:h-[600px] relative overflow-hidden">
+            <div className="bg-[#F7F6F2] h-[320px] sm:h-[520px] lg:h-[600px] relative overflow-hidden">
               <iframe
                 title="Rahul Enterprise Wearaah Store Location - Jaipur"
                 src={BUSINESS_DETAILS.mapEmbedUrl}
@@ -231,7 +231,7 @@ export default function StoreLocator() {
                 className="w-full h-full"
               />
             </div>
-            <div className="flex items-center justify-between px-2 pt-3 pb-1 text-[11px] uppercase tracking-[0.18em] text-[#5A5A5A]">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1 text-[11px] uppercase tracking-[0.18em] text-[#5A5A5A]">
               <span>Jaipur Flagship · URS Tower</span>
               <span className="text-[#102A55] font-medium">Sirsi Road, Khatipura</span>
             </div>

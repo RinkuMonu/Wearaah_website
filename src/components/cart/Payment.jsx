@@ -116,7 +116,7 @@ const Payment = ({ onPaymentChange }) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
         {PAYMENT_METHODS.map((method) => {
           const Icon = method.icon;
           const CustomIcon = method.customIcon;
@@ -124,7 +124,7 @@ const Payment = ({ onPaymentChange }) => {
           return (
             <label
               key={method.id}
-              className={`group relative cursor-pointer p-4 border-2 rounded-xl transition-all duration-200 flex flex-col items-center text-center bg-white ${
+              className={`group relative cursor-pointer min-w-0 p-3 sm:p-4 border-2 rounded-xl transition-all duration-200 flex flex-col items-center text-center bg-white ${
                 isSelected
                   ? "border-[#102A55] bg-[#102A55]/[0.04] ring-2 ring-[#102A55]/15 shadow-md"
                   : "border-gray-200 hover:border-[#102A55]/45 hover:shadow-sm"

@@ -306,7 +306,7 @@ const OrderSuccess = () => {
 
         <div className="relative z-10 max-w-3xl mx-auto os-card-in space-y-5">
           {/* Main Confirmation Header Card */}
-          <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm p-6 sm:p-10 text-center">
+          <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm p-5 sm:p-10 text-center">
             <div className="relative inline-flex items-center justify-center mb-5">
               <div className="os-pulse-ring" />
               <div className="w-20 h-20 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center">
@@ -328,11 +328,11 @@ const OrderSuccess = () => {
 
             {/* Order ID Pill */}
             {orderId && (
-              <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-xl bg-slate-50 border border-neutral-200 px-4 py-2.5">
+              <div className="mt-6 max-w-full inline-flex flex-wrap items-center justify-center gap-2.5 rounded-xl bg-slate-50 border border-neutral-200 px-3 sm:px-4 py-2.5">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
                   Order ID
                 </span>
-                <span className="text-sm font-mono font-semibold text-[#102A55]">
+                <span className="text-sm font-mono font-semibold text-[#102A55] break-all">
                   {displayOrderNumber}
                 </span>
                 <button
@@ -387,7 +387,7 @@ const OrderSuccess = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {/* Order & Payment Summary Card */}
-              <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm p-6">
+              <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm p-4 sm:p-6">
                 <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-neutral-100">
                   <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#102A55] flex items-center justify-center">
                     <FiCreditCard size={16} />
@@ -481,7 +481,7 @@ const OrderSuccess = () => {
               </div>
 
               {/* Ordered Items & Shipping Address Card */}
-              <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm p-6 flex flex-col justify-between">
+              <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm p-4 sm:p-6 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-neutral-100">
                     <div className="flex items-center gap-2.5">

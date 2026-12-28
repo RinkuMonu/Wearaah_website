@@ -24,12 +24,12 @@ export default function KidsHeroAgeSection({ onSelectAge, selectedAge }) {
 
   return (
     <section className="relative w-full bg-white overflow-hidden border-b border-neutral-200">
-      <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center min-h-[460px] lg:min-h-[520px]">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 py-8 sm:py-12 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center min-h-[380px] md:min-h-[460px] lg:min-h-[520px]">
           
           {/* ─── LEFT: Typography & Description (Screenshot 1) ─── */}
           <div className="md:col-span-4 flex flex-col justify-center text-left z-10">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 leading-[1.05] font-display">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-neutral-900 leading-[1.05] font-display">
               DISCOVER KIDS<br />
               <span className="text-[#102A55]">COLLECTION</span>
             </h1>
@@ -41,7 +41,7 @@ export default function KidsHeroAgeSection({ onSelectAge, selectedAge }) {
             <div className="mt-6 sm:mt-8">
               <a
                 href="#kids-catalog"
-                className="px-8 py-3 bg-black hover:bg-[#102A55] text-white text-xs uppercase tracking-widest font-semibold transition-all inline-block shadow-sm"
+                className="px-6 sm:px-8 py-3 bg-black hover:bg-[#102A55] text-white text-xs uppercase tracking-widest font-semibold transition-all inline-block shadow-sm"
               >
                 EXPLORE ALL
               </a>
@@ -50,7 +50,7 @@ export default function KidsHeroAgeSection({ onSelectAge, selectedAge }) {
 
           {/* ─── CENTER: Little Boy Sitting Visual (Screenshot 1) ─── */}
           <div className="md:col-span-5 flex items-center justify-center relative">
-            <div className="relative w-72 sm:w-80 lg:w-96 aspect-[4/5] overflow-hidden">
+            <div className="relative w-60 sm:w-80 lg:w-96 max-w-full aspect-[4/5] overflow-hidden">
               <img
                 src="/images/Kids/kids-boy.jpg"
                 alt="Junior Wearaah Kids Boy"

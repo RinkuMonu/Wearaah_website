@@ -159,7 +159,7 @@ export default function CombosPage() {
             ))}
           </div>
         ) : combos.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-neutral-200 p-12 text-center space-y-3">
+          <div className="bg-white rounded-2xl border border-neutral-200 p-6 sm:p-12 text-center space-y-3">
             <h2 className="text-lg font-semibold text-[#102A55]">
               No Active Combos Available
             </h2>

@@ -541,7 +541,7 @@ export default function CartOffCanvas({
             isFullPage
               ? "relative border-b border-[#EAEAEA] bg-white"
               : "sticky top-0 border-b border-gray-200 bg-white"
-          } z-10 p-6`}
+          } z-10 p-4 sm:p-6`}
         >
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -668,10 +668,10 @@ export default function CartOffCanvas({
                     return (
                       <div
                         key={item._id || item.lineId || variantId}
-                        className={`group bg-white/50 hover:bg-white p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 border-b border-[#cccc] ${isOutOfStock ? "opacity-60" : ""
+                        className={`group bg-white/50 hover:bg-white p-3.5 sm:p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 border-b border-[#cccc] ${isOutOfStock ? "opacity-60" : ""
                           }`}
                       >
-                        <div className="flex items-start gap-4 lg:gap-6">
+                        <div className="flex items-start gap-3 sm:gap-4 lg:gap-6">
                           <div className="shrink-0">
                             <img
                               src={resolveCartImageUrl(imageUrl)}
@@ -681,43 +681,43 @@ export default function CartOffCanvas({
                                   "/images/placeholder.png"
                                 )
                               }
-                              className="w-20 h-24 lg:w-24 lg:h-28 rounded-2xl object-cover shadow-lg group-hover:scale-[1.02] transition-transform duration-200"
+                              className="w-16 h-20 sm:w-20 sm:h-24 lg:w-24 lg:h-28 rounded-xl sm:rounded-2xl object-cover shadow-lg group-hover:scale-[1.02] transition-transform duration-200"
                               alt={name}
                             />
                           </div>
 
                           <div className="flex-1 min-w-0">
-                            <h4 className="font-bold text-gray-900 text-base lg:text-lg leading-tight mb-2 lg:mb-3 line-clamp-2">
+                            <h4 className="font-bold text-gray-900 text-sm sm:text-base lg:text-lg leading-tight mb-2 lg:mb-3 line-clamp-2">
                               {name}
                             </h4>
 
-                            <div className="flex flex-wrap items-center gap-2 mb-4">
+                            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-3 sm:mb-4">
                               {size && (
-                                <span className="px-3 py-1.5 bg-white/70 backdrop-blur-sm rounded-2xl text-xs lg:text-sm font-semibold text-gray-800 shadow-sm border border-gray-200/50">
+                                <span className="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-white/70 backdrop-blur-sm rounded-2xl text-xs lg:text-sm font-semibold text-gray-800 shadow-sm border border-gray-200/50">
                                   Size: {size}
                                 </span>
                               )}
 
                               {color && (
-                                <span className="px-3 py-1.5 bg-white/70 backdrop-blur-sm rounded-2xl text-xs lg:text-sm font-semibold text-gray-800 shadow-sm border border-gray-200/50">
+                                <span className="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-white/70 backdrop-blur-sm rounded-2xl text-xs lg:text-sm font-semibold text-gray-800 shadow-sm border border-gray-200/50">
                                   {color}
                                 </span>
                               )}
 
                               {isOutOfStock && (
-                                <span className="px-3 py-1.5 bg-red-100 text-red-700 rounded-2xl text-xs lg:text-sm font-semibold">
+                                <span className="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-red-100 text-red-700 rounded-2xl text-xs lg:text-sm font-semibold">
                                   Out of Stock
                                 </span>
                               )}
 
                               {!isOutOfStock && stock <= 5 && (
-                                <span className="px-3 py-1.5 bg-orange-100 text-orange-700 rounded-2xl text-xs lg:text-sm font-semibold">
+                                <span className="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-orange-100 text-orange-700 rounded-2xl text-xs lg:text-sm font-semibold">
                                   Only {stock} left
                                 </span>
                               )}
                             </div>
 
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-2 sm:gap-3">
                               <button
                                 onClick={() =>
                                   decreaseQty(
@@ -727,14 +727,14 @@ export default function CartOffCanvas({
                                   )
                                 }
                                 disabled={isLoading || isOutOfStock}
-                                className="w-10 h-10 border border-neutral-300 flex items-center justify-center hover:bg-black hover:text-white transition-all text-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed"
+                                className="w-8 h-8 sm:w-10 sm:h-10 border border-neutral-300 flex items-center justify-center hover:bg-black hover:text-white transition-all text-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed"
                               >
-                                <Minus size={16} />
+                                <Minus size={14} className="sm:w-4 sm:h-4" />
                               </button>
 
                               <span
                                 key={`${productId}-${item.quantity}`}
-                                className="w-10 text-center font-medium text-sm text-[#102A55] animate-chip-in inline-block"
+                                className="w-7 sm:w-10 text-center font-medium text-sm text-[#102A55] animate-chip-in inline-block"
                               >
                                 {item.quantity}
                               </span>
@@ -752,15 +752,15 @@ export default function CartOffCanvas({
                                   isOutOfStock ||
                                   isMaxQuantityReached
                                 }
-                                className="w-10 h-10 border border-neutral-300 flex items-center justify-center hover:bg-black hover:text-white transition-all text-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed"
+                                className="w-8 h-8 sm:w-10 sm:h-10 border border-neutral-300 flex items-center justify-center hover:bg-black hover:text-white transition-all text-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed"
                               >
-                                <Plus size={16} />
+                                <Plus size={14} className="sm:w-4 sm:h-4" />
                               </button>
                             </div>
                           </div>
 
-                          <div className="flex flex-col items-end gap-3 shrink-0 ml-4">
-                            <div className="font-normal text-lg lg:text-xl text-black leading-none">
+                          <div className="flex flex-col items-end gap-2 sm:gap-3 shrink-0 ml-2 sm:ml-4">
+                            <div className="font-normal text-base sm:text-lg lg:text-xl text-black leading-none">
                               ₹
                               {(
                                 price * item.quantity
@@ -806,7 +806,7 @@ export default function CartOffCanvas({
 
             {/* Order Summary */}
             {currentCartItems?.length > 0 && (
-              <div className="col-span-1 min-w-0 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+              <div className="col-span-1 min-w-0 rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6 shadow-sm lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
                 <h3 className="text-base font-normal uppercase tracking-wider text-gray-900 mb-6">
                   Order Summary
                 </h3>

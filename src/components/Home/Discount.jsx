@@ -98,9 +98,9 @@ export default function Discount() {
         }
       `}</style>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-8 pb-3 border-b border-[#EAEAEA] tr-fade-up">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-medium text-[#102A55] uppercase tracking-[0.14em]">
+        <div className="flex items-center justify-between gap-3 mb-8 pb-3 border-b border-[#EAEAEA] tr-fade-up">
+          <div className="min-w-0">
+            <h2 className="text-lg sm:text-2xl font-medium text-[#102A55] uppercase tracking-[0.12em] sm:tracking-[0.14em]">
               Trending Products
             </h2>
             <p className="text-xs text-[#475569] tracking-wider mt-1 uppercase">
@@ -109,7 +109,7 @@ export default function Discount() {
           </div>
           <Link
             to="/productlist"
-            className="px-4 py-2 rounded-full bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md inline-flex items-center gap-1.5"
+            className="shrink-0 whitespace-nowrap px-4 py-2 rounded-full bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md inline-flex items-center gap-1.5"
           >
             <span>View All</span>
             <FiArrowRight size={13} />

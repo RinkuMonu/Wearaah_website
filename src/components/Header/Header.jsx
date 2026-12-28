@@ -794,13 +794,13 @@ export default function Header() {
           isSticky ? "shadow-xs" : ""
         } ${isVisible || hoveredMenu || desktopSearchOpen || mobileDrawerOpen ? "translate-y-0" : "-translate-y-full"}`}
       >
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 relative flex items-center justify-between h-16 sm:h-20">
+        <div className="w-full px-3 sm:px-8 lg:px-12 xl:px-16 relative flex items-center justify-between h-16 sm:h-20">
           
           {/* Left: Mobile Menu & Desktop Navigation (Positioned to the side) */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               onClick={() => setMobileDrawerOpen(true)}
-              className="lg:hidden p-2 text-neutral-900 hover:text-[#102A55] focus:outline-none"
+              className="lg:hidden p-1.5 sm:p-2 text-neutral-900 hover:text-[#102A55] focus:outline-none"
               aria-label="Open navigation menu"
             >
               <FiMenu size={22} strokeWidth={1.5} />
@@ -1316,7 +1316,7 @@ export default function Header() {
               <img
                 src="/logo/wearaah-transparent.png"
                 alt="Wearaah"
-                className="h-11 sm:h-14 md:h-[60px] w-auto max-w-none object-contain shrink-0 transition-transform duration-300 ease-out group-hover:scale-105"
+                className="h-7 min-[390px]:h-8 sm:h-14 md:h-[60px] w-auto max-w-none object-contain shrink-0 transition-transform duration-300 ease-out group-hover:scale-105"
                 onError={(e) => {
                   e.currentTarget.src = "/logo/WEARAAH_Logo_4K_Transparent.png";
                 }}
@@ -1325,11 +1325,11 @@ export default function Header() {
           </motion.div>
 
           {/* Right: Minimalist Outline Utility Icons */}
-          <div className="flex items-center justify-end space-x-4 sm:space-x-6 text-neutral-900">
+          <div className="flex items-center justify-end space-x-0.5 min-[390px]:space-x-1.5 sm:space-x-6 text-neutral-900">
             {/* Search Toggle Icon */}
             <button
               onClick={() => setDesktopSearchOpen(!desktopSearchOpen)}
-              className="p-1.5 hover:text-[#102A55] transition-colors cursor-pointer"
+              className="p-1 sm:p-1.5 hover:text-[#102A55] transition-colors cursor-pointer"
               aria-label="Search"
             >
               <FiSearch size={20} strokeWidth={1.5} />
@@ -1338,7 +1338,7 @@ export default function Header() {
             {/* Track Order Truck Icon (Matching Reference Screenshot) */}
             <Link
               to="/track-order"
-              className="p-1.5 hover:text-[#102A55] transition-colors relative hidden sm:block"
+              className="p-1 sm:p-1.5 hover:text-[#102A55] transition-colors relative hidden sm:block"
               aria-label="Track Order"
               title="Track Order"
             >
@@ -1348,7 +1348,7 @@ export default function Header() {
             {/* Wishlist Icon */}
             <Link
               to="/wishlist"
-              className="group relative p-1.5 hover:text-blue-200 transition-colors"
+              className="group relative p-1 sm:p-1.5 hover:text-blue-200 transition-colors"
               aria-label="Wishlist"
             >
               <motion.span
@@ -1396,7 +1396,7 @@ export default function Header() {
             {user?.user ? (
               <Link
                 to="/userprofile"
-                className="p-1.5 hover:text-[#102A55] transition-colors"
+                className="p-1 sm:p-1.5 hover:text-[#102A55] transition-colors"
                 aria-label="User profile"
               >
                 {profileAvatar ? (
@@ -1412,7 +1412,7 @@ export default function Header() {
             ) : (
               <button
                 onClick={() => setLoginOpen(true)}
-                className="p-1.5 hover:text-[#102A55] transition-colors cursor-pointer"
+                className="p-1 sm:p-1.5 hover:text-[#102A55] transition-colors cursor-pointer"
                 aria-label="Sign In"
               >
                 {profileAvatar ? (

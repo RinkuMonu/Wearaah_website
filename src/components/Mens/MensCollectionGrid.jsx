@@ -199,13 +199,13 @@ export default function MensCollectionGrid() {
   }, [activeTab, sortBy]);
 
   return (
-    <section className="w-full py-14 sm:py-16 bg-[#fafafa]">
-      <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+    <section className="w-full py-10 sm:py-16 bg-[#fafafa]">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-16">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row items-baseline justify-between mb-8 pb-4 border-b border-neutral-200 gap-4">
+        <div className="flex flex-col md:flex-row items-baseline justify-between mb-6 sm:mb-8 pb-4 border-b border-neutral-200 gap-4">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-wider text-neutral-900 font-display">
+            <h2 className="text-xl sm:text-3xl font-black uppercase tracking-wider text-neutral-900 font-display">
               SHOP ALL MEN'S STYLES
             </h2>
             <p className="text-xs uppercase tracking-widest text-neutral-400 mt-1">
@@ -252,7 +252,7 @@ export default function MensCollectionGrid() {
         </div>
 
         {/* Product Cards Grid (3 to 4 columns matching Killer Jeans) */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
           {filteredProducts.map((prod) => (
             <ProductCard key={prod.id} product={prod} />
           ))}

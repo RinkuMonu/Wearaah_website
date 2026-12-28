@@ -133,7 +133,7 @@ export default function PaymentInfo() {
   return (
     <div className="w-full min-h-[75vh] bg-[#F7F6F2] text-[#242424] font-sans">
       {/* ─── EDITORIAL HEADER ─── */}
-      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-14 sm:py-20 px-5 sm:px-8 lg:px-12">
+      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-10 sm:py-20 px-4 sm:px-6 lg:px-12">
         <div className="max-w-6xl mx-auto">
           <nav
             aria-label="Breadcrumb"
@@ -164,16 +164,16 @@ export default function PaymentInfo() {
                 online Wearaah shopping orders and official Wearaah franchise
                 enquiries.
               </p>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                 <a
                   href="#online-shopping-payments"
-                  className="px-5 py-2.5 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors"
+                  className="px-5 py-2.5 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors text-center"
                 >
                   A. Online Shopping Payments
                 </a>
                 <a
                   href="#franchise-payments"
-                  className="px-5 py-2.5 bg-white border border-[#EAEAEA] hover:border-[#102A55] text-[#1E1E1E] hover:text-[#102A55] text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors"
+                  className="px-5 py-2.5 bg-white border border-[#EAEAEA] hover:border-[#102A55] text-[#1E1E1E] hover:text-[#102A55] text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors text-center"
                 >
                   B. Franchise Payments
                 </a>
@@ -183,7 +183,7 @@ export default function PaymentInfo() {
         </div>
       </section>
 
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-20 space-y-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-20 space-y-12 sm:space-y-16">
         {/* ═══════════════════════════════════════════════════════════════ */}
         {/* SECTION A: ONLINE SHOPPING PAYMENTS                            */}
         {/* ═══════════════════════════════════════════════════════════════ */}
@@ -262,7 +262,7 @@ export default function PaymentInfo() {
             </div>
 
             {/* Right: Selected Method Informational Panel */}
-            <div className="lg:col-span-7 bg-white border border-[#EAEAEA] p-7 sm:p-9 space-y-6">
+            <div className="lg:col-span-7 bg-white border border-[#EAEAEA] p-5 sm:p-9 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#EAEAEA]">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
@@ -309,7 +309,7 @@ export default function PaymentInfo() {
           </div>
 
           {/* Security Grid */}
-          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#102A55]">
               Payment Protection
             </p>
@@ -345,7 +345,7 @@ export default function PaymentInfo() {
         {/* ═══════════════════════════════════════════════════════════════ */}
         <section
           id="franchise-payments"
-          className="bg-white border border-[#EAEAEA] p-7 sm:p-10 space-y-8"
+          className="bg-white border border-[#EAEAEA] p-5 sm:p-10 space-y-8"
         >
           {/* Architectural Header Strip */}
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#EAEAEA] pb-6">
@@ -474,17 +474,17 @@ export default function PaymentInfo() {
         </section>
 
         {/* Bottom Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#EAEAEA]">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 pt-2 border-t border-[#EAEAEA]">
           <Link
             to="/mens"
-            className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#102A55] hover:bg-[#0A1D3D] text-white text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
           >
             <FiArrowLeft size={14} />
             <span>Back to Shopping</span>
           </Link>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-7 py-3.5 border border-[#1E1E1E]/25 hover:border-[#102A55] bg-white text-[#1E1E1E] hover:text-[#102A55] text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-[#1E1E1E]/25 hover:border-[#102A55] bg-white text-[#1E1E1E] hover:text-[#102A55] text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
           >
             <FiGlobe size={14} />
             <span>Return to Home</span>

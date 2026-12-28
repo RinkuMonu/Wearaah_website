@@ -11,7 +11,7 @@ export default function ShippingPolicy() {
   return (
     <div className="w-full bg-[#F7F6F2] text-[#242424] font-sans">
       {/* ─── 1. HEADER ─── */}
-      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-14 sm:py-20 px-5 sm:px-8 lg:px-12">
+      <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-10 sm:py-20 px-4 sm:px-6 lg:px-12">
         <div className="max-w-6xl mx-auto">
           <nav
             aria-label="Breadcrumb"
@@ -52,9 +52,9 @@ export default function ShippingPolicy() {
       </section>
 
       {/* ─── 2. HIGHLIGHTS BANNER ─── */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 pt-12 sm:pt-16">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 pt-10 sm:pt-16">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div className="border border-[#EAEAEA] bg-white p-7">
+          <div className="border border-[#EAEAEA] bg-white p-5 sm:p-7">
             <div className="flex items-center justify-between mb-5">
               <span className="text-[11px] font-semibold tracking-[0.2em] text-[#102A55]">
                 01
@@ -69,7 +69,7 @@ export default function ShippingPolicy() {
             </p>
           </div>
 
-          <div className="border border-[#EAEAEA] bg-white p-7">
+          <div className="border border-[#EAEAEA] bg-white p-5 sm:p-7">
             <div className="flex items-center justify-between mb-5">
               <span className="text-[11px] font-semibold tracking-[0.2em] text-[#102A55]">
                 02
@@ -84,7 +84,7 @@ export default function ShippingPolicy() {
             </p>
           </div>
 
-          <div className="border border-[#EAEAEA] bg-white p-7">
+          <div className="border border-[#EAEAEA] bg-white p-5 sm:p-7">
             <div className="flex items-center justify-between mb-5">
               <span className="text-[11px] font-semibold tracking-[0.2em] text-[#102A55]">
                 03
@@ -102,10 +102,10 @@ export default function ShippingPolicy() {
       </section>
 
       {/* ─── 3. POLICY CONTENT ─── */}
-      <section className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-16">
         <div className="space-y-6 text-[#5A5A5A]">
           {/* Section 1 */}
-          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#1E1E1E] tracking-tight mb-4 flex items-baseline gap-2.5">
               <span className="text-sm font-sans font-semibold tracking-[0.18em] text-[#102A55]">
                 1.
@@ -123,7 +123,7 @@ export default function ShippingPolicy() {
           </div>
 
           {/* Section 2 */}
-          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#1E1E1E] tracking-tight mb-4 flex items-baseline gap-2.5">
               <span className="text-sm font-sans font-semibold tracking-[0.18em] text-[#102A55]">
                 2.
@@ -134,16 +134,16 @@ export default function ShippingPolicy() {
               <p>
                 We partner with tier-one national logistics providers (including BlueDart, Delhivery, Shadowfax, and DTDC) to ensure quick and secure delivery:
               </p>
-              <div className="bg-[#F7F6F2] border border-[#EAEAEA] p-5 space-y-2.5">
-                <div className="flex justify-between py-1.5 border-b border-[#EAEAEA]">
+              <div className="bg-[#F7F6F2] border border-[#EAEAEA] p-4 sm:p-5 space-y-2.5">
+                <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 py-1.5 border-b border-[#EAEAEA]">
                   <span className="font-medium text-[#1E1E1E]">Jaipur &amp; NCR Region:</span>
                   <span className="text-[#5A5A5A]">1 – 2 Business Days</span>
                 </div>
-                <div className="flex justify-between py-1.5 border-b border-[#EAEAEA]">
+                <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 py-1.5 border-b border-[#EAEAEA]">
                   <span className="font-medium text-[#1E1E1E]">Metro Cities (Delhi, Mumbai, Bengaluru, etc.):</span>
                   <span className="text-[#5A5A5A]">2 – 4 Business Days</span>
                 </div>
-                <div className="flex justify-between py-1.5">
+                <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 py-1.5">
                   <span className="font-medium text-[#1E1E1E]">Rest of India &amp; North East:</span>
                   <span className="text-[#5A5A5A]">4 – 7 Business Days</span>
                 </div>
@@ -155,7 +155,7 @@ export default function ShippingPolicy() {
           </div>
 
           {/* Section 3 */}
-          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#1E1E1E] tracking-tight mb-4 flex items-baseline gap-2.5">
               <span className="text-sm font-sans font-semibold tracking-[0.18em] text-[#102A55]">
                 3.
@@ -181,7 +181,7 @@ export default function ShippingPolicy() {
           </div>
 
           {/* Section 4 */}
-          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#1E1E1E] tracking-tight mb-4 flex items-baseline gap-2.5">
               <span className="text-sm font-sans font-semibold tracking-[0.18em] text-[#102A55]">
                 4.
@@ -203,7 +203,7 @@ export default function ShippingPolicy() {
           </div>
 
           {/* Section 5 */}
-          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#1E1E1E] tracking-tight mb-4 flex items-baseline gap-2.5">
               <span className="text-sm font-sans font-semibold tracking-[0.18em] text-[#102A55]">
                 5.
@@ -232,7 +232,7 @@ export default function ShippingPolicy() {
           </div>
 
           {/* Section 6 */}
-          <div className="bg-white border border-[#EAEAEA] p-7 sm:p-9">
+          <div className="bg-white border border-[#EAEAEA] p-5 sm:p-9">
             <h2 className="font-serif text-xl sm:text-2xl font-normal text-[#1E1E1E] tracking-tight mb-4 flex items-baseline gap-2.5">
               <span className="text-sm font-sans font-semibold tracking-[0.18em] text-[#102A55]">
                 6.

@@ -75,7 +75,7 @@ export default function MensHeroSection() {
   };
 
   return (
-    <section className="relative w-full min-h-[580px] sm:min-h-[680px] lg:min-h-[760px] bg-[#222] overflow-hidden flex items-center justify-between">
+    <section className="relative w-full min-h-[480px] sm:min-h-[640px] lg:min-h-[760px] bg-[#222] overflow-hidden flex items-center justify-between">
       {/* Background Image: Denim Jeans Action Visual (Matching Reference Screenshot 1) */}
       <div className="absolute inset-0 z-0">
         <img
@@ -91,14 +91,14 @@ export default function MensHeroSection() {
       </div>
 
       {/* Center Left Typography (Matching Screenshot 1) */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 w-full flex flex-col md:flex-row items-center md:items-end justify-between py-12 md:py-16 gap-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 w-full flex flex-col md:flex-row items-center md:items-end justify-between py-10 sm:py-12 md:py-16 gap-6 sm:gap-8">
         
         {/* Big Bold Headline */}
         <div className="max-w-2xl text-white text-center md:text-left">
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-wide leading-tight drop-shadow-md">
+          <h1 className="text-2xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-wide leading-tight drop-shadow-md">
             OWN YOUR STYLE ALL DAY AND NIGHT
           </h1>
-          <div className="mt-6 inline-block">
+          <div className="mt-4 sm:mt-6 inline-block">
             <Link
               to="/productlist?category=mens"
               className="text-xs sm:text-sm uppercase tracking-[0.25em] font-semibold text-white pb-1.5 border-b-2 border-[#102A55] hover:border-white transition-all inline-block drop-shadow-xs"
@@ -109,10 +109,10 @@ export default function MensHeroSection() {
         </div>
 
         {/* Floating Bottom-Right Product Carousel Card (Exact Screenshot 1) */}
-        <div className="w-full sm:w-80 md:w-88 shrink-0 bg-white/95 backdrop-blur-xs shadow-2xl p-4 border border-neutral-200">
-          <div className="flex gap-4">
+        <div className="w-full sm:w-80 md:w-88 shrink-0 bg-white/95 backdrop-blur-xs shadow-2xl p-3 sm:p-4 border border-neutral-200">
+          <div className="flex gap-3 sm:gap-4">
             {/* Product Thumbnail */}
-            <div className="relative w-28 sm:w-32 aspect-[3/4] bg-neutral-100 overflow-hidden shrink-0">
+            <div className="relative w-24 sm:w-32 aspect-[3/4] bg-neutral-100 overflow-hidden shrink-0">
               <img
                 src={currentProd.image}
                 alt={currentProd.title}
